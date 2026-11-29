@@ -241,6 +241,291 @@
           }
         }
       ]
+    },
+    {
+      "id": "rage-voix-autotune-dure",
+      "name": "Rage · voix autotune dure",
+      "effects": [
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 120,
+            "cutoff": 18500
+          }
+        },
+        {
+          "id": "voxtune",
+          "params": {
+            "key": 0,
+            "scale": 0,
+            "speed": 0,
+            "amount": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.35,
+            "time": 0.2,
+            "upward": 0.8,
+            "downward": 1,
+            "highGain": 1.5,
+            "output": -1
+          }
+        },
+        {
+          "id": "ember",
+          "params": {
+            "drive": 8,
+            "character": 0.6,
+            "tone": 12000,
+            "mix": 0.5,
+            "output": -2
+          }
+        },
+        {
+          "id": "slap",
+          "params": {
+            "time": 90,
+            "feedback": 0.15,
+            "tone": 7000,
+            "mix": 0.15,
+            "lowcut": 250
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.12,
+            "preDelay": 25,
+            "decay": 1.8,
+            "tone": 11000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-adlibs-aigus",
+      "name": "Rage · ad-libs aigus",
+      "effects": [
+        {
+          "id": "voxshift",
+          "params": {
+            "semitones": 7,
+            "mix": 1,
+            "tone": 12000,
+            "output": -1
+          }
+        },
+        {
+          "id": "voxtune",
+          "params": {
+            "key": 0,
+            "scale": 0,
+            "speed": 0,
+            "amount": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 300,
+            "cutoff": 12000
+          }
+        },
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.3,
+            "time": 0.2
+          }
+        },
+        {
+          "id": "relay",
+          "params": {
+            "beats": 0.75,
+            "feedback": 0.35,
+            "tone": 6000,
+            "mix": 0.25
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-voix-grave",
+      "name": "Rage · voix grave",
+      "effects": [
+        {
+          "id": "voxshift",
+          "params": {
+            "semitones": -5,
+            "mix": 1,
+            "tone": 9000,
+            "output": 0
+          }
+        },
+        {
+          "id": "voxtune",
+          "params": {
+            "key": 0,
+            "scale": 0,
+            "speed": 10,
+            "amount": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "ember",
+          "params": {
+            "drive": 6,
+            "character": 0.4,
+            "tone": 9000,
+            "mix": 0.5,
+            "output": -1
+          }
+        },
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.25,
+            "time": 0.3
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.15,
+            "preDelay": 20,
+            "decay": 2.2,
+            "tone": 8000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-cloches",
+      "name": "Rage · cloches / tonka",
+      "effects": [
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.4,
+            "time": 0.25,
+            "highGain": 1
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 3,
+            "ceiling": -2,
+            "shape": 0.3,
+            "mix": 1
+          }
+        },
+        {
+          "id": "relay",
+          "params": {
+            "beats": 0.75,
+            "feedback": 0.4,
+            "tone": 7000,
+            "mix": 0.25
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.3,
+            "preDelay": 15,
+            "decay": 3.5,
+            "tone": 12000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-synth-lead",
+      "name": "Rage · synth lead large",
+      "effects": [
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.6,
+            "time": 0.15,
+            "input": 2,
+            "output": -3
+          }
+        },
+        {
+          "id": "forgeheat",
+          "params": {
+            "crossover": 2000,
+            "lowStyle": 1,
+            "lowDrive": 3,
+            "highStyle": 2,
+            "highDrive": 10,
+            "highLevel": -3,
+            "presence": 1,
+            "mix": 0.6
+          }
+        },
+        {
+          "id": "orbit",
+          "params": {
+            "rate": 0.4,
+            "depth": 0.5,
+            "width": 1,
+            "mix": 0.35,
+            "feedback": 0.1,
+            "delay": 10
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.22,
+            "preDelay": 20,
+            "decay": 2.8,
+            "tone": 12000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-bus-final",
+      "name": "Rage · bus final (instru)",
+      "effects": [
+        {
+          "id": "forgeott",
+          "params": {
+            "depth": 0.12,
+            "time": 0.6,
+            "upward": 0.6,
+            "downward": 0.8
+          }
+        },
+        {
+          "id": "forgeinflate",
+          "params": {
+            "input": 0,
+            "effect": 0.4,
+            "curve": 15,
+            "clip": 1,
+            "output": -0.5
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 2,
+            "ceiling": -0.3,
+            "shape": 0.5,
+            "mix": 1
+          }
+        }
+      ]
     }
   ]
 }
