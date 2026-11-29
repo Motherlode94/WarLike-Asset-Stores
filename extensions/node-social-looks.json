@@ -1,0 +1,303 @@
+{
+ "schema": "warlike.node.presets.v1",
+ "presets": [
+  {
+   "id": "vlog-punch",
+   "name": "Vlog · Contraste et couleurs",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "brightness",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "amount": 106
+      }
+     },
+     {
+      "id": "n2",
+      "type": "contrast",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 118
+      }
+     },
+     {
+      "id": "n3",
+      "type": "saturation",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 130
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "food-warm",
+   "name": "Cuisine · Tons chauds",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "tint",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "color": "#ffb066",
+       "strength": 14
+      }
+     },
+     {
+      "id": "n2",
+      "type": "saturation",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 125
+      }
+     },
+     {
+      "id": "n3",
+      "type": "contrast",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 110
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "travel-teal",
+   "name": "Voyage · Turquoise",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "tint",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "color": "#2aa7b8",
+       "strength": 12
+      }
+     },
+     {
+      "id": "n2",
+      "type": "contrast",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 116
+      }
+     },
+     {
+      "id": "n3",
+      "type": "saturation",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 112
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "clean-portrait",
+   "name": "Portrait · Peau douce",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "blur",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "radius": 1
+      }
+     },
+     {
+      "id": "n2",
+      "type": "brightness",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 108
+      }
+     },
+     {
+      "id": "n3",
+      "type": "contrast",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 104
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  }
+ ]
+}

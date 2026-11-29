@@ -1,0 +1,306 @@
+{
+ "schema": "warlike.node.presets.v1",
+ "presets": [
+  {
+   "id": "warzone-cold",
+   "name": "Guerre · Acier froid",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "tint",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "color": "#6f8fb0",
+       "strength": 16
+      }
+     },
+     {
+      "id": "n2",
+      "type": "contrast",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 128
+      }
+     },
+     {
+      "id": "n3",
+      "type": "saturation",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 80
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "neon-arcade",
+   "name": "Arcade · Néon",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "saturation",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "amount": 150
+      }
+     },
+     {
+      "id": "n2",
+      "type": "contrast",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 120
+      }
+     },
+     {
+      "id": "n3",
+      "type": "gpu",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "red": 104,
+       "green": 96,
+       "blue": 112
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "fantasy-glow",
+   "name": "Fantasy · Halo lumineux",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "blur",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "radius": 1
+      }
+     },
+     {
+      "id": "n2",
+      "type": "brightness",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 110
+      }
+     },
+     {
+      "id": "n3",
+      "type": "tint",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "color": "#9be38c",
+       "strength": 10
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "desert-heat",
+   "name": "Désert · Chaleur",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "tint",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "color": "#e39a4a",
+       "strength": 18
+      }
+     },
+     {
+      "id": "n2",
+      "type": "brightness",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 104
+      }
+     },
+     {
+      "id": "n3",
+      "type": "contrast",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 114
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  }
+ ]
+}

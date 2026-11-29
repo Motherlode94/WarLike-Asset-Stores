@@ -1,0 +1,318 @@
+{
+ "schema": "warlike.node.presets.v1",
+ "presets": [
+  {
+   "id": "vhs-fade",
+   "name": "VHS · Couleurs délavées",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "blur",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "radius": 1
+      }
+     },
+     {
+      "id": "n2",
+      "type": "saturation",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 80
+      }
+     },
+     {
+      "id": "n3",
+      "type": "tint",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "color": "#b06cff",
+       "strength": 10
+      }
+     },
+     {
+      "id": "n4",
+      "type": "contrast",
+      "x": 1070,
+      "y": 160,
+      "params": {
+       "amount": 92
+      }
+     },
+     {
+      "id": "n5",
+      "type": "output",
+      "x": 1320,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     },
+     {
+      "from": "n4",
+      "to": "n5",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "sepia-archive",
+   "name": "Archive · Sépia",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "grayscale",
+      "x": 320,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n2",
+      "type": "tint",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "color": "#c8a064",
+       "strength": 35
+      }
+     },
+     {
+      "id": "n3",
+      "type": "contrast",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 108
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "super8-warm",
+   "name": "Pellicule · Chaleur Super 8",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "tint",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "color": "#ffcf8a",
+       "strength": 18
+      }
+     },
+     {
+      "id": "n2",
+      "type": "saturation",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 88
+      }
+     },
+     {
+      "id": "n3",
+      "type": "brightness",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 104
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  },
+  {
+   "id": "cross-process",
+   "name": "Traitement croisé",
+   "graph": {
+    "schema": "warlike-node-v2",
+    "nodes": [
+     {
+      "id": "n0",
+      "type": "source",
+      "x": 70,
+      "y": 160,
+      "params": {}
+     },
+     {
+      "id": "n1",
+      "type": "gpu",
+      "x": 320,
+      "y": 160,
+      "params": {
+       "red": 108,
+       "green": 100,
+       "blue": 88
+      }
+     },
+     {
+      "id": "n2",
+      "type": "contrast",
+      "x": 570,
+      "y": 160,
+      "params": {
+       "amount": 115
+      }
+     },
+     {
+      "id": "n3",
+      "type": "saturation",
+      "x": 820,
+      "y": 160,
+      "params": {
+       "amount": 110
+      }
+     },
+     {
+      "id": "n4",
+      "type": "output",
+      "x": 1070,
+      "y": 160,
+      "params": {}
+     }
+    ],
+    "edges": [
+     {
+      "from": "n0",
+      "to": "n1",
+      "input": "image"
+     },
+     {
+      "from": "n1",
+      "to": "n2",
+      "input": "image"
+     },
+     {
+      "from": "n2",
+      "to": "n3",
+      "input": "image"
+     },
+     {
+      "from": "n3",
+      "to": "n4",
+      "input": "image"
+     }
+    ],
+    "length": 10,
+    "fps": 25
+   }
+  }
+ ]
+}

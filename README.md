@@ -63,6 +63,14 @@ Le Store propose désormais **12 nouveaux packs JSON WarNode** de six recettes c
 
 **7 packs Blueprint pour Engine** (43 recettes, 2D et 3D) : Convoi · Escorte et relais, Pêche · Prises et marché, Mine et forge, Énigmes · Runes et mécanismes, Station spatiale · Maintenance et oxygène, Défense de base · Alerte et renforts, Chasse au trésor · Carte et clés. Chaque pack initialise ses propres variables (un préfixe par pack), n'utilise que les actions de données acceptées par Engine et se termine par une victoire atteignable : `tests/extension-gameplay-batch-3.test.mjs` rejoue chaque pack jusqu'à la fin. Ce sont des comportements à poser sur des objets d'une scène, pas des jeux complets : ils ne créent ni ennemis, ni véhicules, ni modèles.
 
+### Lot suivant : 7 préréglages pour Node, MISC et Monteur
+
+- **Node** (3 packs de 4 looks) : Réseaux · Looks vifs, Rétro · VHS et pellicule, Trailer de jeu · Looks.
+- **MISC** (3 parcours de 4 semaines) : Chant, Beatmaking, Claviers.
+- **Monteur** (1 pack de 6 mouvements) : Réseaux · Entrées et sorties.
+
+**Chaque logiciel n'installe que les identifiants qu'il connaît.** Publier un préréglage ici ne suffit pas : son identifiant doit aussi être ajouté dans le logiciel (`NODE_EXTENSION_IDS` dans Node, `PLAN_IDS` dans MISC, `MOTION_IDS` dans Monteur, `TRACK_CHAIN_PACKS` dans Studio), sinon le bouton « Installer » répond « Extension non autorisée ». C'était le cas de `node-cinematic-looks`, `monteur-cinematic-motions` et `misc-modern-music-course`, corrigé dans les trois logiciels en même temps que ce lot.
+
 **Installation Engine :** télécharger un fichier depuis `extensions.html`, puis `Engine → Assets → Communauté · Plugins → Importer un pack .json`. Sélectionner ensuite un GameObject et appliquer une recette dans les outils communautaires. Chaque pack reste déclaratif, utilise uniquement les événements/actions autorisés par l'API `1.0` et n'exécute jamais de code distant.
 
 Les **4 autres collections JSON** servent Studio (chaînes vocales Trap/Drill/Afro/R&B), Node (looks cinéma), Monteur (mouvements/keyframes) et MISC (planning pédagogique). Leurs schémas correspondent aux familles préexistantes. **Elles ne créent pas de nouveaux instruments, effets DSP, shaders, modèles, animations ou moteurs de rendu** : leur résultat dépend des fonctionnalités déjà présentes dans l'application réceptrice. Le planning MISC est une ressource de référence, et non une simulation interactive.
