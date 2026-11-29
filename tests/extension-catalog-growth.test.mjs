@@ -14,7 +14,7 @@ const gameplayIds=[
  'warlike-rpg-dungeon-relay','warlike-turnbased-operations',
  'warlike-farming-greenhouse','warlike-garage-pitstop'
 ];
-const otherIds=['studio-genre-vocal-chains','node-cinematic-looks','monteur-cinematic-motions','misc-modern-music-course'];
+const otherIds=['studio-genre-vocal-chains','studio-home-recording-chains','studio-rage-chains','studio-beat-chains','studio-fx-chains','node-cinematic-looks','monteur-cinematic-motions','misc-modern-music-course'];
 const eventTypes=new Set(['start','interact','enter','exit','keyDown','interval','signal']);
 const actions=new Set(['setVariable','addVariable','message','winGame','emitSignal','setCollision','setVisibility']);
 const safeKey=/^[a-zA-Z][a-zA-Z0-9_:-]{0,59}$/;
@@ -74,6 +74,10 @@ test('twelve Engine packs contain 72 compatible, unique and bounded WarNode reci
 test('Studio, Node, Monteur and MISC extensions use their established schema families',()=>{
  const schemas={
  'studio-genre-vocal-chains':'warlike.studio.track-chains.v1',
+ 'studio-home-recording-chains':'warlike.studio.track-chains.v1',
+ 'studio-rage-chains':'warlike.studio.track-chains.v1',
+ 'studio-beat-chains':'warlike.studio.track-chains.v1',
+ 'studio-fx-chains':'warlike.studio.track-chains.v1',
  'node-cinematic-looks':'warlike.node.presets.v1',
  'monteur-cinematic-motions':'warlike.monteur.motion-pack.v1',
  'misc-modern-music-course':'warlike.misc.practice-plan.v1'

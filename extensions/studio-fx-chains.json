@@ -1,0 +1,205 @@
+{
+  "schema": "warlike.studio.track-chains.v1",
+  "presets": [
+    {
+      "id": "transition-telephone",
+      "name": "Transition · téléphone",
+      "effects": [
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 700,
+            "cutoff": 3200
+          }
+        },
+        {
+          "id": "forgecrush",
+          "params": {
+            "crush": 0.4,
+            "crunch": 0.4,
+            "darkness": 0.2,
+            "release": 0,
+            "mix": 1,
+            "output": -6
+          }
+        },
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.15,
+            "wobble": 0,
+            "distort": 0.3,
+            "bits": 8,
+            "downsample": 3,
+            "tone": 3500,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "radio-am",
+      "name": "Radio AM",
+      "effects": [
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.25,
+            "crackle": 0.1,
+            "wobble": 0.1,
+            "distort": 0.35,
+            "bits": 8,
+            "downsample": 4,
+            "tone": 3500,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 500,
+            "cutoff": 4000
+          }
+        }
+      ]
+    },
+    {
+      "id": "echo-spirale",
+      "name": "Écho spirale (fin de phrase)",
+      "effects": [
+        {
+          "id": "forgeshards",
+          "params": {
+            "pitch": 12,
+            "splice": 500,
+            "delay": 0,
+            "recycle": 0.5,
+            "reverse": 1,
+            "mix": 0.35
+          }
+        },
+        {
+          "id": "relay",
+          "params": {
+            "beats": 0.75,
+            "feedback": 0.55,
+            "tone": 5000,
+            "mix": 0.3
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.3,
+            "preDelay": 30,
+            "decay": 4.5,
+            "tone": 9000
+          }
+        }
+      ]
+    },
+    {
+      "id": "voix-robot",
+      "name": "Voix robot",
+      "effects": [
+        {
+          "id": "voxtune",
+          "params": {
+            "key": 0,
+            "scale": 0,
+            "speed": 0,
+            "amount": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0,
+            "wobble": 0,
+            "distort": 0.2,
+            "bits": 10,
+            "downsample": 2,
+            "tone": 12000,
+            "mix": 0.6
+          }
+        },
+        {
+          "id": "forgeflange",
+          "params": {
+            "rate": 4,
+            "depth": 0.3,
+            "delay": 0.8,
+            "feedback": 0.7,
+            "spread": 30,
+            "mix": 0.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "montee-tension",
+      "name": "Montée de tension",
+      "effects": [
+        {
+          "id": "forgeflange",
+          "params": {
+            "rate": 0.1,
+            "depth": 1,
+            "delay": 4,
+            "feedback": 0.8,
+            "spread": 180,
+            "mix": 0.5
+          }
+        },
+        {
+          "id": "forgetremor",
+          "params": {
+            "depth": 0.6,
+            "rate": 6,
+            "shape": 2,
+            "groove": 0,
+            "feel": 0,
+            "accent": 0,
+            "width": 0.5
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.25,
+            "preDelay": 20,
+            "decay": 3,
+            "tone": 12000
+          }
+        }
+      ]
+    },
+    {
+      "id": "vinyle-ancien",
+      "name": "Vinyle ancien",
+      "effects": [
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.15,
+            "crackle": 0.6,
+            "wobble": 0.2,
+            "distort": 0.1,
+            "bits": 16,
+            "downsample": 1,
+            "tone": 10000,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 100,
+            "cutoff": 10000
+          }
+        }
+      ]
+    }
+  ]
+}

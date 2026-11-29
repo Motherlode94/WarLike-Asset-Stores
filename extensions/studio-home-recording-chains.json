@@ -1,0 +1,259 @@
+{
+  "schema": "warlike.studio.track-chains.v1",
+  "presets": [
+    {
+      "id": "voix-maison-propre",
+      "name": "Voix maison · propre",
+      "effects": [
+        {
+          "id": "forgeclean",
+          "params": {
+            "reduction": 12,
+            "sensitivity": 3,
+            "smooth": 0.5
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 85,
+            "cutoff": 18000
+          }
+        },
+        {
+          "id": "forgeride",
+          "params": {
+            "target": -18,
+            "rangeUp": 6,
+            "rangeDown": 6,
+            "sensitivity": -45,
+            "speed": 0.5
+          }
+        },
+        {
+          "id": "sibil",
+          "params": {
+            "frequency": 6500,
+            "threshold": -26,
+            "range": 6,
+            "mix": 1
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -20,
+            "ratio": 3,
+            "attack": 10,
+            "release": 140,
+            "makeup": 1.5,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "voix-chambre-sourde",
+      "name": "Chambre non traitée",
+      "effects": [
+        {
+          "id": "forgeclean",
+          "params": {
+            "reduction": 16,
+            "sensitivity": 4,
+            "smooth": 0.6
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 100,
+            "cutoff": 16500
+          }
+        },
+        {
+          "id": "vectoreq",
+          "params": {
+            "f0": 250,
+            "g0": -3,
+            "q0": 1.2,
+            "f1": 3200,
+            "g1": 1.5,
+            "q1": 1
+          }
+        },
+        {
+          "id": "forgeride",
+          "params": {
+            "target": -18,
+            "rangeUp": 6,
+            "rangeDown": 6,
+            "sensitivity": -42,
+            "speed": 0.45
+          }
+        },
+        {
+          "id": "sibil",
+          "params": {
+            "frequency": 6200,
+            "threshold": -25,
+            "range": 6,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "podcast-dialogue",
+      "name": "Podcast / dialogue",
+      "effects": [
+        {
+          "id": "forgeclean",
+          "params": {
+            "reduction": 15,
+            "sensitivity": 4,
+            "smooth": 0.55
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 80,
+            "cutoff": 15000
+          }
+        },
+        {
+          "id": "forgeride",
+          "params": {
+            "target": -20,
+            "rangeUp": 10,
+            "rangeDown": 10,
+            "sensitivity": -50,
+            "speed": 0.4
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -22,
+            "ratio": 3,
+            "attack": 15,
+            "release": 180,
+            "makeup": 2,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 1,
+            "ceiling": -1.5,
+            "shape": 0.6,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "guitare-acoustique-maison",
+      "name": "Guitare acoustique · micro maison",
+      "effects": [
+        {
+          "id": "forgeclean",
+          "params": {
+            "reduction": 8,
+            "sensitivity": 1,
+            "smooth": 0.75
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 70,
+            "cutoff": 18000
+          }
+        },
+        {
+          "id": "forgepunch",
+          "params": {
+            "attack": -3,
+            "sustain": 2,
+            "output": 0,
+            "mix": 1
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -18,
+            "ratio": 2,
+            "attack": 20,
+            "release": 200,
+            "makeup": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.12,
+            "preDelay": 20,
+            "decay": 1.6,
+            "tone": 12000
+          }
+        }
+      ]
+    },
+    {
+      "id": "voix-off-video",
+      "name": "Voix off vidéo",
+      "effects": [
+        {
+          "id": "forgeclean",
+          "params": {
+            "reduction": 14,
+            "sensitivity": 3,
+            "smooth": 0.6
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 90,
+            "cutoff": 16000
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -24,
+            "ratio": 4,
+            "attack": 8,
+            "release": 120,
+            "makeup": 3,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sibil",
+          "params": {
+            "frequency": 6800,
+            "threshold": -27,
+            "range": 7,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeinflate",
+          "params": {
+            "input": 0,
+            "effect": 0.3,
+            "curve": 10,
+            "clip": 1,
+            "output": -1
+          }
+        }
+      ]
+    }
+  ]
+}

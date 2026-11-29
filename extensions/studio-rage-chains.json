@@ -1,0 +1,246 @@
+{
+  "schema": "warlike.studio.track-chains.v1",
+  "presets": [
+    {
+      "id": "rage-lead-sature",
+      "name": "Rage · lead saturé",
+      "effects": [
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 120,
+            "cutoff": 17000
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -26,
+            "ratio": 5,
+            "attack": 4,
+            "release": 80,
+            "makeup": 4,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeheat",
+          "params": {
+            "crossover": 1800,
+            "lowStyle": 1,
+            "lowDrive": 4,
+            "highStyle": 2,
+            "highDrive": 14,
+            "highLevel": -4,
+            "presence": 2,
+            "mix": 0.7
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 6,
+            "ceiling": -2,
+            "shape": 0.2,
+            "mix": 1
+          }
+        },
+        {
+          "id": "relay",
+          "params": {
+            "beats": 0.5,
+            "feedback": 0.3,
+            "tone": 6000,
+            "mix": 0.18
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-adlibs-crushed",
+      "name": "Rage · ad-libs écrasés",
+      "effects": [
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 300,
+            "cutoff": 9000
+          }
+        },
+        {
+          "id": "forgecrush",
+          "params": {
+            "crush": 0.6,
+            "crunch": 0.5,
+            "darkness": 0.3,
+            "release": 0,
+            "mix": 0.7,
+            "output": -8
+          }
+        },
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.05,
+            "wobble": 0.2,
+            "distort": 0.4,
+            "bits": 12,
+            "downsample": 2,
+            "tone": 9000,
+            "mix": 0.8
+          }
+        },
+        {
+          "id": "slap",
+          "params": {
+            "time": 110,
+            "feedback": 0.2,
+            "tone": 5000,
+            "mix": 0.25,
+            "lowcut": 300
+          }
+        }
+      ]
+    },
+    {
+      "id": "hyperpop-voix-brillante",
+      "name": "Hyperpop · voix brillante",
+      "effects": [
+        {
+          "id": "voxtune",
+          "params": {
+            "key": 0,
+            "scale": 0,
+            "speed": 5,
+            "amount": 1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 150,
+            "cutoff": 20000
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -28,
+            "ratio": 6,
+            "attack": 3,
+            "release": 60,
+            "makeup": 5,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeflange",
+          "params": {
+            "rate": 0.3,
+            "depth": 0.6,
+            "delay": 1.5,
+            "feedback": 0.4,
+            "spread": 120,
+            "mix": 0.25
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.18,
+            "preDelay": 30,
+            "decay": 2.2,
+            "tone": 16000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-melodie-abimee",
+      "name": "Rage · mélodie abîmée (synth)",
+      "effects": [
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.1,
+            "crackle": 0,
+            "wobble": 0.55,
+            "distort": 0.45,
+            "bits": 10,
+            "downsample": 2,
+            "tone": 14000,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgeflange",
+          "params": {
+            "rate": 0.15,
+            "depth": 0.5,
+            "delay": 3,
+            "feedback": 0.3,
+            "spread": 90,
+            "mix": 0.25
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 4,
+            "ceiling": -3,
+            "shape": 0.3,
+            "mix": 1
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.25,
+            "preDelay": 10,
+            "decay": 3,
+            "tone": 9000
+          }
+        }
+      ]
+    },
+    {
+      "id": "rage-808-distordu",
+      "name": "Rage · 808 distordu",
+      "effects": [
+        {
+          "id": "forgeheat",
+          "params": {
+            "crossover": 150,
+            "lowStyle": 2,
+            "lowDrive": 14,
+            "lowLevel": -4,
+            "highStyle": 3,
+            "highDrive": 10,
+            "highLevel": -6,
+            "presence": 0,
+            "mix": 1
+          }
+        },
+        {
+          "id": "forgelow",
+          "params": {
+            "frequency": 80,
+            "harmonics": -3,
+            "original": 0,
+            "character": 0.4
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 8,
+            "ceiling": -1,
+            "shape": 0.1,
+            "mix": 1
+          }
+        }
+      ]
+    }
+  ]
+}

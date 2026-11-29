@@ -1,0 +1,271 @@
+{
+  "schema": "warlike.studio.track-chains.v1",
+  "presets": [
+    {
+      "id": "808-telephone",
+      "name": "808 · audible sur téléphone",
+      "effects": [
+        {
+          "id": "forgelow",
+          "params": {
+            "frequency": 80,
+            "harmonics": -3,
+            "original": 0,
+            "character": 0.3
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 6,
+            "ceiling": -1,
+            "shape": 0.15,
+            "mix": 1
+          }
+        },
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -18,
+            "ratio": 3,
+            "attack": 20,
+            "release": 120,
+            "makeup": 0,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kick-punch",
+      "name": "Kick · punch",
+      "effects": [
+        {
+          "id": "forgepunch",
+          "params": {
+            "attack": 6,
+            "sustain": -6,
+            "output": -1,
+            "mix": 1
+          }
+        },
+        {
+          "id": "prism",
+          "params": {
+            "low": 2,
+            "mid": -2,
+            "high": 1.5,
+            "lowFreq": 60,
+            "midFreq": 350,
+            "highFreq": 4000,
+            "q": 1
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 3,
+            "ceiling": -1,
+            "shape": 0.1,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "caisse-claire-claque",
+      "name": "Caisse claire · claque",
+      "effects": [
+        {
+          "id": "forgepunch",
+          "params": {
+            "attack": 8,
+            "sustain": -3,
+            "output": -2,
+            "mix": 1
+          }
+        },
+        {
+          "id": "prism",
+          "params": {
+            "low": -2,
+            "mid": 1,
+            "high": 2.5,
+            "lowFreq": 120,
+            "midFreq": 1800,
+            "highFreq": 6000,
+            "q": 1
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 4,
+            "ceiling": -2,
+            "shape": 0.05,
+            "mix": 1
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.1,
+            "preDelay": 0,
+            "decay": 0.9,
+            "tone": 9000
+          }
+        }
+      ]
+    },
+    {
+      "id": "bus-batterie",
+      "name": "Bus batterie",
+      "effects": [
+        {
+          "id": "glue",
+          "params": {
+            "threshold": -18,
+            "ratio": 4,
+            "attack": 10,
+            "release": 100,
+            "makeup": 2,
+            "mix": 0.6
+          }
+        },
+        {
+          "id": "forgeheat",
+          "params": {
+            "crossover": 600,
+            "lowStyle": 1,
+            "lowDrive": 5,
+            "highStyle": 1,
+            "highDrive": 4,
+            "mix": 0.6
+          }
+        },
+        {
+          "id": "forgeinflate",
+          "params": {
+            "input": 0,
+            "effect": 0.5,
+            "curve": 20,
+            "clip": 1,
+            "output": -0.5
+          }
+        },
+        {
+          "id": "forgeclip",
+          "params": {
+            "drive": 2,
+            "ceiling": -1,
+            "shape": 0.35,
+            "mix": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hihats-qui-tournent",
+      "name": "Hi-hats · mouvement",
+      "effects": [
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 400,
+            "cutoff": 16000
+          }
+        },
+        {
+          "id": "forgeflange",
+          "params": {
+            "rate": 0.5,
+            "depth": 0.9,
+            "delay": 1.2,
+            "feedback": 0.4,
+            "spread": 120,
+            "mix": 0.4
+          }
+        },
+        {
+          "id": "sway",
+          "params": {
+            "rate": 2,
+            "depth": 0.3,
+            "pan": 0.6,
+            "mix": 1,
+            "shape": 0,
+            "output": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "melodie-lofi",
+      "name": "Mélodie lo-fi",
+      "effects": [
+        {
+          "id": "forgelofi",
+          "params": {
+            "noise": 0.3,
+            "crackle": 0.2,
+            "wobble": 0.35,
+            "distort": 0.15,
+            "bits": 16,
+            "downsample": 1,
+            "tone": 9000,
+            "mix": 1
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 120,
+            "cutoff": 11000
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.2,
+            "preDelay": 15,
+            "decay": 2.5,
+            "tone": 8000
+          }
+        }
+      ]
+    },
+    {
+      "id": "pad-large",
+      "name": "Pad · large",
+      "effects": [
+        {
+          "id": "orbit",
+          "params": {
+            "rate": 0.3,
+            "depth": 0.5,
+            "width": 1,
+            "mix": 0.4,
+            "feedback": 0.2,
+            "delay": 12
+          }
+        },
+        {
+          "id": "aura",
+          "params": {
+            "mix": 0.35,
+            "preDelay": 40,
+            "decay": 4,
+            "tone": 10000
+          }
+        },
+        {
+          "id": "sculpt",
+          "params": {
+            "highpass": 150,
+            "cutoff": 15000
+          }
+        }
+      ]
+    }
+  ]
+}
