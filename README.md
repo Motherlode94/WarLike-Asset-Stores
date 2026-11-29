@@ -59,6 +59,10 @@ Le module `extensions/warlike-gaia-advanced.js` ajoute un bruit multi-octaves à
 
 Le Store propose désormais **12 nouveaux packs JSON WarNode** de six recettes chacun (72 recettes) : Interaction Lab, FPS Opération, Commandement RTS, Tower Defense, Detective Stories, Survival Horror, Supermarket, Construction, RPG Donjon, stratégie au tour par tour, Farm Life et Garage. Leur contenu est réellement présent dans `extensions/` et référencé dans `extensions/catalog.json`.
 
+### Lot de décembre 2026 : 7 packs de genres nouveaux
+
+**7 packs Blueprint pour Engine** (43 recettes, 2D et 3D) : Convoi · Escorte et relais, Pêche · Prises et marché, Mine et forge, Énigmes · Runes et mécanismes, Station spatiale · Maintenance et oxygène, Défense de base · Alerte et renforts, Chasse au trésor · Carte et clés. Chaque pack initialise ses propres variables (un préfixe par pack), n'utilise que les actions de données acceptées par Engine et se termine par une victoire atteignable : `tests/extension-gameplay-batch-3.test.mjs` rejoue chaque pack jusqu'à la fin. Ce sont des comportements à poser sur des objets d'une scène, pas des jeux complets : ils ne créent ni ennemis, ni véhicules, ni modèles.
+
 **Installation Engine :** télécharger un fichier depuis `extensions.html`, puis `Engine → Assets → Communauté · Plugins → Importer un pack .json`. Sélectionner ensuite un GameObject et appliquer une recette dans les outils communautaires. Chaque pack reste déclaratif, utilise uniquement les événements/actions autorisés par l'API `1.0` et n'exécute jamais de code distant.
 
 Les **4 autres collections JSON** servent Studio (chaînes vocales Trap/Drill/Afro/R&B), Node (looks cinéma), Monteur (mouvements/keyframes) et MISC (planning pédagogique). Leurs schémas correspondent aux familles préexistantes. **Elles ne créent pas de nouveaux instruments, effets DSP, shaders, modèles, animations ou moteurs de rendu** : leur résultat dépend des fonctionnalités déjà présentes dans l'application réceptrice. Le planning MISC est une ressource de référence, et non une simulation interactive.

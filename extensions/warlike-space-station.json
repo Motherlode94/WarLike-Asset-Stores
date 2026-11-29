@@ -1,0 +1,318 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-space-station",
+ "version": "1.0.0",
+ "name": "Station spatiale · Maintenance et oxygène",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Réserve d'oxygène qui baisse, pièces de rechange, modules à réparer et console de remise en service. Aucune gravité ni physique spatiale.",
+ "recipes": [
+  {
+   "id": "airlock",
+   "name": "Sas d’entrée",
+   "description": "Initialise l’oxygène, les pièces et les réparations.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "stationO2",
+      "value": 10
+     },
+     {
+      "type": "setVariable",
+      "key": "stationParts",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "stationRepaired",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Répare trois modules avant que l’oxygène ne s’épuise, puis relance la station à la console."
+     }
+    ]
+   }
+  },
+  {
+   "id": "leak",
+   "name": "Fuite d’oxygène",
+   "description": "Toutes les 5 secondes, l’oxygène baisse tant que la station n’est pas réparée.",
+   "sequence": {
+    "event": "interval",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "interval": 5,
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationRepaired",
+        "value": 3,
+        "operator": "<"
+       },
+       {
+        "type": "variable",
+        "key": "stationO2",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "stationO2",
+        "value": -1
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationRepaired",
+        "value": 3,
+        "operator": "<"
+       },
+       {
+        "type": "variable",
+        "key": "stationO2",
+        "value": 0,
+        "operator": "<="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Oxygène épuisé : recharge au réservoir."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "locker",
+   "name": "Casier de pièces",
+   "description": "Donne une pièce de rechange, trois au maximum.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationParts",
+        "value": 3,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "stationParts",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Pièce de rechange récupérée."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Tu portes déjà trois pièces."
+     }
+    ]
+   }
+  },
+  {
+   "id": "module",
+   "name": "Module endommagé",
+   "description": "Consomme une pièce pour réparer un module.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationRepaired",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Tous les modules sont réparés."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationParts",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "stationParts",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "stationRepaired",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Module réparé."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Il faut une pièce de rechange."
+     }
+    ]
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Réservoir d’oxygène",
+   "description": "Remet la réserve d’oxygène à 10.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationO2",
+        "value": 10,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "stationO2",
+        "value": 10
+       },
+       {
+        "type": "message",
+        "value": "Réserve d’oxygène rechargée."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "La réserve est déjà pleine."
+     }
+    ]
+   }
+  },
+  {
+   "id": "console",
+   "name": "Console de contrôle",
+   "description": "Relance la station quand trois modules sont réparés et qu’il reste de l’oxygène.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationRepaired",
+        "value": 3,
+        "operator": ">="
+       },
+       {
+        "type": "variable",
+        "key": "stationO2",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "emitSignal",
+        "value": "station:online"
+       },
+       {
+        "type": "winGame",
+        "value": "Station remise en service."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "stationRepaired",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Recharge l’oxygène avant de relancer la station."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Trois modules doivent être réparés."
+     }
+    ]
+   }
+  }
+ ]
+}

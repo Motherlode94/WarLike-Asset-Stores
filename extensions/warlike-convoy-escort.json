@@ -1,0 +1,323 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-convoy-escort",
+ "version": "1.0.0",
+ "name": "Convoi · Escorte et relais",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Chargement, départ, relais, embuscade et livraison d'un convoi. Les recettes suivent des variables ; elles ne déplacent pas les véhicules.",
+ "recipes": [
+  {
+   "id": "depot",
+   "name": "Dépôt de départ",
+   "description": "Initialise le chargement, l'étape et l'alerte.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "convoyCargo",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "convoyStage",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "convoyAlert",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Charge trois caisses au dépôt, puis escorte le convoi jusqu’au point de livraison."
+     }
+    ]
+   }
+  },
+  {
+   "id": "loading",
+   "name": "Quai de chargement",
+   "description": "Charge une caisse à chaque interaction, puis donne le départ.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyStage",
+        "value": 0,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "convoyCargo",
+        "value": 3,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "convoyCargo",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Caisse chargée."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyStage",
+        "value": 0,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "convoyCargo",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "convoyStage",
+        "value": 1
+       },
+       {
+        "type": "emitSignal",
+        "value": "convoy:depart"
+       },
+       {
+        "type": "message",
+        "value": "Chargement complet : le convoi part. Rejoins le relais."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Le convoi est déjà en route."
+     }
+    ]
+   }
+  },
+  {
+   "id": "relay",
+   "name": "Relais de route",
+   "description": "Valide le passage du convoi au relais.",
+   "sequence": {
+    "event": "enter",
+    "key": "e",
+    "radius": 160,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyStage",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "convoyStage",
+        "value": 2
+       },
+       {
+        "type": "message",
+        "value": "Relais atteint. Dernière ligne droite vers la livraison."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Ce relais ne sert qu’une fois le convoi parti."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ambush",
+   "name": "Zone d’embuscade",
+   "description": "Déclenche une alerte quand le convoi en route traverse la zone.",
+   "sequence": {
+    "event": "enter",
+    "key": "e",
+    "radius": 180,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyStage",
+        "value": 1,
+        "operator": ">="
+       },
+       {
+        "type": "variable",
+        "key": "convoyAlert",
+        "value": 0,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "convoyAlert",
+        "value": 1
+       },
+       {
+        "type": "emitSignal",
+        "value": "convoy:ambush"
+       },
+       {
+        "type": "message",
+        "value": "Embuscade ! Un barrage bloque la route : dégage-le."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "barricade",
+   "name": "Barrage à dégager",
+   "description": "Lève le barrage posé pendant l’embuscade.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyAlert",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "convoyAlert",
+        "value": 2
+       },
+       {
+        "type": "setVisibility",
+        "value": false
+       },
+       {
+        "type": "setCollision",
+        "value": false
+       },
+       {
+        "type": "message",
+        "value": "Barrage dégagé : la route est libre."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Rien ne bloque la route ici."
+     }
+    ]
+   }
+  },
+  {
+   "id": "delivery",
+   "name": "Point de livraison",
+   "description": "Termine la mission si le convoi est passé au relais et que la route est libre.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyStage",
+        "value": 2,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "convoyAlert",
+        "value": 1,
+        "operator": "!="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "winGame",
+        "value": "Convoi livré : mission accomplie."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "convoyAlert",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Le convoi est bloqué par le barrage."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Le convoi doit d’abord passer par le relais."
+     }
+    ]
+   }
+  }
+ ]
+}

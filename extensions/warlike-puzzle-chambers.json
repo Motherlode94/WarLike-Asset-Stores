@@ -1,0 +1,344 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-puzzle-chambers",
+ "version": "1.0.0",
+ "name": "Énigmes · Runes et mécanismes",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Séquence de trois runes à activer dans l'ordre, dalle de pression et porte scellée. Une erreur remet la séquence à zéro.",
+ "recipes": [
+  {
+   "id": "entrance",
+   "name": "Entrée de la salle",
+   "description": "Initialise la séquence et donne l’indice.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "puzzleRune",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "puzzlePlate",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Une inscription : « La Lune précède le Soleil, l’Étoile vient en dernier. »"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rune-moon",
+   "name": "Rune de la Lune",
+   "description": "Première rune de la séquence.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 0,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "puzzleRune",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "La rune de la Lune s’illumine."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Les trois runes brillent déjà."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "setVariable",
+      "key": "puzzleRune",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Mauvais ordre : les runes s’éteignent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rune-sun",
+   "name": "Rune du Soleil",
+   "description": "Deuxième rune de la séquence.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "puzzleRune",
+        "value": 2
+       },
+       {
+        "type": "message",
+        "value": "La rune du Soleil s’illumine."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Les trois runes brillent déjà."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "setVariable",
+      "key": "puzzleRune",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Mauvais ordre : les runes s’éteignent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "rune-star",
+   "name": "Rune de l’Étoile",
+   "description": "Dernière rune : envoie le signal des runes.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 2,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "puzzleRune",
+        "value": 3
+       },
+       {
+        "type": "emitSignal",
+        "value": "puzzle:runes"
+       },
+       {
+        "type": "message",
+        "value": "Les trois runes brillent : un mécanisme se débloque."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Les trois runes brillent déjà."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "setVariable",
+      "key": "puzzleRune",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Mauvais ordre : les runes s’éteignent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "plate",
+   "name": "Dalle de pression",
+   "description": "S’enclenche seulement une fois les runes actives.",
+   "sequence": {
+    "event": "enter",
+    "key": "e",
+    "radius": 90,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "puzzlePlate",
+        "value": 0,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "puzzlePlate",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "La dalle s’enfonce avec un déclic."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "!="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "La dalle ne bouge pas : les runes sont éteintes."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "sealed-door",
+   "name": "Porte scellée",
+   "description": "S’ouvre quand les runes et la dalle sont actives.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "puzzleRune",
+        "value": 3,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "puzzlePlate",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVisibility",
+        "value": false
+       },
+       {
+        "type": "setCollision",
+        "value": false
+       },
+       {
+        "type": "winGame",
+        "value": "La porte scellée s’ouvre : énigme résolue."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "La porte reste scellée."
+     }
+    ]
+   }
+  }
+ ]
+}

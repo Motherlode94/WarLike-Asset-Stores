@@ -1,6 +1,6 @@
 {
   "schema": "warlike.extensions.catalog.v1",
-  "version": 4,
+  "version": 5,
   "items": [
     {
       "id": "warlike-gaia-terrain",
@@ -587,6 +587,111 @@
       "file": "./extensions/misc-modern-music-course.json",
       "format": "JSON",
       "version": "1.0.0"
+    },
+    {
+      "id": "warlike-convoy-escort",
+      "name": "Convoi · Escorte et relais",
+      "app": "Engine",
+      "category": "Escorte",
+      "description": "Six recettes pour une mission d'escorte : chargement, relais, embuscade, barrage et livraison. Ne déplace pas les véhicules.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-convoy-escort.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-fishing-market",
+      "name": "Pêche · Prises et marché",
+      "app": "Engine",
+      "category": "Pêche",
+      "description": "Six recettes : ponton, appâts, coin de pêche, étal, bateau et pêche au large. Économie par variables, sans simulation de l'eau.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-fishing-market.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-mine-forge",
+      "name": "Mine et forge · Minerai et outils",
+      "app": "Engine",
+      "category": "Artisanat",
+      "description": "Six recettes : campement, filon, charbon, fourneau, enclume et marchand. Chaîne d'artisanat par variables, terrain non modifié.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-mine-forge.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-puzzle-chambers",
+      "name": "Énigmes · Runes et mécanismes",
+      "app": "Engine",
+      "category": "Puzzle",
+      "description": "Six recettes : entrée, trois runes à activer dans l'ordre, dalle et porte scellée. Une erreur réinitialise la séquence.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-puzzle-chambers.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-space-station",
+      "name": "Station spatiale · Maintenance et oxygène",
+      "app": "Engine",
+      "category": "Science-fiction",
+      "description": "Six recettes : sas, fuite d'oxygène, casier de pièces, module endommagé, réservoir et console. Sans physique spatiale.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-space-station.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-base-defense",
+      "name": "Défense de base · Alerte et renforts",
+      "app": "Engine",
+      "category": "Défense",
+      "description": "Sept recettes : poste de commandement, tour de guet, sirène, caisses, barricades, vagues et radio. Aucun ennemi n'est créé.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-base-defense.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
+    },
+    {
+      "id": "warlike-treasure-hunt",
+      "name": "Chasse au trésor · Carte et clés",
+      "app": "Engine",
+      "category": "Aventure",
+      "description": "Six recettes : campement, fragments de carte, vieux marin, clés, fouille et coffre. Un objet par fragment et par clé.",
+      "status": "blueprint",
+      "file": "./extensions/warlike-treasure-hunt.json",
+      "format": "Blueprint JSON",
+      "version": "1.0.0",
+      "modes": [
+        "2d",
+        "3d"
+      ]
     }
   ]
 }

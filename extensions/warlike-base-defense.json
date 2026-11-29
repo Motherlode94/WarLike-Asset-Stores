@@ -1,0 +1,342 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-base-defense",
+ "version": "1.0.0",
+ "name": "Défense de base · Alerte et renforts",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Alerte, ravitaillement, barricades et vagues à tenir jusqu'à l'arrivée des renforts. Les vagues sont comptées par variables : aucun ennemi n'est créé.",
+ "recipes": [
+  {
+   "id": "command-post",
+   "name": "Poste de commandement",
+   "description": "Initialise l’alerte, les fournitures, les barricades et les vagues.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "baseAlert",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "baseSupplies",
+      "value": 2
+     },
+     {
+      "type": "setVariable",
+      "key": "baseWalls",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "baseWaves",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Monte trois barricades, donne l’alerte depuis la tour, tiens trois vagues, puis appelle les renforts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "watchtower",
+   "name": "Tour de guet",
+   "description": "Donne l’alerte générale une seule fois.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseAlert",
+        "value": 0,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "baseAlert",
+        "value": 1
+       },
+       {
+        "type": "emitSignal",
+        "value": "base:alert"
+       },
+       {
+        "type": "message",
+        "value": "Alerte donnée : les vagues arrivent."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "L’alerte est déjà donnée."
+     }
+    ]
+   }
+  },
+  {
+   "id": "siren",
+   "name": "Sirène",
+   "description": "Réagit au signal d’alerte.",
+   "sequence": {
+    "event": "signal",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVisibility",
+      "value": true
+     },
+     {
+      "type": "message",
+      "value": "La sirène retentit dans toute la base."
+     }
+    ],
+    "signal": "base:alert"
+   }
+  },
+  {
+   "id": "supplies",
+   "name": "Caisse de fournitures",
+   "description": "Donne une fourniture, six au maximum.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseSupplies",
+        "value": 6,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "baseSupplies",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Fourniture récupérée."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Tu portes déjà six fournitures."
+     }
+    ]
+   }
+  },
+  {
+   "id": "barricade",
+   "name": "Emplacement de barricade",
+   "description": "Consomme deux fournitures pour monter une barricade, trois au maximum.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseWalls",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Les trois barricades sont montées."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseSupplies",
+        "value": 2,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "baseSupplies",
+        "value": -2
+       },
+       {
+        "type": "addVariable",
+        "key": "baseWalls",
+        "value": 1
+       },
+       {
+        "type": "setVisibility",
+        "value": true
+       },
+       {
+        "type": "setCollision",
+        "value": true
+       },
+       {
+        "type": "message",
+        "value": "Barricade montée."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Il faut deux fournitures par barricade."
+     }
+    ]
+   }
+  },
+  {
+   "id": "waves",
+   "name": "Vagues d’assaut",
+   "description": "Toutes les 8 secondes après l’alerte, une vague est repoussée si les trois barricades tiennent.",
+   "sequence": {
+    "event": "interval",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "interval": 8,
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseAlert",
+        "value": 1,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "baseWalls",
+        "value": 3,
+        "operator": ">="
+       },
+       {
+        "type": "variable",
+        "key": "baseWaves",
+        "value": 3,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "baseWaves",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Une vague est repoussée."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseAlert",
+        "value": 1,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "baseWalls",
+        "value": 3,
+        "operator": "<"
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Les défenses cèdent : monte les barricades manquantes."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "radio",
+   "name": "Radio des renforts",
+   "description": "Termine la partie après trois vagues repoussées.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "baseWaves",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "winGame",
+        "value": "Renforts arrivés : la base a tenu."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Tiens encore : trois vagues à repousser avant les renforts."
+     }
+    ]
+   }
+  }
+ ]
+}
