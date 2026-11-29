@@ -1,0 +1,314 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-mine-forge",
+ "version": "1.0.0",
+ "name": "Mine et forge · Minerai et outils",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Extraction, fonte, forge et usure de la pioche. Chaîne d'artisanat abstraite par variables ; aucun terrain n'est creusé.",
+ "recipes": [
+  {
+   "id": "camp",
+   "name": "Campement des mineurs",
+   "description": "Initialise les ressources et la pioche.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "mineOre",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "mineCoal",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "mineIngot",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "mineTool",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "minePick",
+      "value": 6
+     },
+     {
+      "type": "message",
+      "value": "Extrais du minerai et du charbon, fonds des lingots, forge deux outils."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ore",
+   "name": "Filon de minerai",
+   "description": "Un minerai par coup de pioche.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "minePick",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "minePick",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "mineOre",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Minerai extrait."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Pioche usée : répare-la à l’enclume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "coal",
+   "name": "Veine de charbon",
+   "description": "Un charbon par coup de pioche.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "minePick",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "minePick",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "mineCoal",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Charbon extrait."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Pioche usée : répare-la à l’enclume."
+     }
+    ]
+   }
+  },
+  {
+   "id": "furnace",
+   "name": "Fourneau",
+   "description": "Fond deux minerais et un charbon en un lingot.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "mineOre",
+        "value": 2,
+        "operator": ">="
+       },
+       {
+        "type": "variable",
+        "key": "mineCoal",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "mineOre",
+        "value": -2
+       },
+       {
+        "type": "addVariable",
+        "key": "mineCoal",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "mineIngot",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Un lingot coulé."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Il faut deux minerais et un charbon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "anvil",
+   "name": "Enclume",
+   "description": "Forge un outil avec deux lingots, ou répare la pioche usée.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "mineIngot",
+        "value": 2,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "mineIngot",
+        "value": -2
+       },
+       {
+        "type": "addVariable",
+        "key": "mineTool",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Outil forgé."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "minePick",
+        "value": 0,
+        "operator": "<="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "minePick",
+        "value": 6
+       },
+       {
+        "type": "message",
+        "value": "Pioche réparée."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Il faut deux lingots pour forger un outil."
+     }
+    ]
+   }
+  },
+  {
+   "id": "merchant",
+   "name": "Marchand d’outils",
+   "description": "Termine la partie avec deux outils forgés.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "mineTool",
+        "value": 2,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "winGame",
+        "value": "Commande livrée : deux outils forgés."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Le marchand attend deux outils forgés."
+     }
+    ]
+   }
+  }
+ ]
+}

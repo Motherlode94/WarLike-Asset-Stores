@@ -1,0 +1,275 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-treasure-hunt",
+ "version": "1.0.0",
+ "name": "Chasse au trésor · Carte et clés",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Fragments de carte, indice du vieux marin, clés, fouille et coffre. Chaque fragment et chaque clé est un objet distinct qui disparaît une fois ramassé.",
+ "recipes": [
+  {
+   "id": "camp",
+   "name": "Campement",
+   "description": "Initialise la carte, les clés et la fouille.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "treasureMap",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "treasureKeys",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "treasureDig",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "treasureChest",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Trouve trois fragments de carte et deux clés, puis fais-toi indiquer où creuser."
+     }
+    ]
+   }
+  },
+  {
+   "id": "map-fragment",
+   "name": "Fragment de carte",
+   "description": "Ajoute un fragment et disparaît.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "addVariable",
+      "key": "treasureMap",
+      "value": 1
+     },
+     {
+      "type": "setVisibility",
+      "value": false
+     },
+     {
+      "type": "message",
+      "value": "Fragment de carte trouvé."
+     }
+    ]
+   }
+  },
+  {
+   "id": "key",
+   "name": "Clé ancienne",
+   "description": "Ramassée en passant dessus, puis disparaît.",
+   "sequence": {
+    "event": "enter",
+    "key": "e",
+    "radius": 70,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "addVariable",
+      "key": "treasureKeys",
+      "value": 1
+     },
+     {
+      "type": "setVisibility",
+      "value": false
+     },
+     {
+      "type": "message",
+      "value": "Clé ancienne ramassée."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sailor",
+   "name": "Vieux marin",
+   "description": "Révèle le lieu de la fouille contre trois fragments.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "treasureMap",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "treasureDig",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "« Avec ces trois morceaux… creuse au pied du rocher fendu. »"
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "« Reviens avec trois fragments de carte. »"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dig-site",
+   "name": "Lieu de fouille",
+   "description": "Révèle le coffre une fois l’indice obtenu.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "treasureDig",
+        "value": 1,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "treasureChest",
+        "value": 0,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "setVariable",
+        "key": "treasureChest",
+        "value": 1
+       },
+       {
+        "type": "emitSignal",
+        "value": "treasure:found"
+       },
+       {
+        "type": "message",
+        "value": "La pelle heurte du bois : le coffre est dégagé."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "treasureChest",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Le coffre est déjà dégagé."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Tu ne sais pas encore où creuser."
+     }
+    ]
+   }
+  },
+  {
+   "id": "chest",
+   "name": "Coffre au trésor",
+   "description": "S’ouvre avec deux clés une fois dégagé.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "treasureChest",
+        "value": 1,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "treasureKeys",
+        "value": 2,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "winGame",
+        "value": "Le coffre s’ouvre : trésor trouvé !"
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "treasureChest",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Le coffre a deux serrures : il faut deux clés."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Rien à ouvrir ici pour l’instant."
+     }
+    ]
+   }
+  }
+ ]
+}

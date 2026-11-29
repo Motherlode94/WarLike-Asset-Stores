@@ -1,0 +1,335 @@
+{
+ "apiVersion": "1.0",
+ "id": "warlike-fishing-market",
+ "version": "1.0.0",
+ "name": "Pêche · Prises et marché",
+ "author": "WarLike Corps",
+ "modes": [
+  "2d",
+  "3d"
+ ],
+ "description": "Appâts, prises, vente au marché et amélioration du bateau. Économie abstraite par variables, sans physique de l'eau ni poissons animés.",
+ "recipes": [
+  {
+   "id": "dock",
+   "name": "Ponton",
+   "description": "Initialise les appâts, les prises et l'argent.",
+   "sequence": {
+    "event": "start",
+    "key": "e",
+    "radius": 130,
+    "once": true,
+    "conditions": [],
+    "instructions": [
+     {
+      "type": "setVariable",
+      "key": "fishBait",
+      "value": 3
+     },
+     {
+      "type": "setVariable",
+      "key": "fishCatch",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "fishMoney",
+      "value": 0
+     },
+     {
+      "type": "setVariable",
+      "key": "fishBoat",
+      "value": 0
+     },
+     {
+      "type": "message",
+      "value": "Pêche, vends tes prises, puis équipe le bateau pour le large."
+     }
+    ]
+   }
+  },
+  {
+   "id": "spot",
+   "name": "Coin de pêche",
+   "description": "Une prise par appât, cinq prises au maximum dans la glacière.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishCatch",
+        "value": 5,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Glacière pleine : va vendre au marché."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishBait",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "fishBait",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "fishCatch",
+        "value": 1
+       },
+       {
+        "type": "message",
+        "value": "Une prise !"
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Plus d’appâts : passe à la boutique."
+     }
+    ]
+   }
+  },
+  {
+   "id": "stall",
+   "name": "Étal du marché",
+   "description": "Vend une prise pour 4 crédits.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishCatch",
+        "value": 1,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "fishCatch",
+        "value": -1
+       },
+       {
+        "type": "addVariable",
+        "key": "fishMoney",
+        "value": 4
+       },
+       {
+        "type": "message",
+        "value": "Prise vendue : +4 crédits."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Rien à vendre."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bait-shop",
+   "name": "Boutique d’appâts",
+   "description": "Trois appâts pour 5 crédits.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishMoney",
+        "value": 5,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "fishMoney",
+        "value": -5
+       },
+       {
+        "type": "addVariable",
+        "key": "fishBait",
+        "value": 3
+       },
+       {
+        "type": "message",
+        "value": "Trois appâts achetés."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Trois appâts coûtent 5 crédits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "boat",
+   "name": "Chantier du bateau",
+   "description": "Équipe le bateau pour 20 crédits.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishBoat",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Le bateau est déjà prêt pour le large."
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishMoney",
+        "value": 20,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "addVariable",
+        "key": "fishMoney",
+        "value": -20
+       },
+       {
+        "type": "setVariable",
+        "key": "fishBoat",
+        "value": 1
+       },
+       {
+        "type": "emitSignal",
+        "value": "fish:boat"
+       },
+       {
+        "type": "message",
+        "value": "Bateau équipé : la bouée du large est accessible."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "L’équipement du bateau coûte 20 crédits."
+     }
+    ]
+   }
+  },
+  {
+   "id": "buoy",
+   "name": "Bouée du large",
+   "description": "Termine la partie avec un bateau équipé et trois prises à bord.",
+   "sequence": {
+    "event": "interact",
+    "key": "e",
+    "radius": 130,
+    "once": false,
+    "conditions": [],
+    "instructions": [],
+    "branches": [
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishBoat",
+        "value": 1,
+        "operator": "=="
+       },
+       {
+        "type": "variable",
+        "key": "fishCatch",
+        "value": 3,
+        "operator": ">="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "winGame",
+        "value": "Pêche au large réussie !"
+       }
+      ]
+     },
+     {
+      "conditions": [
+       {
+        "type": "variable",
+        "key": "fishBoat",
+        "value": 1,
+        "operator": "=="
+       }
+      ],
+      "instructions": [
+       {
+        "type": "message",
+        "value": "Emporte au moins trois prises pour le concours du large."
+       }
+      ]
+     }
+    ],
+    "elseInstructions": [
+     {
+      "type": "message",
+      "value": "Il faut un bateau équipé pour aller au large."
+     }
+    ]
+   }
+  }
+ ]
+}
