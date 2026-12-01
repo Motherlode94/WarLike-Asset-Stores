@@ -8,7 +8,7 @@
 <section class="hero s2d-hero"><div><span class="eyebrow">WARLIKE ASSET STORE / 2D &amp; PIXEL ART</span><h1>Ton espace de création 2D.</h1><p>Sprites, décors, effets et interfaces libres de droits (CC0) pour tes jeux 2D. Cherche, prévisualise, télécharge le PNG ou envoie-le à Library avec son préréglage.</p></div><div class="stats"><div class="stat"><strong id="total">—</strong>Sprites &amp; UI</div><div class="stat"><strong id="packsCount">—</strong>Packs</div><div class="stat"><strong id="animCount">—</strong>Animés</div><div class="stat"><strong id="prefabsCount">0</strong>Envoyés à Library</div></div></section>
 <section class="panel s2d-catalogue" aria-labelledby="catalogueTitle">
 <div class="s2d-head"><h2 id="catalogueTitle">Catalogue 2D gratuit</h2><span id="matches" class="s2d-count" aria-live="polite"></span></div>
-<div class="s2d-toolbar" role="search">
+<div class="s2d-toolbar" role="search"><select id="dimensionFilter" aria-label="Dimension des assets"><option value="3d">3D · Modèles</option><option value="2d" selected>2D · Sprites</option></select>
 <label class="s2d-search"><input id="search" type="search" placeholder="Rechercher : vaisseau, lapin, bouton, explosion…" aria-label="Rechercher des sprites" autocomplete="off"><kbd>/</kbd></label>
 <select id="pack" aria-label="Pack"><option value="all">Tous les packs</option></select>
 <select id="sort" aria-label="Trier"></select>
@@ -117,5 +117,7 @@ $('#refresh').onclick=load;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement)&&!$('#spritePreview').open){e.preventDefault();$('#search').focus();$('#search').select()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data.length){refreshInstalled();render()}});
 const preview=setupSpritePreview({resolveURL:safeURL,categoryLabel,clipLabel,isInstalled:asset=>installed.has(asset.id),install:sendToLibrary});
+
+$('#dimensionFilter').onchange=e=>{if(e.target.value==='2d')return;const q=$('#search').value.trim();const url=new URL('./index.html',location.href);if(q)url.searchParams.set('q',q);location.assign(url.href)};
 await load();
 </script><script type="module" src="./design-system/warlike-theme-switcher-v2.js?v=2"></script></body></html>
