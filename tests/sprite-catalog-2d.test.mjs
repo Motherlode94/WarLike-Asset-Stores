@@ -120,6 +120,11 @@ test('the 2D page wires the practical catalogue controls',async()=>{
  assert.doesNotMatch(html,/innerHTML|insertAdjacentHTML|document\.write/);
  assert.match(css,/\.s2d-toolbar\{position:sticky/);
  assert.match(css,/var\(--wl-accent\)/);
+ // A 2048 px background once spilled over the card title: the image box must be sized by its frame.
+ assert.match(css,/\.s2d-thumb\{[^}]*overflow:hidden/);
+ assert.match(css,/\.s2d-thumb img\{position:absolute;[^}]*object-fit:scale-down/);
+ assert.match(css,/\.s2d-stage img\{position:absolute;[^}]*object-fit:contain/);
+ assert.doesNotMatch(css,/\.s2d-(thumb|stage) img\{[^}]*max-height:\d+%/);
  const preview=await readFile(new URL('sprite-preview.js',root),'utf8');
  assert.match(preview,/ArrowRight/);
  assert.doesNotMatch(preview,/innerHTML/);
