@@ -88,3 +88,17 @@ Les 12 nouveaux packs Engine disposent chacun d'un fichier `*.project-v2.json` q
 - Ces fichiers ne remplacent pas les packs communautaires API 1.0 : importer d'abord le pack Blueprint pour l'utiliser dans l'Inspector ; les scènes V2 constituent des **projets compagnons distincts**. Elles ne sont pas installées automatiquement.
 - **Validation à poursuivre :** l'ouverture des projets V2 via le parcours de l'éditeur, le gameplay FPS/TPS, la stabilité de la physique sur la plateforme, ainsi que la parité Play / export Web. Le format structurel ne prouve pas, à lui seul, la jouabilité finale.
 - Tests structurels : `tests/extension-scene-companions.test.mjs`.
+
+## Espace 2D — 853 sprites et une interface de catalogue (décembre 2026)
+
+Le manifeste `assets/free/kenney/sprites.json` passe de 100 à **725 sprites** avec sept packs 2D de Kenney, tous sous licence CC0 : Space Shooter Redux (177), Medieval RTS (126), Fish Pack (126), Jumper Pack (86), Tanks (75), Animal Pack Redux (30) et Platformer Characters (5 personnages, 24 poses chacun). Avec les 40 éléments d'interface et les 88 sprites de genre générés au build, la page `2d.html` propose 853 ressources, dont 27 animées.
+
+- **Provenance.** Les fichiers viennent des archives officielles de Kenney, récupérées par le miroir `github.com/ETdoFresh/kenney.nl` (commit `45df48c`). Chaque pack garde son `LICENSE.txt` d'origine dans `assets/free/kenney/<pack>/`. Le script `scripts/import-kenney-2d-packs.mjs <dossier des packs>` refait l'import : il refuse un pack sans licence CC0, calcule dimensions et SHA-256, et ne touche qu'aux entrées de ces sept packs.
+- **Noms.** Les noms français sont dérivés des noms de fichiers ; pour Fish Pack, des plages de tuiles relevées sur la planche du pack. Les 126 éléments de Medieval RTS, numérotés à l'origine, restent numérotés (« Bâtiment médiéval 12 »).
+- **Interface.** Recherche sans accents sur plusieurs mots (touche `/`), catégories en français avec compteurs, parcours par pack, tri, filtres « Animés » et « Envoyés à Library », vue Cartes ou Mosaïque, téléchargement direct du PNG, et filtres conservés dans l'adresse de la page (`2d.html?pack=tanks&cat=Vehicles`).
+- **Aperçu.** Navigation ← → entre les résultats, quatre fonds, zoom, bande d'images cliquable, choix du clip et de la vitesse, détails (pack, dimensions, animations, licence).
+- **Code.** `sprite-catalog.js` contient les règles sans DOM (recherche, filtres, tri, état d'adresse), `sprite-preview.js` l'aperçu, `store-2d.css` les styles liés à la palette `--wl-*`.
+
+Tests : `node --test tests/sprite-catalog-2d.test.mjs` (existence, sommes de contrôle et licences des fichiers, recherche, filtres, tri, état d'adresse). La page a été vérifiée dans Chrome en local sur le build `dist/` (recherche, filtres, aperçu, téléchargement, 390 px de large, thème clair). L'envoi vers Library n'a pas été rejoué : il dépend du site `warlike-library.pages.dev`.
+
+**Limite Cloudflare Pages.** Le build déployé compte 17 465 fichiers ; l'offre gratuite de Pages en accepte 20 000 par site.

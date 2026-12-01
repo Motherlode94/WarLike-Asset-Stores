@@ -3,51 +3,119 @@
 .thumb{cursor:pointer}.thumb:focus-visible{outline:3px solid #76e8d4}.anim-chip{position:absolute;right:8px;bottom:8px;background:#493b75;padding:5px 8px;border-radius:8px;font-size:11px}.sprite-dialog{background:#182132;color:#fff;border:1px solid #60578d;border-radius:17px;width:min(750px,calc(100% - 25px));max-height:90vh;overflow:auto;padding:20px}.sprite-dialog::backdrop{background:#020610dc}.preview-canvas{height:290px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background-color:#273144;background-image:linear-gradient(45deg,#ffffff0d 25%,transparent 25%),linear-gradient(-45deg,#ffffff0d 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ffffff0d 75%),linear-gradient(-45deg,transparent 75%,#ffffff0d 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}.preview-canvas img{max-width:90%;max-height:90%;object-fit:contain}.preview-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:13px 0}.preview-controls label{font-size:13px;color:#b4c4da}.preview-controls input[type=range]{max-width:115px}.preview-controls select{max-width:175px}@media(max-width:550px){.preview-canvas{height:220px}}</style>
 <link rel="stylesheet" href="./design-system/warlike-foundation.css?v=1.1">
 <link rel="stylesheet" href="./design-system/warlike-shell.css?v=1.1">
-<link rel="stylesheet" href="./marketplace-departments.css?v=1"><link rel="stylesheet" href="./design-system/warlike-palette-v2.css?v=4"></head><body><main><header class="header"><div class="logo">WARLIKE <span>2D SPACE</span></div><div class="row"><a href="./index.html">Store 3D</a><a href="./prefabs.html">Prefabs 3D</a><a href="./library-installed.html">✓ Déjà installés · Library</a><a href="https://warlike-library.pages.dev/">← Library</a><span class="wl-theme-slot" data-wl-theme-slot></span></div></header><nav class="market-department-nav" aria-label="Rayons WarLike Asset Stores"><a href="./index.html">3D</a><a href="./2d.html" aria-current="page">2D</a><a href="./media.html?type=audio">Audio / UI</a><a href="./vfx.html">VFX</a><a href="./animation.html">Animation</a><a href="./asset-tools.html">Tools</a><a href="./prefabs.html">Prefabs</a><a href="./extensions.html">Extensions</a><a href="./collections.html">Collections</a><a href="https://warlike-library.pages.dev/">Library</a></nav>
-<section class="hero"><span class="eyebrow">WARLIKE ASSET STORE / 2D & PIXEL ART</span><h1>Ton espace de création 2D.</h1><p>Sprites Kenney et prototypes 2D WarLike originaux pour les personnages, décors, objets, interfaces et onze genres de jeux. Ajoute les fichiers et leurs préréglages à Library, puis prépare leur utilisation dans Engine.</p><div class="stats"><div class="stat"><strong id="total">—</strong>Sprites & UI disponibles</div><div class="stat"><strong id="prefabsCount">0</strong>Envoyés à Library</div><div class="stat"><strong id="packsCount">—</strong>Packs</div></div></section>
-<section class="note"><strong>Store → Library → Engine :</strong> « Ajouter à Library » transfère le PNG et son préréglage. Library confirme leur réception et permet de préparer le prefab avant son installation dans Engine.</section>
-<div class="section-links"><a class="btn" href="./media.html?type=sprite" style="text-decoration:none">Galerie de sprites 2D →</a><a class="btn" href="./media.html?type=ui" style="text-decoration:none">Bibliothèque UI & HUD →</a><a class="btn" href="./collections.html" style="text-decoration:none">Collections thématiques →</a></div>
-<section class="panel"><h2>Bibliothèque de prefabs 2D gratuits</h2><div class="row filters"><input id="search" type="search" placeholder="Rechercher un personnage, sprite, bouton…" aria-label="Rechercher des sprites"><select id="category" aria-label="Catégories"><option value="all">Toutes les catégories</option></select><select id="pack" aria-label="Packs"><option value="all">Tous les packs</option></select><select id="sort" aria-label="Trier"><option value="name">Par nom</option><option value="size">Par dimensions</option></select><label class="subtitle"><input type="checkbox" id="onlyInstalled"> Envoyés à Library</label><label class="subtitle"><input type="checkbox" id="animatedOnly"> Animations réelles</label></div><div class="row" style="justify-content:space-between"><span id="matches" class="subtitle"></span><button class="btn" id="refresh" type="button">↻ Recharger le catalogue</button></div><p id="status" class="status" role="status" aria-live="polite">Chargement…</p><div id="grid" class="grid"></div><button class="btn" id="more" hidden>Afficher plus</button></section>
-<section class="panel"><h2>Un prefab 2D WarLike, c'est quoi ?</h2><p>Le fichier PNG, ses dimensions, son auteur et sa licence sont transmis à Library avec un préréglage 2D.</p><p class="subtitle">Library permet de classer le sprite et de préparer son prefab avant son installation dans Engine.</p></section><dialog id="spritePreview" class="sprite-dialog"><div class="row" style="justify-content:space-between"><h2 id="spritePreviewTitle">Prévisualisation</h2><button id="spriteClose" class="btn">✕</button></div><div class="preview-canvas"><img id="spritePreviewImage" alt="Aperçu du sprite"></div><p id="spritePreviewDetails" class="subtitle"></p><div class="preview-controls"><label for="spriteAnimation">Animation</label><select id="spriteAnimation"></select><label for="spriteFps">FPS</label><input id="spriteFps" type="range" min="1" max="18" value="8"><span id="spriteFpsLabel">8 ips</span><button id="spriteToggle" class="btn">Pause</button><label for="spriteZoom">Zoom</label><input id="spriteZoom" type="range" min="1" max="4" step=".5" value="1"></div><div class="row" style="justify-content:space-between"><span id="spriteFrameCount" class="subtitle"></span><div class="row"><a id="spriteSource" href="#" target="_blank" rel="noopener noreferrer">Source ↗</a><button id="spriteInstall" class="btn primary">Installer le prefab</button></div></div></dialog></main>
+<link rel="stylesheet" href="./marketplace-departments.css?v=1"><link rel="stylesheet" href="./design-system/warlike-palette-v2.css?v=4">
+<link rel="stylesheet" href="./store-2d.css?v=1"></head><body><main><header class="header"><div class="logo">WARLIKE <span>2D SPACE</span></div><div class="row"><a href="./index.html">Store 3D</a><a href="./prefabs.html">Prefabs 3D</a><a href="./library-installed.html">✓ Déjà installés · Library</a><a href="https://warlike-library.pages.dev/">← Library</a><span class="wl-theme-slot" data-wl-theme-slot></span></div></header><nav class="market-department-nav" aria-label="Rayons WarLike Asset Stores"><a href="./index.html">3D</a><a href="./2d.html" aria-current="page">2D</a><a href="./media.html?type=audio">Audio / UI</a><a href="./vfx.html">VFX</a><a href="./animation.html">Animation</a><a href="./asset-tools.html">Tools</a><a href="./prefabs.html">Prefabs</a><a href="./extensions.html">Extensions</a><a href="./collections.html">Collections</a><a href="https://warlike-library.pages.dev/">Library</a></nav>
+<section class="hero s2d-hero"><div><span class="eyebrow">WARLIKE ASSET STORE / 2D &amp; PIXEL ART</span><h1>Ton espace de création 2D.</h1><p>Sprites, décors, effets et interfaces libres de droits (CC0) pour tes jeux 2D. Cherche, prévisualise, télécharge le PNG ou envoie-le à Library avec son préréglage.</p></div><div class="stats"><div class="stat"><strong id="total">—</strong>Sprites &amp; UI</div><div class="stat"><strong id="packsCount">—</strong>Packs</div><div class="stat"><strong id="animCount">—</strong>Animés</div><div class="stat"><strong id="prefabsCount">0</strong>Envoyés à Library</div></div></section>
+<section class="panel s2d-catalogue" aria-labelledby="catalogueTitle">
+<div class="s2d-head"><h2 id="catalogueTitle">Catalogue 2D gratuit</h2><span id="matches" class="s2d-count" aria-live="polite"></span></div>
+<div class="s2d-toolbar" role="search">
+<label class="s2d-search"><input id="search" type="search" placeholder="Rechercher : vaisseau, lapin, bouton, explosion…" aria-label="Rechercher des sprites" autocomplete="off"><kbd>/</kbd></label>
+<select id="pack" aria-label="Pack"><option value="all">Tous les packs</option></select>
+<select id="sort" aria-label="Trier"></select>
+<label class="s2d-toggle"><input type="checkbox" id="animatedOnly"> Animés</label>
+<label class="s2d-toggle"><input type="checkbox" id="onlyInstalled"> Envoyés à Library</label>
+<div class="s2d-view" role="group" aria-label="Affichage"><button type="button" id="viewGrid" aria-pressed="true">Cartes</button><button type="button" id="viewCompact" aria-pressed="false">Mosaïque</button></div>
+<button class="btn s2d-reset" id="reset" type="button" hidden>✕ Effacer les filtres</button>
+</div>
+<div class="s2d-chips" id="categoryChips" role="group" aria-label="Catégories"></div>
+<details class="s2d-packs" id="packsBox" open><summary id="packsSummary">Parcourir par pack</summary><div class="s2d-rail" id="packRail"></div></details>
+<div class="s2d-body"><p id="status" class="status" role="status" aria-live="polite">Chargement…</p><div id="grid" class="grid"></div><div id="empty" class="s2d-empty" hidden><strong>Aucun sprite ne correspond.</strong><span id="emptyHint">Essaie un autre mot ou efface les filtres.</span></div><button class="btn" id="more" type="button" hidden>Afficher plus</button></div>
+</section>
+<section class="s2d-help" aria-label="Aide"><div><h3>Store → Library → Engine</h3><p>« Ajouter à Library » transfère le PNG et son préréglage 2D. Library confirme la réception et prépare le prefab avant son installation dans Engine.</p></div><div><h3>Juste besoin du fichier ?</h3><p>« PNG » télécharge l’image telle quelle. Tous les sprites de cette page sont sous licence CC0 : utilisables sans attribution, y compris en commercial.</p></div><div><h3>Aller plus loin</h3><p><a href="./media.html?type=ui">Bibliothèque UI &amp; HUD</a> · <a href="./media.html?type=sprite">Galerie de sprites</a> · <a href="./collections.html">Collections thématiques</a> · <button class="btn" id="refresh" type="button" style="padding:3px 8px;font-size:12px">↻ Recharger</button></p></div></section>
+<dialog id="spritePreview" class="sprite-dialog" aria-labelledby="spritePreviewTitle">
+<div class="s2d-dialog-head"><button id="spritePrev" class="btn" type="button" aria-label="Sprite précédent">←</button><button id="spriteNext" class="btn" type="button" aria-label="Sprite suivant">→</button><h2 id="spritePreviewTitle">Prévisualisation</h2><span id="spritePosition" class="s2d-count"></span><button id="spriteClose" class="btn" type="button" aria-label="Fermer">✕</button></div>
+<div class="s2d-dialog-main"><div>
+<div id="spriteStage" class="s2d-stage" data-bg="checker"><img id="spritePreviewImage" alt="Aperçu du sprite"></div>
+<div class="s2d-stagebar"><span>Fond</span><span class="s2d-swatches"><button type="button" class="s2d-swatch" data-sprite-bg="checker" aria-pressed="true" aria-label="Fond damier"></button><button type="button" class="s2d-swatch" data-sprite-bg="dark" aria-pressed="false" aria-label="Fond sombre"></button><button type="button" class="s2d-swatch" data-sprite-bg="light" aria-pressed="false" aria-label="Fond clair"></button><button type="button" class="s2d-swatch" data-sprite-bg="green" aria-pressed="false" aria-label="Fond vert"></button></span><label for="spriteZoom">Zoom</label><input id="spriteZoom" type="range" min="1" max="6" step=".5" value="1"><span id="spriteFrameCount"></span></div>
+<div id="spriteFrames" class="s2d-frames" hidden></div>
+</div><div class="s2d-side">
+<dl id="spritePreviewDetails" class="s2d-details"></dl>
+<div id="spriteAnimControls" class="s2d-anim" hidden><label for="spriteAnimation">Animation</label><select id="spriteAnimation"></select><div class="row"><label for="spriteFps">Vitesse</label><input id="spriteFps" type="range" min="1" max="18" value="8"><span id="spriteFpsLabel">8 ips</span></div><button id="spriteToggle" class="btn" type="button">⏸ Pause</button></div>
+<div class="s2d-side-actions"><button id="spriteInstall" class="btn primary" type="button">Ajouter à Library</button><a id="spriteDownload" class="btn" href="#" download>⬇ Télécharger le PNG</a><a id="spriteSource" class="btn" href="#" target="_blank" rel="noopener noreferrer">Page du pack ↗</a></div>
+<p class="s2d-hint">← → pour passer d’un sprite à l’autre · Échap pour fermer</p>
+</div></div></dialog></main>
 <script type="module">
 import {installSpritePrefab,installed2dIds} from './prefab-2d.js';
 import {setupSpritePreview} from './sprite-preview.js';
-const $=s=>document.querySelector(s),sources=['./assets/free/kenney/sprites.json','./assets/free/kenney/ui.json','./assets/free/warlike-genre-packs/sprites.json'];let data=[],installed=new Set(),page=1;
-function status(message){$('#status').textContent=message}
-function refreshInstalled(){installed=installed2dIds();$('#prefabsCount').textContent=installed.size.toLocaleString('fr-FR')}
-function isAsset(a){return a&&typeof a.id==='string'&&/^free-[\w.-]{1,140}$/.test(a.id)&&typeof a.name==='string'&&a.sourceType==='png'&&typeof a.spriteUrl==='string'&&(a.spriteUrl.startsWith('./assets/free/kenney/')||a.spriteUrl.startsWith('./assets/free/warlike-genre-packs/'))&&a.spriteUrl.endsWith('.png')}
-function safeURL(path){if(!path||path.includes('..')||!/^\.\/assets\/free\/(kenney|warlike-genre-packs)\/[a-z0-9_./-]+\.png$/i.test(path))return null;const url=new URL('./'+path.replace(/^\.\//,''),location.href);return url.origin===location.origin?url.href:null}
-function render(){
- const q=$('#search').value.trim().toLocaleLowerCase('fr'),cat=$('#category').value,pack=$('#pack').value,only=$('#onlyInstalled').checked,animated=$('#animatedOnly').checked;
- let rows=data.filter(a=>(cat==='all'||a.category===cat)&&(pack==='all'||a.pack===pack)&&(!only||installed.has(a.id))&&(!animated||Object.values(a.frames||{}).some(v=>Array.isArray(v)&&v.length>1))&&(!q||(a.name+' '+a.packName+' '+a.category).toLocaleLowerCase('fr').includes(q)));
- rows.sort((a,b)=>$('#sort').value==='size'?(b.width*b.height-a.width*a.height)||a.name.localeCompare(b.name,'fr'):a.name.localeCompare(b.name,'fr'));
- $('#matches').textContent=rows.length+' ressources correspondantes';$('#more').hidden=rows.length<=page*32;const root=$('#grid');root.replaceChildren();
- for(const asset of rows.slice(0,page*32)){
-  const card=document.createElement('article');card.className='card';
-  const thumb=document.createElement('div');thumb.className='thumb';
-  const img=document.createElement('img');img.src=safeURL(asset.spriteUrl)||'';img.loading='lazy';img.alt='Sprite '+asset.name;img.onerror=()=>{img.remove();const marker=document.createElement('span');marker.textContent='Image indisponible';thumb.append(marker)};thumb.append(img);
-  const tag=document.createElement('span');tag.className='label';tag.textContent=asset.category==='UI'?'UI / HUD':'SPRITE 2D';thumb.append(tag);if(Object.values(asset.frames||{}).some(v=>Array.isArray(v)&&v.length>1)){const animation=document.createElement('span');animation.className='anim-chip';animation.textContent='▶ Animé';thumb.append(animation)}thumb.tabIndex=0;thumb.setAttribute('role','button');thumb.setAttribute('aria-label','Prévisualiser '+asset.name);thumb.onclick=()=>preview?.open(asset);thumb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();preview?.open(asset)}};
-  const body=document.createElement('div');body.className='cardbody';const title=document.createElement('h3');title.textContent=asset.name;const description=document.createElement('p');description.textContent=(asset.packName||asset.pack)+' · '+(asset.width||64)+'×'+(asset.height||64)+' px';
-  const actions=document.createElement('div');actions.className='actions';const button=document.createElement('button');button.className='btn primary';button.textContent=installed.has(asset.id)?'✓ Envoyé':'Ajouter à Library';button.disabled=false;button.onclick=async()=>{try{button.disabled=true;const result=await installSpritePrefab(asset);refreshInstalled();button.textContent='✓ Envoyé';button.disabled=true;status(result.installed?'✓ '+asset.name+' ajouté à Library.':'Prefab déjà installé, conservé sans écrasement.')}catch(e){button.disabled=false;status('Impossible : '+e.message)}};
-  const source=document.createElement('a');source.href=asset.sourceUrl||'https://kenney.nl/assets';source.target='_blank';source.rel='noopener noreferrer';source.textContent='Source ↗';source.className='btn';source.style.textDecoration='none';
-  const inspect=document.createElement('button');inspect.className='btn';inspect.textContent='Aperçu';inspect.onclick=()=>preview?.open(asset);actions.append(button,inspect,source);body.append(title,description,actions);card.append(thumb,body);root.append(card)
+import {SORTS,PAGE_SIZE,isSpriteAsset,safeSpritePath,isAnimated,frameCount,filterSprites,sortSprites,categoryCounts,categoryLabel,clipLabel,packSummaries,packLabel,readState,writeState,activeFilterCount} from './sprite-catalog.js';
+const $=s=>document.querySelector(s),sources=['./assets/free/kenney/sprites.json','./assets/free/kenney/ui.json','./assets/free/warlike-genre-packs/sprites.json'];
+let data=[],rows=[],installed=new Set(),page=1,state=readState(location.search);
+const fr=n=>n.toLocaleString('fr-FR');
+function status(message,kind=''){const el=$('#status');el.textContent=message;el.dataset.kind=kind}
+function refreshInstalled(){installed=installed2dIds();$('#prefabsCount').textContent=fr(installed.size)}
+function safeURL(path){if(!safeSpritePath(path))return null;const url=new URL('./'+path.replace(/^\.\//,''),location.href);return url.origin===location.origin?url.href:null}
+const el=(tag,className,text)=>{const node=document.createElement(tag);if(className)node.className=className;if(text!=null)node.textContent=text;return node};
+async function sendToLibrary(asset){
+ try{status('Envoi de « '+asset.name+' » à Library…');const result=await installSpritePrefab(asset);refreshInstalled();render();status(result.installed?'✓ « '+asset.name+' » ajouté à Library.':'« '+asset.name+' » était déjà dans Library : conservé sans écrasement.','ok');return true}
+ catch(e){status('Envoi impossible : '+e.message,'error');return false}
+}
+function card(asset){
+ const sent=installed.has(asset.id),article=el('article','card s2d-card');article.dataset.sent=String(sent);
+ const thumb=el('button','s2d-thumb');thumb.type='button';thumb.setAttribute('aria-label','Prévisualiser '+asset.name);thumb.title=asset.name+' · '+packLabel(asset);
+ const img=el('img');img.src=safeURL(asset.spriteUrl)||'';img.loading='lazy';img.decoding='async';img.alt='';img.dataset.pixel=String(!!asset.pixelArt||Math.max(asset.width||64,asset.height||64)<=32);
+ img.onerror=()=>{img.replaceWith(el('span','subtitle','Image indisponible'))};thumb.append(img);
+ thumb.append(el('span','s2d-badge',categoryLabel(asset.category||'Divers')));
+ if(isAnimated(asset))thumb.append(el('span','s2d-badge anim','▶ '+frameCount(asset)+' images'));
+ if(sent)thumb.append(el('span','s2d-badge sent','✓ Library'));
+ thumb.onclick=()=>preview?.open(asset,rows);
+ const info=el('div','s2d-info');info.append(el('h3','',asset.name),el('p','',packLabel(asset)+' · '+(asset.width||64)+'×'+(asset.height||64)+' px'));
+ const actions=el('div','s2d-actions'),add=el('button','btn primary',sent?'✓ Envoyé':'Ajouter à Library');add.type='button';add.disabled=sent;
+ add.onclick=async()=>{add.disabled=true;if(!await sendToLibrary(asset))add.disabled=false};
+ const download=el('a','btn s2d-dl','⬇');download.title='Télécharger le PNG';download.href=safeURL(asset.spriteUrl)||'#';download.download=asset.spriteUrl.split('/').at(-1);download.setAttribute('aria-label','Télécharger le PNG de '+asset.name);
+ actions.append(add,download);info.append(actions);article.append(thumb,info);return article;
+}
+function renderChips(){
+ const root=$('#categoryChips'),scope=filterSprites(data,{...state,cat:'all',installed});root.replaceChildren();
+ const chip=(id,label,count)=>{const button=el('button','s2d-chip',label);button.type='button';button.append(el('span','',fr(count)));button.setAttribute('aria-pressed',String(state.cat===id));button.onclick=()=>update({cat:id});root.append(button)};
+ chip('all','Tout',scope.length);for(const c of categoryCounts(scope))chip(c.id,c.label,c.count);
+ if(state.cat!=='all'&&!scope.some(a=>(a.category||'Divers')===state.cat))chip(state.cat,categoryLabel(state.cat),0);
+}
+function renderPacks(){
+ const root=$('#packRail'),packs=packSummaries(data);root.replaceChildren();$('#packsSummary').textContent='Parcourir par pack ('+packs.length+')';
+ for(const pack of packs){
+  const button=el('button','s2d-pack');button.type='button';button.dataset.pack=pack.id;button.setAttribute('aria-pressed',String(state.pack===pack.id));button.title=pack.label+' · '+pack.author;
+  const img=el('img');img.src=safeURL(pack.cover.spriteUrl)||'';img.alt='';img.loading='lazy';if(pack.cover.pixelArt)img.style.imageRendering='pixelated';
+  const text=el('span');text.append(el('strong','',pack.label),el('small','',fr(pack.count)+' sprite'+(pack.count>1?'s':'')+(pack.animated?' · '+pack.animated+' animé'+(pack.animated>1?'s':''):'')));
+  button.append(img,text);button.onclick=()=>update({pack:state.pack===pack.id?'all':pack.id});root.append(button);
  }
 }
-function fillSelect(id,items,label){const el=$('#'+id);el.replaceChildren(new Option(label,'all'));items.forEach(x=>el.append(new Option(x,x)))}
+function syncControls(){
+ $('#search').value=state.q;$('#sort').value=state.sort;$('#animatedOnly').checked=state.animated;$('#onlyInstalled').checked=state.installedOnly;
+ $('#pack').value=[...$('#pack').options].some(o=>o.value===state.pack)?state.pack:'all';
+ $('#viewGrid').setAttribute('aria-pressed',String(state.view!=='compact'));$('#viewCompact').setAttribute('aria-pressed',String(state.view==='compact'));
+ $('#grid').dataset.view=state.view;$('#reset').hidden=!activeFilterCount(state);
+}
+function render(){
+ rows=sortSprites(filterSprites(data,{...state,installed}),state.sort);
+ const shown=rows.slice(0,page*PAGE_SIZE),root=$('#grid');root.replaceChildren(...shown.map(card));
+ $('#matches').textContent=rows.length===data.length?fr(data.length)+' ressources':fr(rows.length)+' sur '+fr(data.length)+' ressources';
+ $('#empty').hidden=rows.length>0||!data.length;$('#emptyHint').textContent=state.installedOnly&&!installed.size?'Tu n’as encore rien envoyé à Library depuis ce navigateur.':'Essaie un autre mot ou efface les filtres.';
+ const left=rows.length-shown.length;$('#more').hidden=left<=0;$('#more').textContent='Afficher '+fr(Math.min(left,PAGE_SIZE))+' de plus ('+fr(left)+' restants)';
+ renderChips();document.querySelectorAll('#packRail .s2d-pack').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pack===state.pack)));syncControls();
+}
+function update(patch,{keepPage=false}={}){state={...state,...patch};if(!keepPage)page=1;history.replaceState(null,'',location.pathname+writeState(state)+location.hash);render()}
 async function load(){
- status('Chargement des sprites PNG Kenney…');
+ status('Chargement du catalogue…');
  const results=await Promise.allSettled(sources.map(async path=>{const response=await fetch(path,{credentials:'same-origin'});if(!response.ok)throw Error('HTTP '+response.status);return response.json()}));
  data=[];const problems=[];
- results.forEach((r,i)=>{if(r.status==='fulfilled'&&Array.isArray(r.value))data.push(...r.value.filter(isAsset));else problems.push(sources[i]+' indisponible')});
+ results.forEach((r,i)=>{if(r.status==='fulfilled'&&Array.isArray(r.value))data.push(...r.value.filter(isSpriteAsset));else problems.push(sources[i].split('/').slice(-2).join('/'))});
  data=[...new Map(data.map(a=>[a.id,a])).values()];
- fillSelect('category',[...new Set(data.map(a=>a.category||'Divers'))].sort(),'Toutes les catégories');
- fillSelect('pack',[...new Set(data.map(a=>a.pack||'Pack'))].sort(),'Tous les packs');
- $('#total').textContent=data.length.toLocaleString('fr-FR');$('#packsCount').textContent=new Set(data.map(a=>a.pack)).size;
- status(data.length+' sprites et interfaces inclus dans les manifestes.'+(problems.length?' '+problems.join(' ; '):''));refreshInstalled();page=1;render()
+ const packs=packSummaries(data),select=$('#pack');select.replaceChildren(new Option('Tous les packs','all'));packs.slice().sort((a,b)=>a.label.localeCompare(b.label,'fr')).forEach(p=>select.append(new Option(p.label+' ('+p.count+')',p.id)));
+ $('#total').textContent=fr(data.length);$('#packsCount').textContent=fr(packs.length);$('#animCount').textContent=fr(data.filter(isAnimated).length);
+ refreshInstalled();renderPacks();page=1;render();
+ if(!data.length)status('Le catalogue n’a pas pu être chargé. Vérifie ta connexion puis clique sur « Recharger ».','error');
+ else status(problems.length?'Catalogue partiel : '+problems.join(', ')+' indisponible.':'',problems.length?'error':'');
 }
-['search','category','pack','sort','onlyInstalled','animatedOnly'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',()=>{page=1;render()}));
-$('#more').onclick=()=>{page++;render()};$('#refresh').onclick=load;
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshInstalled();render()}});
-const preview=setupSpritePreview({resolveURL:safeURL,install:async asset=>{try{const result=await installSpritePrefab(asset);refreshInstalled();render();status(result.installed?'✓ Préréglage 2D ajouté à Library : '+asset.name:'Prefab déjà installé : '+asset.name);$('#spriteInstall').textContent='✓ Envoyé'}catch(e){status('Installation impossible : '+e.message)}}});
+const sort=$('#sort');for(const [id,label] of Object.entries(SORTS))sort.append(new Option(label,id));
+let typing=null;$('#search').addEventListener('input',e=>{clearTimeout(typing);const q=e.target.value;typing=setTimeout(()=>update({q}),120)});
+$('#pack').onchange=e=>update({pack:e.target.value});sort.onchange=e=>update({sort:e.target.value});
+$('#animatedOnly').onchange=e=>update({animated:e.target.checked});$('#onlyInstalled').onchange=e=>update({installedOnly:e.target.checked});
+$('#viewGrid').onclick=()=>update({view:'grid'},{keepPage:true});$('#viewCompact').onclick=()=>update({view:'compact'},{keepPage:true});
+$('#reset').onclick=()=>{update({q:'',cat:'all',pack:'all',animated:false,installedOnly:false});$('#search').focus()};
+$('#more').onclick=()=>{const before=$('#grid').children.length;page++;render();$('#grid').children[before]?.querySelector('.s2d-thumb')?.focus()};
+$('#refresh').onclick=load;
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement)&&!$('#spritePreview').open){e.preventDefault();$('#search').focus();$('#search').select()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&data.length){refreshInstalled();render()}});
+const preview=setupSpritePreview({resolveURL:safeURL,categoryLabel,clipLabel,isInstalled:asset=>installed.has(asset.id),install:sendToLibrary});
 await load();
 </script><script type="module" src="./design-system/warlike-theme-switcher-v2.js?v=2"></script></body></html>
