@@ -157,7 +157,10 @@ def build():
                      "Vue de profil (side-scroller). Tous les personnages regardent vers la droite : retourner le sprite (flipX) pour la gauche.")
     for slug, games, family, person in PEOPLE:
         sheet = AnimatedSheet(slug, person.name, hs.CELL_W, hs.CELL_H, (0.5, hs.GROUND / hs.CELL_H), columns=8)
-        for name, frames, fps, loop in hs.build_clips(person):
+        hs.SOCKETS.clear()
+        clips = hs.build_clips(person)
+        sheet.sockets = hs.sheet_sockets(clips, list(hs.SOCKETS))
+        for name, frames, fps, loop in clips:
             sheet.add(name, frames, fps, loop)
         sheet.key_frames = [fr for _, frames, _, _ in hs.build_clips(hs.keyed_person(person)) for fr in frames]
         sheet.materials = hs.material_slots(person)

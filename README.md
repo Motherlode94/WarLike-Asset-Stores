@@ -107,11 +107,17 @@ Pour reproduire le catalogue : `npm test` puis `npm run build`. Les fichiers pro
 
 **Matériaux et couleurs de faction.** Chaque feuille de personnage et de véhicule est accompagnée d'un `<asset>.materials.png` : la même grille, avec R/G/B = poids des emplacements 1/2/3 (personnage : tenue ou camouflage / équipement / signe de faction ; civil : haut / bas / accessoires ; véhicule : peinture / éléments secondaires / marquages). Ce masque est obtenu par un second rendu où chaque emplacement reçoit une couleur clé, puis par une différence pixel par pixel : il suit donc exactement les images. Dans l'aperçu de `2d.html`, le panneau **Matériaux** recolore en direct (trois couleurs, ou des préréglages Rouge / Bleu / Vert / Jaune / Noir / Blanc / Désert / Forêt / Urbain / Hiver) en conservant l'ombrage, puis exporte la **variante pour Engine (.zip)**.
 
+**Sockets (points animés).** Les feuilles des civils, des militaires et des personnages de The Unseen contiennent des `sockets` : une position et une direction pour chaque image de chaque clip, en pixels de la cellule. Engine les lit avec **Sprite Socket 2D**.
+- Points disponibles : `hand` (main avant), `hand_far` (main arrière), `head`, `body` (buste), `back` (dos, emplacement de l'arme rangée), `hip`.
+- Selon le personnage : `muzzle` (bouche de l'arme), `item` (outil tenu) ou `light` (lampe, bougie, caméra, torche).
+- Sur une image où un point n'existe pas, sa valeur est `null`.
+- N'importe quel GameObject (arme, lumière, particules…) peut suivre ces points. On peut aussi les retoucher image par image dans l'éditeur de sockets d'Engine.
+- L'ajout des sockets n'a modifié aucune PNG (empreintes SHA-256 identiques), aucun identifiant et aucun clip.
+
 **Dans Engine.** Dans l'aperçu, « ⬇ Feuille animée pour Engine (.zip) » produit le zip non compressé qu'Engine importe par `Assets → Importer mes sprites PNG (ou une feuille WarLike ANIMATED)`. L'objet créé reçoit tous ses clips (Sprite Animation 2D). Pour le tileset, il faut importer l'atlas PNG dans l'onglet TileSet (16 × 5), puis utiliser « ＋ Terrain » sur la première tuile de chaque bloc. Les origines et dispositions sont listées dans `*.atlas.json` (`tilemap2d.terrains`).
 
 **Limites connues.**
 - Le passage Store → Library → Engine transmet la PNG mais **pas** les clips : Library garde `sourceFrames`, mais Engine ne le lit pas. Pour les feuilles animées, il faut passer par le zip.
-- Le Sprite Renderer 2D d'Engine n'a pas de teinte. Le recoloriage se fait donc dans le Store, qui exporte une nouvelle feuille, et non en direct dans le moteur.
 - Les factions sont « inspirées » (palettes de camouflage, formes de casque, disposition de l'équipement) : aucun drapeau, insigne ni matériel réel n'est reproduit, et les armes sont des silhouettes génériques fictives.
 - Les personnages de profil sont dessinés tournés vers la droite : la gauche s'obtient par `flipX`. Les véhicules vus de dessus pointent vers +x et Engine les fait tourner.
 - Les collections top-down de personnages et isométriques (bâtiments, unités) ne sont pas encore produites par ce lot.

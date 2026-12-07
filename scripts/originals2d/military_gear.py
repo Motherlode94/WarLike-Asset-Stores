@@ -179,8 +179,17 @@ def weapon_svg(kind: str, k: float, style: dict, flash=0):
     return s
 
 
+LAST: dict = {}  # muzzle of the last weapon drawn in the hands (point, direction) — read by the rig's sockets
+
+
+def _muzzle(origin, ang, length):
+    a = math.radians(ang)
+    return ((origin[0] + length * math.cos(a), origin[1] + length * math.sin(a)), ang)
+
+
 def weapon_in_hands(p, pose, d, hip, to_world):
     """World-space weapon drawing + grip and support points for the hands."""
+    LAST.clear()
     kind = p.weapon
     k = p.H / 112.0
     label, L, sup, butt, two, shoulder = WEAPONS[kind]
@@ -197,6 +206,7 @@ def weapon_in_hands(p, pose, d, hip, to_world):
             grip = to_world(hip, pose.lean, 0.55 * D, 0.32 * T)
             ang = 70
         s = group(weapon_svg(kind, k, style, pose.flash), grip[0], grip[1], ang, rc=(0, 0))
+        LAST["muzzle"] = _muzzle((grip[0], grip[1] - 3.5 * k), ang, 13 * k)
         return s, grip, (grip[0] - 1, grip[1] + 2) if mode == "aim" else None
     if shoulder:
         if mode in ("aim",):
@@ -212,6 +222,7 @@ def weapon_in_hands(p, pose, d, hip, to_world):
         support = (grip[0] + sup * k * math.cos(a), grip[1] + sup * k * math.sin(a))
         body = weapon_svg(kind, k, style, pose.flash)
         s = group(body, g[0], g[1], ang, rc=(0, 0))
+        LAST["muzzle"] = _muzzle((g[0], g[1] - 3 * k), ang, (22 if kind == "launcher_at" else 52) * k)
         return s, grip, support
     # rifles
     if mode == "aim":
@@ -244,6 +255,8 @@ def weapon_in_hands(p, pose, d, hip, to_world):
     if mode == "reload" and 0.25 < pose.mag < 0.75:  # magazine out
         body = body  # the drawn magazine stays: the new one is in the hand
     s = group(body, origin[0], origin[1], ang, rc=(0, 0))
+    if kind not in ("detector", "crate"):
+        LAST["muzzle"] = _muzzle((origin[0] + 2.6 * k * math.sin(math.radians(ang)), origin[1] - 2.6 * k * math.cos(math.radians(ang))), ang, WEAPONS[kind][1] * 0.66 * k + 3)
     if mode == "reload" and 0.15 < pose.mag < 0.85:
         s += group(rect(-2.5 * k, -1 * k, 5 * k, 10 * k, "#30333a", OUTLINE, 1.0, r=1), support[0], support[1], ang + 10, rc=(0, 0))
     return s, grip, support

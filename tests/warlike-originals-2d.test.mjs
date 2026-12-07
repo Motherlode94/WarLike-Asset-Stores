@@ -165,6 +165,15 @@ test('sprite sockets (hand, head, body, light) follow every frame, lights are se
   }
  }
  for(const a of all.filter(a=>a.light2dPreset)){const l=a.light2dPreset.light2d;assert.equal(l.lightType,'spot');assert.ok(l.outerRadius>0&&l.outerAngle>=l.innerAngle&&l.outerAngle<=360&&/^#[0-9a-f]{6}$/.test(l.color))}
+ // STORE: civilians and soldiers carry hands, head, chest (body), back, hip and equipment points; IDs unchanged.
+ for(const cid of ['population','military'])if(collections.some(c=>c.id===cid)){
+  const people=all.filter(a=>a.id.startsWith('free-wlo2d-'+cid+'-')&&a.sheet?.clips);
+  assert.ok(people.length&&people.every(a=>a.sockets),cid+': every animated character has sockets');
+  for(const a of people)for(const n of ['hand','hand_far','head','body','back','hip'])assert.ok(a.sockets[n],a.id+' '+n);
+ }
+ if(collections.some(c=>c.id==='military')){
+  const rifle=all.filter(a=>a.id.startsWith('free-wlo2d-military-')&&a.sockets?.muzzle);assert.ok(rifle.length>50,'armed soldiers have a muzzle point');
+ }
  if(collections.some(c=>c.id==='the-unseen')){
   const hero=all.find(a=>a.id.endsWith('the-unseen-enqueteuse'));assert.deepEqual(Object.keys(hero.sockets).sort(),['body','hand','head','light']);
   assert.equal(hero.light2dPreset.socket2d.rotationOffset,90,'a Light 2D shines along its up axis');
