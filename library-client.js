@@ -7,6 +7,18 @@ export function addedAssetIds(storage=globalThis.localStorage){return new Set(Ob
 export function rememberReceipt(assetId,receipt,storage=globalThis.localStorage){const rows=libraryReceipts(storage);rows[assetId]={resourceId:receipt.resourceId,sha256:receipt.sha256,addedAt:new Date().toISOString()};storage.setItem(KEY,JSON.stringify(rows));}
 export function acceptedReply(event,{receiver,channel}){return event.origin===LIBRARY_ORIGIN&&event.source===receiver&&event.data?.channel===channel;}
 export function assetURL(path,origin=location.origin){const url=new URL(path,origin+'/');if(url.origin!==origin||url.username||url.password||!url.pathname.startsWith('/assets/free/')||/%2f|%5c|%2e/i.test(url.pathname))throw Error('Source du store non autorisée.');return url.href;}
+// Store owns the URL resolution. Library must not resolve relative frame paths against its own origin.
+export function transferFrameReferences(frames,origin){
+ if(!frames||typeof frames!=='object'||Array.isArray(frames))return null;
+ const entries=Object.entries(frames);
+ if(entries.length>128)throw Error('Trop de clips.');
+ let count=0;
+ return Object.fromEntries(entries.map(([name,paths])=>{
+  if(!name||name.length>100||!Array.isArray(paths))throw Error('Clip invalide.');
+  count+=paths.length;if(count>4096)throw Error('Trop de références d’animation.');
+  return [name,paths.map(p=>{if(typeof p!=='string')throw Error('Image de clip invalide.');const url=assetURL(p,origin);if(!/\.png$/i.test(new URL(url).pathname))throw Error('Image de clip non PNG.');return url})];
+ }));
+}
 const base64=bytes=>{let raw='';for(let i=0;i<bytes.length;i+=32768)raw+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(raw)};
 export async function prepareLibraryAsset(asset,{preset=null,fetcher=fetch,origin=location.origin}={}){
  if(!asset||typeof asset.id!=='string'||typeof asset.name!=='string')throw Error('Asset du catalogue requis.');
@@ -22,7 +34,7 @@ export async function prepareLibraryAsset(asset,{preset=null,fetcher=fetch,origi
  });
  if(bytes.byteLength>MAX)throw Error('Le modèle et ses textures dépassent 25 Mo.');
  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- return {schema:'warlike.store.asset.v1',version:1,asset:{id:asset.id,name:asset.name.slice(0,160),filename,author:String(asset.author||'Kenney').slice(0,100),license:String(asset.license||'Licence non précisée').slice(0,100),sourceUrl:asset.source||asset.sourceUrl||'',providerUrl:url,collection:asset.category||'Store',pack:asset.pack||'',width:asset.width||0,height:asset.height||0,thumbnail:asset.thumb||asset.thumbnailUrl||null,frames:asset.frames||null},binary:{encoding:'base64',data:base64(new Uint8Array(bytes)),byteLength:bytes.byteLength,sha256},preset};
+ return {schema:'warlike.store.asset.v1',version:1,asset:{id:asset.id,name:asset.name.slice(0,160),filename,author:String(asset.author||'Kenney').slice(0,100),license:String(asset.license||'Licence non précisée').slice(0,100),sourceUrl:asset.source||asset.sourceUrl||'',providerUrl:url,collection:asset.category||'Store',pack:asset.pack||'',width:asset.width||0,height:asset.height||0,thumbnail:asset.thumb||asset.thumbnailUrl?assetURL(asset.thumb||asset.thumbnailUrl,origin):null,frames:transferFrameReferences(asset.frames,origin)},binary:{encoding:'base64',data:base64(new Uint8Array(bytes)),byteLength:bytes.byteLength,sha256},preset};
 }
 export async function sendToLibrary(asset,{preset=null}={}){
  const channel=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
