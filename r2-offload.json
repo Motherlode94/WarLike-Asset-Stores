@@ -1,0 +1,10 @@
+{
+ "schema": "warlike.store.r2.v1",
+ "bucket": "warlike-asset-store",
+ "binding": "STORE_R2",
+ "enabled": false,
+ "folders": ["warlike-originals-2d"],
+ "keepOnPages": ["sprites.json", "collection.json", "index.json", "models.json", "ui.json", "textures.json", "preview.png", "LICENSE.txt", "README.md"],
+ "maxPagesFiles": 19900,
+ "note": "Folders listed here are copied to R2 by .github/workflows/r2-sync.yml (never deleted there). When enabled (or WARLIKE_R2_OFFLOAD=1 in the Pages build), the build keeps only the catalogue files of those folders on Pages and functions/assets/free/[[path]].js serves the rest from R2 at the same URLs."
+}
