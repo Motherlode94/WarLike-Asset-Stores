@@ -1,0 +1,5435 @@
+[
+ {
+  "id": "free-wlo2d-aircraft-topdown-avion-attaque-sol",
+  "name": "Avion d'attaque au sol",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-attaque-sol.png",
+  "width": 2240,
+  "height": 2368,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "c31fd8ca1b645f2f28bb9d0931b21099d3a1143f1ddeedadec5cd9fd1b71103e",
+  "bytes": 139048,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-attaque-sol.sprites.json",
+   "cell": {
+    "width": 560,
+    "height": 592
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 512.0,
+   "height": 544.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-attaque-sol.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e7468"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#585e54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4d8"
+    }
+   ]
+  },
+  "realSizeMeters": 16.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-avion-ravitailleur",
+  "name": "Avion ravitailleur",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-ravitailleur.png",
+  "width": 3264,
+  "height": 3136,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "f77a1dafeb650ab2dabc6a6603a98cb865a1052bf7bd7a7488a3f1e6bebe95e0",
+  "bytes": 242847,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-ravitailleur.sprites.json",
+   "cell": {
+    "width": 816,
+    "height": 784
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 768.0,
+   "height": 736.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-ravitailleur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 48.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-avion-surveillance",
+  "name": "Avion de surveillance aérienne",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance.png",
+  "width": 3136,
+  "height": 3008,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "af0cd277c29a60a8a762ac862ed2cadd249aa7957978a3d62bc3f64b50883bf0",
+  "bytes": 228659,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance.sprites.json",
+   "cell": {
+    "width": 784,
+    "height": 752
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 736.0,
+   "height": 704.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 46.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-avion-surveillance-radome",
+    "kind": "dome",
+    "mount": {
+     "x": -88.3,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-avion-surveillance"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-avion-surveillance-radome",
+  "name": "Avion de surveillance aérienne · Radôme tournant",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "dome",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance-radome.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "e9c696d246c0cf63e739a6b47f59f4d4279352e0622955afb8f2c5feab91d60b",
+  "bytes": 21550,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance-radome.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "radar": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/avion-surveillance-radome.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": -88.3,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-avion-surveillance"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-bombardier-strategique",
+  "name": "Bombardier stratégique (aile volante)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-strategique.png",
+  "width": 1536,
+  "height": 3520,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "eb64a690754b257c8e55ed38a9579d93ddc602f4e692888f2f006154196c44a0",
+  "bytes": 222239,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-strategique.sprites.json",
+   "cell": {
+    "width": 384,
+    "height": 880
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 336.0,
+   "height": 832.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-strategique.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f56"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8ccd0"
+    }
+   ]
+  },
+  "realSizeMeters": 21.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-bombardier-tactique",
+  "name": "Bombardier tactique",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-tactique.png",
+  "width": 3008,
+  "height": 2368,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "e165c6401e87d1646f9cefc6f7b8c25faa37197eadb1b7faf8580e5ebb6f2f63",
+  "bytes": 211560,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-tactique.sprites.json",
+   "cell": {
+    "width": 752,
+    "height": 592
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 704.0,
+   "height": 544.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/bombardier-tactique.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 22.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-chasseur-furtif",
+  "name": "Chasseur furtif",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-furtif.png",
+  "width": 2624,
+  "height": 1920,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "e73fb49298fa70f91af92418d2f06aca95618a7c529d79bb5ad95f9e74bfe0d6",
+  "bytes": 188211,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-furtif.sprites.json",
+   "cell": {
+    "width": 656,
+    "height": 480
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 608.0,
+   "height": 432.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-furtif.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f56"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8ccd0"
+    }
+   ]
+  },
+  "realSizeMeters": 19.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-chasseur-leger",
+  "name": "Chasseur léger",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-leger.png",
+  "width": 1856,
+  "height": 1248,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1aa9448aee01ece7ef6bf6bb02da21af1915832f3426be0cc19c0827d2874b94",
+  "bytes": 109921,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-leger.sprites.json",
+   "cell": {
+    "width": 464,
+    "height": 312
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 416.0,
+   "height": 262.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/chasseur-leger.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 13.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-convertible",
+  "name": "Aéronef à rotors basculants",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "tiltrotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible.png",
+  "width": 2432,
+  "height": 1984,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "0034660031d26c3a05ce46154f1727827e7a0a8d2e9c0664f18030ef868cd69c",
+  "bytes": 121028,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible.sprites.json",
+   "cell": {
+    "width": 608,
+    "height": 496
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 560.0,
+   "height": 448.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 17.5,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-convertible-rotor-gauche",
+    "kind": "rotor",
+    "mount": {
+     "x": 0.0,
+     "y": -206.1,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-convertible"
+    }
+   },
+   {
+    "id": "free-wlo2d-aircraft-topdown-convertible-rotor-droit",
+    "kind": "rotor",
+    "mount": {
+     "x": 0.0,
+     "y": 206.1,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-convertible"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-convertible-rotor-droit",
+  "name": "Aéronef à rotors basculants · Rotor droit",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-droit.png",
+  "width": 1056,
+  "height": 528,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "9ecfb8206c3a63f4182cfd25b372242eba74b1932d050f45236cfe0d7d4a26c2",
+  "bytes": 33043,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-droit.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 264
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-droit.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 206.1,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-convertible"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-convertible-rotor-gauche",
+  "name": "Aéronef à rotors basculants · Rotor gauche",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-gauche.png",
+  "width": 1056,
+  "height": 528,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "9ecfb8206c3a63f4182cfd25b372242eba74b1932d050f45236cfe0d7d4a26c2",
+  "bytes": 33043,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-gauche.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 264
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/convertible-rotor-gauche.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": -206.1,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-convertible"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-combat",
+  "name": "Drone de combat",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "fixed_drone",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-combat.png",
+  "width": 1216,
+  "height": 1728,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "5f6a68f5f142e766c7bea80615465f60e7eac895683cb855fe4187ea88528f61",
+  "bytes": 97605,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-combat.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 432
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 256.0,
+   "height": 384.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-combat.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f56"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8ccd0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-communication",
+  "name": "Drone de communication (relais)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "fixed_drone",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-communication.png",
+  "width": 960,
+  "height": 1472,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "709096de9dee7da795408db9ab45db009eb55a144dd342e37ed5be64eb6f91fc",
+  "bytes": 79144,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-communication.sprites.json",
+   "cell": {
+    "width": 240,
+    "height": 368
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 192.0,
+   "height": 320.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-communication.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#8a9298"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#6a7278"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 6.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-fpv",
+  "name": "Drone FPV",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-fpv.png",
+  "width": 256,
+  "height": 288,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "e5531596b3ca04aac7020fe46b25da452e370badb270bf1b2e078f7ac1fac260",
+  "bytes": 12040,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-fpv.sprites.json",
+   "cell": {
+    "width": 64,
+    "height": 72
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 10.2,
+   "height": 10.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-fpv.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d40"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c30"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 0.32,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-furtif",
+  "name": "Drone furtif (aile volante)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "fixed_drone",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-furtif.png",
+  "width": 1216,
+  "height": 2112,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "48b659692ffc127e738e24fdb5a9b2ff8edd1a7ea6454f2a822b3135575c7e5d",
+  "bytes": 136979,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-furtif.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 528
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 256.0,
+   "height": 480.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-furtif.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f56"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8ccd0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-guerre-electronique",
+  "name": "Drone de guerre électronique",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-guerre-electronique.png",
+  "width": 416,
+  "height": 416,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "93df27020c2f5453ca0debce6ec46964299b0e0cfb289cd8c32687ae36030ce5",
+  "bytes": 31299,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-guerre-electronique.sprites.json",
+   "cell": {
+    "width": 104,
+    "height": 104
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 51.2,
+   "height": 51.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-guerre-electronique.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d40"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c30"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e05a2a"
+    }
+   ]
+  },
+  "realSizeMeters": 1.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-hexacoptere",
+  "name": "Drone hexacoptère",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-hexacoptere.png",
+  "width": 384,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "fa63fcfbe9c5cfa2d6c302c942e594671a5b18fff4b35b40ee79882f0abd6c54",
+  "bytes": 27969,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-hexacoptere.sprites.json",
+   "cell": {
+    "width": 96,
+    "height": 96
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 44.8,
+   "height": 44.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-hexacoptere.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d40"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c30"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 1.4,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-octocoptere",
+  "name": "Drone octocoptère",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-octocoptere.png",
+  "width": 448,
+  "height": 448,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "ec7412a3c5c43ee1cf6b29dee4bf9b14414576fabad5293a889a9714ba1f5bac",
+  "bytes": 41335,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-octocoptere.sprites.json",
+   "cell": {
+    "width": 112,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 57.6,
+   "height": 57.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-octocoptere.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d40"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c30"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 1.8,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-surveillance",
+  "name": "Drone de surveillance longue portée",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "fixed_drone",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-surveillance.png",
+  "width": 1600,
+  "height": 2752,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "a7a7ff40db757229f19c005d8b784536c3697de635f3837e8a79c1ec7db68a1d",
+  "bytes": 149389,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-surveillance.sprites.json",
+   "cell": {
+    "width": 400,
+    "height": 688
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 352.0,
+   "height": 640.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-surveillance.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#8a9298"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#6a7278"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 11.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-drone-transport",
+  "name": "Drone de transport",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-transport.png",
+  "width": 544,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "137170532454b013d7318b3ddd63142ab984817361d06af8292e789bb071f4c0",
+  "bytes": 59874,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-transport.sprites.json",
+   "cell": {
+    "width": 136,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 83.2,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/drone-transport.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e34"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8b46a"
+    }
+   ]
+  },
+  "realSizeMeters": 2.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-leger",
+  "name": "Hélicoptère léger",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "heli2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger.png",
+  "width": 1344,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "d7b6eec24b4b4af03d2975cc8182b0a5ca58dc9fdf541d8ebb1037c0d6bf66d5",
+  "bytes": 37635,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger.sprites.json",
+   "cell": {
+    "width": 336,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 288.0,
+   "height": 76.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 9.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-leger-rotor",
+    "kind": "rotor",
+    "mount": {
+     "x": 11.5,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-leger"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-leger-rotor",
+  "name": "Hélicoptère léger · Rotor principal",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger-rotor.png",
+  "width": 1216,
+  "height": 608,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "bdc2255234bb0040738943718ace2ff7e586866954168b2d1a92b9b91494beb7",
+  "bytes": 10624,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger-rotor.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 304
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-leger-rotor.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 11.5,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-leger"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-medical",
+  "name": "Hélicoptère médical",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "heli2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical.png",
+  "width": 2112,
+  "height": 608,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "9b51242e6387634519e7341441772254c4b41632067a5de747c9c88b7bad4979",
+  "bytes": 62110,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical.sprites.json",
+   "cell": {
+    "width": 528,
+    "height": 152
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 480.0,
+   "height": 102.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#e6e8e2"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#c8ccc4"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8302a"
+    }
+   ]
+  },
+  "realSizeMeters": 15.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-medical-rotor",
+    "kind": "rotor",
+    "mount": {
+     "x": 28.8,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-medical"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-medical-rotor",
+  "name": "Hélicoptère médical · Rotor principal",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical-rotor.png",
+  "width": 1824,
+  "height": 912,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "a9633ee364417272c92147ab39405731d0edad3706f9502bd08c2968d40c9b52",
+  "bytes": 67705,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical-rotor.sprites.json",
+   "cell": {
+    "width": 456,
+    "height": 456
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-medical-rotor.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#e6e8e2"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#c8ccc4"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#c8302a"
+    }
+   ]
+  },
+  "mount": {
+   "x": 28.8,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-medical"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-multirole",
+  "name": "Hélicoptère multirôle",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "heli2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole.png",
+  "width": 2240,
+  "height": 640,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "c40b7ae37966046b6a140c097474ba6ef51cb9c7c7a37238599a02d0b2fc4ba4",
+  "bytes": 59787,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole.sprites.json",
+   "cell": {
+    "width": 560,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 512.0,
+   "height": 108.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 16.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-multirole-rotor",
+    "kind": "rotor",
+    "mount": {
+     "x": 30.7,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-multirole"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-multirole-rotor",
+  "name": "Hélicoptère multirôle · Rotor principal",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole-rotor.png",
+  "width": 1952,
+  "height": 976,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "db63ff0ae361cacbf195c88f556da3b4a87e2e9f6aca6efc4340c5b78dbeb9ca",
+  "bytes": 73449,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole-rotor.sprites.json",
+   "cell": {
+    "width": 488,
+    "height": 488
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-multirole-rotor.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 30.7,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-multirole"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-reconnaissance",
+  "name": "Hélicoptère de reconnaissance",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "heli2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance.png",
+  "width": 1472,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "60cd12e4f8f9c90e0e371bf994f9b2dcb3abfbad997213bd823aec3c83c6cb0d",
+  "bytes": 42077,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance.sprites.json",
+   "cell": {
+    "width": 368,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 320.0,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 10.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-reconnaissance-rotor",
+    "kind": "rotor",
+    "mount": {
+     "x": 12.8,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-reconnaissance"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-reconnaissance-rotor",
+  "name": "Hélicoptère de reconnaissance · Rotor principal",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance-rotor.png",
+  "width": 1280,
+  "height": 640,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "66bb1e9500e300e7ae2f0185509ff82c52437affd44ea51e867d05f87b53c5dc",
+  "bytes": 43723,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance-rotor.sprites.json",
+   "cell": {
+    "width": 320,
+    "height": 320
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-reconnaissance-rotor.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 12.8,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-reconnaissance"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd",
+  "name": "Hélicoptère de transport lourd (rotors en tandem)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "heli2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd.png",
+  "width": 2240,
+  "height": 704,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "2de147265df292588da195c6ef3ba9b4c1cc63a5028246b751a4a625bd6eb09f",
+  "bytes": 48171,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd.sprites.json",
+   "cell": {
+    "width": 560,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 512.0,
+   "height": 121.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 16.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-avant",
+    "kind": "rotor",
+    "mount": {
+     "x": 184.3,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-transport-lourd"
+    }
+   },
+   {
+    "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-arriere",
+    "kind": "rotor",
+    "mount": {
+     "x": -184.3,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-aircraft-topdown-helico-transport-lourd"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-arriere",
+  "name": "Hélicoptère de transport lourd (rotors en tandem) · Rotor arrière",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-arriere.png",
+  "width": 1632,
+  "height": 816,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "3f8a2bb317b2ca2b3bb9db99f2c436f67cabcae2404574bc14f406eb729165c5",
+  "bytes": 57010,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-arriere.sprites.json",
+   "cell": {
+    "width": 408,
+    "height": 408
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-arriere.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -184.3,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-transport-lourd"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-avant",
+  "name": "Hélicoptère de transport lourd (rotors en tandem) · Rotor avant",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Hélicoptères",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "rotor",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-avant.png",
+  "width": 1632,
+  "height": 816,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "3f8a2bb317b2ca2b3bb9db99f2c436f67cabcae2404574bc14f406eb729165c5",
+  "bytes": 57010,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-avant.sprites.json",
+   "cell": {
+    "width": 408,
+    "height": 408
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "spin": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 24,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/helico-transport-lourd-rotor-avant.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#454c38"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 184.3,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-aircraft-topdown-helico-transport-lourd"
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-intercepteur",
+  "name": "Intercepteur",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Avions",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jet2",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/intercepteur.png",
+  "width": 2880,
+  "height": 1728,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "2c6291b51f11667567bb69b459e7815c2f3e2beb271945c2a80d50b7ae2ca4b3",
+  "bytes": 175854,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/intercepteur.sprites.json",
+   "cell": {
+    "width": 720,
+    "height": 432
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 672.0,
+   "height": 384.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/intercepteur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#646c74"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 21.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-aircraft-topdown-microdrone",
+  "name": "Microdrone",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-aircraft-topdown",
+  "packName": "WarLike Originals 2D · Hélicoptères, avions et drones militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Drones",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "multirotor",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/microdrone.png",
+  "width": 224,
+  "height": 288,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "06017baf17d99fe71ef36951565c8722804a9bec66bd232c063e4242cfc67310",
+  "bytes": 10037,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/microdrone.sprites.json",
+   "cell": {
+    "width": 56,
+    "height": 72
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 5.8,
+   "height": 5.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/aircraft-topdown/topdown/microdrone.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#8a9298"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#6a7278"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 0.18,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ }
+]

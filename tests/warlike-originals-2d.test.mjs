@@ -210,3 +210,15 @@ test('WAR MILITARY COLLECTION — artillery, air defence and surveillance from a
  for(const s of ['radar-mobile','sol-air-courte-portee'])assert.ok(parts.find(p=>p.id.includes(s)).sheet.clips.radar,s+': the radar turns');
  for(const s of ['canon-tracte','obusier-tracte'])assert.equal(vehicles.find(v=>v.id.endsWith(s)).parts[0].mount.travelRotation,180,s);
 });
+
+test('WAR MILITARY COLLECTION — helicopters, aircraft and drones from above: the 24 missing types, rotors and radome as parts',{skip:!has('aircraft-topdown')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-aircraft-topdown-'));const vehicles=list.filter(a=>a.kind==='vehicle'),parts=list.filter(a=>a.kind==='part');
+ assert.equal(vehicles.length,24);
+ for(const v of vehicles){const d=await json(v.sheet.json);engineAccepts(d);for(const c of ['idle','move','idle_damaged','move_damaged','destroyed'])assert.ok(v.sheet.clips[c],v.id+' '+c);
+  assert.ok((await read(v.spriteUrl)).length<=1048576,v.id+' fits the 1 MB Engine import limit');assert.ok(d.cell.width<=2048&&d.cell.height<=2048,v.id+' cell size');
+  const ppm=d.warlikeOriginals.pixelsPerMeter;assert.ok(ppm===32||ppm===16,v.id);if(Math.max(v.realSizeMeters,...[])>32)assert.equal(ppm,16)}
+ const heavy=vehicles.find(v=>v.id.endsWith('helico-transport-lourd'));assert.equal(heavy.parts.length,2,'tandem rotors');assert.ok(heavy.parts[0].mount.x>0&&heavy.parts[1].mount.x<0);
+ const tilt=vehicles.find(v=>v.id.endsWith('convertible'));assert.ok(tilt.parts[0].mount.y<0&&tilt.parts[1].mount.y>0,'proprotors at the wing tips');
+ for(const p of parts.filter(p=>p.id.includes('rotor')))assert.ok(p.sheet.clips.spin,p.id);
+ assert.ok(parts.find(p=>p.id.endsWith('radome')).sheet.clips.radar,'the AWACS radome turns');
+});

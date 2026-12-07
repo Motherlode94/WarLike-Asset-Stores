@@ -1,0 +1,584 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "aircraft-topdown",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-leger-rotor",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": 0.04,
+    "y": 0.0,
+    "rotor": 0.5,
+    "blades": 2,
+    "slug": "rotor",
+    "label": "Rotor principal"
+   },
+   "spec": {
+    "L": 9.0,
+    "W": 2.4,
+    "style": "light"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-leger",
+   "archetype": "heli2",
+   "spec": {
+    "L": 9.0,
+    "W": 2.4,
+    "style": "light"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-reconnaissance-rotor",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": 0.04,
+    "y": 0.0,
+    "rotor": 0.48,
+    "blades": 4,
+    "slug": "rotor",
+    "label": "Rotor principal"
+   },
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "style": "scout"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-reconnaissance",
+   "archetype": "heli2",
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "style": "scout"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-multirole-rotor",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": 0.06,
+    "y": 0.0,
+    "rotor": 0.46,
+    "blades": 4,
+    "slug": "rotor",
+    "label": "Rotor principal"
+   },
+   "spec": {
+    "L": 16.0,
+    "W": 3.4,
+    "style": "utility"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-multirole",
+   "archetype": "heli2",
+   "spec": {
+    "L": 16.0,
+    "W": 3.4,
+    "style": "utility"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-avant",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": 0.36,
+    "y": 0.0,
+    "rotor": 0.38,
+    "blades": 3,
+    "slug": "rotor-avant",
+    "label": "Rotor avant"
+   },
+   "spec": {
+    "L": 16.0,
+    "W": 3.8,
+    "style": "heavy"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd-rotor-arriere",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": -0.36,
+    "y": 0.0,
+    "rotor": 0.38,
+    "blades": 3,
+    "slug": "rotor-arriere",
+    "label": "Rotor arrière"
+   },
+   "spec": {
+    "L": 16.0,
+    "W": 3.8,
+    "style": "heavy"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-transport-lourd",
+   "archetype": "heli2",
+   "spec": {
+    "L": 16.0,
+    "W": 3.8,
+    "style": "heavy"
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-medical-rotor",
+   "archetype": "heli2",
+   "part": {
+    "kind": "rotor",
+    "x": 0.06,
+    "y": 0.0,
+    "rotor": 0.46,
+    "blades": 4,
+    "slug": "rotor",
+    "label": "Rotor principal"
+   },
+   "spec": {
+    "L": 15.0,
+    "W": 3.2,
+    "style": "medical"
+   },
+   "paint": [
+    "#e6e8e2",
+    "#c8ccc4",
+    "#c8302a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-helico-medical",
+   "archetype": "heli2",
+   "spec": {
+    "L": 15.0,
+    "W": 3.2,
+    "style": "medical"
+   },
+   "paint": [
+    "#e6e8e2",
+    "#c8ccc4",
+    "#c8302a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-convertible-rotor-gauche",
+   "archetype": "tiltrotor",
+   "part": {
+    "kind": "rotor",
+    "x": 0.0,
+    "y": -0.36800000000000005,
+    "rotor": 0.22,
+    "blades": 3,
+    "slug": "rotor-gauche",
+    "label": "Rotor gauche"
+   },
+   "spec": {
+    "L": 17.5,
+    "W": 14.0
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-convertible-rotor-droit",
+   "archetype": "tiltrotor",
+   "part": {
+    "kind": "rotor",
+    "x": 0.0,
+    "y": 0.36800000000000005,
+    "rotor": 0.22,
+    "blades": 3,
+    "slug": "rotor-droit",
+    "label": "Rotor droit"
+   },
+   "spec": {
+    "L": 17.5,
+    "W": 14.0
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-convertible",
+   "archetype": "tiltrotor",
+   "spec": {
+    "L": 17.5,
+    "W": 14.0
+   },
+   "paint": [
+    "#5a6248",
+    "#454c38",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-chasseur-leger",
+   "archetype": "jet2",
+   "spec": {
+    "L": 13.0,
+    "W": 8.2,
+    "style": "light_fighter"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-chasseur-furtif",
+   "archetype": "jet2",
+   "spec": {
+    "L": 19.0,
+    "W": 13.5,
+    "style": "stealth"
+   },
+   "paint": [
+    "#4a4f56",
+    "#3a3e44",
+    "#c8ccd0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-intercepteur",
+   "archetype": "jet2",
+   "spec": {
+    "L": 21.0,
+    "W": 12.0,
+    "style": "interceptor"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-avion-attaque-sol",
+   "archetype": "jet2",
+   "spec": {
+    "L": 16.0,
+    "W": 17.0,
+    "style": "attack"
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-bombardier-tactique",
+   "archetype": "jet2",
+   "spec": {
+    "L": 22.0,
+    "W": 17.0,
+    "style": "tactical_bomber"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-bombardier-strategique",
+   "archetype": "jet2",
+   "spec": {
+    "L": 21.0,
+    "W": 52.0,
+    "style": "strategic_bomber"
+   },
+   "paint": [
+    "#4a4f56",
+    "#3a3e44",
+    "#c8ccd0"
+   ],
+   "pixelsPerMeter": 16
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-avion-surveillance-radome",
+   "archetype": "jet2",
+   "part": {
+    "kind": "dome",
+    "x": -0.12,
+    "y": 0.0,
+    "dome": 0.11,
+    "slug": "radome",
+    "label": "Radôme tournant"
+   },
+   "spec": {
+    "L": 46.0,
+    "W": 44.0,
+    "style": "awacs"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 16
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-avion-surveillance",
+   "archetype": "jet2",
+   "spec": {
+    "L": 46.0,
+    "W": 44.0,
+    "style": "awacs"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 16
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-avion-ravitailleur",
+   "archetype": "jet2",
+   "spec": {
+    "L": 48.0,
+    "W": 46.0,
+    "style": "tanker"
+   },
+   "paint": [
+    "#7d868e",
+    "#646c74",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 16
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-microdrone",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 0.18,
+    "W": 0.18,
+    "style": "micro"
+   },
+   "paint": [
+    "#8a9298",
+    "#6a7278",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-fpv",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 0.32,
+    "W": 0.32,
+    "style": "fpv",
+    "payload": true
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-hexacoptere",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 1.4,
+    "W": 1.4,
+    "arms": 6
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-octocoptere",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 1.8,
+    "W": 1.8,
+    "arms": 8
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-transport",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 2.6,
+    "W": 2.6,
+    "arms": 8,
+    "style": "transport"
+   },
+   "paint": [
+    "#5a6248",
+    "#3a3e34",
+    "#c8b46a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-guerre-electronique",
+   "archetype": "multirotor",
+   "spec": {
+    "L": 1.6,
+    "W": 1.6,
+    "arms": 6,
+    "style": "ew"
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e05a2a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-combat",
+   "archetype": "fixed_drone",
+   "spec": {
+    "L": 8.0,
+    "W": 12.0,
+    "style": "combat"
+   },
+   "paint": [
+    "#4a4f56",
+    "#3a3e44",
+    "#c8ccd0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-surveillance",
+   "archetype": "fixed_drone",
+   "spec": {
+    "L": 11.0,
+    "W": 20.0,
+    "style": "male"
+   },
+   "paint": [
+    "#8a9298",
+    "#6a7278",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-furtif",
+   "archetype": "fixed_drone",
+   "spec": {
+    "L": 8.0,
+    "W": 15.0,
+    "style": "stealth"
+   },
+   "paint": [
+    "#4a4f56",
+    "#3a3e44",
+    "#c8ccd0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-aircraft-topdown-drone-communication",
+   "archetype": "fixed_drone",
+   "spec": {
+    "L": 6.0,
+    "W": 10.0,
+    "style": "relay"
+   },
+   "paint": [
+    "#8a9298",
+    "#6a7278",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  }
+ ]
+}
