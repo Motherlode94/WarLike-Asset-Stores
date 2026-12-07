@@ -98,6 +98,7 @@ class Pose:
     near_local: tuple | None = None  # hand target relative to the hip: (px forward, px up)
     far_local: tuple | None = None
     drop: float = 0.0                # weapon falling out of the hands (death) 0..1
+    elbow_down: bool = False         # IK: choose the lower elbow (STYLE["elbow_down"] turns it on for a whole collection)
 
 
 STYLE = {"head": 1.0, "outline": None, "mature": False}  # a universe can set proportions, line colour, finish
@@ -607,6 +608,10 @@ def draw(p: Person, pose: Pose) -> str:
     def arm(sh_pt, sh_a, el_a, target, far):
         if target is not None:
             elbow, wrist = ik2(sh_pt, target, d["ua"], d["fa"], bend=1)
+            if pose.elbow_down or STYLE.get("elbow_down"):  # pick the solution whose elbow hangs lower (hands close in front of the chest)
+                e2, w2 = ik2(sh_pt, target, d["ua"], d["fa"], bend=-1)
+                if e2[1] > elbow[1]:
+                    elbow, wrist = e2, w2
         else:
             elbow = polar(sh_pt, d["ua"], sh_a)
             wrist = polar(elbow, d["fa"], sh_a + el_a)
