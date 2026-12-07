@@ -86,7 +86,7 @@ test('animated sheets follow warlike.animated.sprites.v1 and match their PNG gri
 });
 
 test('humanoids carry the full animation set; soldiers can stow, climb, interact and drop the weapon',async()=>{
- const base=['idle','walk','run','sprint','jump','fall','land','crouch','interact','climb','hit','death'];
+ const base=['idle','walk','run','sprint','jump','fall','land','crouch','interact','climb','hit','death','emote_happy','emote_angry','emote_sad','emote_afraid','talk'];
  for(const a of all.filter(a=>a.kind==='actor'&&a.perspective==='side'&&a.category==='Characters')){
   for(const clip of base)assert.ok(a.sheet.clips[clip],a.id+' '+clip);
  }
