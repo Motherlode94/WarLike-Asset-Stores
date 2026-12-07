@@ -1,4 +1,5 @@
 import {packageGlb,imageResource} from './glb-package.js';
+import {BUNDLE_CAPABILITY,BUNDLE_MAX_BYTES,BUNDLE_MAX_FRAMES,bundleMetadata,bundleFingerprintInput,digestHex,pngDimensions} from './store-bundle.js';
 export const LIBRARY_ORIGIN='https://warlike-library.pages.dev';
 export const STORE_ORIGIN='https://warlike-asset-stores.pages.dev';
 const KEY='warlike.store.library-receipts.v1',MAX=25*1024*1024;
@@ -20,6 +21,21 @@ export function transferFrameReferences(frames,origin){
  }));
 }
 const base64=bytes=>{let raw='';for(let i=0;i<bytes.length;i+=32768)raw+=String.fromCharCode(...bytes.subarray(i,i+32768));return btoa(raw)};
+async function prepareOfflineBundle(asset,{frames,origin,fetcher,bytes,url,sha256}){
+ const metadata=bundleMetadata(asset),urls=[...new Set(Object.values(frames||{}).flat())];
+ if(!urls.length&&!Object.keys(metadata).length)return null;
+ if(urls.length>BUNDLE_MAX_FRAMES)throw Error('Trop de fichiers d’animation.');
+ let total=bytes.byteLength;const files=[];
+ for(const frame of urls){
+  let raw;
+  if(frame===url)raw=new Uint8Array(bytes);
+  else {const response=await fetcher(assetURL(frame,origin),{credentials:'same-origin'});raw=(await imageResource(response)).bytes;}
+  pngDimensions(raw);
+  total+=raw.byteLength;if(total>BUNDLE_MAX_BYTES)throw Error('Bundle supérieur à 25 Mo.');
+  files.push({url:frame,encoding:'base64',data:base64(raw),byteLength:raw.byteLength,sha256:frame===url?sha256:await digestHex(raw)});
+ }
+ return {version:1,metadata,frames:files,sha256:await digestHex(bundleFingerprintInput(metadata,files))};
+}
 export async function prepareLibraryAsset(asset,{preset=null,fetcher=fetch,origin=location.origin}={}){
  if(!asset||typeof asset.id!=='string'||typeof asset.name!=='string')throw Error('Asset du catalogue requis.');
  const url=assetURL(asset.url||asset.spriteUrl,origin),response=await fetcher(url,{credentials:'same-origin'});
@@ -34,24 +50,25 @@ export async function prepareLibraryAsset(asset,{preset=null,fetcher=fetch,origi
  });
  if(bytes.byteLength>MAX)throw Error('Le modèle et ses textures dépassent 25 Mo.');
  const sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- return {schema:'warlike.store.asset.v1',version:1,asset:{id:asset.id,name:asset.name.slice(0,160),filename,author:String(asset.author||'Kenney').slice(0,100),license:String(asset.license||'Licence non précisée').slice(0,100),sourceUrl:asset.source||asset.sourceUrl||'',providerUrl:url,collection:asset.category||'Store',pack:asset.pack||'',width:asset.width||0,height:asset.height||0,thumbnail:asset.thumb||asset.thumbnailUrl?assetURL(asset.thumb||asset.thumbnailUrl,origin):null,frames:transferFrameReferences(asset.frames,origin)},binary:{encoding:'base64',data:base64(new Uint8Array(bytes)),byteLength:bytes.byteLength,sha256},preset};
+ const frames=transferFrameReferences(asset.frames,origin),bundle=await prepareOfflineBundle(asset,{frames,origin,fetcher,bytes,url,sha256});
+ return {schema:'warlike.store.asset.v1',version:1,asset:{id:asset.id,name:asset.name.slice(0,160),filename,author:String(asset.author||'Kenney').slice(0,100),license:String(asset.license||'Licence non précisée').slice(0,100),sourceUrl:asset.source||asset.sourceUrl||'',providerUrl:url,collection:asset.category||'Store',pack:asset.pack||'',width:asset.width||0,height:asset.height||0,thumbnail:asset.thumb||asset.thumbnailUrl?assetURL(asset.thumb||asset.thumbnailUrl,origin):null,frames},binary:{encoding:'base64',data:base64(new Uint8Array(bytes)),byteLength:bytes.byteLength,sha256},preset,...(bundle?{bundle}:{})};
 }
 export async function sendToLibrary(asset,{preset=null}={}){
  const channel=Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
  const receiver=window.open(LIBRARY_ORIGIN+'/store-import.html?storeTransfer='+channel,'_blank');
  if(!receiver)throw Error('La fenêtre Library est bloquée. Autorise son ouverture puis réessaie.');
  return new Promise((resolve,reject)=>{
-  let payload=null,sent=false,finished=false,ready=false;
+  let payload=null,sent=false,finished=false,ready=false,capabilities=[];
   const cleanup=()=>{finished=true;window.removeEventListener('message',onMessage);clearInterval(ping);clearTimeout(timeout)};
   const fail=e=>{cleanup();reject(e instanceof Error?e:Error(String(e)))};
-  const send=()=>{if(ready&&payload&&!sent&&!finished){sent=true;receiver.postMessage({type:'warlike-store-asset-v1',channel,pack:payload},LIBRARY_ORIGIN)}};
+  const send=()=>{if(ready&&payload&&!sent&&!finished){if(payload.bundle&&!capabilities.includes(BUNDLE_CAPABILITY))return fail(Error('Library doit être mise à jour pour conserver les dépendances hors ligne.'));sent=true;receiver.postMessage({type:'warlike-store-asset-v1',channel,pack:payload},LIBRARY_ORIGIN)}};
   const onMessage=event=>{
    if(!acceptedReply(event,{receiver,channel})||finished)return;
-   if(event.data.type==='warlike-library-store-ready-v1'){ready=true;send()}
+   if(event.data.type==='warlike-library-store-ready-v1'){capabilities=Array.isArray(event.data.capabilities)?event.data.capabilities:[];ready=true;send()}
    if(event.data.type==='warlike-library-store-saved-v1'){
     if(!sent||!payload)return;
     if(!event.data.ok)return fail(Error('Library : '+String(event.data.error||'Import refusé')));
-    if(event.data.sha256!==payload.binary.sha256||typeof event.data.resourceId!=='string')return fail(Error('Accusé de réception Library invalide.'));
+    if(event.data.sha256!==payload.binary.sha256||typeof event.data.resourceId!=='string'||(payload.bundle&&event.data.bundleSha256!==payload.bundle.sha256))return fail(Error('Accusé de réception Library invalide.'));
     try{rememberReceipt(asset.id,event.data)}catch{}
     cleanup();resolve({installed:true,resourceId:event.data.resourceId,sha256:event.data.sha256,prefabId:event.data.prefabId||null,warning:event.data.warning||null});
    }

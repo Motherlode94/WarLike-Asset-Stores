@@ -152,3 +152,7 @@ Le manifeste `assets/free/kenney/sprites.json` passe de 100 à **725 sprites** a
 Tests : `node --test tests/sprite-catalog-2d.test.mjs` (existence, sommes de contrôle et licences des fichiers, recherche, filtres, tri, état d'adresse). La page a été vérifiée dans Chrome en local sur le build `dist/` (recherche, filtres, aperçu, téléchargement, 390 px de large, thème clair). L'envoi vers Library n'a pas été rejoué : il dépend du site `warlike-library.pages.dev`.
 
 **Limite Cloudflare Pages.** Le build déployé compte 17 465 fichiers ; l'offre gratuite de Pages en accepte 20 000 par site.
+
+### STORE.P05b — Paquets hors ligne
+
+L'extension optionnelle v1 `bundle` embarque chaque image PNG unique d'animation, son SHA-256, ainsi que pivots, échelle, cadence, durée et slots PBR disponibles. Taille brute maximale : 25 Mio, 1024 images distinctes. Les anciens paquets sans extension restent compatibles. Le transfert direct exige que Library annonce `offline-bundle-v1` et confirme l'empreinte du bundle : déployer Library avant Store. Les fichiers JSON téléchargeables contiennent aussi le bundle ; les importer dans une Library à jour. La lecture et l'export Engine, et le backup Library, restent des lots distincts.
