@@ -19,8 +19,8 @@ const kit=warlikeOriginalModels3d.filter(a=>a.pack==='originals-kit2');
 if(kit.length<90)throw Error('Kit 2 incomplet : '+kit.length+' modèles');
 
 // Suggested uses in the Store genre filters (see genre-relevance.js).
-const GENRES={nature:['survival','adventure'],survival:['survival'],rpg:['rpg','adventure'],adventure:['adventure','rpg'],action:['arcade','platformer','battlefield'],rts:['rts','tactical'],military:['tactical','battlefield'],city:['simulation','openworld'],medieval:['rpg']};
-const THEMES={nature:'Nature',survival:'Survie',rpg:'RPG',adventure:'Aventure',action:'Action',rts:'Stratégie (RTS)',military:'Militaire',city:'Ville moderne',medieval:'Médiéval'};
+const GENRES={nature:['survival','adventure'],survival:['survival'],rpg:['rpg','adventure'],adventure:['adventure','rpg'],action:['arcade','platformer','battlefield'],rts:['rts','tactical'],simulation:['simulation','openworld'],military:['tactical','battlefield'],city:['simulation','openworld'],medieval:['rpg']};
+const THEMES={nature:'Nature',survival:'Survie',rpg:'RPG',adventure:'Aventure',action:'Action',rts:'Stratégie (RTS)',simulation:'Simulation',military:'Militaire',city:'Ville moderne',medieval:'Médiéval'};
 const SOURCE='https://github.com/Motherlode94/WarLike-Asset-Stores';
 
 rmSync(dest,{recursive:true,force:true});

@@ -9,9 +9,9 @@ const models=read('assets/free/warlike-originals/models.json').filter(m=>m.id.st
 const sprites=read('assets/free/warlike-originals/sprites.json');
 const file=path=>new URL('../'+path,import.meta.url);
 
-test('Kit 2 ships at least 90 CC0 models across nine themes, each with a real-size GLB that keeps its recipe',()=>{
+test('Kit 2 ships at least 90 CC0 models across ten themes, each with a real-size GLB that keeps its recipe',()=>{
  assert.ok(models.length>=90,String(models.length));
- assert.deepEqual([...new Set(models.map(m=>m.theme))].sort(),['action','adventure','city','medieval','military','nature','rpg','rts','survival']);
+ assert.deepEqual([...new Set(models.map(m=>m.theme))].sort(),['action','adventure','city','medieval','military','nature','rpg','rts','simulation','survival']);
  assert.equal(new Set(models.map(m=>m.id)).size,models.length);
  for(const m of models){
   assert.equal(m.license,'CC0-1.0');assert.ok(Array.isArray(m.placeSize)&&m.placeSize.length===3&&m.placeSize.every(v=>v>0),m.id);

@@ -16,15 +16,32 @@ The origin is `https://warlike-asset-stores.pages.dev`; Library receives at `htt
 The `assets/free/warlike-originals/` package contains eight original low-poly modular models with per-model GLB files, SVG preview illustrations, a JSON manifest, and a CC0 declaration. They are simple prototypes intended for simulation, RTS/FPS scenery, buildings and props, not animated high-fidelity characters. The binaries are committed to this repository and are served as assets, not fabricated catalog links.
 
 
-### WarLike Originals · Kit 2 (93 modèles, 3D + 2D + 2.5D)
+### WarLike Originals · Kit 2 (125 modèles, 3D + 2D + 2.5D)
 
-`assets/free/warlike-originals/kit2/` contient 93 modèles originaux CC0 en neuf thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
+`assets/free/warlike-originals/kit2/` contient 125 modèles originaux CC0, dont 38 véhicules militaires et civils à taille réelle, en dix thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), simulation, militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
 
 - un GLB low-poly à taille réelle (64 px = 1 m) qui garde sa recette procédurale, rouvrable dans **Modèle procédural 3D** de WarLike Engine ;
 - un sprite 2D vu de côté (`kit2/side/`) ;
 - un sprite 2.5D isométrique (`kit2/iso/`), qui sert aussi de vignette.
 
 Les modèles sont listés dans `models.json` (un pack par thème) et les sprites dans `sprites.json`, affiché dans l'espace 2D. WarLike Engine est la source (`scripts/assets/build-warlike-originals.mjs`). Pour mettre le Store à jour : `node scripts/import-warlike-originals-kit2.mjs <chemin du dépôt WarLike-Engine>`.
+
+
+### WarLike Originals · Personnages (20 personnages riggés et animés)
+
+`assets/free/warlike-originals/characters/` contient 20 personnages low-poly originaux, sous licence CC0 :
+- militaire : soldat, officier, tireur d'élite, mitrailleur, infirmier militaire ;
+- ville et simulation : ouvrier, ingénieure, médecin, infirmière, policier, civil, civile, agriculteur ;
+- aventure et RPG : aventurier, exploratrice, archère, chevalier, mage ;
+- survie et action : zombie, robot humanoïde.
+
+Chaque personnage est un GLB unique :
+- **squelette** humanoïde aux noms Mixamo (`mixamorig:*`), en T-Pose, avec skin à 4 influences ;
+- **12 animations** : Idle, Walk, Run, Sprint, Jump, Crouch, Sit, Attack, Aim, Carry, Interact, Death ;
+- **sockets d'équipement** (mains, dos, tête, hanches) ;
+- **un maillage par pièce de tenue**, qu'on peut masquer ou recolorer.
+
+La fiche de chaque personnage dans `models.json` donne : triangles, matériaux, os, sockets, pièces, clips et taille réelle. WarLike Engine est la source (`scripts/assets/build-warlike-characters.mjs`). Pour mettre le Store à jour : `node scripts/import-warlike-characters.mjs <chemin du dépôt WarLike-Engine>` (Python et Pillow servent à découper les vignettes).
 
 ## Gameplay Store — nouveaux packs Blueprint natifs (novembre 2026)
 
