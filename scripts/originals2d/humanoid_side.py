@@ -83,6 +83,7 @@ class Pose:
     rot: float = 0.0                 # whole body rotation about the ground contact (death, swim)
     rot_dx: float = 0.0
     eyes: str = "open"               # open | shut | wide
+    face: str = "neutral"            # neutral | happy | angry | sad | surprised | afraid | pain | focus | effort | talk_open | talk_closed | dead
     near_target: tuple | None = None # IK target for the near hand (cell coords relative to hip)
     far_target: tuple | None = None
     item_angle: float | None = None  # orientation of the held item (deg, 0 = down)
@@ -182,7 +183,7 @@ def hand(c, r, color):
 # --------------------------------------------------------------------------- head
 
 
-def draw_head(p: Person, d, center, tilt, eyes="open"):
+def draw_head(p: Person, d, center, tilt, eyes="open", expr="neutral"):
     hh = d["hh"]
     skin = SKIN[p.skin]
     hair = HAIR.get(p.hair_color, p.hair_color)
@@ -220,19 +221,59 @@ def draw_head(p: Person, d, center, tilt, eyes="open"):
     front.append(poly([(0.44 * hh, -0.06 * hh), (0.56 * hh, 0.1 * hh), (0.43 * hh, 0.13 * hh)], skin, OUTLINE, 1.2))
     # ear
     front.append(ellipse((-0.08 * hh, 0.02 * hh), 0.08 * hh, 0.12 * hh, shade(skin, -0.06), OUTLINE, 1.1))
-    # eye
+    # ---- face: eyes, lids, brows and mouth together make the expression
     ex, ey = 0.24 * hh, -0.06 * hh
     er = max(1.3, 0.07 * hh)
+    FACE = {  # brow (back dy, front dy, lift) in eye radii · lid 0..1 · eye scale · mouth kind
+        "neutral": (0.0, 0.0, 1.0, 0.0, "line"), "happy": (-0.2, -0.3, 1.0, 0.12, "smile"),
+        "angry": (-0.5, 0.65, 1.0, 0.3, "frown"), "sad": (0.45, -0.35, 1.0, 0.45, "sad"),
+        "surprised": (-0.7, -0.8, 1.2, 0.0, "o"), "afraid": (-0.4, -0.75, 1.2, 0.0, "fear"),
+        "pain": (-0.1, 0.6, 1.0, 1.0, "grit"), "focus": (0.0, 0.35, 1.0, 0.35, "line"),
+        "effort": (-0.1, 0.45, 1.0, 0.5, "grit"), "talk_open": (-0.1, -0.15, 1.0, 0.0, "talk"),
+        "talk_closed": (0.0, 0.0, 1.0, 0.0, "line"), "dead": (0.2, 0.2, 1.0, 1.0, "slack"),
+    }
+    face = expr if expr in FACE else "neutral"
+    bdy0, bdy1, escale, lid, mouth = FACE[face]
+    if eyes == "wide":
+        escale, lid = max(escale, 1.2), 0.0
     if eyes == "shut":
-        front.append(line((ex - er, ey + 0.5), (ex + er, ey + 0.8), OUTLINE, 1.4))
+        lid = 1.0
+    ink = shade(skin, -0.55)
+    if lid >= 0.95:
+        if face in ("pain", "effort"):  # squeezed: a chevron
+            front.append(polyline([(ex - er, ey - er * 0.5), (ex + er * 0.5, ey + 0.2), (ex - er, ey + er * 0.7)], OUTLINE, 1.4))
+        else:
+            front.append(f'<path d="M{f(ex-er)} {f(ey)} q{f(er)} {f(er*0.7)} {f(2*er)} 0" fill="none" stroke="{OUTLINE}" stroke-width="1.4" stroke-linecap="round"/>')
     else:
-        front.append(ellipse((ex, ey), er * 0.95, er * (1.35 if eyes == "wide" else 1.15), "#ffffff", None))
-        front.append(circle((ex + er * 0.3, ey + er * 0.1), er * 0.72, p.eye, None))
+        ry = er * 1.15 * escale
+        front.append(ellipse((ex, ey), er * 0.95 * escale, ry, "#ffffff", None))
+        look = 0.3 if face not in ("sad",) else 0.15
+        front.append(circle((ex + er * look, ey + er * (0.1 if face != "sad" else 0.35)), er * 0.72 * (0.85 if face in ("surprised", "afraid") else 1), p.eye, None))
         front.append(circle((ex + er * 0.55, ey - er * 0.3), er * 0.25, "#ffffff", None))
+        if lid > 0:  # upper eyelid in skin colour
+            front.append(rect(ex - er * 1.1 * escale, ey - ry - 0.5, er * 2.2 * escale, ry * 2 * lid + 0.5, skin, None))
+            front.append(line((ex - er * 1.05, ey - ry + ry * 2 * lid), (ex + er * 1.05, ey - ry + ry * 2 * lid - (er * 0.25 if face == "angry" else 0)), OUTLINE, 1.1))
     brow = HAIR.get(p.hair_color, p.hair_color) if p.hair not in ("bald",) else shade(skin, -0.35)
-    front.append(line((ex - er * 1.3, ey - er * 1.9), (ex + er * 1.2, ey - er * 2.1), shade(brow, -0.1), max(1.2, 0.045 * hh)))
-    # mouth
-    front.append(line((0.3 * hh, 0.26 * hh), (0.4 * hh, 0.25 * hh), shade(skin, -0.45), 1.2))
+    front.append(line((ex - er * 1.3, ey - er * (1.9 - bdy0)), (ex + er * 1.2, ey - er * (2.1 - bdy1)), shade(brow, -0.1), max(1.2, 0.05 * hh)))
+    # mouth (profile, facing +x)
+    mx0, mx1, my = 0.29 * hh, 0.41 * hh, 0.26 * hh
+    if mouth == "smile":
+        front.append(f'<path d="M{f(mx0)} {f(my-0.01*hh)} Q{f(0.37*hh)} {f(my+0.06*hh)} {f(mx1+0.02*hh)} {f(my-0.04*hh)}" fill="none" stroke="{ink}" stroke-width="1.4" stroke-linecap="round"/>')
+        front.append(ellipse((0.18 * hh, 0.14 * hh), 0.07 * hh, 0.04 * hh, "#ff7a7a", None, extra=' opacity="0.35"'))
+    elif mouth == "frown":
+        front.append(f'<path d="M{f(mx0)} {f(my+0.02*hh)} Q{f(0.36*hh)} {f(my-0.03*hh)} {f(mx1)} {f(my+0.02*hh)}" fill="none" stroke="{ink}" stroke-width="1.5" stroke-linecap="round"/>')
+    elif mouth == "sad":
+        front.append(f'<path d="M{f(mx0+0.01*hh)} {f(my+0.03*hh)} Q{f(0.36*hh)} {f(my-0.015*hh)} {f(mx1)} {f(my+0.04*hh)}" fill="none" stroke="{ink}" stroke-width="1.3" stroke-linecap="round"/>')
+    elif mouth in ("o", "fear", "talk"):
+        rx, ry_ = (0.045, 0.06) if mouth == "o" else (0.06, 0.035) if mouth == "fear" else (0.04, 0.03)
+        front.append(ellipse((0.37 * hh, my + 0.01 * hh), rx * hh + 0.4, ry_ * hh + 0.4, "#5a2a2a", OUTLINE, 1.0))
+    elif mouth == "grit":
+        front.append(rect(mx0, my - 0.03 * hh, mx1 - mx0, 0.07 * hh, "#f6f2ea", OUTLINE, 1.0, r=0.6))
+        front.append(line((mx0, my + 0.005 * hh), (mx1, my + 0.005 * hh), OUTLINE, 0.7))
+    elif mouth == "slack":
+        front.append(ellipse((0.37 * hh, my + 0.02 * hh), 0.04 * hh, 0.025 * hh + 0.3, "#5a2a2a", None))
+    else:
+        front.append(line((mx0, my), (mx1, my - 0.01 * hh), ink, 1.2))
     if p.age == "elder":
         front.append(polyline([(0.12 * hh, 0.12 * hh), (0.2 * hh, 0.2 * hh)], shade(skin, -0.25), 0.9))
         front.append(polyline([(ex + er * 1.4, ey + er * 0.4), (ex + er * 2.2, ey + er * 1.1)], shade(skin, -0.25), 0.8))
@@ -730,7 +771,7 @@ def draw(p: Person, pose: Pose) -> str:
     layers.append(capsule(neck_base, lerp2(neck_base, head_c, 0.6), d["ua_w"] * 0.9, shade(skin, -0.1)))
     if top.get("turtleneck") or (top.get("hood") and False):
         layers.append(capsule(neck_base, lerp2(neck_base, head_c, 0.35), d["ua_w"] * 1.05, tc))
-    layers.append(draw_head(p, d, head_c, pose.lean * 0.6 + pose.head, pose.eyes))
+    layers.append(draw_head(p, d, head_c, pose.lean * 0.6 + pose.head, pose.eyes, pose.face))
     # carried box (between body and near arm)
     if pose.carry:
         bxc = to_world(hip, pose.lean, 0.95 * d["depth"], 0.55 * T)
@@ -766,7 +807,7 @@ def frames(fn, n):
 def idle(i, n, t, p=None):
     b = math.sin(t)
     return Pose(lean=2 + b * 0.6, head=-1 + b, far_sh=-5 + b, far_el=10 + b * 2, near_sh=5 - b, near_el=10 + b * 2,
-                far_hip=-3, near_hip=3, far_knee=4, near_knee=4, dy=-b * 0.7)
+                far_hip=-3, near_hip=3, far_knee=4, near_knee=4, dy=-b * 0.7, eyes="shut" if i == n - 2 else "open")
 
 
 def walk(i, n, t, p=None):
@@ -789,20 +830,20 @@ def sprint(i, n, t, p=None):
     s, c = math.sin(t), math.cos(t)
     return Pose(lean=22, head=-12, near_hip=52 * s + 12, far_hip=-52 * s + 12,
                 near_knee=30 + 96 * max(0, c), far_knee=30 + 96 * max(0, -c), near_foot=74, far_foot=74,
-                near_sh=-64 * s, far_sh=64 * s, near_el=88, far_el=88, air=7 * max(0, math.sin(2 * t + 0.6)))
+                near_sh=-64 * s, far_sh=64 * s, near_el=88, far_el=88, air=7 * max(0, math.sin(2 * t + 0.6)), face="effort")
 
 
 def jump(i, n, t, p=None):
     if i == 0:  # crouch to take off
         return Pose(lean=16, head=-8, near_hip=50, far_hip=40, near_knee=92, far_knee=84, near_sh=-40, far_sh=-30, near_el=30, far_el=30)
     return Pose(lean=4, head=-10, near_hip=34, far_hip=-14, near_knee=56, far_knee=22, near_foot=60, far_foot=70,
-                near_sh=118, far_sh=104, near_el=24, far_el=26, air=18, grounded=False)
+                near_sh=118, far_sh=104, near_el=24, far_el=26, air=18, grounded=False, face="focus")
 
 
 def fall(i, n, t, p=None):
     w = math.sin(t) * 6
     return Pose(lean=-2, head=4, near_hip=18 + w, far_hip=-8 - w, near_knee=30, far_knee=26, near_foot=70, far_foot=74,
-                near_sh=118 + w, far_sh=104 - w, near_el=-20, far_el=-24, air=20, eyes="wide", grounded=False)
+                near_sh=118 + w, far_sh=104 - w, near_el=-20, far_el=-24, air=20, eyes="wide", grounded=False, face="surprised")
 
 
 def land(i, n, t, p=None):
@@ -825,7 +866,7 @@ def interact(i, n, t, p=None):
     u = 0.12 * H + reach * 0.26 * H + press
     v = 0.06 * H + reach * 0.18 * H
     return Pose(lean=3 + reach * 4, head=4 * reach, near_local=(u, v), far_sh=-4, far_el=14,
-                near_hip=6, far_hip=-6, near_knee=6, far_knee=4, show_item=False)
+                near_hip=6, far_hip=-6, near_knee=6, far_knee=4, show_item=False, face="focus")
 
 
 def climb(i, n, t, p=None):
@@ -834,7 +875,7 @@ def climb(i, n, t, p=None):
     s = math.sin(t)
     return Pose(lean=-2, head=-12, near_local=(0.24 * H, 0.5 * H + 0.1 * H * s), far_local=(0.24 * H, 0.5 * H - 0.1 * H * s),
                 near_hip=40 + 34 * max(0, s), far_hip=40 + 34 * max(0, -s), near_knee=60 + 60 * max(0, s), far_knee=60 + 60 * max(0, -s),
-                near_foot=95, far_foot=95, show_item=False)
+                near_foot=95, far_foot=95, show_item=False, face="effort")
 
 
 def carry(i, n, t, p=None):
@@ -843,6 +884,7 @@ def carry(i, n, t, p=None):
     base.lean = 2
     base.near_sh, base.near_el, base.far_sh, base.far_el = -62, 58, -54, 62
     base.carry = True
+    base.face = "effort"
     base.show_item = False
     base.near_hip *= 0.8
     base.far_hip *= 0.8
@@ -852,10 +894,14 @@ def carry(i, n, t, p=None):
 def gather(i, n, t, p=None):
     k = [0.3, 0.8, 1.0, 0.5][i]
     return Pose(lean=10 + 48 * k, head=-6 - 6 * k, near_hip=10 + 50 * k, far_hip=-4 + 34 * k, near_knee=10 + 60 * k, far_knee=8 + 40 * k,
-                near_sh=-20 - 40 * k, far_sh=-10 - 30 * k, near_el=10 + 10 * k, far_el=10 + 12 * k)
+                near_sh=-20 - 40 * k, far_sh=-10 - 30 * k, near_el=10 + 10 * k, far_el=10 + 12 * k, face="focus")
 
 
 def attack(i, n, t, p: Person):
+    return replace(_attack(i, n, t, p), face="angry")
+
+
+def _attack(i, n, t, p: Person):
     style = p.attack
     if style == "swing":
         a = [150, 175, 60, -20, 10][i]
@@ -879,7 +925,7 @@ def attack(i, n, t, p: Person):
 def hit(i, n, t, p=None):
     k = [1.0, 0.7, 0.3][i]
     return Pose(lean=-14 * k + 2, head=10 * k, near_sh=20 * k + 5, far_sh=30 * k - 5, near_el=40 * k + 10, far_el=46 * k + 10,
-                near_hip=-6 * k, far_hip=10 * k, near_knee=12, far_knee=10, dx=-3 * k, eyes="shut" if i < 2 else "open")
+                near_hip=-6 * k, far_hip=10 * k, near_knee=12, far_knee=10, dx=-3 * k, eyes="shut" if i < 2 else "open", face="pain")
 
 
 def death(i, n, t, p=None):
@@ -888,7 +934,7 @@ def death(i, n, t, p=None):
     knee = [10, 40, 50, 30, 10, 6][i]
     return Pose(lean=-[6, 12, 18, 12, 6, 2][i], head=[8, 14, 18, 14, 10, 8][i], near_sh=[20, 40, 60, 50, 30, 22][i], far_sh=[10, 30, 50, 44, 26, 16][i],
                 near_el=[20, 30, 30, 20, 10, 6][i], far_el=[20, 30, 30, 22, 12, 8][i], near_hip=[0, 18, 24, 20, 12, 10][i], far_hip=[0, 6, 10, 8, 4, 2][i],
-                near_knee=knee, far_knee=knee * 0.8, rot=rot, rot_dx=[0, 0.04, 0.14, 0.32, 0.48, 0.53][i] * H, eyes="shut" if i > 1 else "wide")
+                near_knee=knee, far_knee=knee * 0.8, rot=rot, rot_dx=[0, 0.04, 0.14, 0.32, 0.48, 0.53][i] * H, eyes="shut" if i > 1 else "wide", face="pain" if i < 3 else "dead")
 
 
 def swim(i, n, t, p=None):
@@ -901,6 +947,42 @@ def fly(i, n, t, p=None):
     s = math.sin(t)
     return Pose(lean=10, head=-4, near_hip=10 + 4 * s, far_hip=-6 - 4 * s, near_knee=20, far_knee=26, near_foot=40, far_foot=40,
                 near_sh=20 + 6 * s, far_sh=10 - 6 * s, near_el=30, far_el=30, air=30 + 4 * s, grounded=False)
+
+
+def emote(kind, i, n, p=None):
+    """Emotion clips: face + body language (they also read under a helmet or a visor)."""
+    t = 2 * math.pi * i / n
+    b = math.sin(t)
+    if kind == "happy":
+        return Pose(lean=-2, head=-8, near_sh=-150 + 20 * b, near_el=-30, far_sh=-20, far_el=20, near_hip=4, far_hip=-4, dy=-2 * max(0, b),
+                    face="happy", eyes="shut" if i == 2 else "open", show_item=False)
+    if kind == "angry":
+        return Pose(lean=10, head=6, near_sh=-30 + 6 * b, near_el=110, far_sh=-40 - 6 * b, far_el=110, near_hip=12, far_hip=-12, near_knee=10,
+                    far_knee=8, dx=1.5 * b, face="angry")
+    if kind == "sad":
+        return Pose(lean=9, head=18 + 2 * b, near_sh=8, near_el=4, far_sh=4, far_el=4, near_hip=2, far_hip=-2, dy=0.4 * b, face="sad",
+                    eyes="shut" if i == n - 1 else "open")
+    if kind == "afraid":
+        return Pose(lean=-12 + 2 * b, head=-6, near_sh=-120, near_el=60, far_sh=-110, far_el=70, near_hip=-6, far_hip=14, near_knee=16,
+                    far_knee=12, dx=-2 + b, face="afraid", eyes="wide", show_item=False)
+    # talk: mouth opens and closes, the free hand gestures
+    return Pose(lean=3, head=-2 + b, near_sh=-40 - 20 * max(0, b), near_el=70, far_sh=-6, far_el=12, near_hip=3, far_hip=-3,
+                face="talk_open" if i % 2 == 0 else "talk_closed", show_item=False)
+
+
+EMOTES = (("emote_happy", "happy", 4, 6), ("emote_angry", "angry", 4, 8), ("emote_sad", "sad", 4, 4), ("emote_afraid", "afraid", 4, 10),
+          ("talk", "talk", 6, 8))
+
+
+def emote_clips(p: Person, pose_fn=None):
+    """[(name, [poses], fps, loop)] — pose_fn lets the soldiers sling their weapon first."""
+    out = []
+    for name, kind, n, fps in EMOTES:
+        poses = [emote(kind, i, n, p) for i in range(n)]
+        if pose_fn:
+            poses = [pose_fn(x) for x in poses]
+        out.append((name, poses, fps, True))
+    return out
 
 
 def build_clips(p: Person):
@@ -922,6 +1004,7 @@ def build_clips(p: Person):
         ("hit", [draw(p, hit(i, 3, 0)) for i in range(3)], 12, False),
         ("death", [draw(p, death(i, 6, 0, p)) for i in range(6)], 9, False),
     ]
+    clips += [(name, [draw(p, x) for x in poses], fps, loop) for name, poses, fps, loop in emote_clips(p)]
     if "swim" in p.extra_clips:
         clips.append(("swim", [draw(p, swim(i, 6, 2 * math.pi * i / 6, p)) for i in range(6)], 8, True))
     if "fly" in p.extra_clips:
