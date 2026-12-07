@@ -1,0 +1,51 @@
+name: Copy large asset collections to R2
+# Copies every folder listed in r2-offload.json to the R2 bucket, at the same keys as its Store URL
+# (assets/free/<folder>/...). Copy only: objects are never deleted, so historic references keep working.
+on:
+  push:
+    branches: [main]
+    paths: ['assets/free/**', 'r2-offload.json', '.github/workflows/r2-sync.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: store-r2-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the R2 credentials
+        id: creds
+        run: |
+          if [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_SECRET_ACCESS_KEY" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::R2 secrets missing (R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, CLOUDFLARE_ACCOUNT_ID): nothing copied."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install rclone
+        if: steps.creds.outputs.ok == 'true'
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+      - name: Copy the collections (checksums, new and changed files only)
+        if: steps.creds.outputs.ok == 'true'
+        env:
+          RCLONE_CONFIG_R2_TYPE: s3
+          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          RCLONE_CONFIG_R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+          RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+        run: |
+          bucket=$(node -p "require('./r2-offload.json').bucket")
+          for folder in $(node -p "require('./r2-offload.json').folders.join(' ')"); do
+            test -d "assets/free/$folder" || { echo "::warning::assets/free/$folder is missing"; continue; }
+            rclone copy "assets/free/$folder" "R2:$bucket/assets/free/$folder" --checksum --transfers 16 --stats-one-line --stats 30s
+            rclone check "assets/free/$folder" "R2:$bucket/assets/free/$folder" --one-way --checksum
+          done
