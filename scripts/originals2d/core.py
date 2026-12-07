@@ -265,6 +265,7 @@ class AnimatedSheet:
         return self
 
     align_rows: bool = False
+    dedupe: bool = False  # identical frames share one cell (opt-in: older collections keep their exact layout)
     # Material masks: the same frames drawn with each material slot in a key colour
     # (slot 1 → #ff0000, slot 2 → #00ff00, slot 3 → #0000ff). See material_mask().
     key_frames: list | None = None
@@ -274,16 +275,24 @@ class AnimatedSheet:
     sockets: dict | None = None  # {name: {clips: {clip: [{x, y, angle} | None per frame]}}} in cell pixels
 
     def layout(self):
-        """Clips follow each other in reading order (optionally each on a new row)."""
+        """Clips follow each other in reading order (optionally each on a new row). With `dedupe`, a frame identical to
+        an earlier one (and with the same key frame) reuses that cell: the clip sequence points at it twice."""
         index, cells = {}, []
-        cursor = 0
+        cursor, flat_i, seen = 0, 0, {}
         for clip in self.clips:
             if self.align_rows and cursor % self.columns:
                 cursor += self.columns - cursor % self.columns
             seq = []
             for frame in clip.frames:
+                kf = self.key_frames[flat_i] if self.key_frames is not None and flat_i < len(self.key_frames) else None
+                flat_i += 1
+                sig = (frame, kf)
+                if self.dedupe and sig in seen:
+                    seq.append(seen[sig])
+                    continue
+                seen[sig] = cursor
                 seq.append(cursor)
-                cells.append((cursor, frame))
+                cells.append((cursor, frame, kf))
                 cursor += 1
             index[clip.name] = seq
         rows = max(1, math.ceil(cursor / self.columns))
@@ -292,11 +301,10 @@ class AnimatedSheet:
     def render_keyed(self):
         """The key-colour pass, laid out exactly like render()."""
         index, cells, rows = self.layout()
-        flat = [fr for _, fr in cells]
-        assert self.key_frames is not None and len(self.key_frames) == len(flat)
+        assert self.key_frames is not None and len(self.key_frames) == sum(len(c.frames) for c in self.clips)
         W, H = self.cell_w * self.columns, self.cell_h * rows
         body = "".join(cell_svg(kf, (c % self.columns) * self.cell_w, (c // self.columns) * self.cell_h, self.cell_w, self.cell_h)
-                       for (c, _), kf in zip(cells, self.key_frames))
+                       for c, _, kf in cells)
         return rasterise(svg_document(W, H, body, self.key_defs or self.defs))
 
     def render(self):
@@ -304,7 +312,7 @@ class AnimatedSheet:
         W, H = self.cell_w * self.columns, self.cell_h * rows
         # each cell is a nested <svg>: it clips its content, nothing bleeds into the neighbour
         body = "".join(cell_svg(frame, (c % self.columns) * self.cell_w, (c // self.columns) * self.cell_h,
-                                self.cell_w, self.cell_h) for c, frame in cells)
+                                self.cell_w, self.cell_h) for c, frame, _ in cells)
         return rasterise(svg_document(W, H, body, self.defs)), index, rows
 
 
