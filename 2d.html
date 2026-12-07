@@ -31,12 +31,14 @@
 </div><div class="s2d-side">
 <dl id="spritePreviewDetails" class="s2d-details"></dl>
 <div id="spriteAnimControls" class="s2d-anim" hidden><label for="spriteAnimation">Animation</label><select id="spriteAnimation"></select><div class="row"><label for="spriteFps">Vitesse</label><input id="spriteFps" type="range" min="1" max="18" value="8"><span id="spriteFpsLabel">8 ips</span></div><button id="spriteToggle" class="btn" type="button">⏸ Pause</button></div>
-<div class="s2d-side-actions"><button id="spriteInstall" class="btn primary" type="button">Ajouter à Library</button><a id="spriteDownload" class="btn" href="#" download>⬇ Télécharger le PNG</a><a id="spriteSource" class="btn" href="#" target="_blank" rel="noopener noreferrer">Page du pack ↗</a></div>
+<div id="spriteMaterials" class="s2d-materials" hidden><h3>Matériaux · couleurs de faction</h3><div id="spriteMaterialSlots" class="s2d-slots"></div><div id="spriteMaterialPresets" class="s2d-presets" aria-label="Préréglages de faction"></div><div class="s2d-mat-actions"><button id="spriteMaterialReset" class="btn" type="button">Couleurs d’origine</button><button id="spriteVariantZip" class="btn primary" type="button" title="Feuille recolorée + .sprites.json, à importer dans Engine">⬇ Variante pour Engine (.zip)</button></div><p class="s2d-hint" id="spriteMaterialStatus"></p></div>
+<div class="s2d-side-actions"><button id="spriteInstall" class="btn primary" type="button">Ajouter à Library</button><a id="spriteDownload" class="btn" href="#" download>⬇ Télécharger le PNG</a><button id="spriteEngineZip" class="btn" type="button" hidden title="PNG + .sprites.json : à importer dans Engine via « Importer mes sprites PNG (ou une feuille WarLike ANIMATED) »">⬇ Feuille animée pour Engine (.zip)</button><a id="spriteSource" class="btn" href="#" target="_blank" rel="noopener noreferrer">Page du pack ↗</a></div>
 <p class="s2d-hint">← → pour passer d’un sprite à l’autre · Échap pour fermer</p>
 </div></div></dialog></main>
 <script type="module">
 import {installSpritePrefab,installed2dIds} from './prefab-2d.js';
 import {setupSpritePreview} from './sprite-preview.js';
+import {isSheet,isAtlas,cellBackground} from './sprite-sheet.js';
 import {SORTS,PAGE_SIZE,isSpriteAsset,safeSpritePath,isAnimated,frameCount,filterSprites,sortSprites,categoryCounts,categoryLabel,clipLabel,packSummaries,packLabel,readState,writeState,activeFilterCount} from './sprite-catalog.js';
 const $=s=>document.querySelector(s),sources=['./assets/free/kenney/sprites.json','./assets/free/kenney/ui.json','./assets/free/warlike-genre-packs/prototype/sprites.json','./assets/free/warlike-originals/sprites.json'];
 let data=[],rows=[],installed=new Set(),page=1,state=readState(location.search);
@@ -49,11 +51,14 @@ async function sendToLibrary(asset){
  try{status('Envoi de « '+asset.name+' » à Library…');const result=await installSpritePrefab(asset);refreshInstalled();render();status(result.installed?'✓ « '+asset.name+' » ajouté à Library.':'« '+asset.name+' » était déjà dans Library : conservé sans écrasement.','ok');return true}
  catch(e){status('Envoi impossible : '+e.message,'error');return false}
 }
+// One cell of a sprite sheet as the card thumbnail (the PNG holds every animation frame).
+function cellThumb(asset){const b=cellBackground(asset,0),span=el('span','s2d-cell');span.style.backgroundImage='url("'+(safeURL(asset.spriteUrl)||'')+'")';span.style.backgroundSize=b.size;span.style.backgroundPosition=b.position;span.style.aspectRatio=String(b.ratio);return span}
 function card(asset){
  const sent=installed.has(asset.id),article=el('article','card s2d-card');article.dataset.sent=String(sent);
  const thumb=el('button','s2d-thumb');thumb.type='button';thumb.setAttribute('aria-label','Prévisualiser '+asset.name);thumb.title=asset.name+' · '+packLabel(asset);
+ if(isSheet(asset))thumb.append(cellThumb(asset));else{
  const img=el('img');img.src=safeURL(asset.spriteUrl)||'';img.loading='lazy';img.decoding='async';img.alt='';img.dataset.pixel=String(!!asset.pixelArt||Math.max(asset.width||64,asset.height||64)<=32);
- img.onerror=()=>{img.replaceWith(el('span','subtitle','Image indisponible'))};thumb.append(img);
+ img.onerror=()=>{img.replaceWith(el('span','subtitle','Image indisponible'))};thumb.append(img)}
  thumb.append(el('span','s2d-badge',categoryLabel(asset.category||'Divers')));
  if(isAnimated(asset))thumb.append(el('span','s2d-badge anim','▶ '+frameCount(asset)+' images'));
  if(sent)thumb.append(el('span','s2d-badge sent','✓ Library'));
@@ -74,7 +79,7 @@ function renderPacks(){
  const root=$('#packRail'),packs=packSummaries(data);root.replaceChildren();$('#packsSummary').textContent='Parcourir par pack ('+packs.length+')';
  for(const pack of packs){
   const button=el('button','s2d-pack');button.type='button';button.dataset.pack=pack.id;button.setAttribute('aria-pressed',String(state.pack===pack.id));button.title=pack.label+' · '+pack.author;
-  const img=el('img');img.src=safeURL(pack.cover.spriteUrl)||'';img.alt='';img.loading='lazy';if(pack.cover.pixelArt)img.style.imageRendering='pixelated';
+  const img=isSheet(pack.cover)?cellThumb(pack.cover):el('img');if(!isSheet(pack.cover)){img.src=safeURL(pack.cover.spriteUrl)||'';img.alt='';img.loading='lazy';if(pack.cover.pixelArt)img.style.imageRendering='pixelated'}
   const text=el('span');text.append(el('strong','',pack.label),el('small','',fr(pack.count)+' sprite'+(pack.count>1?'s':'')+(pack.animated?' · '+pack.animated+' animé'+(pack.animated>1?'s':''):'')));
   button.append(img,text);button.onclick=()=>update({pack:state.pack===pack.id?'all':pack.id});root.append(button);
  }
@@ -96,6 +101,10 @@ function render(){
 function update(patch,{keepPage=false}={}){state={...state,...patch};if(!keepPage)page=1;history.replaceState(null,'',location.pathname+writeState(state)+location.hash);render()}
 async function load(){
  status('Chargement du catalogue…');
+ // WarLike Originals 2D: every collection listed by its index joins the catalogue.
+ const index=await fetch('./assets/free/warlike-originals-2d/index.json',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).catch(()=>null);
+ const extra=Array.isArray(index?.collections)?index.collections.map(c=>c?.manifest).filter(p=>typeof p==='string'&&/^\.\/assets\/free\/warlike-originals-2d\/[a-z0-9-]+\/sprites\.json$/.test(p)):[];
+ for(const path of extra)if(!sources.includes(path))sources.push(path);
  const results=await Promise.allSettled(sources.map(async path=>{const response=await fetch(path,{credentials:'same-origin'});if(!response.ok)throw Error('HTTP '+response.status);return response.json()}));
  data=[];const problems=[];
  results.forEach((r,i)=>{if(r.status==='fulfilled'&&Array.isArray(r.value))data.push(...r.value.filter(isSpriteAsset));else problems.push(sources[i].split('/').slice(-2).join('/'))});
