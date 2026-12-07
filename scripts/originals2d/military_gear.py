@@ -129,11 +129,60 @@ WEAPONS = {
     "launcher_aa": ("Lance-missiles sol-air", 92, 20, 40, True, True),
     "detector": ("Détecteur de mines", 70, 26, 0, True, False),
     "crate": ("Caisse de munitions", 0, 0, 0, True, False),
+    # Infantry roles added by the WAR MILITARY COLLECTION (infantry.py)
+    "rifle_gl": ("Fusil d'assaut avec lance-grenades", 58, 22, 19, True, False),
+    "hmg": ("Mitrailleuse lourde sur trépied", 96, 34, 24, True, False),
+    "mortar": ("Mortier léger de 60 mm", 60, 30, 0, True, False),
 }
+
+
+def _gl_tube(k, L, c):
+    """Under-barrel grenade launcher (40 mm style, fictional): tube, breech and trigger under the handguard."""
+    x0, x1 = 0.17 * L, 0.5 * L
+    return rect(x0, 0.4 * k, x1 - x0, 4.6 * k, shade(c, 0.08), OUTLINE, 1.2, r=1.6) + \
+        rect(x1 - 1.5 * k, 0.1 * k, 2.6 * k, 5.2 * k, shade(c, -0.25), OUTLINE, 1.0, r=0.8) + \
+        poly([(x0 + 1 * k, 5 * k), (x0 + 3.6 * k, 5 * k), (x0 + 3 * k, 9 * k), (x0 + 0.4 * k, 8.6 * k)], shade(c, -0.1), OUTLINE, 1.0)
+
+
+GL_MUZZLE = (0.5, 2.7)  # fraction of the rifle length, k units below the bore
 
 
 def weapon_svg(kind: str, k: float, style: dict, flash=0):
     c, fur = style.get("metal", "#2b2d31"), style.get("furniture", "#2b2d31")
+    if kind == "rifle_gl":  # the faction's own rifle with a grenade launcher; flash 2 = the launcher fires
+        base = style.get("gl_base", "carbine")
+        L = WEAPONS[base][1]
+        s = weapon_svg(base, k, style, flash if flash == 1 else 0) + _gl_tube(k, L * k, c)
+        if flash == 2:
+            mx, my = GL_MUZZLE[0] * L * k + 2, GL_MUZZLE[1] * k
+            s += blob([(mx, my - 3 * k), (mx + 9 * k, my - 6 * k), (mx + 16 * k, my), (mx + 9 * k, my + 6 * k)], "#e8e2d4", None, extra=' opacity="0.8"')
+            s += circle((mx + 3 * k, my), 2.8 * k, "#fff0b8", None)
+        return s
+    if kind == "hmg":  # heavy receiver, ribbed barrel, rear spade grips, ammunition box on the left
+        s = rect(-4 * k, -7 * k, 30 * k, 10 * k, c, OUTLINE, 1.4, r=1.5)
+        s += polyline([(-4 * k, -4 * k), (-9 * k, -6 * k), (-9 * k, 2 * k), (-4 * k, 1 * k)], OUTLINE, 3.6 * k) + \
+            polyline([(-4 * k, -4 * k), (-9 * k, -6 * k), (-9 * k, 2 * k), (-4 * k, 1 * k)], fur, 2 * k)
+        s += rect(26 * k, -4.4 * k, 42 * k, 4.6 * k, shade(c, 0.1), OUTLINE, 1.2, r=1)
+        for i in range(6):
+            s += circle((30 * k + i * 6 * k, -2.1 * k), 0.9 * k, shade(c, -0.45), None)
+        s += line((68 * k, -2.1 * k), (96 * k, -2.1 * k), c, 2.8 * k) + rect(92 * k, -4.2 * k, 5 * k, 4.2 * k, "#1d1e21", OUTLINE, 1.0, r=0.8)
+        s += rect(6 * k, 3 * k, 13 * k, 10 * k, "#4f5a3c", OUTLINE, 1.2, r=1.2) + line((6 * k, 6 * k), (19 * k, 6 * k), shade("#4f5a3c", -0.25), 1.0)
+        s += rect(2 * k, -11 * k, 8 * k, 4 * k, shade(c, -0.15), OUTLINE, 1.0, r=1)
+        if flash:
+            x0 = 97 * k
+            s += poly([(x0, -2 * k), (x0 + 8 * k, -8 * k), (x0 + 6 * k, -3 * k), (x0 + 17 * k, -2 * k), (x0 + 6 * k, -1 * k), (x0 + 8 * k, 4 * k)], "#ffd75a", None)
+            s += circle((x0 + 4 * k, -2 * k), 3.2 * k, "#fff6d0", None)
+        return s
+    if kind == "mortar":  # tube along +x from the baseplate (x = 0), bipod hinge at 0.55 L
+        L = 60 * k
+        s = rect(-2 * k, -4.8 * k, L + 2 * k, 6.6 * k, shade(c, 0.12), OUTLINE, 1.3, r=2.4)
+        s += line((L - 1 * k, -1.5 * k), (L + 1.5 * k, -1.5 * k), "#1d1e21", 6.6 * k)
+        s += rect(0.5 * L, -6.4 * k, 6 * k, 9.6 * k, shade(c, -0.2), OUTLINE, 1.0, r=1)
+        s += ellipse((-3 * k, -1.5 * k), 3.2 * k, 9 * k, "#3b3e33", OUTLINE, 1.2)
+        if flash:
+            s += blob([(L + 2 * k, -6 * k), (L + 14 * k, -11 * k), (L + 24 * k, -1 * k), (L + 13 * k, 9 * k), (L + 3 * k, 3 * k)], "#e8e2d4", None, extra=' opacity="0.85"')
+            s += circle((L + 5 * k, -1.5 * k), 4 * k, "#fff0b8", None)
+        return s
     if kind == "carbine":
         s = _rifle_body(k, 54 * k, "straight", "adjust", "red", c, fur)
     elif kind == "rifle_curved":
@@ -186,8 +235,58 @@ def muzzle_local(kind, k):
     """Where the shot leaves the weapon, in the weapon's own drawing (x along the barrel, y down); None = no muzzle."""
     if kind in ("detector", "crate") or kind not in WEAPONS:
         return None
-    return {"pistol": (13 * k, -3.5 * k), "launcher_at": (42 * k, -3 * k), "launcher_aa": (52 * k, -3.25 * k)}.get(
-        kind, (WEAPONS[kind][1] * 0.66 * k + 3, -2.6 * k))
+    return {"pistol": (13 * k, -3.5 * k), "launcher_at": (42 * k, -3 * k), "launcher_aa": (52 * k, -3.25 * k),
+            "hmg": (97 * k, -2.1 * k), "mortar": (61.5 * k, -1.5 * k)}.get(kind, (WEAPONS[kind][1] * 0.66 * k + 3, -2.6 * k))
+
+
+def extra_muzzles(kind, k, style):
+    """Second muzzles of a weapon: the grenade launcher of rifle_gl."""
+    if kind == "rifle_gl":
+        L = WEAPONS[style.get("gl_base", "carbine")][1] * k
+        return {"muzzle_gl": (GL_MUZZLE[0] * L + 2, GL_MUZZLE[1] * k)}
+    return {}
+
+
+def deployed_weapon(p, pose, d, hip):
+    """Crew weapon set on the ground in front of a kneeling soldier: the heavy machine gun on its tripod, or the
+    mortar on its baseplate and bipod. pose.deploy 0..1 unfolds the tripod / bipod. Returns svg, near and far hand."""
+    from humanoid_side import GROUND
+    kind = p.weapon
+    k = p.H / 112.0
+    style = p.gear.get("weapon_style", {})
+    u = max(0.0, min(1.0, pose.deploy))
+    if kind == "hmg":
+        piv = (hip[0] + 0.36 * p.H, GROUND - (0.12 + 0.16 * u) * p.H)
+        ang = -2 - 3 * pose.recoil
+        a = math.radians(ang)
+        origin = (piv[0] - 18 * k * math.cos(a), piv[1] - 18 * k * math.sin(a) - 3 * k)
+        legs = [(piv[0] + (6 + 22 * u) * k, GROUND), (piv[0] - (4 + 20 * u) * k, GROUND), (piv[0] - (1 + 8 * u) * k, GROUND)]
+        tri = "".join(polyline([piv, g], OUTLINE, 3.4 * k) + polyline([piv, g], "#3a3d36", 1.9 * k) for g in legs)
+        tri += circle(piv, 2.6 * k, "#2b2d31", OUTLINE, 1.0)
+        s = tri + group(weapon_svg(kind, k, style, pose.flash), origin[0], origin[1], ang, rc=(0, 0))
+        LAST["muzzle"] = _tip(origin, ang, muzzle_local(kind, k))
+        grip = _tip(origin, ang, (-8 * k, -1 * k))[0]
+        support = _tip(origin, ang, (-7 * k, -5 * k))[0]
+        return s, grip, support
+    # mortar: baseplate on the ground, tube up and forward
+    base = (hip[0] + 0.12 * p.H, GROUND - 3 * k)
+    ang = -90 + (90 - 62) * u if u < 1 else -62
+    s = rect(base[0] - 9 * k, GROUND - 3 * k, 18 * k, 3 * k, "#3b3e33", OUTLINE, 1.2, r=1)
+    a = math.radians(ang)
+    hinge = (base[0] + 0.55 * 60 * k * math.cos(a), base[1] + 0.55 * 60 * k * math.sin(a))
+    foot = (hinge[0] + (2 + 16 * u) * k, GROUND)
+    s += polyline([hinge, foot], OUTLINE, 3 * k) + polyline([hinge, foot], "#3a3d36", 1.6 * k)
+    s += group(weapon_svg(kind, k, style, pose.flash), base[0], base[1], ang, rc=(0, 0))
+    LAST["muzzle"] = _tip(base, ang, muzzle_local(kind, k))
+    support = _tip(base, ang, (24 * k, -6 * k))[0]
+    grip = pose.near_target
+    if pose.mag > 0:  # loading: the near hand holds a round above the muzzle (mag = height, 1 high … 0.2 at the mouth)
+        mz = LAST["muzzle"][0]
+        rnd = (mz[0] + 1.5 * k, mz[1] - (4 + 16 * pose.mag) * k)
+        grip = (rnd[0] - 1 * k, rnd[1] - 9 * k)
+        s += group(ellipse((0, 0), 2.6 * k, 6 * k, "#5a6040", OUTLINE, 1.0) + rect(-1.6 * k, -10 * k, 3.2 * k, 4.6 * k, "#3a3d36", OUTLINE, 0.8),
+                   rnd[0], rnd[1], 0, rc=(0, 0))
+    return s, grip, support
 
 
 def _tip(origin, ang, local):
@@ -207,6 +306,8 @@ def weapon_in_hands(p, pose, d, hip, to_world):
     mode = pose.wmode
     if kind == "crate":
         return "", to_world(hip, pose.lean, 0.9 * D, 0.5 * T), to_world(hip, pose.lean, 0.7 * D, 0.55 * T)
+    if mode == "deployed" and kind in ("hmg", "mortar"):
+        return deployed_weapon(p, pose, d, hip)
     if kind == "pistol":
         if mode in ("aim",):
             grip = to_world(hip, 0, 0.3 * D + d["ua"] + d["fa"] * 0.8, 0.86 * T)
@@ -266,6 +367,8 @@ def weapon_in_hands(p, pose, d, hip, to_world):
     s = group(body, origin[0], origin[1], ang, rc=(0, 0))
     if muzzle_local(kind, k):
         LAST["muzzle"] = _tip(origin, ang, muzzle_local(kind, k))
+    for name, local in extra_muzzles(kind, k, style).items():
+        LAST[name] = _tip(origin, ang, local)
     if mode == "reload" and 0.15 < pose.mag < 0.85:
         s += group(rect(-2.5 * k, -1 * k, 5 * k, 10 * k, "#30333a", OUTLINE, 1.0, r=1), support[0], support[1], ang + 10, rc=(0, 0))
     return s, grip, support
@@ -389,6 +492,9 @@ def slung_weapon(p, pose, d, hip, to_world):
                      at[0], at[1], pose.lean, rc=(0, 0))
     at = to_world(hip, pose.lean, -0.72 * D, 0.38 * T)
     ang = pose.lean - 108 if kind not in ("launcher_at", "launcher_aa", "detector") else pose.lean - 96
+    if kind == "hmg":  # too long to hang muzzle up: it rests on the shoulder, barrel forward
+        at = to_world(hip, pose.lean, -0.62 * D, 0.78 * T)
+        ang = pose.lean - 14
     strap = line(to_world(hip, pose.lean, -0.4 * D, 1.0 * T), to_world(hip, pose.lean, 0.35 * D, 0.15 * T), "#3a3528", 2.2)
     if muzzle_local(kind, k):
         LAST["muzzle"] = _tip(at, ang, muzzle_local(kind, k))

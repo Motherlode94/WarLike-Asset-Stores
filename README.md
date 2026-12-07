@@ -16,6 +16,18 @@ The origin is `https://warlike-asset-stores.pages.dev`; Library receives at `htt
 The `assets/free/warlike-originals/` package contains eight original low-poly modular models with per-model GLB files, SVG preview illustrations, a JSON manifest, and a CC0 declaration. They are simple prototypes intended for simulation, RTS/FPS scenery, buildings and props, not animated high-fidelity characters. The binaries are committed to this repository and are served as assets, not fabricated catalog links.
 
 
+### WarLike Originals · Soldats, créatures et blindés (import depuis WarLike Engine)
+
+`node scripts/import-warlike-collections.mjs ../WarLike-Engine` copie à l'identique les collections 3D produites dans Engine, avec leurs vignettes, et les inscrit dans `assets/free/warlike-originals/models.json` :
+
+- `military/` : 112 soldats riggés et animés (sept armées × seize rôles) et 7 armes en objets séparés ;
+- `creatures/` : slimes, gobelins, squelettes, gobelins sans équipement, et leurs 9 armes ;
+- `military-vehicles/` : 14 chars et blindés en pièces indépendantes.
+
+La boutique est proche de la limite de fichiers de Cloudflare Pages : elle ne prend que le fichier principal de chaque modèle. Restent dans Engine seulement : les niveaux de détail, les épaves, l'équipement des créatures (coiffes, paquetages) et les fusiliers en camouflage désert, urbain, hiver ou forêt (les palettes du fusilier d'origine donnent ces couleurs).
+
+Chaque entrée garde l'identifiant du modèle dans Engine (`engineId`). Relancer le script après une mise à jour d'Engine remplace ces trois dossiers.
+
 ### WarLike Originals · Kit 2 (125 modèles, 3D + 2D + 2.5D)
 
 `assets/free/warlike-originals/kit2/` contient 125 modèles originaux CC0, dont 38 véhicules militaires et civils à taille réelle, en dix thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), simulation, militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
@@ -95,6 +107,7 @@ Pour reproduire le catalogue : `npm test` puis `npm run build`. Les fichiers pro
 |---|---|---|
 | `population` | 29 civils animés : métiers (BTP, ingénieure, agriculteurs, commerce, cuisine, santé, police, pompier, transport, mécanique, science, cadre), familles (2 enfants, adolescente, 2 aînés), médiéval (aventurière, marchand, forgeron, villageoise), survie (survivant, réfugiée), espace (exploratrice) | profil, 64 px = 1 m |
 | `military` | 7 identités de faction inspirées (congolaise, française, américaine, russe, chinoise, ukrainienne, japonaise) × 15 rôles (fusilier, fusilier lourd, officier, commandant, tireur de précision, radio, médecin, sapeur, éclaireur, forces spéciales, équipage, pilote, antichar, antiaérien, logisticien) + le fusilier de chaque faction en forêt, désert, urbain et hiver = 133 soldats | profil, 64 px = 1 m |
+| `infantry` | **WAR MILITARY COLLECTION — infanterie complémentaire.** 7 rôles × 7 factions, dans la même direction artistique que `military`. Recrue ; grenadier (lance-grenades sous le canon, clip `attack_gl`, socket `muzzle_gl`) ; mitrailleur lourd (trépied : `deploy`, `idle_deployed`, `attack_deployed`, `pack`) ; opérateur mortier (mise en batterie, chargement d'obus et tir) ; ingénieur (`repair`) ; opérateur drone (`drone_control`, `drone_launch`) ; parachutiste (`freefall`, `parachute`, `parachute_land`, socket `risers`). S'y ajoute une voile de parachute à part (`deploy`, `open`, `collapse`, toile recoloriable), qui s'attache au socket `risers` dans Engine. | profil, 64 px = 1 m |
 | `artillery-topdown` | **WAR MILITARY COLLECTION — artillerie, défense antiaérienne et surveillance.** 13 systèmes : mortiers léger et lourd (positions creusées), mortier automoteur, canon et obusier tractés (affûts ouverts en `idle`, attelés en `move`, `travelRotation` 180°), artillerie sur camion, canons antiaériens fixe et mobile, systèmes sol-air courte, moyenne et longue portée, radar mobile (antenne tournante), véhicule de guerre électronique. | dessus, 32 px = 1 m |
 | `armor-topdown` | **WAR MILITARY COLLECTION — blindés et véhicules terrestres manquants.** 17 véhicules : char de combat principal, chasseur de chars (tourelle casemate, débattement de 24°), VCI 8×8, transport de troupes chenillé, blindé amphibie (sillage), blindé de commandement (mât et antennes), blindé du génie (lame et grue) ; jeep, jeep blindée, pickup militaire, véhicule tactique léger, MRAP, moto et quad militaires ; camions de ravitaillement, ambulance militaire et camion-atelier. États intact, endommagé et détruit. Tourelles séparées avec point de montage. 7 préréglages de peinture par faction (`factionPaints`). | dessus, 32 px = 1 m |
 | `vehicles-topdown` | 47 véhicules (22 militaires : chars léger/moyen/lourd, VCI, 8×8, reconnaissance, logistique, artillerie, lance-roquettes, antiaérien, dépanneuse, hélicoptères, avions, drones, patrouilleur, transport, frégate, sous-marin ; 25 civils : voitures, services, secours, utilitaires, bus, tramway, locomotive, chantier, tracteur, deux-roues, bateau, avion de ligne, futuristes) + 13 pièces séparées (tourelles, rotors, bras de pelle) | vue de dessus, 32 px = 1 m |

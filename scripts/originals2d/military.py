@@ -59,6 +59,17 @@ ROLES = [
     ("antiaerien", "Antiaérien", "Armes lourdes"),
     ("logisticien", "Logisticien", "Logistique"),
 ]
+# WAR MILITARY COLLECTION: roles that complete the infantry (built by infantry.py into its own collection,
+# so the 133 sheets above are never regenerated).
+ROLES_INFANTRY = [
+    ("recrue", "Recrue", "Infanterie légère"),
+    ("grenadier", "Grenadier", "Infanterie légère"),
+    ("mitrailleur-lourd", "Mitrailleur lourd", "Armes lourdes"),
+    ("mortier", "Opérateur mortier", "Armes lourdes"),
+    ("ingenieur", "Ingénieur militaire", "Génie"),
+    ("operateur-drone", "Opérateur drone", "Soutien"),
+    ("parachutiste", "Parachutiste", "Troupes aéroportées"),
+]
 
 
 def soldier(fid: str, role: str, env: str | None = None) -> tuple[Person, str]:
@@ -157,19 +168,51 @@ def soldier(fid: str, role: str, env: str | None = None) -> tuple[Person, str]:
         weapon = "crate"
         extra["gloves"] = "#8c6a3e"
         build = "muscular"
-    accessories = ("backpack",) if role in ("medecin", "radio", "sapeur") else ()
+    held = None
+    if role == "recrue":
+        gear |= {"chestrig": shade(vest, 0.12)}
+        helmet = {"type": "mil_cap", "color": camo}
+        build = r.choice(["slim", "average"])
+        beard = None
+    elif role == "grenadier":
+        gear |= {"plate": vest, "pouches": 4, "grenades": True}
+        gear["weapon_style"] = dict(F["wstyle"], gl_base=F["rifle"])
+        weapon = "rifle_gl"
+    elif role == "mitrailleur-lourd":
+        build, height = "heavy", max(height, 1.84)
+        gear |= {"plate": shade(vest, -0.1), "pouches": 2, "kneepads": shade(vest, -0.25)}
+        weapon = "hmg"
+        extra["gloves"] = "#2a2a28"
+    elif role == "mortier":
+        gear |= {"plate": vest, "pouches": 3, "kneepads": shade(vest, -0.2)}
+        weapon = "mortar"
+        extra["gloves"] = "#3a3026"
+    elif role == "ingenieur":
+        gear |= {"plate": vest, "pouches": 2, "shovel": True, "kneepads": shade(vest, -0.2)}
+        weapon = "carbine"
+        held = "wrench"
+        extra["gloves"] = "#6a5236"
+    elif role == "operateur-drone":
+        gear |= {"chestrig": vest, "radio": True}
+        weapon = "carbine" if F["rifle"] != "bullpup" else "bullpup"
+        held = "tablet"
+    elif role == "parachutiste":
+        gear |= {"chestrig": shade(vest, -0.05), "kneepads": shade(vest, -0.25)}
+        weapon = "carbine"
+        build = r.choice(["average", "muscular"])
+    accessories = ("backpack",) if role in ("medecin", "radio", "sapeur", "mortier", "mitrailleur-lourd", "ingenieur", "operateur-drone", "parachutiste") else ()
     if role == "antiaerien":
         gear["tube_back"] = False
     name = ROLES_BY[role] + " · " + F["name"].replace("Inspiration ", "") + (" · " + mg.ENVIRONMENTS[env][0] if env else "")
     p = Person(name, height, build, body, "adult", skin, hair, F["hair"] if r.random() < 0.7 else "darkbrown", beard,
                top=top, bottom=bottom, belt="#2a2824" if role != "pilote" else None, headwear=helmet, accessories=accessories,
-               weapon=weapon, gear=gear, **extra)
+               weapon=weapon, gear=gear, held=held, **extra)
     if top.get("color", "").startswith("url"):
         p.top["pack"] = shade(vest, -0.1)
     return p, defs, key_defs
 
 
-ROLES_BY = {slug: label for slug, label, _ in ROLES}
+ROLES_BY = {slug: label for slug, label, _ in ROLES + ROLES_INFANTRY}
 
 
 def S(base: Pose, **kw):
@@ -177,6 +220,11 @@ def S(base: Pose, **kw):
 
 
 def soldier_clips(p: Person):
+    return [(name, [hs.draw(p, pose) for pose in poses], fps, loop) for name, poses, fps, loop in soldier_poses(p)]
+
+
+def soldier_poses(p: Person):
+    """The clips of a soldier as poses (name, poses, fps, loop); soldier_clips draws them."""
     w = p.weapon
     two = w not in ("pistol",)
     clips = []
@@ -235,7 +283,7 @@ def soldier_clips(p: Person):
     # Death: the weapon leaves the hands and falls separately, then lies on the ground.
     drop = [0, 0, 0.35, 0.75, 1, 1]
     clips.append(("death", [S(hs.death(i, 6, 0, p), wmode="low" if i < 2 else "drop", drop=drop[i]) for i in range(6)], 9, False))
-    return [(name, [hs.draw(p, pose) for pose in poses], fps, loop) for name, poses, fps, loop in clips]
+    return clips
 
 
 def build(cid="military", only=None):
