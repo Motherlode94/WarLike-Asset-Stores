@@ -91,7 +91,7 @@ test('humanoids carry the full animation set; soldiers can stow, climb, interact
   for(const clip of base)assert.ok(a.sheet.clips[clip],a.id+' '+clip);
  }
  if(!has('military'))return;
- const soldiers=all.filter(a=>a.category==='Characters'&&a.tags?.includes('militaire'));assert.equal(soldiers.length,7*15+7*4);
+ const soldiers=all.filter(a=>a.category==='Characters'&&a.tags?.includes('militaire')&&a.id.startsWith('free-wlo2d-military-'));assert.equal(soldiers.length,7*15+7*4);
  for(const s of soldiers){
   for(const clip of ['stow','unstow','idle_unarmed','walk_unarmed'].filter(()=>!s.id.includes('logisticien')))assert.ok(s.sheet.clips[clip],s.id+' '+clip);
   if(!/logisticien|sapeur/.test(s.id))for(const clip of ['aim','attack'])assert.ok(s.sheet.clips[clip],s.id+' '+clip);
@@ -135,7 +135,7 @@ test('material masks match their sheet and recolouring keeps the shading',async(
  const withMat=all.filter(a=>a.materials);
  for(const a of withMat){
   const m=pngSize(await read(a.materials.mask));assert.equal(m.width,a.width,a.id);assert.equal(m.height,a.height,a.id);
-  assert.equal(a.materials.slots.length,3);assert.ok(a.materials.slots.every(s=>/^#[0-9a-f]{6}$/i.test(s.default)),a.id);
+  assert.ok(a.materials.slots.length>=1&&a.materials.slots.length<=3,a.id+' 1 to 3 material slots');assert.ok(a.materials.slots.every(s=>/^#[0-9a-f]{6}$/i.test(s.default)),a.id);
  }
  const base=new Uint8ClampedArray([100,100,100,255, 60,60,60,255, 10,200,10,255]),mask=new Uint8ClampedArray([255,0,0,255, 255,0,0,255, 0,0,0,0]);
  const out=recolorPixels(base,mask,[{default:'#646464'},{default:'#000000'},{default:'#000000'}],['#ff0000',null,null]);
@@ -184,4 +184,29 @@ test('sprite sockets (hand, head, body, light) follow every frame, lights are se
   assert.ok(all.some(a=>a.kind==='light'&&a.id.endsWith('faisceau-torche')&&a.sheet.clips.on&&a.sheet.clips.off),'the beam is its own asset with on / off');
   const ghost=all.find(a=>a.id.endsWith('the-unseen-spectre'));assert.ok(new Set(ghost.sheet.clips.idle.durations).size>2,'irregular rhythm');
  }
+});
+
+test('WAR MILITARY COLLECTION — infantry roles: 7 roles × 7 factions, their clips, crew weapons and the parachute',{skip:!has('infantry')},async()=>{
+ const roles=['recrue','grenadier','mitrailleur-lourd','mortier','ingenieur','operateur-drone','parachutiste'];
+ const people=all.filter(a=>a.id.startsWith('free-wlo2d-infantry-')&&a.kind==='actor');
+ assert.equal(people.length,49);assert.equal(new Set(people.map(a=>a.faction)).size,7);
+ for(const r of roles)assert.equal(people.filter(a=>a.id.endsWith('-'+r)).length,7,r);
+ const clip=(r,c)=>people.filter(a=>a.id.endsWith('-'+r)).every(a=>a.sheet.clips[c]);
+ for(const c of ['idle','walk','run','climb','interact','stow','death'])for(const r of roles)assert.ok(clip(r,c),r+' '+c);
+ assert.ok(clip('grenadier','attack_gl'));
+ for(const c of ['deploy','pack','idle_deployed','attack_deployed'])assert.ok(clip('mitrailleur-lourd',c)&&clip('mortier',c),c);
+ assert.ok(!clip('mortier','aim'),'the mortar is only fired set up on the ground');
+ assert.ok(clip('ingenieur','repair'));assert.ok(clip('operateur-drone','drone_control')&&clip('operateur-drone','drone_launch'));
+ for(const c of ['freefall','parachute','parachute_land'])assert.ok(clip('parachutiste',c),c);
+ for(const a of people){
+  const d=await json(a.sheet.json);engineAccepts(d);
+  assert.ok(a.materials&&a.sockets.hand&&a.sockets.head&&a.sockets.back,a.id+' materials and sockets');
+  if(a.id.endsWith('-grenadier'))assert.ok(d.sockets.muzzle_gl.clips.attack_gl.every(Boolean),'grenade launcher muzzle on every frame');
+  if(/-(mitrailleur-lourd|mortier)$/.test(a.id))assert.ok(d.sockets.muzzle.clips.attack_deployed.every(Boolean),a.id+' muzzle of the deployed weapon');
+  if(a.id.endsWith('-parachutiste'))assert.ok(d.sockets.risers.clips.parachute.every(Boolean),'risers socket while under canopy');
+  if(a.id.endsWith('-mitrailleur-lourd'))for(const [clip,frames] of Object.entries(d.sockets.muzzle.clips))for(const f of frames.filter(Boolean))
+   assert.ok(f.x>=0&&f.x<=d.cell.width-2&&f.y>=0&&f.y<=d.cell.height,a.id+' '+clip+': the machine gun stays inside its cell ('+f.x+', '+f.y+')');
+ }
+ const canopy=all.find(a=>a.id==='free-wlo2d-infantry-parachute');assert.ok(canopy?.sheet.clips.deploy&&canopy.sheet.clips.open&&canopy.sheet.clips.collapse);
+ assert.equal(canopy.materials.slots[0].id,'fabric');
 });
