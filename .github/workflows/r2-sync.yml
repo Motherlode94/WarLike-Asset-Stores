@@ -48,4 +48,8 @@ jobs:
             test -d "assets/free/$folder" || { echo "::warning::assets/free/$folder is missing"; continue; }
             rclone copy "assets/free/$folder" "R2:$bucket/assets/free/$folder" --checksum --transfers 16 --stats-one-line --stats 30s
             rclone check "assets/free/$folder" "R2:$bucket/assets/free/$folder" --one-way --checksum
+            # Receipt published only after a successful check: the Pages build removes a file from Pages
+            # only when its SHA-256 is listed here (scripts/r2-postbuild.mjs).
+            node scripts/r2-receipt.mjs "$folder" > "$RUNNER_TEMP/receipt.json"
+            rclone copyto "$RUNNER_TEMP/receipt.json" "R2:$bucket/assets/free/$folder/$(node -p "require('./r2-offload.json').receipt")" --checksum
           done

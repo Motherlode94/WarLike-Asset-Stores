@@ -6,9 +6,24 @@ export const offloadEnabled=(config,env=process.env)=>env.WARLIKE_R2_OFFLOAD==='
 export function isOffloaded(rel,config){
  const parts=String(rel).split('/');if(parts.length<2||parts.includes('..'))return false;
  if(!config.folders.includes(parts[0]))return false;
+ if(parts.at(-1)===config.receipt)return false;
  return !config.keepOnPages.includes(parts.at(-1));
 }
-/** _routes.json for the build: the Function runs only on offloaded folders, and not at all when disabled. */
+/** _routes.json: the Function runs on offloaded folders when enabled. The receipts are always routed, so that the
+ * first enabled build can read them from the live site. */
 export function routesFor(config,enabled){
- return {version:1,include:enabled?config.folders.map(f=>'/assets/free/'+f+'/*'):['/__warlike-r2-disabled'],exclude:[]};
+ const receipts=config.folders.map(f=>'/assets/free/'+f+'/'+config.receipt);
+ return {version:1,include:enabled?config.folders.map(f=>'/assets/free/'+f+'/*'):receipts,exclude:[]};
+}
+/** Files that may leave Pages: offloaded AND attested by the R2 receipt with the same SHA-256. */
+export function prunable(files,config,receipts){
+ return files.filter(({rel,sha256})=>{
+  if(!isOffloaded(rel,config)||rel.split('/').at(-1)===config.receipt)return false;
+  const folder=rel.split('/')[0],receipt=receipts[folder];
+  return !!receipt&&receipt.schema==='warlike.store.r2-receipt.v1'&&receipt.bucket===config.bucket&&receipt.files?.[rel.slice(folder.length+1)]===sha256;
+ });
+}
+/** Builds a receipt for a folder (used by the sync workflow after rclone check). */
+export function receiptFor(config,folder,entries,now=new Date().toISOString()){
+ return {schema:'warlike.store.r2-receipt.v1',bucket:config.bucket,folder,copiedAt:now,files:Object.fromEntries(entries.map(e=>[e.rel,e.sha256]))};
 }
