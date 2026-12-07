@@ -16,6 +16,16 @@ The origin is `https://warlike-asset-stores.pages.dev`; Library receives at `htt
 The `assets/free/warlike-originals/` package contains eight original low-poly modular models with per-model GLB files, SVG preview illustrations, a JSON manifest, and a CC0 declaration. They are simple prototypes intended for simulation, RTS/FPS scenery, buildings and props, not animated high-fidelity characters. The binaries are committed to this repository and are served as assets, not fabricated catalog links.
 
 
+### WarLike Originals · Soldats, créatures et blindés (import depuis WarLike Engine)
+
+`node scripts/import-warlike-collections.mjs ../WarLike-Engine` copie à l'identique les collections 3D produites dans Engine, avec leurs vignettes, et les inscrit dans `assets/free/warlike-originals/models.json` :
+
+- `military/` : 133 soldats riggés et animés (sept armées), 7 armes en objets séparés ;
+- `creatures/` : slimes, gobelins et squelettes, avec leurs niveaux de détail (`lod1/`, `lod2/`) et leurs props (`props/`) ;
+- `military-vehicles/` : 14 chars et blindés en pièces indépendantes, leurs niveaux de détail et leurs épaves (`damaged/`).
+
+Chaque entrée garde l'identifiant du modèle dans Engine (`engineId`). Relancer le script après une mise à jour d'Engine remplace ces trois dossiers.
+
 ### WarLike Originals · Kit 2 (125 modèles, 3D + 2D + 2.5D)
 
 `assets/free/warlike-originals/kit2/` contient 125 modèles originaux CC0, dont 38 véhicules militaires et civils à taille réelle, en dix thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), simulation, militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
