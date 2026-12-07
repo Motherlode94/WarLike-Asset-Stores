@@ -235,3 +235,22 @@ test('WAR MILITARY COLLECTION — effects kept apart from the sprites: smoke, fi
  const big=await json(list.find(a=>a.id.endsWith('-explosion-grande')).sheet.json);assert.equal(big.spriteAnimation2d.clips[0].loop,false);
  const flash=list.find(a=>a.id.endsWith('-eclair-tir-leger'));assert.ok(flash.sheet.pivot.x<0.1,'the flash starts at the muzzle');
 });
+
+test('WAR Sprite Baker pilot — 3 MIL.02 vehicles baked from their GLB masters: profile, top-down, isometric 8 directions',{skip:!has('vehicles-glb-sprites')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-vehicles-glb-sprites-'));assert.equal(list.length,9);
+ const dirs=['e','se','s','sw','w','nw','n','ne'];
+ for(const vid of ['main-battle-tank','ifv-wheeled','apc-tracked']){
+  for(const view of ['side','top','iso']){
+   const a=list.find(x=>x.id.endsWith(`-${vid}-${view}`));assert.ok(a,vid+' '+view);
+   assert.equal(a.model3dId,'warlike-vehicle-'+vid);assert.equal(a.source3d.glb,`assets/free/warlike/military-vehicles/${vid}.glb`);
+   const d=await json(a.sheet.json),names=engineAccepts(d);assert.equal(d.warlikeOriginals.pixelsPerMeter,32);
+   assert.ok((await read(a.spriteUrl)).length<=1048576,a.id+' under 1 MB');
+   assert.equal(Object.keys(a.factionPaints).length,7);assert.ok(a.paintPresets['terrain · hiver']&&a.paintPresets['couleur · bleu']&&a.paintPresets['couleur · noir'],'terrain, wear, blue and black presets');assert.deepEqual(a.materials.slots.map(s=>s.id),['paint1','paint2','paint3']);
+   const want=['idle','move','attack','hatch','destroyed'];
+   if(view==='iso'){assert.deepEqual(a.directions,dirs);for(const c of want)for(const dir of dirs)assert.ok(names.has(c+'_'+dir),a.id+' '+c+'_'+dir)}
+   else for(const c of want)assert.ok(names.has(c),a.id+' '+c);
+   assert.ok(d.spriteAnimation2d.clips.find(c=>c.name.startsWith('move')).grid.sequence.length===8,'Drive sampled over 8 frames');
+  }
+ }
+ assert.ok(list.find(a=>a.id.endsWith('-apc-tracked-iso')).sheet.clips.ramp_se,'the APC ramp opens');
+});
