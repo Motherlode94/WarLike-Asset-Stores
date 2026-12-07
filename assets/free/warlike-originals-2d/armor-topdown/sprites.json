@@ -1,0 +1,4465 @@
+[
+ {
+  "id": "free-wlo2d-armor-topdown-ambulance-militaire",
+  "name": "Ambulance militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Logistique",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/ambulance-militaire.png",
+  "width": 1056,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "f08f46472814fc55b22a823396dffcc49c3c31cf250275cce233083fc53a9e55",
+  "bytes": 41661,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/ambulance-militaire.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 211.2,
+   "height": 76.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/ambulance-militaire.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 6.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-blinde-amphibie",
+  "name": "Blindé amphibie",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "amphibious",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie.png",
+  "width": 1248,
+  "height": 640,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "666b8a6f0a16274752e59f4980d2605e536646a89b9e6f1a3890a2c3a52435c7",
+  "bytes": 94173,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie.sprites.json",
+   "cell": {
+    "width": 312,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 262.4,
+   "height": 105.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5e6a58"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#48523f"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0dcc0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.2,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-blinde-amphibie-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": 31.5,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-blinde-amphibie"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-blinde-amphibie-tourelle",
+  "name": "Blindé amphibie · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie-tourelle.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "ff53099c1c79363b1059a2931bc7d1e96ee427ccf06888d15c6f97e32aa0d75f",
+  "bytes": 7790,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie-tourelle.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-amphibie-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5e6a58"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#48523f"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0dcc0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 31.5,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-blinde-amphibie"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-blinde-commandement",
+  "name": "Blindé de commandement 6×6",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "command",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-commandement.png",
+  "width": 1088,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "2db9fee6219218ea2bc7d31be9e91de7b493974830d0982e42369c9d729a4c9e",
+  "bytes": 69309,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-commandement.sprites.json",
+   "cell": {
+    "width": 272,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 224.0,
+   "height": 89.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-commandement.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 7.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-blinde-genie",
+  "name": "Blindé du génie",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "engineer",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie.png",
+  "width": 1216,
+  "height": 640,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "23a86ffb2d151b31964aba3832ef7c044deec07eaab00c9097923c559377dbd4",
+  "bytes": 62012,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 256.0,
+   "height": 112.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-blinde-genie-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -30.7,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-blinde-genie"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-blinde-genie-tourelle",
+  "name": "Blindé du génie · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie-tourelle.png",
+  "width": 832,
+  "height": 416,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "70e05be99744b77e277854677de09a63c38b40b40d6b6e9b8229b613b1f07077",
+  "bytes": 9725,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie-tourelle.sprites.json",
+   "cell": {
+    "width": 208,
+    "height": 208
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/blinde-genie-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -30.7,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-blinde-genie"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-camion-atelier",
+  "name": "Camion-atelier",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Logistique",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-atelier.png",
+  "width": 1280,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "977160be2be2fc6179c140f78932f3dae84fe3d923b87a83f4a562249cabb081",
+  "bytes": 50892,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-atelier.sprites.json",
+   "cell": {
+    "width": 320,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 268.8,
+   "height": 80.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-atelier.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.4,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-camion-ravitaillement",
+  "name": "Camion de ravitaillement",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Logistique",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-ravitaillement.png",
+  "width": 1312,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "7ea9be6f72fe0c77e7dff0709e1685a865f08b9da15f00d9f35c28d3f5a6a6b5",
+  "bytes": 64858,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-ravitaillement.sprites.json",
+   "cell": {
+    "width": 328,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 275.2,
+   "height": 80.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/camion-ravitaillement.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-char-combat-principal",
+  "name": "Char de combat principal (MBT)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Chars",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "tank",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal.png",
+  "width": 1472,
+  "height": 672,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "0f99e1a61651b6d7f944d75ad92bcdd203b1952687c33e7d90fd04d258b2fcba",
+  "bytes": 60342,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal.sprites.json",
+   "cell": {
+    "width": 368,
+    "height": 168
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 313.6,
+   "height": 118.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e7468"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#585e54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4d8"
+    }
+   ]
+  },
+  "realSizeMeters": 9.8,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-char-combat-principal-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": 12.5,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-char-combat-principal"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-char-combat-principal-tourelle",
+  "name": "Char de combat principal (MBT) · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Chars",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal-tourelle.png",
+  "width": 2272,
+  "height": 1136,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "52b9a6888d082a3b23be858ea4d638cfb141e0aa3eb727672941b9ce484d5eb3",
+  "bytes": 39803,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal-tourelle.sprites.json",
+   "cell": {
+    "width": 568,
+    "height": 568
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/char-combat-principal-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e7468"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#585e54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4d8"
+    }
+   ]
+  },
+  "mount": {
+   "x": 12.5,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-char-combat-principal"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-chasseur-de-chars",
+  "name": "Chasseur de chars",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Chars",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "tank",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars.png",
+  "width": 1280,
+  "height": 640,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "f8efd2ea0c8cf9fb292329631d7242f35e6e4fb62bbc82d9b5dcb9eccee9a146",
+  "bytes": 53648,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars.sprites.json",
+   "cell": {
+    "width": 320,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 268.8,
+   "height": 108.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.4,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-chasseur-de-chars-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": 32.3,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-chasseur-de-chars",
+     "traverseDegrees": 24
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-chasseur-de-chars-tourelle",
+  "name": "Chasseur de chars · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Chars",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars-tourelle.png",
+  "width": 2048,
+  "height": 1024,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "05b9f436b7df14e5ce8a58cc99593d966f17173edbdaa9278344663fe83e0c5e",
+  "bytes": 25935,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars-tourelle.sprites.json",
+   "cell": {
+    "width": 512,
+    "height": 512
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/chasseur-de-chars-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 32.3,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-chasseur-de-chars",
+   "traverseDegrees": 24
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-jeep-blindee",
+  "name": "Jeep blindée",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jeep",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee.png",
+  "width": 800,
+  "height": 480,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "59e06eaa2993c8cf60514f1c144c5735d21ddb7dd1acb8d4c3dc0358d4e77597",
+  "bytes": 41004,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee.sprites.json",
+   "cell": {
+    "width": 200,
+    "height": 120
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 147.2,
+   "height": 67.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 4.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-jeep-blindee-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -8.8,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-jeep-blindee"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-jeep-blindee-tourelle",
+  "name": "Jeep blindée · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee-tourelle.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "6c97c9c81debe51a920f76143353dcadcf0a17ad6a3d6a61d5cb2616aa0b00b5",
+  "bytes": 7564,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee-tourelle.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-blindee-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -8.8,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-jeep-blindee"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-jeep-militaire",
+  "name": "Jeep militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jeep",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-militaire.png",
+  "width": 736,
+  "height": 448,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "af9d3a8b5d62930bc612649a56442c8eee326d74b00850b60585b9f04b9206fd",
+  "bytes": 37145,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-militaire.sprites.json",
+   "cell": {
+    "width": 184,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 134.4,
+   "height": 60.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/jeep-militaire.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 4.2,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-moto-militaire",
+  "name": "Moto militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "moto_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/moto-militaire.png",
+  "width": 480,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "c2d4715848818931d3f8671dcf984bdf41168c3d46a200d9c4629132316720e2",
+  "bytes": 21081,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/moto-militaire.sprites.json",
+   "cell": {
+    "width": 120,
+    "height": 80
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 70.4,
+   "height": 27.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/moto-militaire.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.2,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-mrap",
+  "name": "MRAP",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "mrap",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap.png",
+  "width": 1056,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "0e5f2df3b36b7e971e1c0829e9b2b5dd0b69350ac3e8d1bfaeccbf1f09f5bca3",
+  "bytes": 49921,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 211.2,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "realSizeMeters": 6.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-mrap-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -8.4,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-mrap"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-mrap-tourelle",
+  "name": "MRAP · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap-tourelle.png",
+  "width": 640,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "5ee96c6e4a31ae85564b21c7171a30ce12c29da4c8edb8d3f99aaa3b5dc2ea2d",
+  "bytes": 6933,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap-tourelle.sprites.json",
+   "cell": {
+    "width": 160,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/mrap-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -8.4,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-mrap"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-pickup-militaire",
+  "name": "Pickup militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "pickup",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire.png",
+  "width": 896,
+  "height": 448,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "c4cd897fdbb1d09d571fcd44606ebd30b65b9f432bcba203328358c28b5a4e96",
+  "bytes": 35289,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire.sprites.json",
+   "cell": {
+    "width": 224,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 169.6,
+   "height": 64.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "realSizeMeters": 5.3,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-pickup-militaire-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -40.7,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-pickup-militaire"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-pickup-militaire-tourelle",
+  "name": "Pickup militaire · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire-tourelle.png",
+  "width": 736,
+  "height": 368,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "3f28bbb5d630c195bfdbf494c15d4a26298369cb883858206a28264b08cb6ab3",
+  "bytes": 8278,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire-tourelle.sprites.json",
+   "cell": {
+    "width": 184,
+    "height": 184
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/pickup-militaire-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -40.7,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-pickup-militaire"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-quad-militaire",
+  "name": "Quad militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "quad",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/quad-militaire.png",
+  "width": 480,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "cc50b585632505f6f9371f874bc32445dfad1b134d7e21b5dcaeee3dc3e1fa72",
+  "bytes": 27622,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/quad-militaire.sprites.json",
+   "cell": {
+    "width": 120,
+    "height": 88
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 70.4,
+   "height": 38.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/quad-militaire.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.2,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vci-roues",
+  "name": "Véhicule de combat d'infanterie à roues 8×8",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "wheeled",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues.png",
+  "width": 1216,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "99041d35a5d93f2b1cedab9ed6dad113e758b969947bc8205805dc633d6798d1",
+  "bytes": 68826,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 256.0,
+   "height": 96.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-vci-roues-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": 20.5,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-vci-roues"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vci-roues-tourelle",
+  "name": "Véhicule de combat d'infanterie à roues 8×8 · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues-tourelle.png",
+  "width": 768,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "16a447bf0f9b24a190c75b6c379de98d9d63894a817ee1a812b273f7500a25df",
+  "bytes": 9319,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues-tourelle.sprites.json",
+   "cell": {
+    "width": 192,
+    "height": 192
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vci-roues-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 20.5,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-vci-roues"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vehicule-tactique-leger",
+  "name": "Véhicule tactique léger",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "jeep",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger.png",
+  "width": 832,
+  "height": 480,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "3edd1078705f5afff6aa9ca302322e404897c21e477d8e8fe8dd021377eeb26a",
+  "bytes": 42046,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger.sprites.json",
+   "cell": {
+    "width": 208,
+    "height": 120
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 156.8,
+   "height": 70.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 4.9,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-vehicule-tactique-leger-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -6.3,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-vehicule-tactique-leger"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vehicule-tactique-leger-tourelle",
+  "name": "Véhicule tactique léger · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Véhicules légers",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger-tourelle.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "b5c994e52aef6fb81520389037561dd7246900139d7f859c86c7955247a9bfb1",
+  "bytes": 7642,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger-tourelle.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vehicule-tactique-leger-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -6.3,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-vehicule-tactique-leger"
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vtt-chenille",
+  "name": "Transport de troupes chenillé",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "apc_tracked",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille.png",
+  "width": 1056,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "484732bf1f4ef698c7c10bce5d049494797218a6c4e1a1b2b05b2649c7a40d6e",
+  "bytes": 60603,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 211.2,
+   "height": 96.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 6.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-armor-topdown-vtt-chenille-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": 46.5,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-armor-topdown-vtt-chenille"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-armor-topdown-vtt-chenille-tourelle",
+  "name": "Transport de troupes chenillé · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-armor-topdown",
+  "packName": "WarLike Originals 2D · Blindés et véhicules terrestres · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Blindés",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille-tourelle.png",
+  "width": 608,
+  "height": 304,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "e305309e07ab0fe6c6f0a237d51cee106e693c97a38141add85027a1fd38c0f9",
+  "bytes": 6591,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille-tourelle.sprites.json",
+   "cell": {
+    "width": 152,
+    "height": 152
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/armor-topdown/topdown/vtt-chenille-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 46.5,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-armor-topdown-vtt-chenille"
+  }
+ }
+]
