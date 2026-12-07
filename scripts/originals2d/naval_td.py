@@ -77,8 +77,12 @@ def build(cid, title, items, perspective_note):
         spec = dict(real, L=real["L"] * k, W=real["W"] * k)
         col.ppm = int(V.PPM * k)
         paint, key = Paint(*colors), Paint(V.K1, V.K2, V.K3)
-        clips, cell, pivot = VH.hull_frames(arch, spec, paint, slug)
-        kclips, _, _ = VH.hull_frames(arch, spec, key, slug)
+        # ships: the wake runs about 0.3 L behind the stern and spreads to 1.1 W each side; bow waves ahead
+        Lp, Wp = spec["L"] * V.PPM, spec["W"] * V.PPM
+        pad = dict(back=0.34 * Lp + 12, front=0.06 * Lp + 6, side=0.62 * Wp + 6) if arch == "ship" and real.get("style") != "uuv" else (
+            dict(back=30, side=0.4 * Wp + 4) if arch == "ship" else {})
+        clips, cell, pivot = A.hull_frames_padded(arch, spec, paint, slug, **pad)
+        kclips, _, _ = A.hull_frames_padded(arch, spec, key, slug, **pad)
         sh = VH.sheet_for(slug, name, clips, cell, pivot, kclips, paint)
         L, W = spec["L"] * V.PPM, spec["W"] * V.PPM
         collider = {"shape": "box", "units": "px", "width": round(L, 1), "height": round(W, 1), "offsetX": 0, "offsetY": 0}
