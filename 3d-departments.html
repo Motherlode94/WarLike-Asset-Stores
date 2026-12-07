@@ -11,7 +11,7 @@
 <script type="module">
 import {sendToLibrary} from "./library-client.js";
 import {loadBundledCatalog} from './catalog-bundled.js';
-import {inspectGlbAnimations} from './animation-audit.js';
+import {attachAnimationPreview,clearAnimationPreview} from './animation-model-preview.js';
 import {assetVariantInfo,preferTexturedVariants} from './asset-variants.js';
 const $=s=>document.querySelector(s);
 const names={armes:{title:'Armes & accessoires',desc:'Modèles d’armes réels pour équiper tes scènes. Chaque modèle conserve son origine et sa licence.',notice:'Fichiers GLB réellement présents ; pas de comportement de tir ou de dégât inventé.',icon:'⚔'},maisons:{title:'Maisons & bâtiments',desc:'Maisons, bâtiments et éléments architecturaux issus des packs intégrés.',notice:'Modèles de bâtiment. Les collisions complexes et les intérieurs jouables ne sont pas garantis.',icon:'▥'},animations:{title:'Animations & personnages',desc:'Modèles 3D avec clips réellement enregistrés dans leurs GLB.',notice:'Les animations sont embarquées dans les modèles concernés. La compatibilité entre squelettes et le retargeting ne sont pas garantis.',icon:'◇'},materiaux:{title:'Matériaux & textures',desc:'Textures authentiques référencées par les modèles intégrés de WarLike Library.',notice:'Images et textures PBR ou diffuse associées aux modèles. Ce sont des fichiers de texture, pas des matériaux Unity ou des shaders autonomes.',icon:'▧'}};
@@ -26,7 +26,7 @@ function filter(){const q=$('#search').value.toLocaleLowerCase('fr').trim(),auth
  if(section==='maisons'&&finish==='all'&&!$('#allVariants').checked&&!q){rows=preferTexturedVariants(rows,assets)}
  const sort=$('#sort').value;rows.sort((a,b)=>sort==='animations'?(b.animationClips||0)-(a.animationClips||0)||a.name.localeCompare(b.name,'fr'):String(sort==='pack'?a.packName:a.name).localeCompare(String(sort==='pack'?b.packName:b.name),'fr'));
  render();}
-function render(){const root=$('#grid');root.replaceChildren();$('#status').textContent=rows.length.toLocaleString('fr-FR')+' ressources correspondent aux filtres.';$('#more').hidden=rows.length<=page*32;
+function render(){clearAnimationPreview();const root=$('#grid');root.replaceChildren();$('#status').textContent=rows.length.toLocaleString('fr-FR')+' ressources correspondent aux filtres.';$('#more').hidden=rows.length<=page*32;
  if(!rows.length){const p=document.createElement('p');p.className='empty';p.textContent='Aucune ressource pour ce filtre.';root.append(p);return}
  for(const a of rows.slice(0,page*32)){const card=document.createElement('article');card.className='card';const visual=document.createElement('div');visual.className='visual';
  const imgUrl=a.kind==='texture'?a.url:a.thumb;if(imgUrl){const img=document.createElement('img');img.loading='lazy';img.alt='Aperçu '+a.name;img.src=imgUrl;if(a.kind==='texture')img.className='texture';img.onerror=()=>{img.remove();const fallback=document.createElement('span');fallback.className='symbol';fallback.textContent=cfg.icon;visual.append(fallback)};visual.append(img)}else{const icon=document.createElement('span');icon.className='symbol';icon.textContent=cfg.icon;visual.append(icon)}
@@ -39,30 +39,7 @@ function render(){const root=$('#grid');root.replaceChildren();$('#status').text
  const source=document.createElement('a');source.href=a.source;source.rel='noopener noreferrer';source.target='_blank';source.className='btn';source.textContent='Licence / source ↗';actions.append(source);
  if(section==='animations'){
  const test=document.createElement('button');test.className='btn';test.type='button';test.textContent='▶ Tester les clips';actions.append(test);
- let viewer=null,source=null;
- test.onclick=async()=>{
-  test.disabled=true;test.textContent='Analyse du GLB…';
-  const report=document.createElement('p');report.className='animation-report';body.append(report);
-  try{
-   const response=await fetch(a.url,{credentials:'same-origin'});
-   if(!response.ok)throw Error('GLB HTTP '+response.status);
-   const blob=await response.blob();if(blob.size<20||blob.size>32*1024*1024)throw Error('Taille GLB non prise en charge');
-   const audit=inspectGlbAnimations(await blob.arrayBuffer());
-   if(!audit.clips.length){report.textContent='Aucune animation présente dans le GLB, malgré son référencement.';test.textContent='Aucun clip';return}
-   report.textContent=audit.valid+'/'+audit.clips.length+' clips structurellement valides'+(audit.invalid?' · '+audit.clips.filter(x=>!x.valid).map(x=>x.name+': '+x.problems.join(', ')).join(' ; '):'')+'. Test visuel disponible ci-dessous.';
-   if(!customElements.get('model-viewer')){
-    if(!window.__warlikeModelViewerPromise){window.__warlikeModelViewerPromise=import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js').then(()=>customElements.whenDefined('model-viewer')).catch(e=>{window.__warlikeModelViewerPromise=null;throw e})}
-    await window.__warlikeModelViewerPromise;
-   }
-   viewer=document.createElement('model-viewer');viewer.className='animation-preview';viewer.src=a.url;viewer.setAttribute('camera-controls','');viewer.setAttribute('environment-image','neutral');viewer.setAttribute('shadow-intensity','1');viewer.setAttribute('interaction-prompt','none');
-   const controls=document.createElement('div');controls.className='animation-control';const select=document.createElement('select');select.setAttribute('aria-label','Animation');const pause=document.createElement('button');pause.className='btn';pause.textContent='Pause';const play=document.createElement('button');play.className='btn';play.textContent='Lecture';
-   viewer.addEventListener('load',()=>{const names=viewer.availableAnimations||[];select.replaceChildren(...names.map(name=>new Option(name,name)));if(names.length){viewer.animationName=names[0];viewer.play({repetitions:Infinity});report.textContent+=' · '+names.length+' clips reconnus par le lecteur.'}else report.textContent+=' · Aucun clip reconnu par le lecteur 3D.'});
-   viewer.addEventListener('error',()=>{report.textContent+=' · Échec de chargement du lecteur 3D.'});
-   select.onchange=()=>{viewer.animationName=select.value;viewer.play({repetitions:Infinity})};
-   pause.onclick=()=>viewer.pause();play.onclick=()=>viewer.play({repetitions:Infinity});
-   controls.append(select,pause,play);body.append(viewer,controls);test.textContent='Analyse terminée';
-  }catch(error){report.textContent='Échec du test : '+error.message;test.textContent='Réessayer';test.disabled=false}
- };
+ attachAnimationPreview(test,body,a);
 }
 body.append(title,info,actions);card.append(visual,body);root.append(card)}
 }
