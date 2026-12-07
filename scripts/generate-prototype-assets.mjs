@@ -52,7 +52,7 @@ function shape(){
   lathe(x,y,z,rings,c);
  }
  function ramp(w,h,d,c='grey'){poly([[-w/2,0,-d/2],[w/2,0,-d/2],[-w/2,0,d/2],[w/2,0,d/2],[-w/2,h,d/2],[w/2,h,d/2]],[[0,1,3,2],[0,2,4],[1,3,5],[2,3,5,4],[0,1,5,4]],c)}
- return {triangles,box,lathe,sphere,capsule,ramp};
+ return {triangles,box,lathe,sphere,capsule,ramp,poly};
 }
 const packs={
  primitives:'Primitives',level:'Level Design',characters:'Mannequins statiques',vehicles:'Véhicules prototypes',nature:'Environnement',props:'Objets de gameplay',materials:'Surfaces de mesure',markers:'Repères',roads:'Routes et infrastructures'
@@ -65,7 +65,7 @@ add('sphere','Sphère · diamètre 1 m','primitives','Props',s=>s.sphere(0,.5,0,
 add('capsule','Capsule · 1,8 m','primitives','Props',s=>s.capsule(0,.9,0,.3,1.8,'blue'));
 add('cylinder','Cylindre · 1 m','primitives','Props',s=>s.lathe(0,.5,0,[[-.5,.5],[.5,.5]],'green'));
 add('cone','Cône · 1 m','primitives','Props',s=>s.lathe(0,0,0,[[0,.5],[1,0]],'orange'));
-add('pyramid','Pyramide · 1 m','primitives','Props',s=>s.lathe(0,0,0,[[0,Math.SQRT1_2],[1,0]],'yellow','y',4));
+add('pyramid','Pyramide · 1 m','primitives','Props',s=>s.poly([[-.5,0,-.5],[.5,0,-.5],[.5,0,.5],[-.5,0,.5],[0,1,0]],[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]],'yellow'));
 add('plane','Dalle · 2 × 2 m','primitives','Terrain',s=>s.box(0,.025,0,2,.05,2,'light'));
 add('wall','Mur · 4 × 3 m','level','Buildings',s=>s.box(0,1.5,0,4,3,.2));
 add('floor','Sol · 4 × 4 m','level','Terrain',s=>s.box(0,.1,0,4,.2,4,'grey'));
@@ -136,9 +136,9 @@ function png(w,h,pixels){
  const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=6;
  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
-function render(triangles,view){
+function render(triangles,view,vehicle=false){
  // Orthographic CPU rasterizer: exact source mesh, depth buffer, transparent background.
- const project=([x,y,z])=>view==='iso'?[(x-z)*Math.SQRT1_2,-y*Math.sqrt(2/3)+(x+z)/Math.sqrt(6),(x+y+z)/Math.sqrt(3)]:view==='top'?[x,z,y]:[x,-y,z];
+ const project=([x,y,z])=>view==='iso'?[(x-z)*Math.SQRT1_2,-y*Math.sqrt(2/3)+(x+z)/Math.sqrt(6),(x+y+z)/Math.sqrt(3)]:view==='top'?[x,z,y]:vehicle?[z,-y,x]:[x,-y,z];
  const all=triangles.flatMap(t=>t.v.map(project)),min=[0,1].map(i=>Math.min(...all.map(v=>v[i]))),max=[0,1].map(i=>Math.max(...all.map(v=>v[i])));
  const scale=64,pad=6,w=Math.max(16,Math.ceil((max[0]-min[0])*scale)+pad*2),h=Math.max(16,Math.ceil((max[1]-min[1])*scale)+pad*2);
  const pixels=Buffer.alloc(w*h*4),depth=new Float64Array(w*h).fill(-Infinity);
@@ -157,10 +157,10 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 export async function generatePrototypeAssets(out=output){
  await mkdir(out,{recursive:true});const models=[],sprites=[];
  for(const d of definitions){
-  const s=shape();d.make(s);const ts=s.triangles,bytes=glb(ts,d.id),id='warlike-prototype-'+d.id,file=d.id+'.glb',pack='warlike-prototype-'+d.pack,packName='Prototype · '+packs[d.pack];
+  const s=shape();d.make(s);const ts=s.triangles;const bottom=Math.min(...ts.flatMap(t=>t.v.map(v=>v[1])));for(const t of ts)t.v=t.v.map(([x,y,z])=>[x,y-bottom,z]);const bytes=glb(ts,d.id),id='warlike-prototype-'+d.id,file=d.id+'.glb',pack='warlike-prototype-'+d.pack,packName='Prototype · '+packs[d.pack];
   await writeFile(path.join(out,file),bytes);
-  for(const [view,label] of [['side','Profil'],['top','Dessus'],['iso','Isométrique']]){
-   const img=render(ts,view),name=d.id+'-'+view+'.png';
+  for(const [view,label] of [['side',d.category==='Vehicles'?'Profil':'Face'],['top','Dessus'],['iso','Isométrique']]){
+   const img=render(ts,view,d.category==='Vehicles'),name=d.id+'-'+view+'.png';
    await writeFile(path.join(out,name),img.bytes);
    sprites.push({id:'free-'+id+'-'+view,name:d.name+' · '+label,category:d.category,pack:pack+'-'+view,packName:packName+' · '+label,sourceType:'png',spriteUrl:prefix+name,width:img.width,height:img.height,pivot:img.pivot,pixelsPerMeter:64,projection:view,sha256:hash(img.bytes),license:'CC0-1.0',author,sourceUrl,frames:{}});
   }
