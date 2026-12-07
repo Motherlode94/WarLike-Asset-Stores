@@ -569,22 +569,22 @@ def build():
             sh = AnimatedSheet(slug, person.name, hs.CELL_W, hs.CELL_H, (0.5, hs.GROUND / hs.CELL_H), columns=8, defs=FILTERS)
             hs.SOCKETS.clear()
             clips = person_clips(person)
-            sockets, i = {}, 0
+            i = 0
+            names = ["hand", "head", "body"] + (["light"] if person.held in LIGHTS else [])
+            sockets = {n: {"clips": {}} for n in names}
             for name, frames, fps, loop in clips:
                 sh.add(name, [fr.replace(OUTLINE, NIGHT) for fr in frames], fps, loop)
-                sockets[name] = hs.SOCKETS[i:i + len(frames)]
+                for n in names:
+                    sockets[n]["clips"][name] = [fr.get(n) for fr in hs.SOCKETS[i:i + len(frames)]]
                 i += len(frames)
             assert i == len(hs.SOCKETS)
             sh.key_frames = [fr.replace(OUTLINE, NIGHT) for _, frames, _, _ in person_clips(hs.keyed_person(person)) for fr in frames]
             sh.materials = hs.material_slots(person)
             sh.post = lambda img: grade(img, 1.0, 11)
+            sh.sockets = sockets
             light = LIGHTS.get(person.held)
             if light:
-                sh.meta = {"sockets": {"light": {"units": "px", "origin": "pivot (pieds)", "item": person.held,
-                                                 "doc": "x/y : position de l'ampoule par rapport au pivot ; angle : direction (0 = +x, sens horaire) ; "
-                                                        "light2dRotation : rotation à donner à l'objet portant la Light 2D (Spot) d'Engine.",
-                                                 "clips": sockets}},
-                           "light2dPreset": light}
+                sh.meta = {"light2dPreset": {**light, "socket": "light", "socket2d": {"socket": "light", "rotationOffset": 90, "followRotation": True}}}
             d = hs.dims(person)
             collider = {"shape": "capsule", "units": "px", "offsetX": 0, "offsetY": round(-person.H / 2, 1), "width": round(d["depth"] * 1.1, 1),
                         "height": round(person.H * 0.96, 1)}
@@ -627,16 +627,16 @@ def build():
     sh = AnimatedSheet("lumiere-faisceau-torche", "Lumière · faisceau de lampe torche (séparé)", 384, 128, (0.0, 0.5), columns=4, defs=beam_defs)
     sh.add("on", [beam(i) for i in range(8)], 10, True, [3, 0.4, 2, 1, 0.3, 2.5, 1, 1.6])
     sh.add("off", [beam(0, False)], 1, True)
-    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["flashlight"],
+    sh.meta = {"attach": "Sprite Socket 2D « light » (rotationOffset 0 : le faisceau part vers +x)", "light2dPreset": LIGHTS["flashlight"],
                "doc": "Pivot à l'ampoule, faisceau vers +x : rotation = angle de l'ancrage. Pour un vrai éclairage, utiliser la Light 2D (Spot) du préréglage."}
     col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "torche", "separe"))
     sh = AnimatedSheet("lumiere-flash-photo", "Lumière · flash d'appareil photo (séparé)", 192, 192, (0.5, 0.5), columns=6, defs=FILTERS)
     sh.add("flash", [circle((96, 96), 10 + i * 18, "#ffffff", None, extra=f' opacity="{f([0.95,0.8,0.55,0.3,0.12,0.0][i])}" filter="url(#glow)"') for i in range(6)], 20, False)
-    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["camera"]}
+    sh.meta = {"attach": "Sprite Socket 2D « light »", "light2dPreset": LIGHTS["camera"]}
     col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "flash", "separe"))
     sh = AnimatedSheet("lumiere-halo-bougie", "Lumière · halo de bougie (séparé)", 128, 128, (0.5, 0.5), columns=6, defs=FILTERS)
     sh.add("on", [circle((64, 64), 34 + [0, 3, -2, 4, -1, 2][i], "#ffbf6a", None, extra=f' opacity="{f(0.3+0.04*[0,1,-1,2,0,1][i])}" filter="url(#glow)"') for i in range(6)], 8, True, [1, 1.6, 0.5, 1.2, 2, 0.7])
-    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["candle"]}
+    sh.meta = {"attach": "Sprite Socket 2D « light »", "light2dPreset": LIGHTS["candle"]}
     col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "bougie", "separe"))
     col._write("lumieres.light2d.json", (json.dumps({"schema": "warlike.originals.light2d-presets.v1", "engine": "js/core/light-2d.js (Light 2D, Spot)",
                                                      "presets": LIGHTS}, ensure_ascii=False, indent=1) + "\n").encode())

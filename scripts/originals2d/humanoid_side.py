@@ -549,6 +549,9 @@ def draw(p: Person, pose: Pose) -> str:
     if pose.far_local:
         pose = replace(pose, far_target=(hip[0] + pose.far_local[0], hip[1] - pose.far_local[1]))
     weapon_svg, slung_svg, dropped_svg = "", "", ""
+    if p.weapon:  # no weapon drawn on this frame: no stale muzzle from the previous one
+        import military_gear as mg
+        mg.LAST.clear()
     if p.weapon and pose.wmode not in ("none",):
         import military_gear as mg
         if pose.wmode == "slung":
@@ -646,6 +649,7 @@ def draw(p: Person, pose: Pose) -> str:
 
     layers = []
     socket = None
+    named = {}
     # back accessories (behind everything)
     back_pt = to_world(hip, pose.lean, -0.55 * d["depth"], 0.62 * T)
     if "tank" in p.accessories:
@@ -672,7 +676,7 @@ def draw(p: Person, pose: Pose) -> str:
 
     layers.append(slung_svg)
     # far arm, far leg
-    fa_s, _, far_w = arm(sh, pose.far_sh, pose.far_el, pose.far_target, True)
+    fa_s, far_el_pt, far_w = arm(sh, pose.far_sh, pose.far_el, pose.far_target, True)
     fl_s, far_knee, far_ankle = leg(hip_far, pose.far_hip, pose.far_knee, pose.far_foot, True)
     layers.append(fl_s)
     layers.append(fa_s)
@@ -832,6 +836,16 @@ def draw(p: Person, pose: Pose) -> str:
         socket = [lens, direction]
     else:
         socket = None
+    fdir = math.degrees(math.atan2(n_wr[1] - n_el[1], n_wr[0] - n_el[0]))
+    far_dir = math.degrees(math.atan2(far_w[1] - far_el_pt[1], far_w[0] - far_el_pt[0]))
+    named = {"hand": [polar(n_wr, d["hand"] * 0.6, math.degrees(math.atan2(n_wr[0] - n_el[0], n_wr[1] - n_el[1]))), fdir],
+             "hand_far": [polar(far_w, d["hand"] * 0.6, math.degrees(math.atan2(far_w[0] - far_el_pt[0], far_w[1] - far_el_pt[1]))), far_dir],
+             "head": [head_c, -90 + pose.lean * 0.6 + pose.head], "body": [W(0.0, 0.55), -90 + pose.lean],
+             "back": [W(-0.62, 0.6), -90 + pose.lean], "hip": [W(0.2, 0.12), 90 + pose.lean]}
+    if p.weapon:
+        import military_gear as mg_
+        if mg_.LAST.get("muzzle") and not mg_.LAST.get("fixed"):
+            named["muzzle"] = list(mg_.LAST["muzzle"])
     layers.append(item)  # behind the hand
     layers.append(weapon_svg)
     layers.append(na_s)
@@ -839,12 +853,18 @@ def draw(p: Person, pose: Pose) -> str:
     if pose.rot:
         ground_pt = (hip[0], GROUND)
         body = group(group(body, rot=pose.rot, rc=ground_pt), pose.rot_dx, 0)
-        if socket:  # same rotation as the drawing
-            a_ = math.radians(pose.rot)
-            dx_, dy_ = socket[0][0] - ground_pt[0], socket[0][1] - ground_pt[1]
-            socket = [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), socket[1] + pose.rot]
-    SOCKETS.append(None if socket is None else {"x": round(socket[0][0] - ROOT_X, 1), "y": round(socket[0][1] - GROUND, 1),
-                                                "angle": round(socket[1], 1), "light2dRotation": round(socket[1] + 90, 1)})
+        a_ = math.radians(pose.rot)
+        def turn(sk):  # same rotation as the drawing
+            dx_, dy_ = sk[0][0] - ground_pt[0], sk[0][1] - ground_pt[1]
+            return [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), sk[1] + pose.rot]
+        socket = turn(socket) if socket else None
+        named = {k: turn(v) for k, v in named.items()}
+    if p.weapon and mg_.LAST.get("fixed") and mg_.LAST.get("muzzle"):  # a dropped weapon lies where it fell
+        named["muzzle"] = list(mg_.LAST["muzzle"])
+    if socket:  # the held item's working end: a lamp is a « light », a tool an « item »
+        named["light" if p.held in ("flashlight", "candle", "camera", "torch") else "item"] = socket
+    # Generic sprite sockets in cell pixels (x from the cell's left, y from its top; angle 0 = +x, clockwise)
+    SOCKETS.append({k: {"x": round(v[0][0], 1), "y": round(v[0][1], 1), "angle": round(v[1], 1)} for k, v in named.items()})
     return body + dropped_svg
 
 
@@ -1118,3 +1138,19 @@ def keyed_person(p: Person, military=False) -> Person:
         if k.apron:
             k.apron = KEY3
     return k
+
+
+SOCKET_NAMES = ("hand", "hand_far", "head", "body", "back", "hip", "item", "muzzle", "light")
+
+
+def sheet_sockets(clips, log):
+    """{name: {clips: {clip: [frame | None]}}} from the per-frame SOCKETS log of `clips` (same order)."""
+    names = [n for n in SOCKET_NAMES if any(n in fr for fr in log)]
+    out = {n: {"clips": {}} for n in names}
+    i = 0
+    for name, frames, *_ in clips:
+        for n in names:
+            out[n]["clips"][name] = [fr.get(n) for fr in log[i:i + len(frames)]]
+        i += len(frames)
+    assert i == len(log), (i, len(log))
+    return out

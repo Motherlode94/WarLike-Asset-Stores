@@ -252,7 +252,10 @@ def build(cid="military", only=None):
         p, defs, key_defs = soldier(fid, role, env)
         slug = f"{fid}-{role}" + (f"-{env}" if env else "")
         sheet = AnimatedSheet(slug, p.name, hs.CELL_W, hs.CELL_H, (0.5, hs.GROUND / hs.CELL_H), columns=8, defs=defs)
-        for name, frames, fps, loop in soldier_clips(p):
+        hs.SOCKETS.clear()
+        clips = soldier_clips(p)
+        sheet.sockets = hs.sheet_sockets(clips, list(hs.SOCKETS))
+        for name, frames, fps, loop in clips:
             sheet.add(name, frames, fps, loop)
         sheet.key_frames = [fr for _, frames, _, _ in soldier_clips(hs.keyed_person(p, military=True)) for fr in frames]
         sheet.key_defs = key_defs
