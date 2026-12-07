@@ -40,7 +40,7 @@ import {installSpritePrefab,installed2dIds} from './prefab-2d.js';
 import {setupSpritePreview} from './sprite-preview.js';
 import {isSheet,isAtlas,cellBackground} from './sprite-sheet.js';
 import {SORTS,PAGE_SIZE,isSpriteAsset,safeSpritePath,isAnimated,frameCount,filterSprites,sortSprites,categoryCounts,categoryLabel,clipLabel,packSummaries,packLabel,readState,writeState,activeFilterCount} from './sprite-catalog.js';
-const $=s=>document.querySelector(s),sources=['./assets/free/kenney/sprites.json','./assets/free/kenney/ui.json','./assets/free/warlike-genre-packs/sprites.json','./assets/free/warlike-originals/sprites.json'];
+const $=s=>document.querySelector(s),sources=['./assets/free/kenney/sprites.json','./assets/free/kenney/ui.json','./assets/free/warlike-genre-packs/prototype/sprites.json','./assets/free/warlike-originals/sprites.json'];
 let data=[],rows=[],installed=new Set(),page=1,state=readState(location.search);
 const fr=n=>n.toLocaleString('fr-FR');
 function status(message,kind=''){const el=$('#status');el.textContent=message;el.dataset.kind=kind}
