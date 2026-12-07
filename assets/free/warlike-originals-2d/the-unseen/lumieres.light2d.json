@@ -1,0 +1,60 @@
+{
+ "schema": "warlike.originals.light2d-presets.v1",
+ "engine": "js/core/light-2d.js (Light 2D, Spot)",
+ "presets": {
+  "flashlight": {
+   "name": "Lampe torche",
+   "light2d": {
+    "enabled": true,
+    "lightType": "spot",
+    "color": "#fff1cf",
+    "intensity": 1.6,
+    "innerRadius": 12,
+    "outerRadius": 420,
+    "innerAngle": 22,
+    "outerAngle": 44,
+    "falloffIntensity": 0.62
+   },
+   "flicker": {
+    "amplitude": 0.08,
+    "hz": 9
+   }
+  },
+  "candle": {
+   "name": "Bougie",
+   "light2d": {
+    "enabled": true,
+    "lightType": "spot",
+    "color": "#ffbf6a",
+    "intensity": 0.9,
+    "innerRadius": 0,
+    "outerRadius": 150,
+    "innerAngle": 360,
+    "outerAngle": 360,
+    "falloffIntensity": 0.7
+   },
+   "flicker": {
+    "amplitude": 0.18,
+    "hz": 6
+   }
+  },
+  "camera": {
+   "name": "Flash d'appareil photo",
+   "light2d": {
+    "enabled": false,
+    "lightType": "spot",
+    "color": "#f4f8ff",
+    "intensity": 3.0,
+    "innerRadius": 20,
+    "outerRadius": 520,
+    "innerAngle": 60,
+    "outerAngle": 110,
+    "falloffIntensity": 0.4
+   },
+   "pulse": {
+    "durationMs": 90,
+    "on": "attack:2"
+   }
+  }
+ }
+}

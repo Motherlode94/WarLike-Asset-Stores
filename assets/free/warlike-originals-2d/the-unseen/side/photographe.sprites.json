@@ -1,0 +1,1031 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "photographe.png",
+ "cell": {
+  "width": 144,
+  "height": 144
+ },
+ "transparent": true,
+ "spriteAnimation2d": {
+  "enabled": true,
+  "frames": 6,
+  "fps": 6,
+  "loop": true,
+  "grid": {
+   "columns": 8,
+   "rows": 12,
+   "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "clips": [
+   {
+    "name": "idle",
+    "frames": 6,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "walk",
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "run",
+    "frames": 8,
+    "fps": 14,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "sprint",
+    "frames": 6,
+    "fps": 16,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "jump",
+    "frames": 2,
+    "fps": 8,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      28,
+      29
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "fall",
+    "frames": 2,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      30,
+      31
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "land",
+    "frames": 2,
+    "fps": 12,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      32,
+      33
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "crouch",
+    "frames": 2,
+    "fps": 3,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      34,
+      35
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "interact",
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "climb",
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "carry",
+    "frames": 8,
+    "fps": 9,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "gather",
+    "frames": 4,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      56,
+      57,
+      58,
+      59
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "attack",
+    "frames": 5,
+    "fps": 14,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      60,
+      61,
+      62,
+      63,
+      64
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "hit",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      65,
+      66,
+      67
+     ],
+     "durations": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "death",
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_happy",
+    "frames": 4,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      74,
+      75,
+      76,
+      77
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_angry",
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      78,
+      79,
+      80,
+      81
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_sad",
+    "frames": 4,
+    "fps": 4,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      82,
+      83,
+      84,
+      85
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_afraid",
+    "frames": 4,
+    "fps": 10,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      86,
+      87,
+      88,
+      89
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "talk",
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 12,
+     "sequence": [
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "activeClip": "idle"
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-the-unseen-photographe",
+  "collection": "the-unseen",
+  "game": "the-unseen",
+  "perspective": "side",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.9583
+  },
+  "pixelsPerMeter": 64,
+  "facing": "right",
+  "collider": {
+   "shape": "capsule",
+   "units": "px",
+   "offsetX": 0,
+   "offsetY": -57.9,
+   "width": 19.8,
+   "height": 111.2
+  },
+  "generator": "scripts/originals2d (v1)",
+  "license": "CC0-1.0",
+  "sockets": {
+   "light": {
+    "units": "px",
+    "origin": "pivot (pieds)",
+    "item": "camera",
+    "doc": "x/y : position de l'ampoule par rapport au pivot ; angle : direction (0 = +x, sens horaire) ; light2dRotation : rotation à donner à l'objet portant la Light 2D (Spot) d'Engine.",
+    "clips": {
+     "idle": [
+      {
+       "x": 11.1,
+       "y": -39.0,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 11.6,
+       "y": -39.7,
+       "angle": 74.1,
+       "light2dRotation": 164.1
+      },
+      {
+       "x": 11.6,
+       "y": -39.7,
+       "angle": 74.1,
+       "light2dRotation": 164.1
+      },
+      {
+       "x": 11.1,
+       "y": -39.0,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 10.6,
+       "y": -38.3,
+       "angle": 75.9,
+       "light2dRotation": 165.9
+      },
+      {
+       "x": 10.6,
+       "y": -38.3,
+       "angle": 75.9,
+       "light2dRotation": 165.9
+      }
+     ],
+     "walk": [
+      {
+       "x": 10.4,
+       "y": -38.6,
+       "angle": 76.0,
+       "light2dRotation": 166.0
+      },
+      {
+       "x": -3.8,
+       "y": -35.8,
+       "angle": 91.6,
+       "light2dRotation": 181.6
+      },
+      {
+       "x": -9.7,
+       "y": -35.7,
+       "angle": 98.0,
+       "light2dRotation": 188.0
+      },
+      {
+       "x": -3.8,
+       "y": -36.8,
+       "angle": 91.6,
+       "light2dRotation": 181.6
+      },
+      {
+       "x": 10.4,
+       "y": -38.6,
+       "angle": 76.0,
+       "light2dRotation": 166.0
+      },
+      {
+       "x": 28.9,
+       "y": -43.4,
+       "angle": 50.5,
+       "light2dRotation": 140.5
+      },
+      {
+       "x": 35.3,
+       "y": -47.3,
+       "angle": 40.0,
+       "light2dRotation": 130.0
+      },
+      {
+       "x": 28.9,
+       "y": -44.4,
+       "angle": 50.5,
+       "light2dRotation": 140.5
+      }
+     ],
+     "run": [
+      {
+       "x": 39.3,
+       "y": -64.8,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 19.9,
+       "y": -44.7,
+       "angle": 44.5,
+       "light2dRotation": 134.5
+      },
+      {
+       "x": 10.2,
+       "y": -36.1,
+       "angle": 58.0,
+       "light2dRotation": 148.0
+      },
+      {
+       "x": 19.9,
+       "y": -43.8,
+       "angle": 44.5,
+       "light2dRotation": 134.5
+      },
+      {
+       "x": 39.3,
+       "y": -64.8,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 48.5,
+       "y": -79.8,
+       "angle": -20.5,
+       "light2dRotation": 69.5
+      },
+      {
+       "x": 48.5,
+       "y": -83.1,
+       "angle": -34.0,
+       "light2dRotation": 56.0
+      },
+      {
+       "x": 48.5,
+       "y": -79.0,
+       "angle": -20.5,
+       "light2dRotation": 69.5
+      }
+     ],
+     "sprint": [
+      {
+       "x": 44.8,
+       "y": -69.9,
+       "angle": 2.0,
+       "light2dRotation": 92.0
+      },
+      {
+       "x": 13.1,
+       "y": -37.8,
+       "angle": 57.4,
+       "light2dRotation": 147.4
+      },
+      {
+       "x": 13.1,
+       "y": -33.6,
+       "angle": 57.4,
+       "light2dRotation": 147.4
+      },
+      {
+       "x": 44.8,
+       "y": -69.9,
+       "angle": 2.0,
+       "light2dRotation": 92.0
+      },
+      {
+       "x": 47.5,
+       "y": -92.7,
+       "angle": -53.4,
+       "light2dRotation": 36.6
+      },
+      {
+       "x": 47.5,
+       "y": -88.5,
+       "angle": -53.4,
+       "light2dRotation": 36.6
+      }
+     ],
+     "jump": [
+      {
+       "x": -10.2,
+       "y": -27.6,
+       "angle": 100.0,
+       "light2dRotation": 190.0
+      },
+      {
+       "x": 39.8,
+       "y": -138.4,
+       "angle": -52.0,
+       "light2dRotation": 38.0
+      }
+     ],
+     "fall": [
+      {
+       "x": 49.0,
+       "y": -122.8,
+       "angle": -8.0,
+       "light2dRotation": 82.0
+      },
+      {
+       "x": 49.0,
+       "y": -122.8,
+       "angle": -8.0,
+       "light2dRotation": 82.0
+      }
+     ],
+     "land": [
+      {
+       "x": 9.1,
+       "y": -23.8,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 10.4,
+       "y": -35.0,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      }
+     ],
+     "crouch": [
+      {
+       "x": 52.1,
+       "y": -44.2,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 52.1,
+       "y": -44.2,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      }
+     ],
+     "interact": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "climb": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "carry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "gather": [
+      {
+       "x": -8.7,
+       "y": -39.1,
+       "angle": 109.0,
+       "light2dRotation": 199.0
+      },
+      {
+       "x": -11.0,
+       "y": -37.4,
+       "angle": 124.0,
+       "light2dRotation": 214.0
+      },
+      {
+       "x": -12.2,
+       "y": -36.0,
+       "angle": 130.0,
+       "light2dRotation": 220.0
+      },
+      {
+       "x": -9.6,
+       "y": -38.8,
+       "angle": 115.0,
+       "light2dRotation": 205.0
+      }
+     ],
+     "attack": [
+      {
+       "x": 26.0,
+       "y": -67.3,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": -2.6,
+       "y": -46.0,
+       "angle": 75.6,
+       "light2dRotation": 165.6
+      },
+      {
+       "x": -44.6,
+       "y": -85.7,
+       "angle": 174.0,
+       "light2dRotation": 264.0
+      },
+      {
+       "x": -38.1,
+       "y": -64.4,
+       "angle": 141.2,
+       "light2dRotation": 231.2
+      },
+      {
+       "x": 15.3,
+       "y": -52.7,
+       "angle": 42.8,
+       "light2dRotation": 132.8
+      }
+     ],
+     "hit": [
+      {
+       "x": 30.7,
+       "y": -63.3,
+       "angle": 15.0,
+       "light2dRotation": 105.0
+      },
+      {
+       "x": 27.7,
+       "y": -53.5,
+       "angle": 33.0,
+       "light2dRotation": 123.0
+      },
+      {
+       "x": 19.5,
+       "y": -43.3,
+       "angle": 57.0,
+       "light2dRotation": 147.0
+      }
+     ],
+     "death": [
+      {
+       "x": 24.6,
+       "y": -46.4,
+       "angle": 50.0,
+       "light2dRotation": 140.0
+      },
+      {
+       "x": 33.0,
+       "y": -65.3,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 19.5,
+       "y": -85.5,
+       "angle": -26.0,
+       "light2dRotation": 64.0
+      },
+      {
+       "x": 3.1,
+       "y": -67.9,
+       "angle": -38.0,
+       "light2dRotation": 52.0
+      },
+      {
+       "x": 9.7,
+       "y": -31.0,
+       "angle": -36.0,
+       "light2dRotation": 54.0
+      },
+      {
+       "x": 18.3,
+       "y": -21.6,
+       "angle": -28.0,
+       "light2dRotation": 62.0
+      }
+     ],
+     "emote_happy": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "emote_angry": [
+      {
+       "x": 28.1,
+       "y": -67.0,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 31.9,
+       "y": -69.6,
+       "angle": 4.0,
+       "light2dRotation": 94.0
+      },
+      {
+       "x": 28.1,
+       "y": -67.0,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 24.1,
+       "y": -64.7,
+       "angle": 16.0,
+       "light2dRotation": 106.0
+      }
+     ],
+     "emote_sad": [
+      {
+       "x": 14.2,
+       "y": -38.4,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 14.2,
+       "y": -38.0,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 14.2,
+       "y": -38.4,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 14.2,
+       "y": -38.8,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      }
+     ],
+     "emote_afraid": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "talk": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   }
+  },
+  "light2dPreset": {
+   "name": "Flash d'appareil photo",
+   "light2d": {
+    "enabled": false,
+    "lightType": "spot",
+    "color": "#f4f8ff",
+    "intensity": 3.0,
+    "innerRadius": 20,
+    "outerRadius": 520,
+    "innerAngle": 60,
+    "outerAngle": 110,
+    "falloffIntensity": 0.4
+   },
+   "pulse": {
+    "durationMs": 90,
+    "on": "attack:2"
+   }
+  },
+  "materials": {
+   "mask": "photographe.materials.png",
+   "encoding": "rgb-slot-weights",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "top",
+     "label": "Haut (chemise, veste, manteau)",
+     "default": "#3a4a3e"
+    },
+    {
+     "channel": "g",
+     "id": "bottom",
+     "label": "Bas (pantalon, jupe, combinaison)",
+     "default": "#2a2d33"
+    },
+    {
+     "channel": "b",
+     "id": "accent",
+     "label": "Accessoires (couvre-chef, gilet, tablier)",
+     "default": "#888888"
+    }
+   ],
+   "recolor": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight)"
+  }
+ }
+}

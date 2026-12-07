@@ -1,0 +1,671 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "chine-fusilier-hiver.png",
+ "cell": {
+  "width": 144,
+  "height": 144
+ },
+ "transparent": true,
+ "spriteAnimation2d": {
+  "enabled": true,
+  "frames": 6,
+  "fps": 6,
+  "loop": true,
+  "grid": {
+   "columns": 8,
+   "rows": 15,
+   "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "durations": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "clips": [
+   {
+    "name": "idle",
+    "frames": 6,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "walk",
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "run",
+    "frames": 8,
+    "fps": 14,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "sprint",
+    "frames": 6,
+    "fps": 16,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "jump",
+    "frames": 2,
+    "fps": 8,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      28,
+      29
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "fall",
+    "frames": 2,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      30,
+      31
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "land",
+    "frames": 2,
+    "fps": 12,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      32,
+      33
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "crouch",
+    "frames": 2,
+    "fps": 3,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      34,
+      35
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "aim",
+    "frames": 2,
+    "fps": 3,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      36,
+      37
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "crouch_aim",
+    "frames": 2,
+    "fps": 3,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      38,
+      39
+     ],
+     "durations": [
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "attack",
+    "frames": 4,
+    "fps": 16,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      40,
+      41,
+      42,
+      43
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "reload",
+    "frames": 8,
+    "fps": 9,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "stow",
+    "frames": 4,
+    "fps": 8,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      52,
+      53,
+      54,
+      55
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "unstow",
+    "frames": 4,
+    "fps": 8,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      56,
+      57,
+      58,
+      59
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "idle_unarmed",
+    "frames": 6,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      60,
+      61,
+      62,
+      63,
+      64,
+      65
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "walk_unarmed",
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "climb",
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "interact",
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_happy",
+    "frames": 4,
+    "fps": 6,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      86,
+      87,
+      88,
+      89
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_angry",
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      90,
+      91,
+      92,
+      93
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_sad",
+    "frames": 4,
+    "fps": 4,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      94,
+      95,
+      96,
+      97
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "emote_afraid",
+    "frames": 4,
+    "fps": 10,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      98,
+      99,
+      100,
+      101
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "talk",
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "hit",
+    "frames": 3,
+    "fps": 12,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      108,
+      109,
+      110
+     ],
+     "durations": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "death",
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 15,
+     "sequence": [
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "activeClip": "idle"
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-military-chine-fusilier-hiver",
+  "collection": "military",
+  "game": "iron-defiance / broken-front",
+  "perspective": "side",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.9583
+  },
+  "pixelsPerMeter": 64,
+  "facing": "right",
+  "collider": {
+   "shape": "capsule",
+   "units": "px",
+   "offsetX": 0,
+   "offsetY": -60.5,
+   "width": 30.4,
+   "height": 116.1,
+   "crouchHeight": 79.8,
+   "note": "relatif au pivot (pieds)"
+  },
+  "generator": "scripts/originals2d (v1)",
+  "license": "CC0-1.0",
+  "materials": {
+   "mask": "chine-fusilier-hiver.materials.png",
+   "encoding": "rgb-slot-weights",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "uniform",
+     "label": "Uniforme / camouflage",
+     "default": "#e8ecef"
+    },
+    {
+     "channel": "g",
+     "id": "gear",
+     "label": "Équipement (gilet, plaques, sac)",
+     "default": "#d8dde2"
+    },
+    {
+     "channel": "b",
+     "id": "faction",
+     "label": "Signe de faction (brassard, béret)",
+     "default": "#e3a51c"
+    }
+   ],
+   "recolor": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight)"
+  }
+ }
+}
