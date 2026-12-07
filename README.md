@@ -151,7 +151,7 @@ Cloudflare Pages accepte 20 000 fichiers par déploiement. Le Store en compte d�
 **Fonctionnement.** `npm run build` lance `scripts/build-store.mjs`, puis `scripts/r2-postbuild.mjs`. Ce dernier :
 - quand le déchargement est actif, retire de `dist/` **uniquement** les fichiers dont la copie R2 est attestée. Le workflow de copie publie dans R2 un reçu (`.r2-receipt.json`, avec le SHA-256 de chaque fichier) après `rclone check`. Le build lit ce reçu sur le site en ligne (`receiptOrigin`) et ne retire un fichier que si son SHA-256 correspond. Sans reçu, ou pour un fichier nouveau ou modifié pas encore copié, le fichier reste sur Pages ;
 - écrit `dist/_routes.json`, qui limite la Function aux dossiers déchargés (quand le déchargement est inactif, seuls les reçus `.r2-receipt.json` lui sont envoyés) ;
-- **refuse le build** au-delà de `maxPagesFiles` (19 900), au lieu de laisser partir un déploiement qui échouerait.
+- **refuse le build** au-delà de `maxPagesFiles` (19 960, soit 40 fichiers sous le plafond Cloudflare de 20 000), au lieu de laisser partir un déploiement qui échouerait.
 
 **Mise en service (une seule fois).**
 1. Ajouter au dépôt les secrets GitHub `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (jeton d'API R2 avec écriture sur `warlike-asset-store`) et `CLOUDFLARE_ACCOUNT_ID`. Lancer ensuite « Copy large asset collections to R2 » (`workflow_dispatch`).
