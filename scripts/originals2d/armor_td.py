@@ -64,6 +64,8 @@ def part_frames(spec, paint, seed, draw_turret=None):
     draw_turret = draw_turret or VM.mil_turret
     gun = spec.get("turret") in ("tank", "artillery", "mbt", "casemate", "towed_gun")
     reach = max(tr * 2.4, (spec.get("barrel", 0.6) * L + tr * 1.0 + 34) if gun else tr * 2.8)
+    if spec.get("turret") == "mortar_tube":  # tube + the largest firing smoke (vehicles_td_mil.lot3_turret)
+        reach = max(reach, spec.get("tube", 0.5) * tr * 2 + 4 + 3 * 4 + 5 + 3 * 2 + 4)
     size = int(math.ceil((2 * reach + 16) / 8) * 8)
     c = size / 2
     T = lambda frame, fire, dmg: group(draw_turret(spec, paint, frame, fire, dmg, seed), c, c)
@@ -72,6 +74,23 @@ def part_frames(spec, paint, seed, draw_turret=None):
     if spec.get("turret") in ("radar", "sam_short"):
         clips.append(("radar", [T(i, 0, 0) for i in range(4)], 6, True))
     return clips, (size, size), (0.5, 0.5)
+
+
+def hull_frames_padded(arch, spec, paint, seed, back=0.0, front=0.0, side=0.0):
+    """vehicles.hull_frames with extra room (px) behind, in front and on each side, the pivot kept on the hull centre:
+    wakes behind ships, helicopter tails. Archetypes without padding get exactly vehicles.hull_frames."""
+    if not (back or front or side):
+        return VH.hull_frames(arch, spec, paint, seed)
+    draw = V.DRAW[arch]
+    L, W = spec["L"] * V.PPM, spec["W"] * V.PPM
+    cw = int(math.ceil((L + 48 + back + front) / 8) * 8)
+    ch = int(math.ceil((max(W, 24) + 48 + 2 * side) / 8) * 8)
+    cx, cy = 24 + back + L / 2 + (cw - (L + 48 + back + front)) / 2, ch / 2
+    D = lambda frame, moving, dmg: group(draw(spec, paint, frame, moving, dmg, seed) + V.smoke(seed, frame, -L * 0.3, -W * 0.1, dmg if moving or dmg == 2 else 0), cx, cy)
+    clips = [("idle", [D(0, False, 0)], 1, True), ("move", [D(i, True, 0) for i in range(4)], 10, True),
+             ("idle_damaged", [D(0, False, 1)], 1, True), ("move_damaged", [D(i, True, 1) for i in range(4)], 10, True),
+             ("destroyed", [D(i, False, 2) for i in range(4)], 6, True)]
+    return clips, (cw, ch), (cx / cw, cy / ch)
 
 
 def build(cid="armor-topdown", vehicles=None, title="Blindés et véhicules terrestres · vue de dessus", draw_turret=None):
