@@ -13,7 +13,7 @@ test('real distinct prototype GLBs, normals, metre pivots and three mesh-derived
  const dir=await mkdtemp(path.join(tmpdir(),'warlike-prototypes-'));
  try{
   const {models,sprites}=await generatePrototypeAssets(dir);
-  assert.ok(models.length>=45);assert.equal(sprites.length,models.length*3);
+  assert.ok(models.length>=45);assert.equal(sprites.length,models.length*3+12);
   assert.equal(new Set(models.map(m=>m.id)).size,models.length);
   assert.equal(new Set(models.map(m=>m.sha256)).size,models.length);
   assert.equal(new Set(sprites.map(s=>s.id)).size,sprites.length);

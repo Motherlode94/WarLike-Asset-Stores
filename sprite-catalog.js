@@ -2,7 +2,7 @@
 // No DOM access here, so the same rules are unit-tested with node --test.
 export const CATEGORY_LABELS={Characters:'Personnages',Monsters:'Ennemis & créatures',Animals:'Animaux',Vehicles:'Véhicules',Weapons:'Armes & projectiles',Props:'Objets',Terrain:'Sols & plateformes',Nature:'Nature',Buildings:'Bâtiments',Backgrounds:'Arrière-plans',Effects:'Effets',UI:'Interface & HUD'};
 const CATEGORY_ORDER=Object.keys(CATEGORY_LABELS);
-export const CLIP_LABELS={idle:'Repos',stand:'Debout',walk:'Marche',jump:'Saut',fall:'Chute',duck:'Accroupi',climb:'Grimpe',swim:'Nage',action:'Action',hold:'Porte',kick:'Coup de pied',slide:'Glissade',skid:'Dérapage',hang:'Suspendu',hurt:'Blessé',cheer:'Victoire',talk:'Parle',back:'De dos',ready:'Prêt',fly:'Vol',spin:'Rotation',burn:'Combustion',charge:'Charge',twinkle:'Scintillement',shine:'Rayonnement',bounce:'Rebond',explode:'Explosion',arm:'Armement'};
+export const CLIP_LABELS={idle:'Repos',stand:'Debout',walk:'Marche',run:'Course',crouch:'Accroupi',interact:'Interaction',jump:'Saut',fall:'Chute',duck:'Accroupi',climb:'Grimpe',swim:'Nage',action:'Action',hold:'Porte',kick:'Coup de pied',slide:'Glissade',skid:'Dérapage',hang:'Suspendu',hurt:'Blessé',cheer:'Victoire',talk:'Parle',back:'De dos',ready:'Prêt',fly:'Vol',spin:'Rotation',burn:'Combustion',charge:'Charge',twinkle:'Scintillement',shine:'Rayonnement',bounce:'Rebond',explode:'Explosion',arm:'Armement'};
 export const clipLabel=name=>CLIP_LABELS[name]||name;
 export const SORTS={name:'Nom (A → Z)',pack:'Pack, puis nom',large:'Plus grands d’abord',small:'Plus petits d’abord'};
 export const PAGE_SIZE=48;

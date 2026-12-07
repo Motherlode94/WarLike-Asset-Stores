@@ -65,6 +65,12 @@ Le catalogue actif remplace Genre Starter par un kit de prototypage CC0 original
 
 Deux nouveaux mannequins segmentés (1,80 m et 1,65 m) complètent les 49 proxies statiques, sans changer leurs IDs. Chaque GLB contient 22 articulations nommées selon la convention Mixamo, un skin rigide à une influence par sommet, des matrices inverse-bind, une T-pose et six animations originales : Idle, Walk, Run, Jump, Crouch, Interact. Les PNG restent des vues statiques de la pose de référence. Les articulations sont volontairement mécaniques ; il ne s'agit pas de personnages à skinning organique. Le retargeting Mixamo et les parcours réels Animator, Store → Library → Engine et export Web restent à certifier. Aucun script de gameplay, aucune scène imposée.
 
+### STORE.P03 — Sprites animés et VFX de prototypage
+
+Six nouvelles entrées de personnages animés (deux mannequins × profil, dessus et isométrie) sont calculées depuis les véritables poses des six clips GLB, via transformations hiérarchiques des articulations. Les images d'une entrée ont une taille et un pivot communs sur l'ensemble des clips. Les trois cycles locomoteurs excluent la pose finale répétée. Les métadonnées documentent les durées et cadences sources ; le lecteur du Store conserve son contrôle manuel de cadence.
+
+Six VFX PNG animés originaux (impulsion, impact stylisé, fumée, soin, portail, étincelles) complètent le rayon 2D, catégorie Effets. Ce sont des images transparentes, pas des shaders ni des systèmes de particules 3D. Les anciennes vues statiques et GLB restent inchangés. La validation du transfert des séquences complètes et de leur lecture dans Library et Engine reste distincte des tests de fichiers.
+
 ## WarLike Genre Starter — archive de compatibilité (176 assets 2D/3D)
 
 Le script `scripts/generate-genre-models.mjs` produit **88 modèles GLB autonomes** et **88 sprites PNG transparents de 64×64 pixels** sous `assets/free/warlike-genre-packs/`. Les GLB contiennent de vrais maillages, normales et matériaux PBR simples ; le catalogue est alimenté par les manifestes générés `models.json` et `sprites.json`. Le build copie les fichiers générés vers `dist/assets/free/` avant le déploiement Cloudflare.

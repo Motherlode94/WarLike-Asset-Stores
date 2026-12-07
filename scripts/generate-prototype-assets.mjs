@@ -1,6 +1,7 @@
 // Original greybox meshes and true orthographic sprites. No external assets or runtime dependency.
 import {mkdir,writeFile} from 'node:fs/promises';
 import {deflateSync} from 'node:zlib';
+import {makeRigSprites,makeEffects} from './prototype-sprites.mjs';
 import {buildMannequin,encodeRiggedGlb,prototypeClipNames} from './prototype-rig.mjs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
@@ -137,10 +138,12 @@ function png(w,h,pixels){
  const head=Buffer.alloc(13);head.writeUInt32BE(w);head.writeUInt32BE(h,4);head[8]=8;head[9]=6;
  return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',head),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
-function render(triangles,view,vehicle=false){
+function render(triangles,view,vehicle=false,bounds=null,boundsOnly=false){
  // Orthographic CPU rasterizer: exact source mesh, depth buffer, transparent background.
  const project=([x,y,z])=>view==='iso'?[(x-z)*Math.SQRT1_2,-y*Math.sqrt(2/3)+(x+z)/Math.sqrt(6),(x+y+z)/Math.sqrt(3)]:view==='top'?[x,z,y]:vehicle?[z,-y,x]:[x,-y,z];
- const all=triangles.flatMap(t=>t.v.map(project)),min=[0,1].map(i=>Math.min(...all.map(v=>v[i]))),max=[0,1].map(i=>Math.max(...all.map(v=>v[i])));
+ let min,max;
+ if(bounds){({min,max}=bounds)}else{min=[Infinity,Infinity];max=[-Infinity,-Infinity];for(const t of triangles)for(const v of t.v){const p=project(v);for(let i=0;i<2;i++){min[i]=Math.min(min[i],p[i]);max[i]=Math.max(max[i],p[i])}}}
+ if(boundsOnly)return {bounds:{min,max}};
  const scale=64,pad=6,w=Math.max(16,Math.ceil((max[0]-min[0])*scale)+pad*2),h=Math.max(16,Math.ceil((max[1]-min[1])*scale)+pad*2);
  const pixels=Buffer.alloc(w*h*4),depth=new Float64Array(w*h).fill(-Infinity);
  const p=v=>{const [x,y,z]=project(v);return [(x-min[0])*scale+pad,(y-min[1])*scale+pad,z]};
@@ -176,8 +179,10 @@ export async function generatePrototypeAssets(out=output){
    await writeFile(path.join(out,nameFile),img.bytes);
    sprites.push({id:'free-'+id+'-'+view,name:name+' · '+label,category:'Characters',pack:pack+'-'+view,packName:packName+' · '+label,sourceType:'png',spriteUrl:prefix+nameFile,width:img.width,height:img.height,pivot:img.pivot,pixelsPerMeter:64,projection:view,sha256:hash(img.bytes),license:'CC0-1.0',author,sourceUrl,frames:{}});
   }
+  sprites.push(...await makeRigSprites({rig,slug,out,prefix,render,hash,author,sourceUrl}));
   models.push({id,name,category:'Characters',pack,packName,shape:'glb',url:prefix+file,thumbnailUrl:prefix+slug+'-iso.png',license:'CC0-1.0',author,sourceUrl,animationClips:prototypeClipNames,bytes:bytes.length,sha256:hash(bytes),triangles:ts.length,notes:'Mannequin segmenté, skin rigide à une influence, T-pose, six clips originaux sur place. PNG statiques. Retargeting et lecture Engine à certifier.',prototype:true});
  }
+ sprites.push(...await makeEffects({out,prefix,png,hash,author,sourceUrl}));
  await writeFile(path.join(out,'models.json'),JSON.stringify(models,null,2)+'\n');
  await writeFile(path.join(out,'sprites.json'),JSON.stringify(sprites,null,2)+'\n');
  await writeFile(path.join(out,'LICENSE.txt'),'WarLike Prototyping Kit — original assets dedicated to CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/\n');
