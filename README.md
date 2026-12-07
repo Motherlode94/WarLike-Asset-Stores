@@ -129,8 +129,8 @@ Cloudflare Pages accepte 20 000 fichiers par déploiement. Le Store en compte d�
 - **Compatibilité historique** : `functions/assets/free/[[path]].js` répond aux anciennes URL depuis R2, sur la même origine. Les références enregistrées dans Library, Engine et les projets restent donc valides, et les contrôles d'origine (`STORE_ORIGIN`, `/assets/free/`) ne changent pas. Si un objet est absent de R2, c'est le fichier statique de Pages qui est servi. Le workflow `r2-sync.yml` **copie sans jamais supprimer** : une ancienne URL ne disparaît pas.
 
 **Fonctionnement.** `npm run build` lance `scripts/build-store.mjs`, puis `scripts/r2-postbuild.mjs`. Ce dernier :
-- retire de `dist/` les fichiers servis par R2 quand le déchargement est actif ;
-- écrit `dist/_routes.json`, qui limite la Function aux dossiers déchargés (et ne l'appelle jamais quand le déchargement est inactif) ;
+- quand le déchargement est actif, retire de `dist/` **uniquement** les fichiers dont la copie R2 est attestée. Le workflow de copie publie dans R2 un reçu (`.r2-receipt.json`, avec le SHA-256 de chaque fichier) après `rclone check`. Le build lit ce reçu sur le site en ligne (`receiptOrigin`) et ne retire un fichier que si son SHA-256 correspond. Sans reçu, ou pour un fichier nouveau ou modifié pas encore copié, le fichier reste sur Pages ;
+- écrit `dist/_routes.json`, qui limite la Function aux dossiers déchargés (quand le déchargement est inactif, seuls les reçus `.r2-receipt.json` lui sont envoyés) ;
 - **refuse le build** au-delà de `maxPagesFiles` (19 900), au lieu de laisser partir un déploiement qui échouerait.
 
 **Mise en service (une seule fois).**
@@ -140,7 +140,7 @@ Cloudflare Pages accepte 20 000 fichiers par déploiement. Le Store en compte d�
 
 Pour décharger un autre dossier volumineux (par exemple `kenney`, environ 17 000 fichiers), il suffit de l'ajouter à `folders`.
 
-**Points d'attention.** Sur l'offre gratuite de Workers, chaque fichier servi par R2 compte comme une requête de Function (100 000 par jour). Le cache HTTP (`max-age` d'un jour, ETag, `304`) limite les téléchargements, mais pas les invocations. Dans les réglages Pages, l'option « Fail open » sert le statique si ce quota est atteint. Le stockage R2 gratuit couvre 10 Go.
+**Points d'attention.** Sur l'offre gratuite de Workers, chaque fichier servi par R2 compte comme une requête de Function (100 000 par jour). Le cache HTTP (`max-age` d'un jour, ETag, `304` ; `412` si une précondition `If-Match` échoue) limite les téléchargements, mais pas les invocations. Dans les réglages Pages, l'option « Fail open » sert le statique si ce quota est atteint. Le stockage R2 gratuit couvre 10 Go.
 
 ## WarLike Gaia — Terrain Studio (prototype 0.1)
 

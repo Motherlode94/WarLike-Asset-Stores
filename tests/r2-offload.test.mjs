@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {isOffloaded,routesFor,offloadEnabled} from '../scripts/r2-plan.mjs';
+import {isOffloaded,routesFor,offloadEnabled,prunable,receiptFor} from '../scripts/r2-plan.mjs';
 import {r2Key,serveFromR2} from '../functions/_r2-assets.js';
 
 const config=JSON.parse(await readFile(new URL('../r2-offload.json',import.meta.url),'utf8'));
@@ -16,7 +16,7 @@ test('the R2 plan keeps catalogues on Pages and sends the heavy files of listed 
  assert.equal(isOffloaded('warlike-originals-2d/military/preview.png',config),false);
  assert.equal(isOffloaded('kenney/tanks/tank.png',config),false,'folders not listed stay on Pages');
  assert.equal(isOffloaded('warlike-originals-2d/../kenney/x.png',config),false);
- assert.deepEqual(routesFor(config,false),{version:1,include:['/__warlike-r2-disabled'],exclude:[]},'disabled: the Function never runs');
+ assert.deepEqual(routesFor(config,false),{version:1,include:config.folders.map(f=>'/assets/free/'+f+'/.r2-receipt.json'),exclude:[]},'disabled: only the receipts reach the Function');
  assert.deepEqual(routesFor(config,true).include,config.folders.map(f=>'/assets/free/'+f+'/*'));
  assert.equal(offloadEnabled({enabled:false},{WARLIKE_R2_OFFLOAD:'1'}),true);assert.equal(offloadEnabled({enabled:true},{WARLIKE_R2_OFFLOAD:'0'}),false);
  assert.equal(offloadEnabled({enabled:false},{}),false);
@@ -29,7 +29,7 @@ test('the Function keys R2 objects by their historic URL and refuses unsafe path
 });
 
 const fakeBucket=objects=>({async get(key,{onlyIf}={}){const o=objects[key];if(!o)return null;const etag='"'+o.etag+'"';
- if(onlyIf?.get?.('if-none-match')===etag)return {httpEtag:etag,size:o.body.length,writeHttpMetadata(h){h.set('content-type',o.type)}};
+ if(onlyIf?.get?.('if-none-match')===etag||(onlyIf?.get?.('if-match')&&onlyIf.get('if-match')!==etag))return {httpEtag:etag,size:o.body.length,writeHttpMetadata(h){h.set('content-type',o.type)}};
  return {httpEtag:etag,size:o.body.length,body:new Blob([o.body]).stream(),writeHttpMetadata(h){h.set('content-type',o.type)}}}});
 const ctx=(url,env,method='GET',headers={})=>({request:new Request('https://warlike-asset-stores.pages.dev'+url,{method,headers}),env,next:async()=>new Response('static',{status:200,headers:{'x-from':'pages'}})});
 
@@ -39,6 +39,7 @@ test('R2 hit: bytes, type, ETag, cache and CORS; miss or no binding: the static 
  assert.equal(r.status,200);assert.equal(await r.text(),'PNGDATA');assert.equal(r.headers.get('content-type'),'image/png');
  assert.equal(r.headers.get('etag'),'"e1"');assert.equal(r.headers.get('access-control-allow-origin'),'*');assert.equal(r.headers.get('x-warlike-source'),'r2');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'GET',{'if-none-match':'"e1"'}));assert.equal(r.status,304);
+ r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'GET',{'if-match':'"other"'}));assert.equal(r.status,412,'failed If-Match → 412, not 304');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'HEAD'));assert.equal(r.status,200);assert.equal(r.headers.get('content-length'),'7');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/missing.png',env));assert.equal(r.headers.get('x-from'),'pages','missing in R2 → Pages');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/sprites.json',env));assert.equal(r.headers.get('x-from'),'pages','catalogue → Pages');
@@ -50,4 +51,14 @@ test('the build runs the R2 post-build step and the sync workflow only copies',a
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));assert.match(pkg.scripts.build,/r2-postbuild\.mjs/);
  const wf=await readFile(new URL('../.github/workflows/r2-sync.yml',import.meta.url),'utf8');
  assert.match(wf,/rclone copy/);assert.doesNotMatch(wf,/rclone (sync|delete|purge)/,'objects are never deleted: old references stay valid');
+});
+
+test('a file leaves Pages only when the R2 receipt attests the same SHA-256',()=>{
+ const files=[{rel:'warlike-originals-2d/a/x.png',sha256:'aa'},{rel:'warlike-originals-2d/a/new.png',sha256:'bb'},{rel:'warlike-originals-2d/a/changed.png',sha256:'cc'},
+  {rel:'warlike-originals-2d/a/sprites.json',sha256:'dd'},{rel:'kenney/x.png',sha256:'ee'}];
+ const receipt=receiptFor(config,'warlike-originals-2d',[{rel:'a/x.png',sha256:'aa'},{rel:'a/changed.png',sha256:'old'},{rel:'a/sprites.json',sha256:'dd'}],'2026-12-07T00:00:00Z');
+ assert.deepEqual(prunable(files,config,{'warlike-originals-2d':receipt}).map(f=>f.rel),['warlike-originals-2d/a/x.png'],'new and changed files stay on Pages');
+ assert.deepEqual(prunable(files,config,{}),[],'no receipt: nothing is removed');
+ assert.deepEqual(prunable(files,config,{'warlike-originals-2d':{...receipt,bucket:'other'}}),[],'receipt of another bucket ignored');
+ assert.equal(r2Key('/assets/free/warlike-originals-2d/.r2-receipt.json'),'assets/free/warlike-originals-2d/.r2-receipt.json','the receipt is read from R2');
 });
