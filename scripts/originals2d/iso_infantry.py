@@ -7,6 +7,7 @@ Scale 32 px = 1 m, pivot at the feet.
 """
 from __future__ import annotations
 
+import math
 import sys
 
 import humanoid_side as hs
@@ -45,6 +46,22 @@ def plan(poses, role=""):
     return out
 
 
+def cell_for(p, clips):
+    """Cell (width, height) and foot line that hold every clip in every direction, falls included: measured on the
+    rig's points (head, hands, body, muzzle) with room for the drawn volumes around them."""
+    xs, ys = [0.0], [0.0]
+    for _, poses, _, _ in clips:
+        for d in IR.DIRS:
+            for pose in poses:
+                for v in IR.draw_iso(p, pose, d, scale=SCALE)[1].values():
+                    xs.append(v[0])
+                    ys.append(v[1])
+    half = int(math.ceil((max(-min(xs), max(xs)) + 12) / 8) * 8)
+    top, bottom = -min(ys) + 14, max(ys) + 10
+    ch = int(math.ceil((top + bottom) / 8) * 8)
+    return 2 * half, ch, round(ch - bottom)
+
+
 def build(cid="infantry-iso", only=None):
     clean_dir(cid)
     col = Collection(cid, "Infanterie isométrique · 8 directions", "iron-defiance / broken-front",
@@ -56,10 +73,9 @@ def build(cid="infantry-iso", only=None):
         if only and not only(slug):
             continue
         p, _, _ = m.soldier(BASE_FACTION, slug, None)
-        heavy = slug in ("mitrailleur-lourd", "mortier")
-        cw, ch, foot = (128, 96, 84) if heavy else (96, 80, 70)
-        sheet = AnimatedSheet(f"{slug}", f"{label} · isométrique", cw, ch, (0.5, foot / ch), columns=16)
         clips = plan(poses_for(p, slug), slug)
+        cw, ch, foot = cell_for(p, clips)
+        sheet = AnimatedSheet(f"{slug}", f"{label} · isométrique", cw, ch, (0.5, foot / ch), columns=max(1, min(16, 4096 // cw)))
         kp = hs.keyed_person(p, military=True)
         kclips = plan(poses_for(kp, slug), slug)
         sockets = {n: {"clips": {}} for n in ("hand", "hand_far", "head", "body", "muzzle")}
@@ -73,7 +89,7 @@ def build(cid="infantry-iso", only=None):
                     for n in sockets:
                         v = sk.get(n)
                         sockets[n]["clips"].setdefault(f"{name}_{dname}", []).append(
-                            {"x": round(v[0] + cw / 2, 1), "y": round(v[1] + foot, 1), "angle": 0.0} if v else None)
+                            {"x": round(v[0] + cw / 2, 1), "y": round(v[1] + foot, 1), "angle": round(v[2], 1)} if v else None)
                     ksvg, _ = IR.draw_iso(kp, kposes[k], dname, key=True, scale=SCALE)
                     keyframes.append(group(ksvg, cw / 2, foot))
                 sheet.add(f"{name}_{dname}", frames, fps, loop)

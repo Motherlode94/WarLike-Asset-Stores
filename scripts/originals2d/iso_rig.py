@@ -90,13 +90,14 @@ def lift(pt, lateral, origin=(hs.ROOT_X, hs.GROUND)):
     return (pt[0] - origin[0], lateral, origin[1] - pt[1])
 
 
-def turn(p3, yaw, rot_deg=0.0, pivot_x=0.0):
-    """Body space → world: optional roll about the lateral axis (death, freefall: the side rig's `rot`), then yaw."""
+def turn(p3, yaw, rot_deg=0.0, pivot_x=0.0, dx=0.0):
+    """Body space → world: optional roll about the lateral axis at the ground under the hip (death, freefall: the side
+    rig's `rot`) followed by its forward shift `rot_dx`, exactly as the side rig draws it, then yaw."""
     fwd, lat, up = p3
     if rot_deg:
         a = math.radians(rot_deg)
         fx, uz = fwd - pivot_x, up
-        fwd, up = pivot_x + fx * math.cos(a) + uz * math.sin(a), -fx * math.sin(a) + uz * math.cos(a)
+        fwd, up = pivot_x + fx * math.cos(a) + uz * math.sin(a) + dx, -fx * math.sin(a) + uz * math.cos(a)
     c, s = math.cos(yaw), math.sin(yaw)
     return (fwd * c - lat * s, fwd * s + lat * c, up)
 
@@ -135,9 +136,9 @@ def draw_iso(p, pose, facing, key=False, scale=1.0, ox=0.0, oy=0.0):
     yaw = facing_angle(facing)
     C = colors_of(p, key)
     w = d["depth"] * 0.5  # lateral offsets stay in side-rig px (P scales them)
-    rot, pivot = pose.rot, J["hip"][0] - hs.ROOT_X + pose.rot_dx
+    rot = pose.rot
     sc = scale
-    P = lambda pt, lat=0.0: tuple(v * sc for v in turn(lift(pt, lat), yaw, rot, J["hip"][0] - hs.ROOT_X))
+    P = lambda pt, lat=0.0: tuple(v * sc for v in turn(lift(pt, lat), yaw, rot, J["hip"][0] - hs.ROOT_X, pose.rot_dx))
     d = {k: (v * sc if isinstance(v, (int, float)) else v) for k, v in d.items()}
     w0 = w
     parts = []  # (depth, svg)
@@ -213,5 +214,20 @@ def draw_iso(p, pose, facing, key=False, scale=1.0, ox=0.0, oy=0.0):
     parts.sort(key=lambda t: t[0])
     body = "".join(svg for _, svg in parts)
     sockets.update({"head": head, "hand": P(J["near_wrist"], w0 * 0.7), "hand_far": P(J["far_wrist"], -w0 * 0.7), "body": chest})
-    proj = {k: project(v) for k, v in sockets.items()}
+    # direction of each socket on screen (degrees, 0 = screen right, y down): weapon axis for the muzzle, forearm for
+    # the hands, neck → head and hip → shoulders, so an attachment that follows the socket's rotation faces the art
+    axes = {"head": (neck, head), "hand": (P(J["near_elbow"], w0 * 0.9), P(J["near_wrist"], w0 * 0.7)),
+            "hand_far": (P(J["far_elbow"], -w0 * 0.9), P(J["far_wrist"], -w0 * 0.7)), "body": (hipc, shc)}
+    if J["weapon"]:
+        axes["muzzle"] = (a, b)
+    proj = {}
+    for k, v in sockets.items():
+        x, y = project(v)
+        q0, q1 = axes.get(k, (None, None))
+        ang = 0.0
+        if q0 is not None:
+            (ax, ay), (bx, by) = project(q0), project(q1)
+            if math.hypot(bx - ax, by - ay) > 1e-6:
+                ang = math.degrees(math.atan2(by - ay, bx - ax))
+        proj[k] = (x, y, ang)
     return body, proj

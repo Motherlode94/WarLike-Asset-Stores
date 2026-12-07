@@ -220,6 +220,8 @@ test('WAR MILITARY COLLECTION — MIL.06 isometric infantry: 22 roles × 8 clips
   assert.deepEqual(a.directions,dirs);assert.equal(a.perspective,'iso');assert.equal(Object.keys(a.factionPaints).length,7);
   assert.ok((await read(a.spriteUrl)).length<=1048576,a.id+' under 1 MB');
   assert.ok(d.sockets.hand.clips['walk_se'].every(Boolean)&&d.sockets.head.clips['idle_n'].every(Boolean),a.id+' hand and head sockets on every frame');
+  for(const dir of dirs)for(const f of d.sockets.head.clips['death_'+dir])assert.ok(f.x>=0&&f.x<=d.cell.width&&f.y>=0&&f.y<=d.cell.height,a.id+' death_'+dir+': the fallen body stays inside its cell ('+f.x+', '+f.y+')');
+  if(d.sockets.muzzle?.clips.attack_w?.[0])assert.ok(Math.abs(Math.abs(d.sockets.muzzle.clips.attack_w[0].angle)-180)<60,a.id+': the muzzle socket points left when facing west');
   for(const [fid,p] of Object.entries(a.factionPaints))assert.ok(/^#[0-9a-f]{6}$/i.test(p.uniform)&&/^#[0-9a-f]{6}$/i.test(p.gear)&&/^#[0-9a-f]{6}$/i.test(p.faction),fid);
  }
  const hmg=list.find(a=>a.id.endsWith('-mitrailleur-lourd'));assert.ok(hmg.sheet.clips.attack_deployed_se,'the tripod gun fires in 2.5D too');
