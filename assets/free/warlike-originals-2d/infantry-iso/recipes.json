@@ -1,0 +1,603 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "infantry-iso",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-infantry-iso-fusilier",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "fusilier",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-fusilier-lourd",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "fusilier-lourd",
+   "weapon": "lmg",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-officier",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "officier",
+   "weapon": "pistol",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "climb",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-commandant",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "commandant",
+   "weapon": "pistol",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "climb",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-tireur-elite",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "tireur-elite",
+   "weapon": "dmr",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-radio",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "radio",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-medecin",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "medecin",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-sapeur",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "sapeur",
+   "weapon": "detector",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "gather",
+    "attack",
+    "climb",
+    "crouch",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-eclaireur",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "eclaireur",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-forces-speciales",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "forces-speciales",
+   "weapon": "smg",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-tankiste",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "tankiste",
+   "weapon": "pistol",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "climb",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-pilote",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "pilote",
+   "weapon": "pistol",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "climb",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-antichar",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "antichar",
+   "weapon": "launcher_at",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-antiaerien",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "antiaerien",
+   "weapon": "launcher_aa",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-logisticien",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "logisticien",
+   "weapon": "crate",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "gather",
+    "interact",
+    "climb",
+    "crouch",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-recrue",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "recrue",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-grenadier",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "grenadier",
+   "weapon": "rifle_gl",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "attack_gl",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-mitrailleur-lourd",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "mitrailleur-lourd",
+   "weapon": "hmg",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "idle_deployed",
+    "attack_deployed",
+    "deploy",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-mortier",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "mortier",
+   "weapon": "mortar",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "idle_deployed",
+    "attack_deployed",
+    "deploy",
+    "crouch",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-ingenieur",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "ingenieur",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "reload",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-operateur-drone",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "operateur-drone",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "drone_launch",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-infantry-iso-parachutiste",
+   "rig": "iso_rig (poses de humanoid_side)",
+   "role": "parachutiste",
+   "weapon": "carbine",
+   "baseFaction": "usa",
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "aim",
+    "attack",
+    "parachute",
+    "crouch_aim",
+    "death"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  }
+ ]
+}
