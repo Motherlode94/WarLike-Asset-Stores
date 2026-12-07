@@ -646,6 +646,7 @@ def draw(p: Person, pose: Pose) -> str:
 
     layers = []
     socket = None
+    named = {}
     # back accessories (behind everything)
     back_pt = to_world(hip, pose.lean, -0.55 * d["depth"], 0.62 * T)
     if "tank" in p.accessories:
@@ -832,6 +833,9 @@ def draw(p: Person, pose: Pose) -> str:
         socket = [lens, direction]
     else:
         socket = None
+    fdir = math.degrees(math.atan2(n_wr[1] - n_el[1], n_wr[0] - n_el[0]))
+    named = {"hand": [polar(n_wr, d["hand"] * 0.6, math.degrees(math.atan2(n_wr[0] - n_el[0], n_wr[1] - n_el[1]))), fdir],
+             "head": [head_c, -90 + pose.lean * 0.6 + pose.head], "body": [W(0.0, 0.55), -90 + pose.lean]}
     layers.append(item)  # behind the hand
     layers.append(weapon_svg)
     layers.append(na_s)
@@ -839,12 +843,16 @@ def draw(p: Person, pose: Pose) -> str:
     if pose.rot:
         ground_pt = (hip[0], GROUND)
         body = group(group(body, rot=pose.rot, rc=ground_pt), pose.rot_dx, 0)
-        if socket:  # same rotation as the drawing
-            a_ = math.radians(pose.rot)
-            dx_, dy_ = socket[0][0] - ground_pt[0], socket[0][1] - ground_pt[1]
-            socket = [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), socket[1] + pose.rot]
-    SOCKETS.append(None if socket is None else {"x": round(socket[0][0] - ROOT_X, 1), "y": round(socket[0][1] - GROUND, 1),
-                                                "angle": round(socket[1], 1), "light2dRotation": round(socket[1] + 90, 1)})
+        a_ = math.radians(pose.rot)
+        def turn(sk):  # same rotation as the drawing
+            dx_, dy_ = sk[0][0] - ground_pt[0], sk[0][1] - ground_pt[1]
+            return [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), sk[1] + pose.rot]
+        socket = turn(socket) if socket else None
+        named = {k: turn(v) for k, v in named.items()}
+    if socket:
+        named["light"] = socket
+    # Generic sprite sockets in cell pixels (x from the cell's left, y from its top; angle 0 = +x, clockwise)
+    SOCKETS.append({k: {"x": round(v[0][0], 1), "y": round(v[0][1], 1), "angle": round(v[1], 1)} for k, v in named.items()})
     return body + dropped_svg
 
 
