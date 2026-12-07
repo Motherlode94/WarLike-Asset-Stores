@@ -75,6 +75,10 @@ Six VFX PNG animés originaux (impulsion, impact stylisé, fumée, soin, portail
 
 Douze nouveaux proxies statiques originaux, chacun avec ses trois vues PNG : grilles métriques 1/2/8 m, murs modulaires, angle, ouvertures de porte et fenêtre, muret, escalier avec palier, toiture, passerelle et route en angle. Les matériaux de chaque proxy statique sont recensés dans le manifeste sous `materialSlots` (index, nom et valeurs PBR réelles du GLB). Les anciennes identités, géométries et textures restent inchangées. Ces surfaces de mesure sont des maillages avec matériaux simples, non des shaders ou textures autonomes ; la modification des slots dans Engine est un chantier distinct. Les tests contrôlent les dimensions, les ouvertures et les métadonnées ; validation en navigateur à confirmer.
 
+### STORE.P05a — Contrat de transfert Store vers Library
+
+Les références des frames PNG et les vignettes sont résolues en URL absolues du Store avant le transfert. Les références externes ou hors du répertoire autorisé sont refusées. Le test utilise les véritables fichiers générés du Prototyping Kit et contrôle les octets, SHA-256, identité, licence, dimensions et références de toutes les animations après sérialisation JSON. Le schéma v1 est conservé. Le paquet embarque uniquement le GLB ou PNG principal : les frames référencées ne sont pas encore des dépendances binaires hors ligne. La persistance des frames, pivots, cadences et matériaux dans Library ainsi que l'instanciation et l'export dans Engine restent à traiter et tester dans leurs dépôts respectifs. Aucun résultat de certification navigateur inter-applications n'est revendiqué.
+
 ## WarLike Genre Starter — archive de compatibilité (176 assets 2D/3D)
 
 Le script `scripts/generate-genre-models.mjs` produit **88 modèles GLB autonomes** et **88 sprites PNG transparents de 64×64 pixels** sous `assets/free/warlike-genre-packs/`. Les GLB contiennent de vrais maillages, normales et matériaux PBR simples ; le catalogue est alimenté par les manifestes générés `models.json` et `sprites.json`. Le build copie les fichiers générés vers `dist/assets/free/` avant le déploiement Cloudflare.
