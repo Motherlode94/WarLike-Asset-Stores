@@ -1,0 +1,216 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "parachute.png",
+ "cell": {
+  "width": 288,
+  "height": 224
+ },
+ "transparent": true,
+ "spriteAnimation2d": {
+  "enabled": true,
+  "frames": 5,
+  "fps": 10,
+  "loop": false,
+  "grid": {
+   "columns": 5,
+   "rows": 3,
+   "sequence": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "durations": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "clips": [
+   {
+    "name": "deploy",
+    "frames": 5,
+    "fps": 10,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "open",
+    "frames": 4,
+    "fps": 5,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 3,
+     "sequence": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "collapse",
+    "frames": 5,
+    "fps": 8,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 3,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ],
+  "activeClip": "deploy"
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-infantry-parachute",
+  "collection": "infantry",
+  "game": "iron-defiance / broken-front",
+  "perspective": "side",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.9643
+  },
+  "pixelsPerMeter": 64,
+  "facing": "right",
+  "collider": null,
+  "generator": "scripts/originals2d (v1)",
+  "license": "CC0-1.0",
+  "materials": {
+   "mask": "parachute.materials.png",
+   "encoding": "rgb-slot-weights",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "fabric",
+     "label": "Toile de la voile",
+     "default": "#6b7350"
+    }
+   ],
+   "recolor": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight)"
+  }
+ },
+ "sockets": {
+  "confluence": {
+   "clips": {
+    "deploy": [
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     }
+    ],
+    "open": [
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     }
+    ],
+    "collapse": [
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     },
+     {
+      "x": 144.0,
+      "y": 216,
+      "angle": -90.0
+     }
+    ]
+   }
+  }
+ }
+}

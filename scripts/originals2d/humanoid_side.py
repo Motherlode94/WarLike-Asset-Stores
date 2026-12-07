@@ -98,6 +98,7 @@ class Pose:
     near_local: tuple | None = None  # hand target relative to the hip: (px forward, px up)
     far_local: tuple | None = None
     drop: float = 0.0                # weapon falling out of the hands (death) 0..1
+    deploy: float = 0.0              # crew weapon unfolded on the ground (tripod, bipod) 0..1
     elbow_down: bool = False         # IK: choose the lower elbow (STYLE["elbow_down"] turns it on for a whole collection)
 
 
@@ -849,8 +850,10 @@ def draw(p: Person, pose: Pose) -> str:
              "back": [W(-0.62, 0.6), -90 + pose.lean], "hip": [W(0.2, 0.12), 90 + pose.lean]}
     if p.weapon:
         import military_gear as mg_
-        if mg_.LAST.get("muzzle") and not mg_.LAST.get("fixed"):
-            named["muzzle"] = list(mg_.LAST["muzzle"])
+        if not mg_.LAST.get("fixed"):
+            for name_, v_ in mg_.LAST.items():  # muzzle, and muzzle_gl for a grenade launcher
+                if name_ != "fixed":
+                    named[name_] = list(v_)
     layers.append(item)  # behind the hand
     layers.append(weapon_svg)
     layers.append(na_s)
@@ -1145,7 +1148,7 @@ def keyed_person(p: Person, military=False) -> Person:
     return k
 
 
-SOCKET_NAMES = ("hand", "hand_far", "head", "body", "back", "hip", "item", "muzzle", "light")
+SOCKET_NAMES = ("hand", "hand_far", "head", "body", "back", "hip", "item", "muzzle", "muzzle_gl", "light", "risers")
 
 
 def sheet_sockets(clips, log):
