@@ -20,9 +20,11 @@ The `assets/free/warlike-originals/` package contains eight original low-poly mo
 
 `node scripts/import-warlike-collections.mjs ../WarLike-Engine` copie à l'identique les collections 3D produites dans Engine, avec leurs vignettes, et les inscrit dans `assets/free/warlike-originals/models.json` :
 
-- `military/` : 133 soldats riggés et animés (sept armées), 7 armes en objets séparés ;
-- `creatures/` : slimes, gobelins et squelettes, avec leurs niveaux de détail (`lod1/`, `lod2/`) et leurs props (`props/`) ;
-- `military-vehicles/` : 14 chars et blindés en pièces indépendantes, leurs niveaux de détail et leurs épaves (`damaged/`).
+- `military/` : 112 soldats riggés et animés (sept armées × seize rôles) et 7 armes en objets séparés ;
+- `creatures/` : slimes, gobelins, squelettes, gobelins sans équipement, et leurs 9 armes ;
+- `military-vehicles/` : 14 chars et blindés en pièces indépendantes.
+
+La boutique est proche de la limite de fichiers de Cloudflare Pages : elle ne prend que le fichier principal de chaque modèle. Restent dans Engine seulement : les niveaux de détail, les épaves, l'équipement des créatures (coiffes, paquetages) et les fusiliers en camouflage désert, urbain, hiver ou forêt (les palettes du fusilier d'origine donnent ces couleurs).
 
 Chaque entrée garde l'identifiant du modèle dans Engine (`engineId`). Relancer le script après une mise à jour d'Engine remplace ces trois dossiers.
 
