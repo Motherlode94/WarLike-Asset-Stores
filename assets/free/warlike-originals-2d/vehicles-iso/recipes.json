@@ -1,0 +1,2422 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "vehicles-iso",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-vehicles-iso-char-leger-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.4,
+    "W": 3.0,
+    "turret": "tank",
+    "turret_size": 0.38,
+    "barrel": 0.48,
+    "mount": 0.04
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-leger",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 6.4,
+    "W": 3.0,
+    "turret": "tank",
+    "turret_size": 0.38,
+    "barrel": 0.48,
+    "mount": 0.04
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-char-leger",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-moyen-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.2,
+    "W": 3.4,
+    "turret": "tank",
+    "turret_size": 0.42,
+    "barrel": 0.6,
+    "mount": 0.02
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-moyen",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 7.2,
+    "W": 3.4,
+    "turret": "tank",
+    "turret_size": 0.42,
+    "barrel": 0.6,
+    "mount": 0.02
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-char-moyen",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-lourd-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.2,
+    "W": 3.7,
+    "turret": "tank",
+    "turret_size": 0.46,
+    "barrel": 0.62,
+    "barrel_w": 0.08,
+    "mount": 0.0
+   },
+   "paint": [
+    "#6b6448",
+    "#545038",
+    "#e0d8b0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-lourd",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 8.2,
+    "W": 3.7,
+    "turret": "tank",
+    "turret_size": 0.46,
+    "barrel": 0.62,
+    "barrel_w": 0.08,
+    "mount": 0.0
+   },
+   "paint": [
+    "#6b6448",
+    "#545038",
+    "#e0d8b0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-char-lourd",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vbci-chenille-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.8,
+    "W": 3.2,
+    "turret": "ifv",
+    "turret_size": 0.3,
+    "mount": 0.08
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vbci-chenille",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 6.8,
+    "W": 3.2,
+    "turret": "ifv",
+    "turret_size": 0.3,
+    "mount": 0.08
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-vbci-chenille",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vtt-8x8-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.8,
+    "W": 2.9,
+    "axles": 4,
+    "turret": "mg",
+    "turret_size": 0.26,
+    "mount": 0.05
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vtt-8x8",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "wheeled",
+   "spec": {
+    "L": 7.8,
+    "W": 2.9,
+    "axles": 4,
+    "turret": "mg",
+    "turret_size": 0.26,
+    "mount": 0.05
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-vtt-8x8",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-reco-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 5.4,
+    "W": 2.5,
+    "axles": 2,
+    "turret": "mg",
+    "turret_size": 0.28,
+    "mount": -0.02
+   },
+   "paint": [
+    "#7a7250",
+    "#5e583c",
+    "#e0d8b0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-reco",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "wheeled",
+   "spec": {
+    "L": 5.4,
+    "W": 2.5,
+    "axles": 2,
+    "turret": "mg",
+    "turret_size": 0.28,
+    "mount": -0.02
+   },
+   "paint": [
+    "#7a7250",
+    "#5e583c",
+    "#e0d8b0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-blinde-reco",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-camion-logistique",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck",
+   "spec": {
+    "L": 8.0,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "canvas"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-camion-logistique",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-camion-citerne-mil",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck",
+   "spec": {
+    "L": 8.4,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "tank"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-camion-citerne-mil",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-artillerie-mobile-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.6,
+    "W": 3.4,
+    "turret": "artillery",
+    "turret_size": 0.32,
+    "barrel": 0.74,
+    "mount": -0.06
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-artillerie-mobile",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 7.6,
+    "W": 3.4,
+    "turret": "artillery",
+    "turret_size": 0.32,
+    "barrel": 0.74,
+    "mount": -0.06
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-artillerie-mobile",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-lance-roquettes-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.6,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "launcher",
+    "turret_size": 0.3,
+    "mount": -0.18
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-lance-roquettes",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck",
+   "spec": {
+    "L": 8.6,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "launcher",
+    "turret_size": 0.3,
+    "mount": -0.18
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-lance-roquettes",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-antiaerien-chenille-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.0,
+    "W": 3.3,
+    "turret": "aa",
+    "turret_size": 0.34,
+    "mount": 0.0
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-antiaerien-chenille",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 7.0,
+    "W": 3.3,
+    "turret": "aa",
+    "turret_size": 0.34,
+    "mount": 0.0
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-antiaerien-chenille",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-depanneuse-blindee-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.5,
+    "W": 3.4,
+    "turret": "crane",
+    "turret_size": 0.3,
+    "mount": -0.1
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-depanneuse-blindee",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 7.5,
+    "W": 3.4,
+    "turret": "crane",
+    "turret_size": 0.3,
+    "mount": -0.1
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-vehicles-topdown-depanneuse-blindee",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-combat-principal-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 9.8,
+    "W": 3.7,
+    "turret": "mbt",
+    "turret_size": 0.44,
+    "barrel": 0.6,
+    "barrel_w": 0.07,
+    "mount": 0.04
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-char-combat-principal",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 9.8,
+    "W": 3.7,
+    "turret": "mbt",
+    "turret_size": 0.44,
+    "barrel": 0.6,
+    "barrel_w": 0.07,
+    "mount": 0.04
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-char-combat-principal",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-chasseur-de-chars-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.4,
+    "W": 3.4,
+    "turret": "casemate",
+    "turret_size": 0.32,
+    "barrel": 0.66,
+    "mount": 0.12,
+    "traverse": 24
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-chasseur-de-chars",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "tank",
+   "spec": {
+    "L": 8.4,
+    "W": 3.4,
+    "turret": "casemate",
+    "turret_size": 0.32,
+    "barrel": 0.66,
+    "mount": 0.12,
+    "traverse": 24
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-chasseur-de-chars",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vci-roues-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.0,
+    "W": 3.0,
+    "axles": 4,
+    "turret": "ifv",
+    "turret_size": 0.32,
+    "mount": 0.08
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vci-roues",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "wheeled",
+   "spec": {
+    "L": 8.0,
+    "W": 3.0,
+    "axles": 4,
+    "turret": "ifv",
+    "turret_size": 0.32,
+    "mount": 0.08
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-vci-roues",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vtt-chenille-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.6,
+    "W": 3.0,
+    "turret": "mg",
+    "turret_size": 0.24,
+    "mount": 0.22
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vtt-chenille",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "apc_tracked",
+   "spec": {
+    "L": 6.6,
+    "W": 3.0,
+    "turret": "mg",
+    "turret_size": 0.24,
+    "mount": 0.22
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-vtt-chenille",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-amphibie-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.2,
+    "W": 3.3,
+    "turret": "mg",
+    "turret_size": 0.26,
+    "mount": 0.12
+   },
+   "paint": [
+    "#5e6a58",
+    "#48523f",
+    "#e0dcc0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-amphibie",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "amphibious",
+   "spec": {
+    "L": 8.2,
+    "W": 3.3,
+    "turret": "mg",
+    "turret_size": 0.26,
+    "mount": 0.12
+   },
+   "paint": [
+    "#5e6a58",
+    "#48523f",
+    "#e0dcc0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-blinde-amphibie",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-commandement",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "command",
+   "spec": {
+    "L": 7.0,
+    "W": 2.8,
+    "axles": 3
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-blinde-commandement",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-genie-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.0,
+    "W": 3.5,
+    "turret": "crane",
+    "turret_size": 0.3,
+    "mount": -0.12
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-blinde-genie",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "engineer",
+   "spec": {
+    "L": 8.0,
+    "W": 3.5,
+    "turret": "crane",
+    "turret_size": 0.3,
+    "mount": -0.12
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-blinde-genie",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-jeep-militaire",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "jeep",
+   "spec": {
+    "L": 4.2,
+    "W": 1.9,
+    "style": "open"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-jeep-militaire",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-jeep-blindee-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 4.6,
+    "W": 2.1,
+    "style": "armored",
+    "turret": "mg",
+    "turret_size": 0.42,
+    "mount": -0.06
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-jeep-blindee",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "jeep",
+   "spec": {
+    "L": 4.6,
+    "W": 2.1,
+    "style": "armored",
+    "turret": "mg",
+    "turret_size": 0.42,
+    "mount": -0.06
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-jeep-blindee",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-pickup-militaire-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 5.3,
+    "W": 2.0,
+    "turret": "mg",
+    "turret_size": 0.46,
+    "mount": -0.24
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-pickup-militaire",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "pickup",
+   "spec": {
+    "L": 5.3,
+    "W": 2.0,
+    "turret": "mg",
+    "turret_size": 0.46,
+    "mount": -0.24
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-pickup-militaire",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vehicule-tactique-leger-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 4.9,
+    "W": 2.2,
+    "style": "hard",
+    "turret": "mg",
+    "turret_size": 0.4,
+    "mount": -0.04
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-vehicule-tactique-leger",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "jeep",
+   "spec": {
+    "L": 4.9,
+    "W": 2.2,
+    "style": "hard",
+    "turret": "mg",
+    "turret_size": 0.4,
+    "mount": -0.04
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-vehicule-tactique-leger",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mrap-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.6,
+    "W": 2.6,
+    "axles": 2,
+    "turret": "mg",
+    "turret_size": 0.3,
+    "mount": -0.04
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mrap",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "mrap",
+   "spec": {
+    "L": 6.6,
+    "W": 2.6,
+    "axles": 2,
+    "turret": "mg",
+    "turret_size": 0.3,
+    "mount": -0.04
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-mrap",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-moto-militaire",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "moto_mil",
+   "spec": {
+    "L": 2.2,
+    "W": 0.85,
+    "style": "moto"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-moto-militaire",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-quad-militaire",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "quad",
+   "spec": {
+    "L": 2.2,
+    "W": 1.2
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-quad-militaire",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-camion-ravitaillement",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 8.6,
+    "W": 2.5,
+    "axles": 3,
+    "role": "supply"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-camion-ravitaillement",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-ambulance-militaire",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 6.6,
+    "W": 2.4,
+    "axles": 2,
+    "role": "ambulance",
+    "cab": 0.3
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-ambulance-militaire",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-camion-atelier",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 8.4,
+    "W": 2.5,
+    "axles": 3,
+    "role": "workshop"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-armor-topdown-camion-atelier",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-leger-tube",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 2.6,
+    "W": 2.6,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 0.9,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-leger",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 2.6,
+    "W": 2.6,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 0.9,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-mortier-leger",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-lourd-tube",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 4.0,
+    "W": 4.0,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 1.3,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-lourd",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 4.0,
+    "W": 4.0,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 1.3,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-mortier-lourd",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-automoteur-tube",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.8,
+    "W": 3.0,
+    "turret": "mortar_tube",
+    "turret_size": 0.26,
+    "tube": 1.1,
+    "mount": -0.14,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-mortier-automoteur",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "apc_tracked",
+   "spec": {
+    "L": 6.8,
+    "W": 3.0,
+    "turret": "mortar_tube",
+    "turret_size": 0.26,
+    "tube": 1.1,
+    "mount": -0.14,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-mortier-automoteur",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-tracte-canon",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 6.0,
+    "W": 2.2,
+    "turret": "towed_gun",
+    "turret_size": 0.5,
+    "barrel": 0.6,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-tracte",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "towed",
+   "spec": {
+    "L": 6.0,
+    "W": 2.2,
+    "turret": "towed_gun",
+    "turret_size": 0.5,
+    "barrel": 0.6,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-canon-tracte",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-obusier-tracte-canon",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 8.0,
+    "W": 2.6,
+    "turret": "towed_gun",
+    "turret_size": 0.55,
+    "barrel": 0.72,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-obusier-tracte",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "towed",
+   "spec": {
+    "L": 8.0,
+    "W": 2.6,
+    "turret": "towed_gun",
+    "turret_size": 0.55,
+    "barrel": 0.72,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-obusier-tracte",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-artillerie-camion-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "artillery",
+    "turret_size": 0.34,
+    "barrel": 0.6,
+    "mount": -0.2
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-artillerie-camion",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "artillery",
+    "turret_size": 0.34,
+    "barrel": 0.6,
+    "mount": -0.2
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-artillerie-camion",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-aa-fixe-canon",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 4.6,
+    "W": 4.6,
+    "gap": true,
+    "turret": "aa_gun",
+    "turret_size": 0.2,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon bitube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-aa-fixe",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 4.6,
+    "W": 4.6,
+    "gap": true,
+    "turret": "aa_gun",
+    "turret_size": 0.2,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon bitube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-canon-aa-fixe",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-aa-mobile-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.6,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "aa_gun",
+    "turret_size": 0.34,
+    "mount": -0.2
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-canon-aa-mobile",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 7.6,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "aa_gun",
+    "turret_size": 0.34,
+    "mount": -0.2
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-canon-aa-mobile",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-courte-portee-lanceur",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 7.2,
+    "W": 2.9,
+    "axles": 3,
+    "turret": "sam_short",
+    "turret_size": 0.32,
+    "mount": -0.04,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur et radar"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-courte-portee",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "wheeled",
+   "spec": {
+    "L": 7.2,
+    "W": 2.9,
+    "axles": 3,
+    "turret": "sam_short",
+    "turret_size": 0.32,
+    "mount": -0.04,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur et radar"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-sol-air-courte-portee",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-moyenne-portee-lanceur",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 9.4,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_medium",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-moyenne-portee",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 9.4,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_medium",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-longue-portee-lanceur",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 12.0,
+    "W": 2.8,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_long",
+    "turret_size": 0.34,
+    "mount": -0.18,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-sol-air-longue-portee",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 12.0,
+    "W": 2.8,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_long",
+    "turret_size": 0.34,
+    "mount": -0.18,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-sol-air-longue-portee",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-radar-mobile-antenne",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 9.0,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "radar",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "antenne",
+    "part_label": "Antenne"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-radar-mobile",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 9.0,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "radar",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "antenne",
+    "part_label": "Antenne"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-radar-mobile",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-guerre-electronique",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "ew_truck",
+   "spec": {
+    "L": 8.6,
+    "W": 2.5,
+    "axles": 3
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-artillery-topdown-guerre-electronique",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-roues",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.6,
+    "W": 1.6,
+    "style": "wheeled",
+    "parts_iso": []
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-roues",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-chenille",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.2,
+    "W": 1.4,
+    "style": "tracked",
+    "parts_iso": []
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-chenille",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-quadrupede",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 1.1,
+    "W": 0.6,
+    "style": "quadruped",
+    "parts_iso": []
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e3a51c"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-quadrupede",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-reconnaissance",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 0.9,
+    "W": 0.6,
+    "style": "recon",
+    "parts_iso": []
+   },
+   "paint": [
+    "#4a4f46",
+    "#3a3e36",
+    "#e3a51c"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-reconnaissance",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-combat-tourelle",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 2.8,
+    "W": 1.8,
+    "style": "tracked",
+    "parts_iso": [
+     {
+      "kind": "robot_part",
+      "robot_part": "rws",
+      "x": 0.0,
+      "y": 0.0,
+      "slug": "tourelle",
+      "label": "Poste d'armes téléopéré"
+     }
+    ],
+    "turret": null,
+    "robot_part": "rws"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-combat",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.8,
+    "W": 1.8,
+    "style": "tracked",
+    "parts_iso": [
+     {
+      "kind": "robot_part",
+      "robot_part": "rws",
+      "x": 0.0,
+      "y": 0.0,
+      "slug": "tourelle",
+      "label": "Poste d'armes téléopéré"
+     }
+    ]
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-combat",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-deminage-bras",
+   "model": "iso_vehicles_models.part",
+   "spec": {
+    "L": 1.4,
+    "W": 0.9,
+    "style": "tracked",
+    "parts_iso": [
+     {
+      "kind": "robot_part",
+      "robot_part": "arm",
+      "x": 0.12,
+      "y": 0.0,
+      "slug": "bras",
+      "label": "Bras manipulateur"
+     }
+    ],
+    "turret": null,
+    "robot_part": "arm"
+   },
+   "paint": [
+    "#5a6248",
+    "#e3a51c",
+    "#e05a2a"
+   ],
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-deminage",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 1.4,
+    "W": 0.9,
+    "style": "tracked",
+    "parts_iso": [
+     {
+      "kind": "robot_part",
+      "robot_part": "arm",
+      "x": 0.12,
+      "y": 0.0,
+      "slug": "bras",
+      "label": "Bras manipulateur"
+     }
+    ]
+   },
+   "paint": [
+    "#5a6248",
+    "#e3a51c",
+    "#e05a2a"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-deminage",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-logistique",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.4,
+    "W": 1.5,
+    "style": "logistics",
+    "parts_iso": []
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-logistique",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  },
+  {
+   "id": "free-wlo2d-vehicles-iso-robot-evacuation",
+   "model": "iso_vehicles_models.hull",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.6,
+    "W": 1.4,
+    "style": "medevac",
+    "parts_iso": []
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "sameAs": "free-wlo2d-robots-topdown-robot-evacuation",
+   "directions": [
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw",
+    "n",
+    "ne"
+   ]
+  }
+ ]
+}

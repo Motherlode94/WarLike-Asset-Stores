@@ -234,3 +234,29 @@ test('WAR MILITARY COLLECTION — naval forces and ground robots from above: the
  const eod=pick('robots-topdown').find(a=>a.id.endsWith('robot-deminage-bras'));assert.ok(eod.sheet.clips.attack,'the EOD arm reaches and grips');
  assert.ok(robots.find(v=>v.id.endsWith('robot-combat')).parts[0].id.endsWith('tourelle'));
 });
+
+test('WAR MILITARY COLLECTION — MIL.07 isometric land vehicles: 50 machines × 5 states × 8 directions, turrets placed by socket',{skip:!has('vehicles-iso')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-vehicles-iso-'));const vehicles=list.filter(a=>a.kind==='vehicle'),parts=list.filter(a=>a.kind==='part');
+ const dirs=['e','se','s','sw','w','nw','n','ne'];
+ assert.equal(vehicles.length,50);assert.equal(parts.length,34);
+ const ids=new Set(all.map(a=>a.id));
+ for(const v of vehicles){
+  assert.ok(ids.has(v.topdown),v.id+': same machine as '+v.topdown);
+  const d=await json(v.sheet.json),names=engineAccepts(d);assert.equal(names.size,40,v.id+': 5 states × 8 directions');
+  for(const c of ['idle','move','idle_damaged','move_damaged','destroyed'])for(const dir of dirs)assert.ok(names.has(c+'_'+dir),v.id+' '+c+'_'+dir);
+  assert.deepEqual(v.directions,dirs);assert.equal(v.perspective,'iso');assert.equal(Object.keys(v.factionPaints).length,7);assert.ok(v.materials,v.id+' materials');
+  assert.ok((await read(v.spriteUrl)).length<=1048576,v.id+' under 1 MB');assert.equal(d.warlikeOriginals.pixelsPerMeter,32);
+  assert.ok(d.sockets.exhaust.clips.move_se.every(Boolean),v.id+' exhaust socket');
+  for(const p of v.parts||[]){
+   const part=parts.find(x=>x.id===p.id);assert.ok(part,p.id);assert.equal(part.mount.relativeTo,v.id);
+   const sock=d.sockets[p.mount.socket];assert.ok(sock,v.id+' has the socket '+p.mount.socket);
+   for(const dir of dirs){assert.ok(sock.clips['move_'+dir].every(f=>f&&f.x>=0&&f.x<=d.cell.width&&f.y>=0&&f.y<=d.cell.height),v.id+' mount inside the cell '+dir);assert.ok(p.mount.byDirection[dir],dir)}
+  }
+ }
+ for(const p of parts){const d=await json(p.sheet.json),names=engineAccepts(d);assert.deepEqual(p.sheet.pivot,{x:0.5,y:0.5},p.id+': turret ring at the cell centre (Engine attaches by the centre)');
+  for(const c of ['idle','attack','idle_damaged','destroyed'])for(const dir of dirs)assert.ok(names.has(c+'_'+dir),p.id+' '+c+'_'+dir);
+  if(d.sockets?.muzzle)for(const [clip,frames] of Object.entries(d.sockets.muzzle.clips))for(const f of frames)assert.ok(f.x>=0&&f.x<=d.cell.width&&f.y>=0&&f.y<=d.cell.height,p.id+' '+clip+' muzzle inside the cell')}
+ const mbt=parts.find(p=>p.id.endsWith('char-combat-principal-tourelle'));assert.ok((await json(mbt.sheet.json)).sockets.muzzle.clips.attack_ne.length===4);
+ assert.ok(parts.find(p=>p.id.endsWith('radar-mobile-antenne')).sheet.clips.radar_s,'the radar turns in 2.5D too');
+ for(const s of ['canon-tracte','obusier-tracte'])assert.equal(vehicles.find(v=>v.id.endsWith(s)).parts[0].mount.travelRotation,180,s);
+});
