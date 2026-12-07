@@ -87,29 +87,6 @@ Onze genres couverts : guerre moderne, stratégie, simulation/restauration, horr
 
 Pour reproduire le catalogue : `npm test` puis `npm run build`. Les fichiers produits sont des ressources réelles téléchargeables que Library peut recevoir via les transferts déjà existants ; l'intégration et la jouabilité dans Engine restent à valider séparément.
 
-## Stockage : Pages pour le catalogue, R2 pour les collections volumineuses (décembre 2026)
-
-Cloudflare Pages accepte 20 000 fichiers par déploiement. Le Store en compte déjà environ 18 500. L'architecture retenue garde **les mêmes URL** pour tous les assets :
-
-- **Pages** : interface (`*.html`, `*.js`, `*.css`), catalogues et manifestes (`sprites.json`, `collection.json`, `index.json`, `models.json`, `ui.json`, `textures.json`, `preview.png`, licences).
-- **R2** (bucket `warlike-asset-store`) : les fichiers lourds des dossiers listés dans `r2-offload.json` (`folders`), rangés sous la même clé que leur URL (`assets/free/<dossier>/…`).
-- **Sprite atlas** : chaque personnage, slime ou véhicule regroupe toutes ses animations dans **une seule** PNG en grille (`warlike.animated.sprites.v1`), au lieu d'un fichier par image. Décors, tuiles et icônes sont regroupés en atlas par famille.
-- **Compatibilité historique** : `functions/assets/free/[[path]].js` répond aux anciennes URL depuis R2, sur la même origine. Les références enregistrées dans Library, Engine et les projets restent donc valides, et les contrôles d'origine (`STORE_ORIGIN`, `/assets/free/`) ne changent pas. Si un objet est absent de R2, c'est le fichier statique de Pages qui est servi. Le workflow `r2-sync.yml` **copie sans jamais supprimer** : une ancienne URL ne disparaît pas.
-
-**Fonctionnement.** `npm run build` lance `scripts/build-store.mjs`, puis `scripts/r2-postbuild.mjs`. Ce dernier :
-- quand le déchargement est actif, retire de `dist/` **uniquement** les fichiers dont la copie R2 est attestée. Le workflow de copie publie dans R2 un reçu (`.r2-receipt.json`, avec le SHA-256 de chaque fichier) après `rclone check`. Le build lit ce reçu sur le site en ligne (`receiptOrigin`) et ne retire un fichier que si son SHA-256 correspond. Sans reçu, ou pour un fichier nouveau ou modifié pas encore copié, le fichier reste sur Pages ;
-- écrit `dist/_routes.json`, qui limite la Function aux dossiers déchargés (et ne l'appelle jamais quand le déchargement est inactif) ;
-- **refuse le build** au-delà de `maxPagesFiles` (19 900), au lieu de laisser partir un déploiement qui échouerait.
-
-**Mise en service (une seule fois).**
-1. Ajouter au dépôt les secrets GitHub `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (jeton d'API R2 avec écriture sur `warlike-asset-store`) et `CLOUDFLARE_ACCOUNT_ID`. Lancer ensuite « Copy large asset collections to R2 » (`workflow_dispatch`).
-2. Dans le projet Pages du Store, aller dans Settings → Bindings → R2 bucket, et ajouter la variable `STORE_R2` → `warlike-asset-store`.
-3. Activer le déchargement avec la variable d'environnement Pages `WARLIKE_R2_OFFLOAD=1` (ou `"enabled": true` dans `r2-offload.json`), puis redéployer. `WARLIKE_R2_OFFLOAD=0` revient immédiatement au tout-Pages.
-
-Pour décharger un autre dossier volumineux (par exemple `kenney`, environ 17 000 fichiers), il suffit de l'ajouter à `folders`.
-
-**Points d'attention.** Sur l'offre gratuite de Workers, chaque fichier servi par R2 compte comme une requête de Function (100 000 par jour). Le cache HTTP (`max-age` d'un jour, ETag, `304`) limite les téléchargements, mais pas les invocations. Dans les réglages Pages, l'option « Fail open » sert le statique si ce quota est atteint. Le stockage R2 gratuit couvre 10 Go.
-
 ## WarLike Originals 2D — collections 2D / 2.5D générées par code (décembre 2026)
 
 `assets/free/warlike-originals-2d/` contient des collections **dessinées entièrement par code** (SVG vectoriel → PNG via `rsvg-convert`), sous licence CC0. Aucune ressource externe n'est utilisée. Le générateur et ses recettes sont dans `scripts/originals2d/` :
@@ -139,6 +116,29 @@ Pour décharger un autre dossier volumineux (par exemple `kenney`, environ 17 00
 - Les collections top-down de personnages et isométriques (bâtiments, unités) ne sont pas encore produites par ce lot.
 
 Reproduire : `python3 scripts/originals2d/population.py`, `military.py`, `vehicles.py`, `slime_adventure.py` (Python 3, Pillow, NumPy, `rsvg-convert` ; `pyoxipng` facultatif). Contrôles : `node --test tests/warlike-originals-2d.test.mjs`. Validation dans un vrai navigateur avec Engine : `node scripts/originals2d/validate-in-engine.mjs <chemin du dépôt WarLike-Engine>` (Playwright).
+
+## Stockage : Pages pour le catalogue, R2 pour les collections volumineuses (décembre 2026)
+
+Cloudflare Pages accepte 20 000 fichiers par déploiement. Le Store en compte déjà environ 18 500. L'architecture retenue garde **les mêmes URL** pour tous les assets :
+
+- **Pages** : interface (`*.html`, `*.js`, `*.css`), catalogues et manifestes (`sprites.json`, `collection.json`, `index.json`, `models.json`, `ui.json`, `textures.json`, `preview.png`, licences).
+- **R2** (bucket `warlike-asset-store`) : les fichiers lourds des dossiers listés dans `r2-offload.json` (`folders`), rangés sous la même clé que leur URL (`assets/free/<dossier>/…`).
+- **Sprite atlas** : chaque personnage, slime ou véhicule regroupe toutes ses animations dans **une seule** PNG en grille (`warlike.animated.sprites.v1`), au lieu d'un fichier par image. Décors, tuiles et icônes sont regroupés en atlas par famille.
+- **Compatibilité historique** : `functions/assets/free/[[path]].js` répond aux anciennes URL depuis R2, sur la même origine. Les références enregistrées dans Library, Engine et les projets restent donc valides, et les contrôles d'origine (`STORE_ORIGIN`, `/assets/free/`) ne changent pas. Si un objet est absent de R2, c'est le fichier statique de Pages qui est servi. Le workflow `r2-sync.yml` **copie sans jamais supprimer** : une ancienne URL ne disparaît pas.
+
+**Fonctionnement.** `npm run build` lance `scripts/build-store.mjs`, puis `scripts/r2-postbuild.mjs`. Ce dernier :
+- quand le déchargement est actif, retire de `dist/` **uniquement** les fichiers dont la copie R2 est attestée. Le workflow de copie publie dans R2 un reçu (`.r2-receipt.json`, avec le SHA-256 de chaque fichier) après `rclone check`. Le build lit ce reçu sur le site en ligne (`receiptOrigin`) et ne retire un fichier que si son SHA-256 correspond. Sans reçu, ou pour un fichier nouveau ou modifié pas encore copié, le fichier reste sur Pages ;
+- écrit `dist/_routes.json`, qui limite la Function aux dossiers déchargés (quand le déchargement est inactif, seuls les reçus `.r2-receipt.json` lui sont envoyés) ;
+- **refuse le build** au-delà de `maxPagesFiles` (19 900), au lieu de laisser partir un déploiement qui échouerait.
+
+**Mise en service (une seule fois).**
+1. Ajouter au dépôt les secrets GitHub `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` (jeton d'API R2 avec écriture sur `warlike-asset-store`) et `CLOUDFLARE_ACCOUNT_ID`. Lancer ensuite « Copy large asset collections to R2 » (`workflow_dispatch`).
+2. Dans le projet Pages du Store, aller dans Settings → Bindings → R2 bucket, et ajouter la variable `STORE_R2` → `warlike-asset-store`.
+3. Activer le déchargement avec la variable d'environnement Pages `WARLIKE_R2_OFFLOAD=1` (ou `"enabled": true` dans `r2-offload.json`), puis redéployer. `WARLIKE_R2_OFFLOAD=0` revient immédiatement au tout-Pages.
+
+Pour décharger un autre dossier volumineux (par exemple `kenney`, environ 17 000 fichiers), il suffit de l'ajouter à `folders`.
+
+**Points d'attention.** Sur l'offre gratuite de Workers, chaque fichier servi par R2 compte comme une requête de Function (100 000 par jour). Le cache HTTP (`max-age` d'un jour, ETag, `304` ; `412` si une précondition `If-Match` échoue) limite les téléchargements, mais pas les invocations. Dans les réglages Pages, l'option « Fail open » sert le statique si ce quota est atteint. Le stockage R2 gratuit couvre 10 Go.
 
 ## WarLike Gaia — Terrain Studio (prototype 0.1)
 
