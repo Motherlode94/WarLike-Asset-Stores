@@ -15,6 +15,17 @@ The origin is `https://warlike-asset-stores.pages.dev`; Library receives at `htt
 
 The `assets/free/warlike-originals/` package contains eight original low-poly modular models with per-model GLB files, SVG preview illustrations, a JSON manifest, and a CC0 declaration. They are simple prototypes intended for simulation, RTS/FPS scenery, buildings and props, not animated high-fidelity characters. The binaries are committed to this repository and are served as assets, not fabricated catalog links.
 
+
+### WarLike Originals · Kit 2 (93 modèles, 3D + 2D + 2.5D)
+
+`assets/free/warlike-originals/kit2/` contient 93 modèles originaux CC0 en neuf thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
+
+- un GLB low-poly à taille réelle (64 px = 1 m) qui garde sa recette procédurale, rouvrable dans **Modèle procédural 3D** de WarLike Engine ;
+- un sprite 2D vu de côté (`kit2/side/`) ;
+- un sprite 2.5D isométrique (`kit2/iso/`), qui sert aussi de vignette.
+
+Les modèles sont listés dans `models.json` (un pack par thème) et les sprites dans `sprites.json`, affiché dans l'espace 2D. WarLike Engine est la source (`scripts/assets/build-warlike-originals.mjs`). Pour mettre le Store à jour : `node scripts/import-warlike-originals-kit2.mjs <chemin du dépôt WarLike-Engine>`.
+
 ## Gameplay Store — nouveaux packs Blueprint natifs (novembre 2026)
 
 Le rayon `extensions.html` contient désormais quatre packs supplémentaires : **Plateforme 2D** (pièces, checkpoint et sortie), **Horreur / Escape Room** (clé, console, porte, extraction), **Ferme et commerce** (graines, production, ventes) et **RTS Logistique** (mine, ressources et capture). Chaque pack est un véritable fichier JSON versionné, avec **4 à 5 recettes WarNode** utilisant les événements et actions de gameplay du moteur, et non une simple fiche sans fichier.
