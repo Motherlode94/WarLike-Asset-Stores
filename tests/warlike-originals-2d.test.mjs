@@ -224,3 +224,18 @@ test('WAR MILITARY COLLECTION — MIL.06 isometric infantry: 22 roles × 8 clips
  }
  const hmg=list.find(a=>a.id.endsWith('-mitrailleur-lourd'));assert.ok(hmg.sheet.clips.attack_deployed_se,'the tripod gun fires in 2.5D too');
 });
+
+test('WAR MILITARY COLLECTION — armour and land vehicles from above: the 17 missing vehicles, states, turrets, faction paints',{skip:!has('armor-topdown')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-armor-topdown-'));const vehicles=list.filter(a=>a.kind==='vehicle'),parts=list.filter(a=>a.kind==='part');
+ assert.equal(vehicles.length,17);
+ for(const slug of ['char-combat-principal','chasseur-de-chars','vci-roues','vtt-chenille','blinde-amphibie','blinde-commandement','blinde-genie','jeep-militaire','jeep-blindee','pickup-militaire','vehicule-tactique-leger','mrap','moto-militaire','quad-militaire','camion-ravitaillement','ambulance-militaire','camion-atelier'])
+  assert.ok(vehicles.some(v=>v.id.endsWith('-'+slug)),slug);
+ for(const v of vehicles){
+  const d=await json(v.sheet.json);engineAccepts(d);
+  for(const c of ['idle','move','idle_damaged','move_damaged','destroyed'])assert.ok(v.sheet.clips[c],v.id+' '+c);
+  assert.equal(v.perspective,'topdown');assert.equal(v.materials.slots.length,3);assert.equal(Object.keys(v.factionPaints).length,7);
+  for(const p of v.parts||[]){const part=parts.find(x=>x.id===p.id);assert.ok(part?.sheet.clips.attack&&Number.isFinite(p.mount.x),p.id)}
+ }
+ assert.equal(parts.length,vehicles.filter(v=>v.parts).length,'one turret sheet per turreted vehicle');
+ assert.equal(vehicles.find(v=>v.id.endsWith('chasseur-de-chars')).parts[0].mount.traverseDegrees,24,'the casemate gun has a narrow traverse');
+});
