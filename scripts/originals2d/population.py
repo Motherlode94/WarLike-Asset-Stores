@@ -12,6 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from core import AnimatedSheet, Collection, clean_dir  # noqa: E402
 import humanoid_side as hs  # noqa: E402
+hs.STYLE["elbow_down"] = True  # arms holding a weapon or a tool: the elbow hangs down, never raised to the shoulder
 from humanoid_side import Person  # noqa: E402
 
 P = Person

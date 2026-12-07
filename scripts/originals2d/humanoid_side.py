@@ -99,7 +99,7 @@ class Pose:
     far_local: tuple | None = None
     drop: float = 0.0                # weapon falling out of the hands (death) 0..1
     deploy: float = 0.0              # crew weapon unfolded on the ground (tripod, bipod) 0..1
-    elbow_down: bool = False         # IK: choose the lower elbow (new roles only; older sheets keep their pixels)
+    elbow_down: bool = False         # IK: choose the lower elbow (STYLE["elbow_down"] turns it on for a whole collection)
 
 
 STYLE = {"head": 1.0, "outline": None, "mature": False}  # a universe can set proportions, line colour, finish
