@@ -28,7 +28,7 @@ export function toStoreAsset(a,author){
   animationNames:Array.isArray(a.animationClips)?a.animationClips.map(c=>typeof c==='string'?c:String(c?.name||'')).filter(Boolean):[],
   textureFiles:Array.isArray(a.textureFiles)?a.textureFiles.filter(path=>typeof path==='string'&&/^\.\/assets\/free\/textures\/[a-z0-9_.-]+\.(png|jpg|jpeg|webp)$/i.test(path)).slice(0,64):[],
   source:typeof a.sourceUrl==='string'&&a.sourceUrl.startsWith('https://')?a.sourceUrl:author==='KayKit'?'https://kaylousberg.com/game-assets':author==='Kenney'?'https://kenney.nl/assets':'https://quaternius.com/',
-  license:String(a.license||'CC0-1.0'),bundled:true};
+  license:String(a.license||'CC0-1.0'),...(Array.isArray(a.materialSlots)?{materialSlots:a.materialSlots}:{}),bundled:true};
 }
 export async function loadBundledCatalog(){
  const entries=[['KayKit','./assets/free/kaykit/models.json'],['Kenney','./assets/free/kenney/models.json'],['Quaternius','./assets/free/quaternius/models.json'],['WarLike Originals','./assets/free/warlike-originals/models.json'],['WarLike Prototyping Kit','./assets/free/warlike-genre-packs/prototype/models.json']];
