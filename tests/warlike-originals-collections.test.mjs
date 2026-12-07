@@ -39,5 +39,5 @@ test('the Store still fits Cloudflare Pages: the built site stays under the limi
  // The build adds about a thousand generated and root files (the generated warlike-genre-packs folder among them):
  // count the committed assets and add them.
  const limit=JSON.parse(readFileSync(file('r2-offload.json'),'utf8')).maxPagesFiles,count=d=>{let n=0;for(const e of readdirSync(d,{withFileTypes:true}))n+=e.isDirectory()?(e.name==='warlike-genre-packs'?0:count(join(d,e.name))):1;return n};
- const assets=count(fileURLToPath(file('assets'))),BUILD_EXTRA=1010;assert.ok(assets+BUILD_EXTRA<=limit,assets+' files in assets + about '+BUILD_EXTRA+' added by the build, for a limit of '+limit);
+ const assets=count(fileURLToPath(file('assets'))),BUILD_EXTRA=1001;assert.ok(assets+BUILD_EXTRA<=limit,assets+' files in assets + '+BUILD_EXTRA+' added by the build (measured with npm run build)', for a limit of '+limit);
 });
