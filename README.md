@@ -21,7 +21,7 @@ The `assets/free/warlike-originals/` package contains eight original low-poly mo
 `assets/free/warlike-originals/kit2/` contient 125 modèles originaux CC0, dont 38 véhicules militaires et civils à taille réelle, en dix thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), simulation, militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
 
 - un GLB low-poly à taille réelle (64 px = 1 m) qui garde sa recette procédurale, rouvrable dans **Modèle procédural 3D** de WarLike Engine ;
-- un sprite 2D vu de côté (`kit2/side/`) ;
+- un sprite 2D vu de côté (`kit2/side/`), dessiné à la même échelle que tous les autres (64 px = 1 m) ;
 - un sprite 2.5D isométrique (`kit2/iso/`), qui sert aussi de vignette.
 
 Les modèles sont listés dans `models.json` (un pack par thème) et les sprites dans `sprites.json`, affiché dans l'espace 2D. WarLike Engine est la source (`scripts/assets/build-warlike-originals.mjs`). Pour mettre le Store à jour : `node scripts/import-warlike-originals-kit2.mjs <chemin du dépôt WarLike-Engine>`.
