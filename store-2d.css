@@ -142,3 +142,18 @@ html[data-warlike-app="warlike-asset-stores"] .s2d-side-actions .btn{text-align:
  .s2d-toolbar select{max-width:none;flex:1 1 140px}.s2d-search kbd{display:none}
 }
 @media(prefers-reduced-motion:reduce){.s2d-card,.s2d-chip,.s2d-pack{transition:none}}
+
+/* WarLike Originals 2D: a sprite-sheet cell as thumbnail */
+.s2d-cell{position:absolute;inset:0;margin:auto;height:calc(100% - 16px);max-width:calc(100% - 16px);background-repeat:no-repeat;filter:drop-shadow(0 4px 5px #0005)}
+.s2d-pack .s2d-cell{position:static;display:block;width:44px;height:44px;flex:none}
+.s2d-materials{display:grid;gap:8px;padding:10px;border:1px solid var(--wl-border,#3a3f4a);border-radius:8px}
+.s2d-materials h3{margin:0;font-size:.9rem}
+.s2d-slots{display:grid;gap:6px}
+.s2d-slot{display:flex;align-items:center;gap:8px;font-size:.82rem}
+.s2d-slot input[type=color]{width:34px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+.s2d-presets{display:flex;flex-wrap:wrap;gap:4px}
+.s2d-preset{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:999px;border:1px solid var(--wl-border,#3a3f4a);background:var(--wl-surface-raised,#20242c);color:inherit;font-size:.75rem;cursor:pointer}
+.s2d-preset i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #0006}
+.s2d-preset[aria-pressed=true]{outline:2px solid var(--wl-accent,#e0a030)}
+.s2d-mat-actions{display:flex;flex-wrap:wrap;gap:6px}
+.s2d-mat-actions .btn{font-size:.8rem;padding:6px 10px}
