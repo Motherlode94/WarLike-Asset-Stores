@@ -100,11 +100,14 @@ class Pose:
     drop: float = 0.0                # weapon falling out of the hands (death) 0..1
 
 
+STYLE = {"head": 1.0, "outline": None}  # a universe can set realistic proportions / its own line colour
+
+
 def dims(p: Person):
     H = p.H
     child = p.age == "child"
     teen = p.age == "teen"
-    hh = H * (0.215 if child else 0.18 if teen else 0.168)
+    hh = H * (0.215 if child else 0.18 if teen else 0.168) * STYLE["head"]
     torso = H * (0.28 if child else 0.30)
     thigh = H * (0.23 if child else 0.245)
     shin = H * (0.22 if child else 0.235)

@@ -270,6 +270,7 @@ class AnimatedSheet:
     key_frames: list | None = None
     key_defs: str = ""
     materials: list | None = None  # [{id, label, default}]
+    post: object = None  # optional colour grading applied to the rendered sheet (after the material mask)
 
     def layout(self):
         """Clips follow each other in reading order (optionally each on a new row)."""
@@ -417,8 +418,15 @@ class Collection:
             "collider": collider, "generator": f"scripts/originals2d (v{GENERATOR_VERSION})", "license": "CC0-1.0",
         }
         mat_entry = None
+        raw = img
+        if sheet.post is not None:
+            img = sheet.post(raw)
+            data = png_bytes(img)
+            if len(data) > MAX_ENGINE_PNG:
+                raise RuntimeError(f"{sheet.slug}: {len(data)} bytes after grading, above the 1 MB Engine import limit")
+            (self.dir / png_rel).write_bytes(data)
         if sheet.key_frames is not None and sheet.materials:
-            mask = material_mask(img, sheet.render_keyed())
+            mask = material_mask(raw, sheet.render_keyed())
             mdata = png_bytes(mask)
             mask_rel = f"{sub}/{sheet.slug}.materials.png"
             self._write(mask_rel, mdata)
