@@ -1,5 +1,7 @@
 import {generateGenreAssets} from './generate-genre-models.mjs';
-await generateGenreAssets();
+import {generatePrototypeAssets} from './generate-prototype-assets.mjs';
+await generateGenreAssets(); // Legacy URLs retained for existing projects.
+await generatePrototypeAssets();
 import {mkdir,readdir,copyFile,link,rm,access} from 'node:fs/promises';
 import path from 'node:path';
 const root=path.resolve(import.meta.dirname,'..'),out=path.join(root,'dist');
