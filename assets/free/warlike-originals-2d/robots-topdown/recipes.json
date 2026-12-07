@@ -1,0 +1,175 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "robots-topdown",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-robots-topdown-robot-roues",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.6,
+    "W": 1.6,
+    "style": "wheeled"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-chenille",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.2,
+    "W": 1.4,
+    "style": "tracked"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-quadrupede",
+   "archetype": "robot",
+   "spec": {
+    "L": 1.1,
+    "W": 0.6,
+    "style": "quadruped"
+   },
+   "paint": [
+    "#3a3d40",
+    "#2a2c30",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-reconnaissance",
+   "archetype": "robot",
+   "spec": {
+    "L": 0.9,
+    "W": 0.6,
+    "style": "recon"
+   },
+   "paint": [
+    "#4a4f46",
+    "#3a3e36",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-combat-tourelle",
+   "archetype": "robot",
+   "part": {
+    "kind": "robot_part",
+    "robot_part": "rws",
+    "x": 0.0,
+    "y": 0.0,
+    "slug": "tourelle",
+    "label": "Poste d'armes téléopéré"
+   },
+   "spec": {
+    "L": 2.8,
+    "W": 1.8,
+    "style": "tracked"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-combat",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.8,
+    "W": 1.8,
+    "style": "tracked"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-deminage-bras",
+   "archetype": "robot",
+   "part": {
+    "kind": "robot_part",
+    "robot_part": "arm",
+    "x": 0.12,
+    "y": 0.0,
+    "slug": "bras",
+    "label": "Bras manipulateur"
+   },
+   "spec": {
+    "L": 1.4,
+    "W": 0.9,
+    "style": "tracked"
+   },
+   "paint": [
+    "#5a6248",
+    "#e3a51c",
+    "#e05a2a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-deminage",
+   "archetype": "robot",
+   "spec": {
+    "L": 1.4,
+    "W": 0.9,
+    "style": "tracked"
+   },
+   "paint": [
+    "#5a6248",
+    "#e3a51c",
+    "#e05a2a"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-logistique",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.4,
+    "W": 1.5,
+    "style": "logistics"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-robots-topdown-robot-evacuation",
+   "archetype": "robot",
+   "spec": {
+    "L": 2.6,
+    "W": 1.4,
+    "style": "medevac"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "pixelsPerMeter": 32
+  }
+ ]
+}

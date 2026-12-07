@@ -1,0 +1,1724 @@
+[
+ {
+  "id": "free-wlo2d-robots-topdown-robot-chenille",
+  "name": "Robot terrestre chenillé",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "tracked",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-chenille.png",
+  "width": 480,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "31fc42d44eb594d2fc637e433d2b257b6b247e97b0f0c4ee785c19c97abc6c41",
+  "bytes": 24035,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-chenille.sprites.json",
+   "cell": {
+    "width": 120,
+    "height": 96
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 70.4,
+   "height": 44.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-chenille.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.2,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-combat",
+  "name": "Robot de combat",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "tracked",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat.png",
+  "width": 576,
+  "height": 448,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "8a738d42e5c81dc42a093c246eea3edf3584469c06dbe9499dfc57ada8c7b07c",
+  "bytes": 27970,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat.sprites.json",
+   "cell": {
+    "width": 144,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 89.6,
+   "height": 57.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.8,
+  "parts": [
+   {
+    "id": "free-wlo2d-robots-topdown-robot-combat-tourelle",
+    "kind": "robot_part",
+    "mount": {
+     "x": 0.0,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-robots-topdown-robot-combat"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-combat-tourelle",
+  "name": "Robot de combat · Poste d'armes téléopéré",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "robot_part",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat-tourelle.png",
+  "width": 512,
+  "height": 256,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "a6e85183bbeb402ba33a319538bebf9bdabb9c7795a5720122f154eee9696be7",
+  "bytes": 3962,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat-tourelle.sprites.json",
+   "cell": {
+    "width": 128,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-combat-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-robots-topdown-robot-combat"
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-deminage",
+  "name": "Robot de déminage",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "tracked",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage.png",
+  "width": 384,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "896948c30d11a3a43d10b66171957fa99709faf53c1f5aea7cea72516d03e899",
+  "bytes": 18604,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage.sprites.json",
+   "cell": {
+    "width": 96,
+    "height": 80
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 44.8,
+   "height": 28.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#e3a51c"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e05a2a"
+    }
+   ]
+  },
+  "realSizeMeters": 1.4,
+  "parts": [
+   {
+    "id": "free-wlo2d-robots-topdown-robot-deminage-bras",
+    "kind": "robot_part",
+    "mount": {
+     "x": 5.4,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-robots-topdown-robot-deminage"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-deminage-bras",
+  "name": "Robot de déminage · Bras manipulateur",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "robot_part",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage-bras.png",
+  "width": 448,
+  "height": 224,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "49bf5e5a6ef943b9fc807acc411618b006abc2af3ab8848428c1b7c2d5b31846",
+  "bytes": 3445,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage-bras.sprites.json",
+   "cell": {
+    "width": 112,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-deminage-bras.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5a6248"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#e3a51c"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e05a2a"
+    }
+   ]
+  },
+  "mount": {
+   "x": 5.4,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-robots-topdown-robot-deminage"
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-evacuation",
+  "name": "Robot d'évacuation médicale",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "medevac",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-evacuation.png",
+  "width": 544,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "d6648ed1c1bc47779b1965281062137e464e81fc4d35f1844436a8ee56230d5f",
+  "bytes": 27444,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-evacuation.sprites.json",
+   "cell": {
+    "width": 136,
+    "height": 96
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 83.2,
+   "height": 44.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-evacuation.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-logistique",
+  "name": "Robot logistique (mule)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "logistics",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-logistique.png",
+  "width": 512,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "ceb9e99fbb54703828dda350d938df06c8168ea8f5f7d67922cd76046dd27719",
+  "bytes": 28568,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-logistique.sprites.json",
+   "cell": {
+    "width": 128,
+    "height": 96
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 76.8,
+   "height": 48.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-logistique.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.4,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-quadrupede",
+  "name": "Robot quadrupède",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "quadruped",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-quadrupede.png",
+  "width": 352,
+  "height": 288,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "b0d025903e3a950cf8782dc450ec6eae735497a6411ea86a864ad8ad214934e7",
+  "bytes": 16205,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-quadrupede.sprites.json",
+   "cell": {
+    "width": 88,
+    "height": 72
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 35.2,
+   "height": 19.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-quadrupede.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d40"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c30"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 1.1,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-reconnaissance",
+  "name": "Robot de reconnaissance",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "recon",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-reconnaissance.png",
+  "width": 320,
+  "height": 288,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "eee6e0a4e45700bbc9ebd306fdf741f0bfe1b03f8c29873ca96fe812210da896",
+  "bytes": 15330,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-reconnaissance.sprites.json",
+   "cell": {
+    "width": 80,
+    "height": 72
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 28.8,
+   "height": 19.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-reconnaissance.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f46"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e36"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 0.9,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-robots-topdown-robot-roues",
+  "name": "Robot terrestre à roues (6×6)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-robots-topdown",
+  "packName": "WarLike Originals 2D · Robots terrestres militaires · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Robots terrestres",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "robot",
+   "wheeled",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-roues.png",
+  "width": 544,
+  "height": 416,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1d864013542bdc31eb08f1c20f1f54ac634d9445baee4b27e6fb3d243bae0166",
+  "bytes": 28267,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-roues.sprites.json",
+   "cell": {
+    "width": 136,
+    "height": 104
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 83.2,
+   "height": 51.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/robots-topdown/topdown/robot-roues.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ }
+]

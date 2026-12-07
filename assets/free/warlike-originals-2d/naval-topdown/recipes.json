@@ -1,0 +1,259 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "naval-topdown",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-naval-topdown-zodiac",
+   "archetype": "ship",
+   "spec": {
+    "L": 5.8,
+    "W": 2.5,
+    "style": "zodiac"
+   },
+   "paint": [
+    "#3a3d36",
+    "#2a2c2e",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-vedette-rapide-canon",
+   "archetype": "ship",
+   "part": {
+    "kind": "naval_gun",
+    "x": 0.3,
+    "y": 0.0,
+    "gun_size": 0.2,
+    "slug": "canon",
+    "label": "Tourelle de canon"
+   },
+   "spec": {
+    "L": 24.0,
+    "W": 6.0,
+    "style": "vedette"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-vedette-rapide",
+   "archetype": "ship",
+   "spec": {
+    "L": 24.0,
+    "W": 6.0,
+    "style": "vedette"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-navire-debarquement",
+   "archetype": "ship",
+   "spec": {
+    "L": 110.0,
+    "W": 18.0,
+    "style": "landing"
+   },
+   "paint": [
+    "#6e767c",
+    "#8a9298",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 8
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-corvette-canon",
+   "archetype": "ship",
+   "part": {
+    "kind": "naval_gun",
+    "x": 0.36,
+    "y": 0.0,
+    "gun_size": 0.2,
+    "slug": "canon",
+    "label": "Tourelle de canon"
+   },
+   "spec": {
+    "L": 90.0,
+    "W": 13.0,
+    "style": "corvette"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 8
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-corvette",
+   "archetype": "ship",
+   "spec": {
+    "L": 90.0,
+    "W": 13.0,
+    "style": "corvette"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 8
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-destroyer-canon",
+   "archetype": "ship",
+   "part": {
+    "kind": "naval_gun",
+    "x": 0.38,
+    "y": 0.0,
+    "gun_size": 0.18,
+    "slug": "canon",
+    "label": "Tourelle de canon"
+   },
+   "spec": {
+    "L": 155.0,
+    "W": 20.0,
+    "style": "destroyer"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 8
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-destroyer",
+   "archetype": "ship",
+   "spec": {
+    "L": 155.0,
+    "W": 20.0,
+    "style": "destroyer"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 8
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-croiseur-canon-avant",
+   "archetype": "ship",
+   "part": {
+    "kind": "naval_gun",
+    "x": 0.4,
+    "y": 0.0,
+    "gun_size": 0.17,
+    "slug": "canon-avant",
+    "label": "Canon avant"
+   },
+   "spec": {
+    "L": 175.0,
+    "W": 21.0,
+    "style": "cruiser"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 4
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-croiseur-canon-arriere",
+   "archetype": "ship",
+   "part": {
+    "kind": "naval_gun",
+    "x": -0.3,
+    "y": 0.0,
+    "gun_size": 0.17,
+    "slug": "canon-arriere",
+    "label": "Canon arrière"
+   },
+   "spec": {
+    "L": 175.0,
+    "W": 21.0,
+    "style": "cruiser"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 4
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-croiseur",
+   "archetype": "ship",
+   "spec": {
+    "L": 175.0,
+    "W": 21.0,
+    "style": "cruiser"
+   },
+   "paint": [
+    "#7d868e",
+    "#9aa2a8",
+    "#e0e4e8"
+   ],
+   "pixelsPerMeter": 4
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-porte-avions",
+   "archetype": "ship",
+   "spec": {
+    "L": 330.0,
+    "W": 76.0,
+    "style": "carrier"
+   },
+   "paint": [
+    "#80888e",
+    "#9aa2a8",
+    "#e8d24a"
+   ],
+   "pixelsPerMeter": 4
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-drone-naval-surface",
+   "archetype": "ship",
+   "spec": {
+    "L": 7.0,
+    "W": 2.2,
+    "style": "usv"
+   },
+   "paint": [
+    "#4a4f56",
+    "#3a3e44",
+    "#e3a51c"
+   ],
+   "pixelsPerMeter": 32
+  },
+  {
+   "id": "free-wlo2d-naval-topdown-drone-sous-marin",
+   "archetype": "ship",
+   "spec": {
+    "L": 4.5,
+    "W": 0.55,
+    "style": "uuv"
+   },
+   "paint": [
+    "#e8c63a",
+    "#3a3e44",
+    "#2a2c2e"
+   ],
+   "pixelsPerMeter": 32
+  }
+ ]
+}

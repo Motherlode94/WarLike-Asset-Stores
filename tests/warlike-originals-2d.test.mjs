@@ -222,3 +222,15 @@ test('WAR MILITARY COLLECTION — helicopters, aircraft and drones from above: t
  for(const p of parts.filter(p=>p.id.includes('rotor')))assert.ok(p.sheet.clips.spin,p.id);
  assert.ok(parts.find(p=>p.id.endsWith('radome')).sheet.clips.radar,'the AWACS radome turns');
 });
+
+test('WAR MILITARY COLLECTION — naval forces and ground robots from above: the 17 missing units',{skip:!has('naval-topdown')||!has('robots-topdown')},async()=>{
+ const pick=cid=>all.filter(a=>a.id.startsWith('free-wlo2d-'+cid+'-'));const ships=pick('naval-topdown').filter(a=>a.kind==='vehicle'),robots=pick('robots-topdown').filter(a=>a.kind==='vehicle');
+ assert.equal(ships.length,9);assert.equal(robots.length,8);
+ for(const v of [...ships,...robots]){const d=await json(v.sheet.json);engineAccepts(d);for(const c of ['idle','move','idle_damaged','move_damaged','destroyed'])assert.ok(v.sheet.clips[c],v.id+' '+c);
+  assert.ok(d.cell.width<=2048&&d.cell.height<=2048,v.id);const ppm=d.warlikeOriginals.pixelsPerMeter;assert.ok([32,16,8,4].includes(ppm),v.id);
+  assert.ok(Math.abs(ppm*v.realSizeMeters-v.collider.width)<1,v.id+': collider = real length at the sheet scale')}
+ const carrier=ships.find(v=>v.id.endsWith('porte-avions'));assert.equal((await json(carrier.sheet.json)).warlikeOriginals.pixelsPerMeter,4,'a 330 m carrier at 4 px = 1 m');
+ assert.equal(ships.find(v=>v.id.endsWith('croiseur')).parts.length,2,'cruiser: fore and aft guns');
+ const eod=pick('robots-topdown').find(a=>a.id.endsWith('robot-deminage-bras'));assert.ok(eod.sheet.clips.attack,'the EOD arm reaches and grips');
+ assert.ok(robots.find(v=>v.id.endsWith('robot-combat')).parts[0].id.endsWith('tourelle'));
+});

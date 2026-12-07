@@ -1,0 +1,2331 @@
+[
+ {
+  "id": "free-wlo2d-naval-topdown-corvette",
+  "name": "Corvette",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "corvette",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette.png",
+  "width": 3072,
+  "height": 608,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "7a7d4b8ccc2f5d896b8c7c3176ac7e7f7e127f6a127b1ac3d8d6415767659ff1",
+  "bytes": 102886,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette.sprites.json",
+   "cell": {
+    "width": 768,
+    "height": 152
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 720.0,
+   "height": 104.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 90.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-naval-topdown-corvette-canon",
+    "kind": "naval_gun",
+    "mount": {
+     "x": 259.2,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-naval-topdown-corvette"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-corvette-canon",
+  "name": "Corvette · Tourelle de canon",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "naval_gun",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette-canon.png",
+  "width": 832,
+  "height": 416,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "bc026e1a33b5ca3f71cfcffb729c6dabf4526a0e549cdbb6fc3e77b59a5fe102",
+  "bytes": 9789,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette-canon.sprites.json",
+   "cell": {
+    "width": 208,
+    "height": 208
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/corvette-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": 259.2,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-naval-topdown-corvette"
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-croiseur",
+  "name": "Croiseur",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "cruiser",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur.png",
+  "width": 3008,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "5ed65fb0f6ce6cf8628492bb3437b83853281b60c492015168a662b45148f306",
+  "bytes": 90969,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur.sprites.json",
+   "cell": {
+    "width": 752,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 700.0,
+   "height": 84.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 175.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-naval-topdown-croiseur-canon-avant",
+    "kind": "naval_gun",
+    "mount": {
+     "x": 280.0,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-naval-topdown-croiseur"
+    }
+   },
+   {
+    "id": "free-wlo2d-naval-topdown-croiseur-canon-arriere",
+    "kind": "naval_gun",
+    "mount": {
+     "x": -210.0,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-naval-topdown-croiseur"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-croiseur-canon-arriere",
+  "name": "Croiseur · Canon arrière",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "naval_gun",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-arriere.png",
+  "width": 640,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "7b77a771aff97df82646affe0b6bc753ea57cda73996855590f2481d744fe56b",
+  "bytes": 7377,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-arriere.sprites.json",
+   "cell": {
+    "width": 160,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-arriere.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": -210.0,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-naval-topdown-croiseur"
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-croiseur-canon-avant",
+  "name": "Croiseur · Canon avant",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "naval_gun",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-avant.png",
+  "width": 640,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "7b77a771aff97df82646affe0b6bc753ea57cda73996855590f2481d744fe56b",
+  "bytes": 7377,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-avant.sprites.json",
+   "cell": {
+    "width": 160,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/croiseur-canon-avant.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": 280.0,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-naval-topdown-croiseur"
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-destroyer",
+  "name": "Destroyer",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "destroyer",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer.png",
+  "width": 3864,
+  "height": 1040,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "2ac7c66a301ce9079db50d91d010c3436a987d14ad621c1e0f50e7ec2878502c",
+  "bytes": 188828,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer.sprites.json",
+   "cell": {
+    "width": 1288,
+    "height": 208
+   },
+   "columns": 3,
+   "rows": 5,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 1240.0,
+   "height": 160.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 155.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-naval-topdown-destroyer-canon",
+    "kind": "naval_gun",
+    "mount": {
+     "x": 471.2,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-naval-topdown-destroyer"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-destroyer-canon",
+  "name": "Destroyer · Tourelle de canon",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "naval_gun",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer-canon.png",
+  "width": 1056,
+  "height": 528,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "70fb1cecd10d16ae0a902d2d49aaa6206605b42d7d8d756823c9778df5f7b489",
+  "bytes": 13955,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer-canon.sprites.json",
+   "cell": {
+    "width": 264,
+    "height": 264
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/destroyer-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": 471.2,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-naval-topdown-destroyer"
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-drone-naval-surface",
+  "name": "Drone naval de surface",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "usv",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-naval-surface.png",
+  "width": 1088,
+  "height": 480,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "d2a1c2cd7fca54bf0f9eda61120b8a7041418a38fd720a4d2faac2eef210b701",
+  "bytes": 53915,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-naval-surface.sprites.json",
+   "cell": {
+    "width": 272,
+    "height": 120
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 224.0,
+   "height": 70.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-naval-surface.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#4a4f56"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 7.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-drone-sous-marin",
+  "name": "Drone sous-marin",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "uuv",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-sous-marin.png",
+  "width": 768,
+  "height": 288,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1e1e049340b653adc00a17fb235b3795960b3c89518ed933224ee35ece0b5a61",
+  "bytes": 22780,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-sous-marin.sprites.json",
+   "cell": {
+    "width": 192,
+    "height": 72
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 144.0,
+   "height": 17.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/drone-sous-marin.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#e8c63a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#3a3e44"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#2a2c2e"
+    }
+   ]
+  },
+  "realSizeMeters": 4.5,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-navire-debarquement",
+  "name": "Navire de débarquement",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "landing",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/navire-debarquement.png",
+  "width": 3712,
+  "height": 768,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "606b0645cbb5424e1b23fefe3defa300594c4d15e489e3af1acba255b4ae8bcb",
+  "bytes": 102706,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/navire-debarquement.sprites.json",
+   "cell": {
+    "width": 928,
+    "height": 192
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 880.0,
+   "height": 144.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/navire-debarquement.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e767c"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a9298"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 110.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-porte-avions",
+  "name": "Porte-avions",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "carrier",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/porte-avions.png",
+  "width": 2736,
+  "height": 2464,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1afe80af709de3dc0859c71f50ae676b9e73ceac3dad8ca51045b0cd14719fdc",
+  "bytes": 339024,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/porte-avions.sprites.json",
+   "cell": {
+    "width": 1368,
+    "height": 352
+   },
+   "columns": 2,
+   "rows": 7,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 1320.0,
+   "height": 304.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/porte-avions.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#80888e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8d24a"
+    }
+   ]
+  },
+  "realSizeMeters": 330.0,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-vedette-rapide",
+  "name": "Vedette rapide d'attaque",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "vedette",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide.png",
+  "width": 3264,
+  "height": 960,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1e4d38b30f4bddc42541307bb43c10fd6dfe9e3ac85c4efd8c8db32f978c5159",
+  "bytes": 147034,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide.sprites.json",
+   "cell": {
+    "width": 816,
+    "height": 240
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 768.0,
+   "height": 192.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "realSizeMeters": 24.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-naval-topdown-vedette-rapide-canon",
+    "kind": "naval_gun",
+    "mount": {
+     "x": 230.4,
+     "y": 0.0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-naval-topdown-vedette-rapide"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-vedette-rapide-canon",
+  "name": "Vedette rapide d'attaque · Tourelle de canon",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "naval_gun",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide-canon.png",
+  "width": 1344,
+  "height": 672,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "d7c72f03d760092454d19534638650d6e67e317dd47fb0265971e3bcbb11e417",
+  "bytes": 18373,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide-canon.sprites.json",
+   "cell": {
+    "width": 336,
+    "height": 336
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/vedette-rapide-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#7d868e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#9aa2a8"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4e8"
+    }
+   ]
+  },
+  "mount": {
+   "x": 230.4,
+   "y": 0.0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-naval-topdown-vedette-rapide"
+  }
+ },
+ {
+  "id": "free-wlo2d-naval-topdown-zodiac",
+  "name": "Zodiac militaire",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-naval-topdown",
+  "packName": "WarLike Originals 2D · Forces navales · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Forces navales",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ship",
+   "zodiac",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/naval-topdown/topdown/zodiac.png",
+  "width": 960,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "da259848b558e660eaaa228df05dc34cb70fbd590cfc1ac10780d5f3c2615729",
+  "bytes": 53651,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/naval-topdown/topdown/zodiac.sprites.json",
+   "cell": {
+    "width": 240,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 185.6,
+   "height": 80.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/naval-topdown/topdown/zodiac.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#3a3d36"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#2a2c2e"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e3a51c"
+    }
+   ]
+  },
+  "realSizeMeters": 5.8,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ }
+]
