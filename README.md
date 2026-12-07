@@ -71,6 +71,10 @@ Six nouvelles entrées de personnages animés (deux mannequins × profil, dessus
 
 Six VFX PNG animés originaux (impulsion, impact stylisé, fumée, soin, portail, étincelles) complètent le rayon 2D, catégorie Effets. Ce sont des images transparentes, pas des shaders ni des systèmes de particules 3D. Les anciennes vues statiques et GLB restent inchangés. La validation du transfert des séquences complètes et de leur lecture dans Library et Engine reste distincte des tests de fichiers.
 
+### STORE.P04 — Grilles et architecture modulaire
+
+Douze nouveaux proxies statiques originaux, chacun avec ses trois vues PNG : grilles métriques 1/2/8 m, murs modulaires, angle, ouvertures de porte et fenêtre, muret, escalier avec palier, toiture, passerelle et route en angle. Les matériaux de chaque proxy statique sont recensés dans le manifeste sous `materialSlots` (index, nom et valeurs PBR réelles du GLB). Les anciennes identités, géométries et textures restent inchangées. Ces surfaces de mesure sont des maillages avec matériaux simples, non des shaders ou textures autonomes ; la modification des slots dans Engine est un chantier distinct. Les tests contrôlent les dimensions, les ouvertures et les métadonnées ; validation en navigateur à confirmer.
+
 ## WarLike Genre Starter — archive de compatibilité (176 assets 2D/3D)
 
 Le script `scripts/generate-genre-models.mjs` produit **88 modèles GLB autonomes** et **88 sprites PNG transparents de 64×64 pixels** sous `assets/free/warlike-genre-packs/`. Les GLB contiennent de vrais maillages, normales et matériaux PBR simples ; le catalogue est alimenté par les manifestes générés `models.json` et `sprites.json`. Le build copie les fichiers générés vers `dist/assets/free/` avant le déploiement Cloudflare.

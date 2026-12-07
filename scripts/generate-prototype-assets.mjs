@@ -111,6 +111,28 @@ add('crossroad','Carrefour · 4 m','roads','Terrain',s=>{s.box(0,.05,0,4,.1,4,'d
 add('bridge','Pont prototype','roads','Buildings',s=>{s.box(0,.5,0,2,.2,4,'grey');for(const x of [-.95,.95])s.box(x,.85,0,.1,.5,4,'light')});
 add('terrain','Bloc de terrain · 4 m','roads','Terrain',s=>{s.box(0,.45,0,4,.9,4,'grey');s.box(0,.95,0,4,.1,4,'green')});
 
+
+// P04: modular building blocks on a metric grid. All new identities; no historical asset is replaced.
+// Every grid line is geometry, not a misleading placeholder or a shader.
+function gridPanel(s,w,d,step,c='light'){
+ s.box(0,.045,0,w,.09,d,'dark');
+ const thickness=.018;
+ for(let x=-w/2;x<=w/2+1e-8;x+=step)s.box(Math.min(w/2-thickness/2,Math.max(-w/2+thickness/2,x)),.095,0,thickness,.01,d,c);
+ for(let z=-d/2;z<=d/2+1e-8;z+=step)s.box(0,.101,Math.min(d/2-thickness/2,Math.max(-d/2+thickness/2,z)),w,.002,thickness,c);
+}
+add('grid-1m','Grille métrique · 1 m / 10 cm','materials','Terrain',s=>gridPanel(s,1,1,.1,'green'));
+add('grid-2m','Grille métrique · 2 m / 25 cm','materials','Terrain',s=>gridPanel(s,2,2,.25,'blue'));
+add('grid-8m','Grille métrique · 8 m / 1 m','materials','Terrain',s=>gridPanel(s,8,8,1,'yellow'));
+add('wall-2m','Mur modulaire · 2 × 3 m','level','Buildings',s=>s.box(0,1.5,0,2,3,.2));
+add('wall-corner','Angle de mur · 2 × 2 m','level','Buildings',s=>{s.box(0,1.5,-.9,2,3,.2);s.box(-.9,1.5,.1,.2,3,1.8)});
+add('wall-door','Mur avec passage · 4 × 3 m','level','Buildings',s=>{for(const x of [-1.25,1.25])s.box(x,1.5,0,1.5,3,.2);s.box(0,2.6,0,1,.8,.2,'blue')});
+add('wall-window','Mur avec fenêtre · 4 × 3 m','level','Buildings',s=>{for(const x of [-1.35,1.35])s.box(x,1.5,0,1.3,3,.2);s.box(0,.5,0,1.4,1,.2);s.box(0,2.6,0,1.4,.8,.2,'green')});
+add('half-wall','Muret · 4 × 1 m','level','Buildings',s=>{s.box(0,.45,0,4,.9,.2);s.box(0,.95,0,4,.1,.3,'light')});
+add('stairs-landing','Escalier avec palier · 2 m','level','Buildings',s=>{for(let i=0;i<5;i++)s.box(0,(i+1)*.1,-.8+i*.4,2,(i+1)*.2,.4,'grey');s.box(0,.5,1.2,2,1,.8,'blue')});
+add('roof-gable','Toiture à deux pans · 4 m','level','Buildings',s=>s.poly([[-2,0,-2],[2,0,-2],[0,1.2,-2],[-2,0,2],[2,0,2],[0,1.2,2]],[[0,1,2],[3,4,5],[0,1,4,3],[0,2,5,3],[1,2,5,4]],'orange'));
+add('platform-bridge','Passerelle modulaire · 4 m','level','Terrain',s=>{s.box(0,.08,0,4,.16,1.5,'grey');for(const x of [-1.9,-.6,.6,1.9])for(const z of [-.7,.7])s.box(x,.55,z,.1,1.1,.1,'dark');for(const z of [-.7,.7])s.box(0,1.05,z,4,.12,.1,'yellow')});
+add('road-corner','Route en angle · 4 × 4 m','roads','Terrain',s=>{s.box(-1,.05,0,2,.1,4,'dark');s.box(1,.05,1,2,.1,2,'dark');for(const z of [-1.5,-.5,.5])s.box(-1,.105,z,.08,.01,.5,'light');for(const x of [0,1,1.6])s.box(x,.105,1,.45,.01,.08,'light')});
+
 function glb(triangles,id){
  const parts=[],views=[],accessors=[],meshes=[],nodes=[],materials=[],keys=[...new Set(triangles.map(t=>t.color))];let offset=0;
  function store(values,bounds){
@@ -168,7 +190,7 @@ export async function generatePrototypeAssets(out=output){
    await writeFile(path.join(out,name),img.bytes);
    sprites.push({id:'free-'+id+'-'+view,name:d.name+' · '+label,category:d.category,pack:pack+'-'+view,packName:packName+' · '+label,sourceType:'png',spriteUrl:prefix+name,width:img.width,height:img.height,pivot:img.pivot,pixelsPerMeter:64,projection:view,sha256:hash(img.bytes),license:'CC0-1.0',author,sourceUrl,frames:{}});
   }
-  models.push({id,name:d.name,category:d.category,pack,packName,shape:'glb',url:prefix+file,thumbnailUrl:prefix+d.id+'-iso.png',license:'CC0-1.0',author,sourceUrl,animationClips:[],bytes:bytes.length,sha256:hash(bytes),triangles:ts.length,notes:'Proxy statique original, mètres, pivot au sol. Sans logique de gameplay ni rig.',prototype:true});
+  models.push({id,name:d.name,category:d.category,pack,packName,shape:'glb',url:prefix+file,thumbnailUrl:prefix+d.id+'-iso.png',license:'CC0-1.0',author,sourceUrl,animationClips:[],bytes:bytes.length,sha256:hash(bytes),triangles:ts.length,notes:'Proxy statique original, mètres, pivot au sol. Sans logique de gameplay ni rig.',materialSlots:[...new Set(ts.map(t=>t.color))].map((name,index)=>({index,name,baseColorFactor:[...colors[name],1],roughnessFactor:.85,metallicFactor:0})),prototype:true});
  }
  // Append new identities; the two original static mannequins remain byte-for-byte unchanged.
  for(const [slug,name,h,w,color] of [['mannequin-rig-a','Mannequin A · riggé',1.8,.43,'blue'],['mannequin-rig-b','Mannequin B · riggé',1.65,.36,'purple']]){
