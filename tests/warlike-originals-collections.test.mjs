@@ -13,7 +13,9 @@ const mine=[...soldiers,...weapons,...creatures,...props,...vehicles,...wrecks];
 const glb=url=>{const raw=readFileSync(file(url));assert.equal(raw.toString('ascii',0,4),'glTF',url);assert.equal(raw.readUInt32LE(8),raw.length,url);return JSON.parse(raw.toString('utf8',20,20+raw.readUInt32LE(12)).trim())};
 
 test('the Engine-only WarLike Originals collections are in the Store: soldiers, creatures, armoured vehicles',()=>{
- assert.ok(soldiers.length>=133,'soldiers '+soldiers.length);assert.ok(weapons.length>=7);assert.ok(creatures.length>=36,'creatures '+creatures.length);assert.ok(props.length>=20);assert.equal(vehicles.length,14);assert.equal(wrecks.length,14);
+ assert.ok(soldiers.length>=112,'soldiers '+soldiers.length);assert.ok(weapons.length>=7);assert.ok(creatures.length>=36,'creatures '+creatures.length);assert.equal(vehicles.length,14);
+ // Only what a Store card can use: no level-of-detail file, wreck, creature gear or camouflage duplicate (they stay in Engine).
+ assert.equal(wrecks.length,0);assert.ok(props.every(m=>m.taxonomy.family==='weapon'));assert.ok(mine.every(m=>!m.lods));assert.ok(soldiers.every(m=>!/-(forest|desert|urban|winter)$/.test(m.id)));
  assert.equal(new Set(all.map(m=>m.id)).size,all.length,'unique ids in models.json');
  for(const m of mine){assert.equal(m.license,'CC0-1.0',m.id);assert.equal(m.original,true);assert.equal(m.author,'WarLike Originals');assert.ok(m.engineId?.startsWith('warlike-'),m.id+' names its Engine id');
   assert.ok(existsSync(file(m.url)),m.id+' file');assert.equal(statSync(file(m.url)).size,m.bytes,m.id+' size');assert.ok(m.bytes<25*1024*1024,m.id+' fits a Pages file');
@@ -28,13 +30,14 @@ test('the imported files are the real models: rigs, clips, independent parts, le
  const armies=new Set(soldiers.map(m=>m.taxonomy.faction));assert.equal(armies.size,7);
  for(const m of creatures.filter((_,i)=>i%5===0)){const doc=glb(m.url);assert.equal(doc.skins?.length,1,m.id);assert.deepEqual(doc.animations.map(a=>a.name),m.animationClips,m.id)}
  for(const family of ['slime','goblin','skeleton'])assert.ok(creatures.some(m=>m.taxonomy.family===family),family);
- for(const m of creatures.filter(m=>m.lods)){assert.equal(m.lods.length,2,m.id);for(const lod of m.lods)assert.equal(glb(lod.url).asset.extras.warlikeCreature.lod,lod.level,m.id)}
  for(const m of vehicles){const doc=glb(m.url);assert.ok(!doc.skins,m.id+' is made of rigid nodes');for(const part of m.parts)assert.ok(doc.nodes.some(n=>n.name===part&&n.mesh!==undefined),m.id+' '+part);
-  assert.deepEqual(doc.animations.map(a=>a.name),m.animationClips,m.id);assert.equal(m.lods.length,2,m.id);assert.ok(m.lods[1].triangles<m.lods[0].triangles&&m.lods[0].triangles<m.triangles,m.id);
-  const wreck=wrecks.find(w=>w.variantOf===m.id);assert.ok(wreck&&m.damaged===wreck.id,m.id+' has its wreck');assert.ok(!glb(wreck.url).animations,wreck.id+' is static');assert.equal(Object.keys(m.materialPalettes).filter(k=>k.startsWith('faction · ')).length,7,m.id)}
+  assert.deepEqual(doc.animations.map(a=>a.name),m.animationClips,m.id);
+  assert.equal(Object.keys(m.materialPalettes).filter(k=>k.startsWith('faction · ')).length,7,m.id)}
 });
 
-test('the Store still fits Cloudflare Pages: number of files under the limit of r2-offload.json',()=>{
- const limit=JSON.parse(readFileSync(file('r2-offload.json'),'utf8')).maxPagesFiles,root=fileURLToPath(file('assets'));let n=0;
- const walk=d=>{for(const e of readdirSync(d,{withFileTypes:true}))e.isDirectory()?walk(join(d,e.name)):n++};walk(root);assert.ok(n<limit-300,n+' files in assets for a limit of '+limit);
+test('the Store still fits Cloudflare Pages: the built site stays under the limit of r2-offload.json',()=>{
+ // The build adds about a thousand generated and root files (the generated warlike-genre-packs folder among them):
+ // count the committed assets and add them.
+ const limit=JSON.parse(readFileSync(file('r2-offload.json'),'utf8')).maxPagesFiles,count=d=>{let n=0;for(const e of readdirSync(d,{withFileTypes:true}))n+=e.isDirectory()?(e.name==='warlike-genre-packs'?0:count(join(d,e.name))):1;return n};
+ const assets=count(fileURLToPath(file('assets'))),BUILD_EXTRA=1010;assert.ok(assets+BUILD_EXTRA<=limit,assets+' files in assets + about '+BUILD_EXTRA+' added by the build, for a limit of '+limit);
 });
