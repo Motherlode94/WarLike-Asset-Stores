@@ -270,6 +270,7 @@ class AnimatedSheet:
     key_frames: list | None = None
     key_defs: str = ""
     materials: list | None = None  # [{id, label, default}]
+    post: object = None  # optional colour grading applied to the rendered sheet (after the material mask)
 
     def layout(self):
         """Clips follow each other in reading order (optionally each on a new row)."""
@@ -416,9 +417,18 @@ class Collection:
             "pivot": pivot, "pixelsPerMeter": self.ppm, "facing": facing,
             "collider": collider, "generator": f"scripts/originals2d (v{GENERATOR_VERSION})", "license": "CC0-1.0",
         }
+        if sheet.meta:  # sockets, light presets… (kept in the Engine JSON and in the catalogue entry)
+            doc["warlikeOriginals"].update(sheet.meta)
         mat_entry = None
+        raw = img
+        if sheet.post is not None:
+            img = sheet.post(raw)
+            data = png_bytes(img)
+            if len(data) > MAX_ENGINE_PNG:
+                raise RuntimeError(f"{sheet.slug}: {len(data)} bytes after grading, above the 1 MB Engine import limit")
+            (self.dir / png_rel).write_bytes(data)
         if sheet.key_frames is not None and sheet.materials:
-            mask = material_mask(img, sheet.render_keyed())
+            mask = material_mask(raw, sheet.render_keyed())
             mdata = png_bytes(mask)
             mask_rel = f"{sub}/{sheet.slug}.materials.png"
             self._write(mask_rel, mdata)
@@ -438,6 +448,8 @@ class Collection:
                       "columns": sheet.columns, "rows": rows, "pivot": pivot, "clips": clips},
             "collider": collider, "facing": facing,
         })
+        if sheet.meta:
+            entry.update(sheet.meta)
         if mat_entry:
             entry["materials"] = {"mask": f"{STORE_PREFIX}/{self.cid}/{sub}/{sheet.slug}.materials.png",
                                   "slots": mat_entry["slots"]}
