@@ -4,8 +4,9 @@ import {readFileSync,existsSync} from 'node:fs';
 const base=new URL('../assets/free/warlike-originals/',import.meta.url);
 const models=JSON.parse(readFileSync(new URL('models.json',base),'utf8'));
 test('WarLike Originals catalog resolves genuine self-contained GLBs',()=>{
- assert.equal(models.length,8);
- for(const item of models){
+ assert.equal(models.filter(m=>m.pack==='warlike-modular-starter').length,8);
+ assert.ok(models.filter(m=>m.id.startsWith('warlike-originals-kit2-')).length>=90);
+ for(const item of models.filter(m=>m.pack==='warlike-modular-starter')){
   assert.match(item.url,/\.glb$/);assert.equal(item.license,'CC0-1.0');
   const file=new URL('../'+item.url,import.meta.url),raw=readFileSync(file);
   assert.equal(raw.toString('ascii',0,4),'glTF',item.name);

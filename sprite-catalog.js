@@ -6,7 +6,7 @@ export const CLIP_LABELS={idle:'Repos',stand:'Debout',walk:'Marche',jump:'Saut',
 export const clipLabel=name=>CLIP_LABELS[name]||name;
 export const SORTS={name:'Nom (A → Z)',pack:'Pack, puis nom',large:'Plus grands d’abord',small:'Plus petits d’abord'};
 export const PAGE_SIZE=48;
-export const SPRITE_ROOTS=['./assets/free/kenney/','./assets/free/warlike-genre-packs/'];
+export const SPRITE_ROOTS=['./assets/free/kenney/','./assets/free/warlike-genre-packs/','./assets/free/warlike-originals/'];
 
 export const categoryOf=asset=>asset?.category||'Divers';
 export const categoryLabel=category=>CATEGORY_LABELS[category]||category||'Divers';
@@ -16,7 +16,7 @@ export const packLabel=asset=>asset?.packName||asset?.pack||'Pack';
 // Lower-case, accent-free text so that "epee" finds "Épée".
 export function normalize(text){return String(text??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLocaleLowerCase('fr').replace(/[^a-z0-9]+/g,' ').trim()}
 
-export function safeSpritePath(path){return typeof path==='string'&&!path.includes('..')&&/^\.\/assets\/free\/(kenney|warlike-genre-packs)\/[a-z0-9_./-]+\.png$/i.test(path)}
+export function safeSpritePath(path){return typeof path==='string'&&!path.includes('..')&&/^\.\/assets\/free\/(kenney|warlike-genre-packs|warlike-originals)\/[a-z0-9_./-]+\.png$/i.test(path)}
 
 export function isSpriteAsset(asset){
  return !!asset&&typeof asset.id==='string'&&/^free-[\w.-]{1,140}$/.test(asset.id)&&typeof asset.name==='string'&&asset.sourceType==='png'&&safeSpritePath(asset.spriteUrl);
