@@ -200,3 +200,13 @@ test('WAR MILITARY COLLECTION — armour and land vehicles from above: the 17 mi
  assert.equal(parts.length,vehicles.filter(v=>v.parts).length,'one turret sheet per turreted vehicle');
  assert.equal(vehicles.find(v=>v.id.endsWith('chasseur-de-chars')).parts[0].mount.traverseDegrees,24,'the casemate gun has a narrow traverse');
 });
+
+test('WAR MILITARY COLLECTION — artillery, air defence and surveillance from above: the 13 missing systems',{skip:!has('artillery-topdown')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-artillery-topdown-'));const vehicles=list.filter(a=>a.kind==='vehicle'),parts=list.filter(a=>a.kind==='part');
+ const slugs=['mortier-leger','mortier-lourd','mortier-automoteur','canon-tracte','obusier-tracte','artillerie-camion','canon-aa-fixe','canon-aa-mobile','sol-air-courte-portee','sol-air-moyenne-portee','sol-air-longue-portee','radar-mobile','guerre-electronique'];
+ assert.equal(vehicles.length,slugs.length);for(const s of slugs)assert.ok(vehicles.some(v=>v.id.endsWith('-'+s)),s);
+ for(const v of vehicles){const d=await json(v.sheet.json);engineAccepts(d);for(const c of ['idle','move','idle_damaged','move_damaged','destroyed'])assert.ok(v.sheet.clips[c],v.id+' '+c);assert.equal(Object.keys(v.factionPaints).length,7)}
+ for(const p of parts){const d=await json(p.sheet.json);engineAccepts(d);assert.ok(p.sheet.clips.attack,p.id)}
+ for(const s of ['radar-mobile','sol-air-courte-portee'])assert.ok(parts.find(p=>p.id.includes(s)).sheet.clips.radar,s+': the radar turns');
+ for(const s of ['canon-tracte','obusier-tracte'])assert.equal(vehicles.find(v=>v.id.endsWith(s)).parts[0].mount.travelRotation,180,s);
+});

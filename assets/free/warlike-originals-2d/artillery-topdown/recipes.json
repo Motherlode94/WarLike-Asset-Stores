@@ -1,0 +1,980 @@
+{
+ "schema": "warlike.originals.recipes.v1",
+ "collection": "artillery-topdown",
+ "generator": "scripts/originals2d",
+ "generatorVersion": 1,
+ "pixelsPerMeter": 32,
+ "assets": [
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-leger-tube",
+   "archetype": "emplacement",
+   "part": "turret",
+   "spec": {
+    "L": 2.6,
+    "W": 2.6,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 0.9,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-leger",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 2.6,
+    "W": 2.6,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 0.9,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-lourd-tube",
+   "archetype": "emplacement",
+   "part": "turret",
+   "spec": {
+    "L": 4.0,
+    "W": 4.0,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 1.3,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-lourd",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 4.0,
+    "W": 4.0,
+    "gap": true,
+    "turret": "mortar_tube",
+    "turret_size": 0.2,
+    "tube": 1.3,
+    "mount": 0.0,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-automoteur-tube",
+   "archetype": "apc_tracked",
+   "part": "turret",
+   "spec": {
+    "L": 6.8,
+    "W": 3.0,
+    "turret": "mortar_tube",
+    "turret_size": 0.26,
+    "tube": 1.1,
+    "mount": -0.14,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-mortier-automoteur",
+   "archetype": "apc_tracked",
+   "spec": {
+    "L": 6.8,
+    "W": 3.0,
+    "turret": "mortar_tube",
+    "turret_size": 0.26,
+    "tube": 1.1,
+    "mount": -0.14,
+    "part_slug": "tube",
+    "part_label": "Tube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-tracte-canon",
+   "archetype": "towed",
+   "part": "turret",
+   "spec": {
+    "L": 6.0,
+    "W": 2.2,
+    "turret": "towed_gun",
+    "turret_size": 0.5,
+    "barrel": 0.6,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-tracte",
+   "archetype": "towed",
+   "spec": {
+    "L": 6.0,
+    "W": 2.2,
+    "turret": "towed_gun",
+    "turret_size": 0.5,
+    "barrel": 0.6,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-obusier-tracte-canon",
+   "archetype": "towed",
+   "part": "turret",
+   "spec": {
+    "L": 8.0,
+    "W": 2.6,
+    "turret": "towed_gun",
+    "turret_size": 0.55,
+    "barrel": 0.72,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-obusier-tracte",
+   "archetype": "towed",
+   "spec": {
+    "L": 8.0,
+    "W": 2.6,
+    "turret": "towed_gun",
+    "turret_size": 0.55,
+    "barrel": 0.72,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-artillerie-camion-tourelle",
+   "archetype": "truck_mil",
+   "part": "turret",
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "artillery",
+    "turret_size": 0.34,
+    "barrel": 0.6,
+    "mount": -0.2
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-artillerie-camion",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 10.0,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "artillery",
+    "turret_size": 0.34,
+    "barrel": 0.6,
+    "mount": -0.2
+   },
+   "paint": [
+    "#a8956a",
+    "#8a7a54",
+    "#e8e0c0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-aa-fixe-canon",
+   "archetype": "emplacement",
+   "part": "turret",
+   "spec": {
+    "L": 4.6,
+    "W": 4.6,
+    "gap": true,
+    "turret": "aa_gun",
+    "turret_size": 0.2,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon bitube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-aa-fixe",
+   "archetype": "emplacement",
+   "spec": {
+    "L": 4.6,
+    "W": 4.6,
+    "gap": true,
+    "turret": "aa_gun",
+    "turret_size": 0.2,
+    "mount": 0.0,
+    "part_slug": "canon",
+    "part_label": "Canon bitube"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-aa-mobile-tourelle",
+   "archetype": "truck_mil",
+   "part": "turret",
+   "spec": {
+    "L": 7.6,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "aa_gun",
+    "turret_size": 0.34,
+    "mount": -0.2
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-canon-aa-mobile",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 7.6,
+    "W": 2.5,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "aa_gun",
+    "turret_size": 0.34,
+    "mount": -0.2
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-courte-portee-lanceur",
+   "archetype": "wheeled",
+   "part": "turret",
+   "spec": {
+    "L": 7.2,
+    "W": 2.9,
+    "axles": 3,
+    "turret": "sam_short",
+    "turret_size": 0.32,
+    "mount": -0.04,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur et radar"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-courte-portee",
+   "archetype": "wheeled",
+   "spec": {
+    "L": 7.2,
+    "W": 2.9,
+    "axles": 3,
+    "turret": "sam_short",
+    "turret_size": 0.32,
+    "mount": -0.04,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur et radar"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee-lanceur",
+   "archetype": "truck_mil",
+   "part": "turret",
+   "spec": {
+    "L": 9.4,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_medium",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 9.4,
+    "W": 2.6,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_medium",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-longue-portee-lanceur",
+   "archetype": "truck_mil",
+   "part": "turret",
+   "spec": {
+    "L": 12.0,
+    "W": 2.8,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_long",
+    "turret_size": 0.34,
+    "mount": -0.18,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-sol-air-longue-portee",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 12.0,
+    "W": 2.8,
+    "axles": 4,
+    "cargo": "flat",
+    "turret": "sam_long",
+    "turret_size": 0.34,
+    "mount": -0.18,
+    "part_slug": "lanceur",
+    "part_label": "Lanceur"
+   },
+   "paint": [
+    "#6e7468",
+    "#585e54",
+    "#e0e4d8"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-radar-mobile-antenne",
+   "archetype": "truck_mil",
+   "part": "turret",
+   "spec": {
+    "L": 9.0,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "radar",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "antenne",
+    "part_label": "Antenne"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ]
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-radar-mobile",
+   "archetype": "truck_mil",
+   "spec": {
+    "L": 9.0,
+    "W": 2.6,
+    "axles": 3,
+    "cargo": "flat",
+    "turret": "radar",
+    "turret_size": 0.34,
+    "mount": -0.2,
+    "part_slug": "antenne",
+    "part_label": "Antenne"
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  },
+  {
+   "id": "free-wlo2d-artillery-topdown-guerre-electronique",
+   "archetype": "ew_truck",
+   "spec": {
+    "L": 8.6,
+    "W": 2.5,
+    "axles": 3
+   },
+   "paint": [
+    "#5f6a3e",
+    "#4a5232",
+    "#d8d0a0"
+   ],
+   "factionPaints": {
+    "congo": [
+     "#5c6a3a",
+     "#4a5530",
+     "#e8d24a"
+    ],
+    "france": [
+     "#6a6a48",
+     "#545438",
+     "#e0dcc0"
+    ],
+    "usa": [
+     "#7a7458",
+     "#5e5a44",
+     "#e0d8b8"
+    ],
+    "russie": [
+     "#4f5a3a",
+     "#3c4630",
+     "#d8d4c0"
+    ],
+    "chine": [
+     "#5a6648",
+     "#46523a",
+     "#d8d0b0"
+    ],
+    "ukraine": [
+     "#56603e",
+     "#444c32",
+     "#e8d24a"
+    ],
+    "japon": [
+     "#5e6650",
+     "#4a5240",
+     "#e0e0d8"
+    ]
+   }
+  }
+ ]
+}

@@ -249,3 +249,139 @@ def mil_turret(spec, paint, frame, fire, dmg, seed):
 
 DRAW = {"apc_tracked": apc_tracked, "engineer": engineer_tank, "amphibious": amphibious, "command": command_wheeled, "mrap": mrap,
         "jeep": jeep, "pickup": pickup, "quad": quad, "moto_mil": moto_mil, "truck_mil": truck_mil}
+
+
+# --------------------------------------------------------------------------- lot 3: artillery, air defence, radars
+
+def towed(spec, paint, frame, moving, dmg, seed):
+    """Towed gun / howitzer carriage seen from above: axle and two wheels, split trails spread when set up
+    (idle) and closed for towing (move), lunette at the trail end. The gun is the turret part."""
+    L, W = spec["L"] * PPM, spec["W"] * PPM
+    s = ""
+    spread = 0.08 if moving else 0.36
+    for side in (-1, 1):
+        tip = (-L * 0.48, side * W * spread)
+        s += line((0, side * W * 0.12), tip, OUTLINE, W * 0.11) + line((0, side * W * 0.12), tip, paint.body, W * 0.07)
+        if not moving:
+            s += rr(tip[0] - 2, tip[1], 6, W * 0.12, 1, shade(paint.second, -0.2), OUTLINE, 0.9)  # spade
+    if moving:
+        s += circle((-L * 0.5, 0), W * 0.05, "#2a2a2a", OUTLINE, 0.9)  # lunette
+    s += rr(0, 0, W * 0.16, W * 0.96, 1, shade(paint.body, -0.15), OUTLINE, 1.1)  # axle
+    for side in (-1, 1):
+        s += rr(0, side * W * 0.46, W * 0.36, W * 0.16, 2, "#1e1e20")
+    s += rr(L * 0.02, 0, W * 0.34, W * 0.4, 2, paint.body, OUTLINE, 1.2)  # cradle base
+    if moving:  # towed: the lunette leads (hooked to the tractor ahead), so the trails point to +x
+        s = group(s, sx=-1)
+    return s + damage_layer(seed, L * 0.6, W * 0.8, dmg)
+
+
+def emplacement(spec, paint, frame, moving, dmg, seed):
+    """Dug-in position for a crew weapon (mortar pit, fixed AA gun): sandbag ring, floor, ammunition boxes."""
+    L, W = spec["L"] * PPM, spec["W"] * PPM
+    R = min(L, W) / 2
+    s = circle((0, 0), R * 0.98, "#7a6a4e", OUTLINE, 1.2) + circle((0, 0), R * 0.7, "#5e5038", None)
+    n = 14
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        if spec.get("gap") and abs(math.cos(a) + 1) < 0.25:
+            continue  # the way in, at the back
+        s += group(rr(0, 0, R * 0.36, R * 0.2, 3, "#b7a57c" if i % 2 else "#a8956a", OUTLINE, 0.9), R * 0.84 * math.cos(a), R * 0.84 * math.sin(a), math.degrees(a) + 90)
+    for k, (x, y) in enumerate([(-R * 0.4, -R * 0.38), (-R * 0.48, R * 0.3)]):
+        s += rr(x, y, R * 0.26, R * 0.16, 1, paint.second, OUTLINE, 0.9)
+    s += circle((0, 0), R * 0.24, shade(paint.body, -0.25), OUTLINE, 1.0)  # baseplate / pedestal
+    return s + damage_layer(seed, R * 1.4, R * 1.4, dmg)
+
+
+def ew_truck(spec, paint, frame, moving, dmg, seed):
+    """Electronic warfare vehicle: shelter truck with whip antennas, direction-finding array and a jammer panel."""
+    L, W = spec["L"] * PPM, spec["W"] * PPM
+    s = truck_mil(dict(spec, role="workshop"), paint, frame, moving, 0, seed)
+    cab = spec.get("cab", 0.26)
+    cx0, cx1 = -L / 2, L / 2 - cab * L - 2
+    for i in range(4):
+        x = cx0 + 8 + i * (cx1 - cx0 - 16) / 3
+        for side in (-1, 1):
+            s += circle((x, side * W * 0.3), 2, "#2a2c2e", OUTLINE, 0.8) + line((x, side * W * 0.3), (x - 10, side * W * 0.42), OUTLINE, 1.0)
+    a = frame * 22.5
+    s += group(rr(0, 0, W * 0.6, 4, 1, "#d8dde2", OUTLINE, 1.0) + circle((0, 0), 3, "#2a2c2e", OUTLINE, 0.8), (cx0 + cx1) / 2, 0, a, rc=(0, 0))
+    s += rr(cx1 - 10, 0, 8, W * 0.5, 1, paint.mark, OUTLINE, 0.9)
+    return s + damage_layer(seed, L, W, dmg)
+
+
+def lot3_turret(spec, paint, frame, fire, dmg, seed):
+    """Weapon parts of lot 3; anything else goes to mil_turret / vehicles_td.turret."""
+    kind = spec.get("turret")
+    L, W = spec["L"] * PPM, spec["W"] * PPM
+    tr = spec.get("turret_size", 0.4) * W
+    recoil = [0, 5, 3, 1][fire] if fire else 0
+    flash_at = None
+    if kind == "towed_gun":  # barrel, recuperator, gun shield; the barrel reaches over the closed trails when towed
+        bl = spec.get("barrel", 0.75) * L
+        s = rr(bl / 2 - recoil, 0, bl, tr * 0.22, 1.5, shade(paint.body, -0.1))
+        s += rr(bl * 0.2 - recoil, 0, bl * 0.4, tr * 0.34, 1.5, shade(paint.body, 0.05), OUTLINE, 1.0)
+        if spec.get("muzzle_brake", True):
+            s += rr(bl - recoil - 3, 0, 7, tr * 0.42, 1, shade(paint.body, -0.25))
+        s += poly([(tr * 0.3, -tr * 1.0), (tr * 0.5, -tr * 0.9), (tr * 0.5, tr * 0.9), (tr * 0.3, tr * 1.0)], paint.second, OUTLINE, 1.3)  # shield
+        s += rr(-tr * 0.2, 0, tr * 0.6, tr * 0.7, 2, paint.body, OUTLINE, 1.2)
+        flash_at = bl - recoil + 4
+    elif kind == "mortar_tube":  # seen from above: the tube raised toward +x, foreshortened; bipod legs
+        tl = spec.get("tube", 0.5) * tr * 2
+        s = rr(tl / 2, 0, tl, tr * 0.36, tr * 0.18, shade(paint.body, -0.1), OUTLINE, 1.2)
+        s += circle((tl, 0), tr * 0.2, "#1d1e21", OUTLINE, 1.0)
+        for side in (-1, 1):
+            s += line((tl * 0.55, 0), (tl * 0.75, side * tr * 0.5), OUTLINE, 2.2) + line((tl * 0.55, 0), (tl * 0.75, side * tr * 0.5), "#3a3d36", 1.2)
+        s += circle((0, 0), tr * 0.3, "#3b3e33", OUTLINE, 1.1)
+        if fire:
+            s += circle((tl + 4, 0), 4 + fire * 3, "#d8d2c4", None, extra=f' opacity="{0.75 - fire * 0.15:.2f}"')
+            if fire == 1:
+                s += circle((tl + 2, 0), 3.5, "#fff0b8", None)
+        return s + damage_layer(seed + "t", tr * 2, tr * 2, dmg)
+    elif kind == "aa_gun":  # twin-barrel automatic cannon on a turntable, optical sight
+        s = ""
+        for side in (-1, 1):
+            s += rr(tr * 1.1 - recoil, side * tr * 0.32, tr * 1.9, tr * 0.12, 1, "#3a3d36")
+            s += rr(tr * 2.0 - recoil, side * tr * 0.32, 4, tr * 0.2, 1, "#1d1e21")
+        s += circle((0, 0), tr * 0.95, paint.second, OUTLINE, 1.3) + rr(tr * 0.05, 0, tr * 1.1, tr * 1.0, 2, paint.body, OUTLINE, 1.3)
+        s += circle((-tr * 0.45, -tr * 0.4), tr * 0.18, "#2a2c2e", OUTLINE, 0.9) + rr(-tr * 0.5, tr * 0.42, tr * 0.36, tr * 0.18, 1, paint.mark, OUTLINE, 0.8)
+        if fire in (1, 3):
+            for side in (-1, 1):
+                x0 = tr * 2.1 - recoil
+                s += poly([(x0, side * tr * 0.32 - 2), (x0 + 9, side * tr * 0.32), (x0, side * tr * 0.32 + 2)], "#ffd75a", None)
+        return s + damage_layer(seed + "t", tr * 2, tr * 2, dmg)
+    elif kind in ("sam_short", "sam_medium", "sam_long"):  # missile launchers: tubes / canisters; fire: one missile leaves
+        n, cw, cl = {"sam_short": (8, 0.22, 1.5), "sam_medium": (4, 0.42, 2.6), "sam_long": (4, 0.55, 3.6)}[kind]
+        rows = 2 if n == 8 else 2
+        cols = n // rows
+        s = rr(tr * 0.2, 0, tr * cl + tr * 0.3, tr * (cw * cols + 0.3) * 1.0, 2, shade(paint.body, -0.06), OUTLINE, 1.3)
+        for i in range(cols):
+            for j in range(rows):
+                y = (i - (cols - 1) / 2) * tr * cw * 1.02
+                x = tr * 0.2 + (j - 0.5) * tr * cl * 0.5
+                s += rr(x, y, tr * cl * 0.48, tr * cw * 0.86, tr * 0.06, paint.second, OUTLINE, 1.0)
+                s += circle((x + tr * cl * 0.24, y), tr * cw * 0.3, "#2a2c2e", None)
+        if kind == "sam_short":  # search radar on the turret
+            s += circle((-tr * 0.9, 0), tr * 0.45, paint.body, OUTLINE, 1.2)
+            s += group(rr(0, 0, tr * 0.2, tr * 0.86, 1, "#d8dde2", OUTLINE, 0.8), -tr * 0.9, 0, frame * 45, rc=(0, 0))
+        if fire:
+            x0 = tr * 0.2 + tr * cl * 0.5 + 6 * fire
+            s += blob([(x0 - 8, -3), (x0 + 6, -2), (x0 + 10, 0), (x0 + 6, 2), (x0 - 8, 3)], "#d8dde2", OUTLINE, 1.0)
+            s += circle((x0 - 14 - 4 * fire, 0), 5 + fire * 2, "#e8e2d4", None, extra=' opacity="0.7"')
+        return s + damage_layer(seed + "t", tr * 2, tr * 2, dmg)
+    elif kind == "radar":  # rotating planar array on a mast; idle = turning (4 frames)
+        a = frame * 45  # the array is symmetric: 4 frames of 45° loop seamlessly
+        arr = rr(0, 0, tr * 0.36, tr * 2.4, 1.5, paint.second, OUTLINE, 1.3) + "".join(
+            line((-tr * 0.12, -tr * 1.1 + k * tr * 0.22), (tr * 0.12, -tr * 1.1 + k * tr * 0.22), shade(paint.second, -0.3), 0.9) for k in range(11))
+        s = circle((0, 0), tr * 0.5, paint.body, OUTLINE, 1.2) + group(arr, 0, 0, a, rc=(0, 0))
+        return s + damage_layer(seed + "t", tr * 2, tr * 2, dmg)
+    else:
+        return mil_turret(spec, paint, frame, fire, dmg, seed)
+    if fire and flash_at is not None:
+        x0 = flash_at
+        if fire == 1:
+            s += blob([(x0, -3), (x0 + 10, -9), (x0 + 22, 0), (x0 + 10, 9), (x0, 3)], "#ffd75a", None)
+            s += circle((x0 + 6, 0), 4, "#fff6d0", None)
+        s += circle((x0 + 4 + fire * 4, 0), 5 + fire * 3, "#bdb6aa", None, extra=f' opacity="{0.6 - fire * 0.12:.2f}"')
+    return s + damage_layer(seed + "t", tr * 2, tr * 2, dmg)
+
+
+DRAW.update({"towed": towed, "emplacement": emplacement, "ew_truck": ew_truck})

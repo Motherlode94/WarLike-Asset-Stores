@@ -1,0 +1,4037 @@
+[
+ {
+  "id": "free-wlo2d-artillery-topdown-artillerie-camion",
+  "name": "Artillerie sur camion",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion.png",
+  "width": 1472,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "81659554380c63c7cb76568731d23cbf8c8ad12bbb4528f5b0f270865c3746d9",
+  "bytes": 47864,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion.sprites.json",
+   "cell": {
+    "width": 368,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 320.0,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "realSizeMeters": 10.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-artillerie-camion-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -64.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-artillerie-camion"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-artillerie-camion-tourelle",
+  "name": "Artillerie sur camion · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion-tourelle.png",
+  "width": 2112,
+  "height": 1056,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "3f5f1da18c18ae0647bfce89087bce8d3825848e8fb2a0819075388df0a228a0",
+  "bytes": 19915,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion-tourelle.sprites.json",
+   "cell": {
+    "width": 528,
+    "height": 528
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/artillerie-camion-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#a8956a"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#8a7a54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e8e0c0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -64.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-artillerie-camion"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-aa-fixe",
+  "name": "Canon antiaérien fixe (position)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "emplacement",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe.png",
+  "width": 800,
+  "height": 800,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "629aebc55cb3db21be15c487ffb83d6ea7412ae07e42ff1184fe20228057a268",
+  "bytes": 83766,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe.sprites.json",
+   "cell": {
+    "width": 200,
+    "height": 200
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 147.2,
+   "height": 147.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 4.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-canon-aa-fixe-canon",
+    "kind": "turret",
+    "mount": {
+     "x": 0.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-canon-aa-fixe"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-aa-fixe-canon",
+  "name": "Canon antiaérien fixe (position) · Canon bitube",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe-canon.png",
+  "width": 736,
+  "height": 368,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "48d964904bfe746795c00e3947bc2d64b672ffafb05c1ec38e689e80baebcf9c",
+  "bytes": 12597,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe-canon.sprites.json",
+   "cell": {
+    "width": 184,
+    "height": 184
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-fixe-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-canon-aa-fixe"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-aa-mobile",
+  "name": "Canon antiaérien mobile",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile.png",
+  "width": 1184,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "f5adad0985e781695ccea539aa7a601493720880d01c5f55bd2aeeb9e324d0ba",
+  "bytes": 41707,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile.sprites.json",
+   "cell": {
+    "width": 296,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 243.2,
+   "height": 80.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 7.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-canon-aa-mobile-tourelle",
+    "kind": "turret",
+    "mount": {
+     "x": -48.6,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-canon-aa-mobile"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-aa-mobile-tourelle",
+  "name": "Canon antiaérien mobile · Tourelle",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile-tourelle.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "66c4701677138907daf5a4a8d8f2b33f83b2553f166a8a8b6c689c8657cccd8a",
+  "bytes": 12353,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile-tourelle.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-aa-mobile-tourelle.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -48.6,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-canon-aa-mobile"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-tracte",
+  "name": "Canon tracté",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "towed",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte.png",
+  "width": 960,
+  "height": 480,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "976423a0a424eb3f6b8bb0272c73e95914ef3bb5514b164d98ded7943c9b4856",
+  "bytes": 44135,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte.sprites.json",
+   "cell": {
+    "width": 240,
+    "height": 120
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 192.0,
+   "height": 70.4,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 6.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-canon-tracte-canon",
+    "kind": "turret",
+    "mount": {
+     "x": 0.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-canon-tracte",
+     "travelRotation": 180
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-canon-tracte-canon",
+  "name": "Canon tracté · Canon",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte-canon.png",
+  "width": 1568,
+  "height": 784,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "b3f8bee23c7641510b55c06683888cc54b25d3658f7b0f17f0b03b02443a854c",
+  "bytes": 17256,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte-canon.sprites.json",
+   "cell": {
+    "width": 392,
+    "height": 392
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/canon-tracte-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-canon-tracte",
+   "travelRotation": 180
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-guerre-electronique",
+  "name": "Véhicule de guerre électronique",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Surveillance",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "ew_truck",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/guerre-electronique.png",
+  "width": 1312,
+  "height": 512,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "1ab4fe0b4356ad550c968af51e8996fc7f34780fa34cdfdc29631bb5a47aaf73",
+  "bytes": 65155,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/guerre-electronique.sprites.json",
+   "cell": {
+    "width": 328,
+    "height": 128
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 275.2,
+   "height": 80.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/guerre-electronique.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.6,
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-automoteur",
+  "name": "Mortier automoteur",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "apc_tracked",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur.png",
+  "width": 1088,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "eae1d063630fdb7efb7740034985da83eec67d21feb9a597910424163a0077d4",
+  "bytes": 62564,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur.sprites.json",
+   "cell": {
+    "width": 272,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 217.6,
+   "height": 96.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 6.8,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-mortier-automoteur-tube",
+    "kind": "turret",
+    "mount": {
+     "x": -30.5,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-mortier-automoteur"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-automoteur-tube",
+  "name": "Mortier automoteur · Tube",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur-tube.png",
+  "width": 640,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "2c597ac3c1b6caab5cc70e9e96b527b8daf1589e14ad0030e50f70a331c6b67a",
+  "bytes": 10114,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur-tube.sprites.json",
+   "cell": {
+    "width": 160,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-automoteur-tube.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -30.5,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-mortier-automoteur"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-leger",
+  "name": "Mortier léger (position)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "emplacement",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger.png",
+  "width": 544,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "a079c582b71a94f1124f07929ffd4dcb5ab34d86cf2b9476ddd49a2b80fc6954",
+  "bytes": 49229,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger.sprites.json",
+   "cell": {
+    "width": 136,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 83.2,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 2.6,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-mortier-leger-tube",
+    "kind": "turret",
+    "mount": {
+     "x": 0.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-mortier-leger"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-leger-tube",
+  "name": "Mortier léger (position) · Tube",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger-tube.png",
+  "width": 448,
+  "height": 224,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "b4a76bf5899455a1e05d497b80c39a8a546f1961be48370e6293ee4726b383b1",
+  "bytes": 6490,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger-tube.sprites.json",
+   "cell": {
+    "width": 112,
+    "height": 112
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-leger-tube.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-mortier-leger"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-lourd",
+  "name": "Mortier lourd (position)",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "emplacement",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd.png",
+  "width": 704,
+  "height": 704,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "69bb080b57449e01f2da3970d5fb9c0ef72434e71f6237b875ce40bb71f3ed29",
+  "bytes": 72797,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 128.0,
+   "height": 128.0,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 4.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-mortier-lourd-tube",
+    "kind": "turret",
+    "mount": {
+     "x": 0.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-mortier-lourd"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-mortier-lourd-tube",
+  "name": "Mortier lourd (position) · Tube",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd-tube.png",
+  "width": 640,
+  "height": 320,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "041588cd6e1d39d98edfb04d1c1c8b6516cd903e0eb035623626ad5dbec66c87",
+  "bytes": 9746,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd-tube.sprites.json",
+   "cell": {
+    "width": 160,
+    "height": 160
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/mortier-lourd-tube.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-mortier-lourd"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-obusier-tracte",
+  "name": "Obusier tracté",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "towed",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte.png",
+  "width": 1216,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "71cb30f6666d8c64ba21cb57ca63c4e178ad9bef682130903db6654da7b11f23",
+  "bytes": 52875,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte.sprites.json",
+   "cell": {
+    "width": 304,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 256.0,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 8.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-obusier-tracte-canon",
+    "kind": "turret",
+    "mount": {
+     "x": 0.0,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-obusier-tracte",
+     "travelRotation": 180
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-obusier-tracte-canon",
+  "name": "Obusier tracté · Canon",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Artillerie",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte-canon.png",
+  "width": 2208,
+  "height": 1104,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "fb8aefd0eb371472ffcc9e8e01560022be938243abc76fd6c47c4f33db45694d",
+  "bytes": 23982,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte-canon.sprites.json",
+   "cell": {
+    "width": 552,
+    "height": 552
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/obusier-tracte-canon.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": 0.0,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-obusier-tracte",
+   "travelRotation": 180
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-radar-mobile",
+  "name": "Radar mobile",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Surveillance",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile.png",
+  "width": 1344,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "fe29835fa8382aaf7ce739c81f6a3ebc94233a7d73a3465aeef8abc30d10f819",
+  "bytes": 43863,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile.sprites.json",
+   "cell": {
+    "width": 336,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 288.0,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 9.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-radar-mobile-antenne",
+    "kind": "turret",
+    "mount": {
+     "x": -57.6,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-radar-mobile"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-radar-mobile-antenne",
+  "name": "Radar mobile · Antenne",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Surveillance",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile-antenne.png",
+  "width": 704,
+  "height": 528,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "64986537f2e28bc4d17e7c913c5e7eeeb8acdefc45b64a5841ecce8a638ba643",
+  "bytes": 15936,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile-antenne.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 3,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "radar": {
+     "sequence": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/radar-mobile-antenne.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -57.6,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-radar-mobile"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-courte-portee",
+  "name": "Système sol-air courte portée",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "wheeled",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee.png",
+  "width": 1120,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "d008b35e1c1af900f737cf067dbecda62dedeaebace12290aeb6376d644dd31b",
+  "bytes": 64401,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee.sprites.json",
+   "cell": {
+    "width": 280,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 230.4,
+   "height": 92.8,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 7.2,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-sol-air-courte-portee-lanceur",
+    "kind": "turret",
+    "mount": {
+     "x": -9.2,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-sol-air-courte-portee"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-courte-portee-lanceur",
+  "name": "Système sol-air courte portée · Lanceur et radar",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee-lanceur.png",
+  "width": 736,
+  "height": 552,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "fa2d9702f44278ee40a87673e04e00722ca0fbf92ae1dcdf03ecb95899fb4bde",
+  "bytes": 17361,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee-lanceur.sprites.json",
+   "cell": {
+    "width": 184,
+    "height": 184
+   },
+   "columns": 4,
+   "rows": 3,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "radar": {
+     "sequence": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-courte-portee-lanceur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -9.2,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-sol-air-courte-portee"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-longue-portee",
+  "name": "Système sol-air longue portée",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee.png",
+  "width": 1728,
+  "height": 576,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "cbd902fbfb8b5a3cd28a3236ff7b2fbcbb4c1f432af3c9a4ea63d3857df123bd",
+  "bytes": 49100,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee.sprites.json",
+   "cell": {
+    "width": 432,
+    "height": 144
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 384.0,
+   "height": 89.6,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e7468"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#585e54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4d8"
+    }
+   ]
+  },
+  "realSizeMeters": 12.0,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-sol-air-longue-portee-lanceur",
+    "kind": "turret",
+    "mount": {
+     "x": -69.1,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-sol-air-longue-portee"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-longue-portee-lanceur",
+  "name": "Système sol-air longue portée · Lanceur",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee-lanceur.png",
+  "width": 768,
+  "height": 384,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "7cf7377d71a0e7b3a732ccab20c253f6a218df42411186994685d284e43de7ed",
+  "bytes": 11379,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee-lanceur.sprites.json",
+   "cell": {
+    "width": 192,
+    "height": 192
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-longue-portee-lanceur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#6e7468"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#585e54"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#e0e4d8"
+    }
+   ]
+  },
+  "mount": {
+   "x": -69.1,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-sol-air-longue-portee"
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee",
+  "name": "Système sol-air moyenne portée",
+  "category": "Vehicles",
+  "kind": "vehicle",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "militaire",
+   "truck_mil",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee.png",
+  "width": 1408,
+  "height": 544,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "4acc3d657a385ae5de595c86f18a8a864e185e3e5b6b324505d769780b717a7e",
+  "bytes": 50799,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee.sprites.json",
+   "cell": {
+    "width": 352,
+    "height": 136
+   },
+   "columns": 4,
+   "rows": 4,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "move_damaged": {
+     "sequence": [
+      6,
+      7,
+      8,
+      9
+     ],
+     "fps": 10,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      10,
+      11,
+      12,
+      13
+     ],
+     "fps": 6,
+     "loop": true,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "collider": {
+   "shape": "box",
+   "units": "px",
+   "width": 300.8,
+   "height": 83.2,
+   "offsetX": 0,
+   "offsetY": 0
+  },
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "realSizeMeters": 9.4,
+  "parts": [
+   {
+    "id": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee-lanceur",
+    "kind": "turret",
+    "mount": {
+     "x": -60.2,
+     "y": 0,
+     "units": "px",
+     "relativeTo": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee"
+    }
+   }
+  ],
+  "factionPaints": {
+   "congo": {
+    "paint": "#5c6a3a",
+    "secondary": "#4a5530",
+    "markings": "#e8d24a"
+   },
+   "france": {
+    "paint": "#6a6a48",
+    "secondary": "#545438",
+    "markings": "#e0dcc0"
+   },
+   "usa": {
+    "paint": "#7a7458",
+    "secondary": "#5e5a44",
+    "markings": "#e0d8b8"
+   },
+   "russie": {
+    "paint": "#4f5a3a",
+    "secondary": "#3c4630",
+    "markings": "#d8d4c0"
+   },
+   "chine": {
+    "paint": "#5a6648",
+    "secondary": "#46523a",
+    "markings": "#d8d0b0"
+   },
+   "ukraine": {
+    "paint": "#56603e",
+    "secondary": "#444c32",
+    "markings": "#e8d24a"
+   },
+   "japon": {
+    "paint": "#5e6650",
+    "secondary": "#4a5240",
+    "markings": "#e0e0d8"
+   }
+  }
+ },
+ {
+  "id": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee-lanceur",
+  "name": "Système sol-air moyenne portée · Lanceur",
+  "category": "Vehicles",
+  "kind": "part",
+  "pack": "wlo2d-artillery-topdown",
+  "packName": "WarLike Originals 2D · Artillerie, défense antiaérienne et surveillance · vue de dessus",
+  "game": "iron-defiance / broken-front",
+  "family": "Défense antiaérienne",
+  "perspective": "topdown",
+  "perspectiveLabel": "2D vue de dessus",
+  "tags": [
+   "vehicule",
+   "piece",
+   "turret",
+   "militaire",
+   "iron-defiance",
+   "broken-front",
+   "war-military-collection"
+  ],
+  "sourceType": "png",
+  "spriteUrl": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee-lanceur.png",
+  "width": 704,
+  "height": 352,
+  "license": "CC0-1.0",
+  "author": "WarLike Originals",
+  "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
+  "sha256": "a88bc0775713c42c2fcf38b483c0a25b369ee48e1e90670623c0895dbedad8e5",
+  "bytes": 10492,
+  "animation": "idle",
+  "sheet": {
+   "json": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee-lanceur.sprites.json",
+   "cell": {
+    "width": 176,
+    "height": 176
+   },
+   "columns": 4,
+   "rows": 2,
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "clips": {
+    "idle": {
+     "sequence": [
+      0
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "attack": {
+     "sequence": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "fps": 12,
+     "loop": false,
+     "durations": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "idle_damaged": {
+     "sequence": [
+      5
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    },
+    "destroyed": {
+     "sequence": [
+      6
+     ],
+     "fps": 1,
+     "loop": true,
+     "durations": [
+      1
+     ]
+    }
+   }
+  },
+  "collider": null,
+  "facing": "+x",
+  "materials": {
+   "mask": "./assets/free/warlike-originals-2d/artillery-topdown/topdown/sol-air-moyenne-portee-lanceur.materials.png",
+   "slots": [
+    {
+     "channel": "r",
+     "id": "paint",
+     "label": "Peinture de caisse",
+     "default": "#5f6a3e"
+    },
+    {
+     "channel": "g",
+     "id": "secondary",
+     "label": "Éléments secondaires (toit, bâches, garde-boue)",
+     "default": "#4a5232"
+    },
+    {
+     "channel": "b",
+     "id": "markings",
+     "label": "Marquages (bandes, plaques d'identification)",
+     "default": "#d8d0a0"
+    }
+   ]
+  },
+  "mount": {
+   "x": -60.2,
+   "y": 0,
+   "units": "px",
+   "relativeTo": "free-wlo2d-artillery-topdown-sol-air-moyenne-portee"
+  }
+ }
+]

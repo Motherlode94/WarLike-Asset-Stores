@@ -57,29 +57,33 @@ FACTION_PAINTS = {
 }
 
 
-def part_frames(spec, paint, seed):
+def part_frames(spec, paint, seed, draw_turret=None):
     """Turret sheet centred on its pivot (the mil_turret kinds, or vehicles_td's)."""
     L, W = spec["L"] * V.PPM, spec["W"] * V.PPM
     tr = spec.get("turret_size", 0.42) * W
-    gun = spec.get("turret") in ("tank", "artillery", "mbt", "casemate")
+    draw_turret = draw_turret or VM.mil_turret
+    gun = spec.get("turret") in ("tank", "artillery", "mbt", "casemate", "towed_gun")
     reach = max(tr * 2.4, (spec.get("barrel", 0.6) * L + tr * 1.0 + 34) if gun else tr * 2.8)
     size = int(math.ceil((2 * reach + 16) / 8) * 8)
     c = size / 2
-    T = lambda frame, fire, dmg: group(VM.mil_turret(spec, paint, frame, fire, dmg, seed), c, c)
+    T = lambda frame, fire, dmg: group(draw_turret(spec, paint, frame, fire, dmg, seed), c, c)
     clips = [("idle", [T(0, 0, 0)], 1, True), ("attack", [T(i, f_, 0) for i, f_ in enumerate((1, 2, 3, 0))], 12, False),
              ("idle_damaged", [T(0, 0, 1)], 1, True), ("destroyed", [T(0, 0, 2)], 1, True)]
+    if spec.get("turret") in ("radar", "sam_short"):
+        clips.append(("radar", [T(i, 0, 0) for i in range(4)], 6, True))
     return clips, (size, size), (0.5, 0.5)
 
 
-def build(cid="armor-topdown"):
+def build(cid="armor-topdown", vehicles=None, title="Blindés et véhicules terrestres · vue de dessus", draw_turret=None):
+    vehicles = vehicles or VEHICLES
     clean_dir(cid)
-    col = Collection(cid, "Blindés et véhicules terrestres · vue de dessus", "iron-defiance / broken-front",
+    col = Collection(cid, title, "iron-defiance / broken-front",
                      "Même style que « Véhicules · vue de dessus » : ombrage biseauté, contours sombres, états intact / endommagé / détruit. "
                      "Matériel fictif inspiré de catégories réelles, aucun modèle réel reproduit.",
                      "Vue de dessus, avant vers +x (Engine fait tourner le sprite). Échelle 32 px = 1 m. Tourelles séparées avec point de "
                      "montage (« mount »). Les couleurs de faction sont des préréglages des trois emplacements de peinture.")
     col.ppm = V.PPM
-    for slug, name, family, arch, spec, colors in VEHICLES:
+    for slug, name, family, arch, spec, colors in vehicles:
         paint, key = Paint(*colors), Paint(V.K1, V.K2, V.K3)
         clips, cell, pivot = VH.hull_frames(arch, spec, paint, slug)
         kclips, _, _ = VH.hull_frames(arch, spec, key, slug)
@@ -88,10 +92,13 @@ def build(cid="armor-topdown"):
         collider = {"shape": "box", "units": "px", "width": round(L, 1), "height": round(W, 1), "offsetX": 0, "offsetY": 0}
         parts = []
         if spec.get("turret"):
-            pclips, pcell, ppivot = part_frames(spec, paint, slug)
-            pk, _, _ = part_frames(spec, key, slug)
-            psh = VH.sheet_for(f"{slug}-tourelle", f"{name} · Tourelle", pclips, pcell, ppivot, pk, paint)
+            pclips, pcell, ppivot = part_frames(spec, paint, slug, draw_turret)
+            pk, _, _ = part_frames(spec, key, slug, draw_turret)
+            label = spec.get("part_label", "Tourelle")
+            psh = VH.sheet_for(f"{slug}-{spec.get('part_slug', 'tourelle')}", f"{name} · {label}", pclips, pcell, ppivot, pk, paint)
             mount = {"x": round(spec.get("mount", 0) * L, 1), "y": 0, "units": "px", "relativeTo": f"free-wlo2d-{cid}-{slug}"}
+            if arch == "towed":
+                mount["travelRotation"] = 180  # in « move » (towed, trails ahead) turn the gun to point back over them
             if spec.get("traverse"):
                 mount["traverseDegrees"] = spec["traverse"]  # casemate gun: narrow traverse either side of the axis
             e = col.write_animated(psh, category="Vehicles", kind="part", perspective="topdown", family=family,
