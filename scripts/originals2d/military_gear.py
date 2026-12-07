@@ -182,9 +182,18 @@ def weapon_svg(kind: str, k: float, style: dict, flash=0):
 LAST: dict = {}  # muzzle of the last weapon drawn in the hands (point, direction) — read by the rig's sockets
 
 
-def _muzzle(origin, ang, length):
+def muzzle_local(kind, k):
+    """Where the shot leaves the weapon, in the weapon's own drawing (x along the barrel, y down); None = no muzzle."""
+    if kind in ("detector", "crate") or kind not in WEAPONS:
+        return None
+    return {"pistol": (13 * k, -3.5 * k), "launcher_at": (42 * k, -3 * k), "launcher_aa": (52 * k, -3.25 * k)}.get(
+        kind, (WEAPONS[kind][1] * 0.66 * k + 3, -2.6 * k))
+
+
+def _tip(origin, ang, local):
+    """A point of the weapon drawing placed at `origin` turned by `ang` (as group(..., origin, ang))."""
     a = math.radians(ang)
-    return ((origin[0] + length * math.cos(a), origin[1] + length * math.sin(a)), ang)
+    return ((origin[0] + local[0] * math.cos(a) - local[1] * math.sin(a), origin[1] + local[0] * math.sin(a) + local[1] * math.cos(a)), ang)
 
 
 def weapon_in_hands(p, pose, d, hip, to_world):
@@ -206,7 +215,7 @@ def weapon_in_hands(p, pose, d, hip, to_world):
             grip = to_world(hip, pose.lean, 0.55 * D, 0.32 * T)
             ang = 70
         s = group(weapon_svg(kind, k, style, pose.flash), grip[0], grip[1], ang, rc=(0, 0))
-        LAST["muzzle"] = _muzzle((grip[0], grip[1] - 3.5 * k), ang, 13 * k)
+        LAST["muzzle"] = _tip(grip, ang, muzzle_local(kind, k))
         return s, grip, (grip[0] - 1, grip[1] + 2) if mode == "aim" else None
     if shoulder:
         if mode in ("aim",):
@@ -222,7 +231,7 @@ def weapon_in_hands(p, pose, d, hip, to_world):
         support = (grip[0] + sup * k * math.cos(a), grip[1] + sup * k * math.sin(a))
         body = weapon_svg(kind, k, style, pose.flash)
         s = group(body, g[0], g[1], ang, rc=(0, 0))
-        LAST["muzzle"] = _muzzle((g[0], g[1] - 3 * k), ang, (22 if kind == "launcher_at" else 52) * k)
+        LAST["muzzle"] = _tip(g, ang, muzzle_local(kind, k))
         return s, grip, support
     # rifles
     if mode == "aim":
@@ -255,8 +264,8 @@ def weapon_in_hands(p, pose, d, hip, to_world):
     if mode == "reload" and 0.25 < pose.mag < 0.75:  # magazine out
         body = body  # the drawn magazine stays: the new one is in the hand
     s = group(body, origin[0], origin[1], ang, rc=(0, 0))
-    if kind not in ("detector", "crate"):
-        LAST["muzzle"] = _muzzle((origin[0] + 2.6 * k * math.sin(math.radians(ang)), origin[1] - 2.6 * k * math.cos(math.radians(ang))), ang, WEAPONS[kind][1] * 0.66 * k + 3)
+    if muzzle_local(kind, k):
+        LAST["muzzle"] = _tip(origin, ang, muzzle_local(kind, k))
     if mode == "reload" and 0.15 < pose.mag < 0.85:
         s += group(rect(-2.5 * k, -1 * k, 5 * k, 10 * k, "#30333a", OUTLINE, 1.0, r=1), support[0], support[1], ang + 10, rc=(0, 0))
     return s, grip, support
@@ -367,6 +376,7 @@ def headwear(t, hh, hw):
 
 def slung_weapon(p, pose, d, hip, to_world):
     """Weapon stowed: rifles and launchers on the back (muzzle up), pistol in its holster."""
+    LAST.clear()  # the muzzle socket follows the stowed weapon (none for a holstered pistol)
     kind = p.weapon
     k = p.H / 112.0
     style = p.gear.get("weapon_style", {})
@@ -380,12 +390,15 @@ def slung_weapon(p, pose, d, hip, to_world):
     at = to_world(hip, pose.lean, -0.72 * D, 0.38 * T)
     ang = pose.lean - 108 if kind not in ("launcher_at", "launcher_aa", "detector") else pose.lean - 96
     strap = line(to_world(hip, pose.lean, -0.4 * D, 1.0 * T), to_world(hip, pose.lean, 0.35 * D, 0.15 * T), "#3a3528", 2.2)
+    if muzzle_local(kind, k):
+        LAST["muzzle"] = _tip(at, ang, muzzle_local(kind, k))
     return group(weapon_svg(kind, k, style), at[0], at[1], ang, rc=(0, 0)) + strap
 
 
 def dropped_weapon(p, pose, d, hip):
     """The weapon leaves the hands and falls to the ground in front (independent of the body's fall)."""
     from humanoid_side import GROUND, ROOT_X
+    LAST.clear()
     kind = p.weapon
     k = p.H / 112.0
     style = p.gear.get("weapon_style", {})
@@ -399,4 +412,7 @@ def dropped_weapon(p, pose, d, hip):
     if kind == "crate":
         s = rect(-8 * k, -7 * k, 16 * k, 14 * k, "#5e6b3e", OUTLINE, 1.4, r=1.5) + rect(-8 * k, -2 * k, 16 * k, 3 * k, "#3e4a2a", OUTLINE, 1.0)
         return group(s, x, GROUND - 7 * k - (1 - e) * 0.4 * p.H, (1 - t) * 20, rc=(0, 0))
+    if muzzle_local(kind, k):  # on the ground, not turned with the falling body
+        LAST["muzzle"] = _tip((x, y), ang, muzzle_local(kind, k))
+        LAST["fixed"] = True
     return group(weapon_svg(kind, k, style), x, y, ang, rc=(0, 0))

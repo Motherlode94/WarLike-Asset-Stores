@@ -173,6 +173,10 @@ test('sprite sockets (hand, head, body, light) follow every frame, lights are se
  }
  if(collections.some(c=>c.id==='military')){
   const rifle=all.filter(a=>a.id.startsWith('free-wlo2d-military-')&&a.sockets?.muzzle);assert.ok(rifle.length>50,'armed soldiers have a muzzle point');
+  // The muzzle follows the weapon where it is: on the back while climbing (pointing up), on the ground after death.
+  for(const a of rifle.filter(a=>a.sheet.clips.climb&&a.sheet.clips.death).slice(0,12)){const d=await json(a.sheet.json),m=d.sockets.muzzle.clips;
+   assert.ok(m.climb.filter(Boolean).every(f=>f.angle<-60),a.id+' climb: stowed muzzle points up');
+   const last=m.death.at(-1);assert.ok(last&&last.y>d.cell.height*.6,a.id+' death: the dropped weapon lies low');}
  }
  if(collections.some(c=>c.id==='the-unseen')){
   const hero=all.find(a=>a.id.endsWith('the-unseen-enqueteuse'));assert.deepEqual(Object.keys(hero.sockets).sort(),['body','hand','head','light']);

@@ -549,6 +549,9 @@ def draw(p: Person, pose: Pose) -> str:
     if pose.far_local:
         pose = replace(pose, far_target=(hip[0] + pose.far_local[0], hip[1] - pose.far_local[1]))
     weapon_svg, slung_svg, dropped_svg = "", "", ""
+    if p.weapon:  # no weapon drawn on this frame: no stale muzzle from the previous one
+        import military_gear as mg
+        mg.LAST.clear()
     if p.weapon and pose.wmode not in ("none",):
         import military_gear as mg
         if pose.wmode == "slung":
@@ -841,7 +844,7 @@ def draw(p: Person, pose: Pose) -> str:
              "back": [W(-0.62, 0.6), -90 + pose.lean], "hip": [W(0.2, 0.12), 90 + pose.lean]}
     if p.weapon:
         import military_gear as mg_
-        if mg_.LAST.get("muzzle"):
+        if mg_.LAST.get("muzzle") and not mg_.LAST.get("fixed"):
             named["muzzle"] = list(mg_.LAST["muzzle"])
     layers.append(item)  # behind the hand
     layers.append(weapon_svg)
@@ -856,6 +859,8 @@ def draw(p: Person, pose: Pose) -> str:
             return [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), sk[1] + pose.rot]
         socket = turn(socket) if socket else None
         named = {k: turn(v) for k, v in named.items()}
+    if p.weapon and mg_.LAST.get("fixed") and mg_.LAST.get("muzzle"):  # a dropped weapon lies where it fell
+        named["muzzle"] = list(mg_.LAST["muzzle"])
     if socket:  # the held item's working end: a lamp is a « light », a tool an « item »
         named["light" if p.held in ("flashlight", "candle", "camera", "torch") else "item"] = socket
     # Generic sprite sockets in cell pixels (x from the cell's left, y from its top; angle 0 = +x, clockwise)
