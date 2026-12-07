@@ -417,6 +417,8 @@ class Collection:
             "pivot": pivot, "pixelsPerMeter": self.ppm, "facing": facing,
             "collider": collider, "generator": f"scripts/originals2d (v{GENERATOR_VERSION})", "license": "CC0-1.0",
         }
+        if sheet.meta:  # sockets, light presets… (kept in the Engine JSON and in the catalogue entry)
+            doc["warlikeOriginals"].update(sheet.meta)
         mat_entry = None
         raw = img
         if sheet.post is not None:
@@ -446,6 +448,8 @@ class Collection:
                       "columns": sheet.columns, "rows": rows, "pivot": pivot, "clips": clips},
             "collider": collider, "facing": facing,
         })
+        if sheet.meta:
+            entry.update(sheet.meta)
         if mat_entry:
             entry["materials"] = {"mask": f"{STORE_PREFIX}/{self.cid}/{sub}/{sheet.slug}.materials.png",
                                   "slots": mat_entry["slots"]}

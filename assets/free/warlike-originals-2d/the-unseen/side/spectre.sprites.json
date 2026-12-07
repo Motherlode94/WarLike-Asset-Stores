@@ -2,14 +2,14 @@
  "schema": "warlike.animated.sprites.v1",
  "image": "spectre.png",
  "cell": {
-  "width": 128,
-  "height": 144
+  "width": 144,
+  "height": 160
  },
  "transparent": true,
  "spriteAnimation2d": {
   "enabled": true,
   "frames": 8,
-  "fps": 8,
+  "fps": 9,
   "loop": true,
   "grid": {
    "columns": 8,
@@ -27,19 +27,19 @@
    "durations": [
     1,
     1,
+    2.5,
+    0.6,
     1,
-    1,
-    1,
-    1,
-    1,
-    1
+    1.8,
+    0.5,
+    1.4
    ]
   },
   "clips": [
    {
     "name": "idle",
     "frames": 8,
-    "fps": 8,
+    "fps": 9,
     "loop": true,
     "grid": {
      "columns": 8,
@@ -57,12 +57,12 @@
      "durations": [
       1,
       1,
+      2.5,
+      0.6,
       1,
-      1,
-      1,
-      1,
-      1,
-      1
+      1.8,
+      0.5,
+      1.4
      ]
     }
    },
@@ -86,20 +86,20 @@
      ],
      "durations": [
       1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
+      0.7,
+      1.6,
+      0.6,
+      1.2,
+      0.5,
+      1.8,
+      0.8
      ]
     }
    },
    {
     "name": "appear",
     "frames": 6,
-    "fps": 10,
+    "fps": 12,
     "loop": false,
     "grid": {
      "columns": 8,
@@ -113,19 +113,19 @@
       21
      ],
      "durations": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
+      2,
+      0.4,
+      1.5,
+      0.3,
+      0.8,
+      2.5
      ]
     }
    },
    {
     "name": "vanish",
     "frames": 6,
-    "fps": 10,
+    "fps": 12,
     "loop": false,
     "grid": {
      "columns": 8,
@@ -139,12 +139,12 @@
       27
      ],
      "durations": [
-      1,
-      1,
-      1,
-      1,
-      1,
-      1
+      1.5,
+      0.3,
+      0.8,
+      0.4,
+      1.2,
+      2
      ]
     }
    },
@@ -165,12 +165,12 @@
       33
      ],
      "durations": [
+      2.2,
+      0.5,
+      0.4,
+      0.6,
       1,
-      1,
-      1,
-      1,
-      1,
-      1
+      1.6
      ]
     }
    },
@@ -188,16 +188,16 @@
       36
      ],
      "durations": [
-      1,
-      1,
-      1
+      0.5,
+      0.5,
+      1.5
      ]
     }
    },
    {
     "name": "death",
     "frames": 6,
-    "fps": 9,
+    "fps": 10,
     "loop": false,
     "grid": {
      "columns": 8,
@@ -211,12 +211,12 @@
       42
      ],
      "durations": [
+      0.6,
+      0.6,
       1,
-      1,
-      1,
-      1,
-      1,
-      1
+      0.5,
+      1.4,
+      2
      ]
     }
    }
@@ -230,7 +230,7 @@
   "perspective": "side",
   "pivot": {
    "x": 0.45,
-   "y": 0.9444
+   "y": 0.95
   },
   "pixelsPerMeter": 64,
   "facing": "right",

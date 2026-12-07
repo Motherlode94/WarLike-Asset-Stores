@@ -528,6 +528,480 @@
   },
   "generator": "scripts/originals2d (v1)",
   "license": "CC0-1.0",
+  "sockets": {
+   "light": {
+    "units": "px",
+    "origin": "pivot (pieds)",
+    "item": "candle",
+    "doc": "x/y : position de l'ampoule par rapport au pivot ; angle : direction (0 = +x, sens horaire) ; light2dRotation : rotation à donner à l'objet portant la Light 2D (Spot) d'Engine.",
+    "clips": {
+     "idle": [
+      {
+       "x": 13.4,
+       "y": -34.9,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 13.8,
+       "y": -35.5,
+       "angle": 74.1,
+       "light2dRotation": 164.1
+      },
+      {
+       "x": 13.8,
+       "y": -35.5,
+       "angle": 74.1,
+       "light2dRotation": 164.1
+      },
+      {
+       "x": 13.4,
+       "y": -34.9,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 12.9,
+       "y": -34.2,
+       "angle": 75.9,
+       "light2dRotation": 165.9
+      },
+      {
+       "x": 12.9,
+       "y": -34.2,
+       "angle": 75.9,
+       "light2dRotation": 165.9
+      }
+     ],
+     "walk": [
+      {
+       "x": 12.8,
+       "y": -34.3,
+       "angle": 76.0,
+       "light2dRotation": 166.0
+      },
+      {
+       "x": -0.1,
+       "y": -31.8,
+       "angle": 91.6,
+       "light2dRotation": 181.6
+      },
+      {
+       "x": -5.4,
+       "y": -31.7,
+       "angle": 98.0,
+       "light2dRotation": 188.0
+      },
+      {
+       "x": -0.1,
+       "y": -32.6,
+       "angle": 91.6,
+       "light2dRotation": 181.6
+      },
+      {
+       "x": 12.8,
+       "y": -34.3,
+       "angle": 76.0,
+       "light2dRotation": 166.0
+      },
+      {
+       "x": 29.3,
+       "y": -38.6,
+       "angle": 50.5,
+       "light2dRotation": 140.5
+      },
+      {
+       "x": 35.2,
+       "y": -42.2,
+       "angle": 40.0,
+       "light2dRotation": 130.0
+      },
+      {
+       "x": 29.3,
+       "y": -39.5,
+       "angle": 50.5,
+       "light2dRotation": 140.5
+      }
+     ],
+     "run": [
+      {
+       "x": 38.7,
+       "y": -57.6,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 21.2,
+       "y": -39.6,
+       "angle": 44.5,
+       "light2dRotation": 134.5
+      },
+      {
+       "x": 12.4,
+       "y": -31.6,
+       "angle": 58.0,
+       "light2dRotation": 148.0
+      },
+      {
+       "x": 21.2,
+       "y": -38.6,
+       "angle": 44.5,
+       "light2dRotation": 134.5
+      },
+      {
+       "x": 38.7,
+       "y": -57.6,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 47.0,
+       "y": -71.3,
+       "angle": -20.5,
+       "light2dRotation": 69.5
+      },
+      {
+       "x": 47.0,
+       "y": -73.9,
+       "angle": -34.0,
+       "light2dRotation": 56.0
+      },
+      {
+       "x": 47.0,
+       "y": -70.2,
+       "angle": -20.5,
+       "light2dRotation": 69.5
+      }
+     ],
+     "sprint": [
+      {
+       "x": 43.4,
+       "y": -62.0,
+       "angle": 2.0,
+       "light2dRotation": 92.0
+      },
+      {
+       "x": 14.9,
+       "y": -32.9,
+       "angle": 57.4,
+       "light2dRotation": 147.4
+      },
+      {
+       "x": 14.9,
+       "y": -28.8,
+       "angle": 57.4,
+       "light2dRotation": 147.4
+      },
+      {
+       "x": 43.4,
+       "y": -62.0,
+       "angle": 2.0,
+       "light2dRotation": 92.0
+      },
+      {
+       "x": 45.8,
+       "y": -82.4,
+       "angle": -53.4,
+       "light2dRotation": 36.6
+      },
+      {
+       "x": 45.8,
+       "y": -78.3,
+       "angle": -53.4,
+       "light2dRotation": 36.6
+      }
+     ],
+     "jump": [
+      {
+       "x": -6.0,
+       "y": -23.7,
+       "angle": 100.0,
+       "light2dRotation": 190.0
+      },
+      {
+       "x": 39.2,
+       "y": -126.0,
+       "angle": -52.0,
+       "light2dRotation": 38.0
+      }
+     ],
+     "fall": [
+      {
+       "x": 47.5,
+       "y": -112.5,
+       "angle": -8.0,
+       "light2dRotation": 82.0
+      },
+      {
+       "x": 47.5,
+       "y": -112.5,
+       "angle": -8.0,
+       "light2dRotation": 82.0
+      }
+     ],
+     "land": [
+      {
+       "x": 11.4,
+       "y": -20.3,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      },
+      {
+       "x": 12.7,
+       "y": -30.8,
+       "angle": 75.0,
+       "light2dRotation": 165.0
+      }
+     ],
+     "crouch": [
+      {
+       "x": 50.0,
+       "y": -38.6,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 50.0,
+       "y": -38.6,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      }
+     ],
+     "interact": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "climb": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "carry": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "gather": [
+      {
+       "x": -4.8,
+       "y": -33.6,
+       "angle": 109.0,
+       "light2dRotation": 199.0
+      },
+      {
+       "x": -7.8,
+       "y": -31.1,
+       "angle": 124.0,
+       "light2dRotation": 214.0
+      },
+      {
+       "x": -9.3,
+       "y": -29.5,
+       "angle": 130.0,
+       "light2dRotation": 220.0
+      },
+      {
+       "x": -5.9,
+       "y": -32.9,
+       "angle": 115.0,
+       "light2dRotation": 205.0
+      }
+     ],
+     "attack": [
+      {
+       "x": 26.7,
+       "y": -60.1,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 1.0,
+       "y": -40.6,
+       "angle": 75.6,
+       "light2dRotation": 165.6
+      },
+      {
+       "x": -37.0,
+       "y": -76.1,
+       "angle": 174.0,
+       "light2dRotation": 264.0
+      },
+      {
+       "x": -31.0,
+       "y": -57.1,
+       "angle": 141.2,
+       "light2dRotation": 231.2
+      },
+      {
+       "x": 17.1,
+       "y": -46.8,
+       "angle": 42.8,
+       "light2dRotation": 132.8
+      }
+     ],
+     "hit": [
+      {
+       "x": 30.7,
+       "y": -57.5,
+       "angle": 15.0,
+       "light2dRotation": 105.0
+      },
+      {
+       "x": 28.1,
+       "y": -48.5,
+       "angle": 33.0,
+       "light2dRotation": 123.0
+      },
+      {
+       "x": 20.8,
+       "y": -39.0,
+       "angle": 57.0,
+       "light2dRotation": 147.0
+      }
+     ],
+     "death": [
+      {
+       "x": 25.5,
+       "y": -42.0,
+       "angle": 50.0,
+       "light2dRotation": 140.0
+      },
+      {
+       "x": 29.7,
+       "y": -58.8,
+       "angle": 12.0,
+       "light2dRotation": 102.0
+      },
+      {
+       "x": 17.5,
+       "y": -76.9,
+       "angle": -26.0,
+       "light2dRotation": 64.0
+      },
+      {
+       "x": 2.8,
+       "y": -61.1,
+       "angle": -38.0,
+       "light2dRotation": 52.0
+      },
+      {
+       "x": 8.7,
+       "y": -27.8,
+       "angle": -36.0,
+       "light2dRotation": 54.0
+      },
+      {
+       "x": 16.5,
+       "y": -19.4,
+       "angle": -28.0,
+       "light2dRotation": 62.0
+      }
+     ],
+     "emote_happy": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "emote_angry": [
+      {
+       "x": 28.6,
+       "y": -59.6,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 32.2,
+       "y": -61.9,
+       "angle": 4.0,
+       "light2dRotation": 94.0
+      },
+      {
+       "x": 28.6,
+       "y": -59.6,
+       "angle": 10.0,
+       "light2dRotation": 100.0
+      },
+      {
+       "x": 24.8,
+       "y": -57.6,
+       "angle": 16.0,
+       "light2dRotation": 106.0
+      }
+     ],
+     "emote_sad": [
+      {
+       "x": 16.1,
+       "y": -33.9,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 16.1,
+       "y": -33.5,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 16.1,
+       "y": -33.9,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      },
+      {
+       "x": 16.1,
+       "y": -34.3,
+       "angle": 78.0,
+       "light2dRotation": 168.0
+      }
+     ],
+     "emote_afraid": [
+      null,
+      null,
+      null,
+      null
+     ],
+     "talk": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   }
+  },
+  "light2dPreset": {
+   "name": "Bougie",
+   "light2d": {
+    "enabled": true,
+    "lightType": "spot",
+    "color": "#ffbf6a",
+    "intensity": 0.9,
+    "innerRadius": 0,
+    "outerRadius": 150,
+    "innerAngle": 360,
+    "outerAngle": 360,
+    "falloffIntensity": 0.7
+   },
+   "flicker": {
+    "amplitude": 0.18,
+    "hz": 6
+   }
+  },
   "materials": {
    "mask": "medium.materials.png",
    "encoding": "rgb-slot-weights",

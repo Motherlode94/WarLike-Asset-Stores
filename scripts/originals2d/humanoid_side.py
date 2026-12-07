@@ -100,7 +100,30 @@ class Pose:
     drop: float = 0.0                # weapon falling out of the hands (death) 0..1
 
 
-STYLE = {"head": 1.0, "outline": None}  # a universe can set realistic proportions / its own line colour
+STYLE = {"head": 1.0, "outline": None, "mature": False}  # a universe can set proportions, line colour, finish
+SOCKETS: list = []  # light / tool socket of every drawn frame (filled by draw(), read by the collection builder)
+
+
+def limb(a, b, w0, w1, fill, light=None, ow=1.3, line_col=OUTLINE, folds=0, fold_col=None):
+    """Tapered limb with rounded joints (mature finish): outline pass, fill pass, cylindrical light, cloth folds."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy) or 1
+    nx, ny = -dy / L, dx / L
+    shape = lambda e: [(a[0] + nx * (w0 / 2 + e), a[1] + ny * (w0 / 2 + e)), (b[0] + nx * (w1 / 2 + e), b[1] + ny * (w1 / 2 + e)),
+                       (b[0] - nx * (w1 / 2 + e), b[1] - ny * (w1 / 2 + e)), (a[0] - nx * (w0 / 2 + e), a[1] - ny * (w0 / 2 + e))]
+    s = poly(shape(ow), line_col, None) + circle(a, w0 / 2 + ow, line_col, None) + circle(b, w1 / 2 + ow, line_col, None)
+    s += poly(shape(0), fill, None) + circle(a, w0 / 2, fill, None) + circle(b, w1 / 2, fill, None)
+    if light:
+        side = -1 if ny > 0 else 1
+        o0, o1 = w0 * 0.2 * side, w1 * 0.2 * side
+        s += line((a[0] + nx * o0, a[1] + ny * o0), (b[0] + nx * o1, b[1] + ny * o1), light, max(1.0, min(w0, w1) * 0.32), extra=' opacity="0.8"')
+    if folds and fold_col:
+        for k in range(folds):  # short curved creases across the limb near its end (knee / elbow)
+            t = 0.62 + 0.12 * k
+            cx_, cy_ = a[0] + dx * t, a[1] + dy * t
+            w = (w0 + (w1 - w0) * t) * 0.42
+            s += f'<path d="M{f(cx_ - nx * w)} {f(cy_ - ny * w)} Q{f(cx_ + dx / L * 2.2)} {f(cy_ + dy / L * 2.2)} {f(cx_ + nx * w)} {f(cy_ + ny * w)}" fill="none" stroke="{fold_col}" stroke-width="0.8" opacity="0.7"/>'
+    return s
 
 
 def dims(p: Person):
@@ -558,12 +581,18 @@ def draw(p: Person, pose: Pose) -> str:
             s += capsule(hip_pt, knee, d["thigh_w"] * 0.86, c1, light=l1)
             c2, l2 = limb_colors(bc, far)
             s += capsule(hip_pt, kneecut, d["thigh_w"] * 1.05, c2, light=l2)
+        elif STYLE["mature"]:
+            c1, l1 = limb_colors(upper, far)
+            s += limb(hip_pt, knee, d["thigh_w"] * 1.12, d["thigh_w"] * 0.84, c1, l1, line_col=STYLE["outline"] or OUTLINE, folds=2 if upper != skin else 0, fold_col=shade(c1, -0.35))
         else:
             c1, l1 = limb_colors(upper, far)
             s += capsule(hip_pt, knee, d["thigh_w"], c1, light=l1) + (dim(hip_pt, knee, d["thigh_w"], far) if c1.startswith("url") else "")
         c2, l2 = limb_colors(lower, far)
         boot_top = lerp2(knee, ankle, 0.55) if p.boots else None
-        s += capsule(knee, ankle, d["shin_w"], c2, light=l2) + (dim(knee, ankle, d["shin_w"], far) if c2.startswith("url") else "")
+        if STYLE["mature"]:
+            s += limb(knee, ankle, d["shin_w"] * 1.02, d["shin_w"] * 0.74, c2, l2, line_col=STYLE["outline"] or OUTLINE, folds=1 if lower != skin else 0, fold_col=shade(c2, -0.35))
+        else:
+            s += capsule(knee, ankle, d["shin_w"], c2, light=l2) + (dim(knee, ankle, d["shin_w"], far) if c2.startswith("url") else "")
         if p.gear.get("kneepads") and not far:
             s += circle(lerp2(knee, ankle, 0.08), d["shin_w"] * 0.62, p.gear["kneepads"], OUTLINE, 1.2)
         if p.boots:
@@ -594,11 +623,16 @@ def draw(p: Person, pose: Pose) -> str:
         if upper_c is None:  # skin arm + short sleeve over the top half
             s += capsule(sh_pt, elbow, d["ua_w"] * 0.9, c_sk, light=l_sk)
             s += capsule(sh_pt, lerp2(sh_pt, elbow, 0.55), d["ua_w"] * 1.15, c_sl, light=l_sl)
+        elif STYLE["mature"]:
+            s += limb(sh_pt, elbow, d["ua_w"] * 1.1, d["ua_w"] * 0.86, upper_c[0], upper_c[1], line_col=STYLE["outline"] or OUTLINE, folds=2, fold_col=shade(upper_c[0], -0.35))
         else:
             s += capsule(sh_pt, elbow, d["ua_w"], upper_c[0], light=upper_c[1])
             if upper_c[0].startswith("url"):
                 s += dim(sh_pt, elbow, d["ua_w"], far)
-        s += capsule(elbow, wrist, d["fa_w"], lower_c[0], light=lower_c[1])
+        if STYLE["mature"]:
+            s += limb(elbow, wrist, d["fa_w"] * 0.98, d["fa_w"] * 0.72, lower_c[0], lower_c[1], line_col=STYLE["outline"] or OUTLINE)
+        else:
+            s += capsule(elbow, wrist, d["fa_w"], lower_c[0], light=lower_c[1])
         if lower_c[0].startswith("url"):
             s += dim(elbow, wrist, d["fa_w"], far)
         if p.gear.get("armband") and not far:
@@ -611,6 +645,7 @@ def draw(p: Person, pose: Pose) -> str:
         return s, elbow, wrist
 
     layers = []
+    socket = None
     # back accessories (behind everything)
     back_pt = to_world(hip, pose.lean, -0.55 * d["depth"], 0.62 * T)
     if "tank" in p.accessories:
@@ -790,6 +825,13 @@ def draw(p: Person, pose: Pose) -> str:
         ang = pose.item_angle if pose.item_angle is not None else fwd
         tip = polar(n_wr, d["hand"] * 0.6, fwd)
         item = draw_item(p.held, tip, ang, p.H / 112.0, pose.tool_glow)
+        k_ = p.H / 112.0
+        th = math.radians(-ang)
+        lens = (tip[0] - 13 * k_ * math.sin(th), tip[1] + 13 * k_ * math.cos(th))   # item local (0, 13k): the lamp / lens
+        direction = math.degrees(math.atan2(math.cos(th), -math.sin(th)))        # screen degrees, 0 = +x, clockwise
+        socket = [lens, direction]
+    else:
+        socket = None
     layers.append(item)  # behind the hand
     layers.append(weapon_svg)
     layers.append(na_s)
@@ -797,6 +839,12 @@ def draw(p: Person, pose: Pose) -> str:
     if pose.rot:
         ground_pt = (hip[0], GROUND)
         body = group(group(body, rot=pose.rot, rc=ground_pt), pose.rot_dx, 0)
+        if socket:  # same rotation as the drawing
+            a_ = math.radians(pose.rot)
+            dx_, dy_ = socket[0][0] - ground_pt[0], socket[0][1] - ground_pt[1]
+            socket = [(ground_pt[0] + dx_ * math.cos(a_) - dy_ * math.sin(a_) + pose.rot_dx, ground_pt[1] + dx_ * math.sin(a_) + dy_ * math.cos(a_)), socket[1] + pose.rot]
+    SOCKETS.append(None if socket is None else {"x": round(socket[0][0] - ROOT_X, 1), "y": round(socket[0][1] - GROUND, 1),
+                                                "angle": round(socket[1], 1), "light2dRotation": round(socket[1] + 90, 1)})
     return body + dropped_svg
 
 

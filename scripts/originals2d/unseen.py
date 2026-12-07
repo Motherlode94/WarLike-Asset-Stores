@@ -9,6 +9,7 @@ Direction artistique propre à cet univers, distincte des autres collections :
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 from dataclasses import asdict, replace
@@ -29,7 +30,7 @@ FILTERS = ('<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGa
            '<filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>')
 
 
-def grade(img: Image.Image, strength=1.0, seed=7) -> Image.Image:
+def grade(img: Image.Image, strength=1.0, seed=7, indexed=False) -> Image.Image:
     """The Unseen look: desaturated, cold, crushed shadows, animated film grain (alpha untouched)."""
     a = np.asarray(img).astype(np.float32)
     rgb, alpha = a[..., :3] / 255.0, a[..., 3:]
@@ -37,15 +38,22 @@ def grade(img: Image.Image, strength=1.0, seed=7) -> Image.Image:
     rgb = lum + (rgb - lum) * (1 - 0.55 * strength)          # desaturate
     rgb = rgb * [0.9, 0.97, 1.08]                             # cold
     rgb = np.clip((rgb - 0.04) * 1.08, 0, 1) ** 1.12          # deeper shadows
-    noise = np.random.default_rng(seed).normal(0, 0.035 * strength, rgb.shape[:2])[..., None]
+    h_, w_ = rgb.shape[:2]  # coarse 2 px grain: reads as film grain and compresses far better than per-pixel noise
+    noise = np.random.default_rng(seed).normal(0, 0.035 * strength, ((h_ + 1) // 2, (w_ + 1) // 2)).repeat(2, 0).repeat(2, 1)[:h_, :w_, None]
     rgb = np.clip(rgb + noise, 0, 1)
     out = np.concatenate([rgb * 255, alpha], axis=2).astype(np.uint8)
     # 256-colour palette (the grade is already low-saturation): keeps sheets under Engine's 1 MB import limit
-    q = Image.fromarray(out, "RGBA").quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
-    return q.convert("RGBA")
+    full = Image.fromarray(out, "RGBA")
+    if indexed:  # one 256-entry palette with alpha: the boss sheet (2560 px wide) stays under 1 MB; it has no long fades
+        return full.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).convert("RGBA")
+    q = full.convert("RGB").quantize(colors=192, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    q.putalpha(full.getchannel("A"))  # exact alpha: smooth spectral fades, no banding
+    return q
 
 
 # --------------------------------------------------------------------------- light sources held by the people
+# V2: the light itself is NOT in the sprite. The lamp, candle and camera are drawn unlit; every frame records
+# its socket (lens position + direction) in the JSON, and the light is a separate Light 2D / beam asset.
 
 _base_item = hs.draw_item
 
@@ -53,26 +61,32 @@ _base_item = hs.draw_item
 def draw_item(kind, at, angle, scale=1.0, glow=0.0):
     k = scale
     if kind == "flashlight":
-        beam = (f'<path d="M{f(-3*k)} {f(14*k)} L{f(-30*k)} {f(110*k)} L{f(30*k)} {f(110*k)} L{f(3*k)} {f(14*k)} Z" fill="url(#beam)" opacity="{f(0.55+0.35*glow)}"/>')
-        b = beam + rect(-2.2 * k, -2 * k, 4.4 * k, 15 * k, "#2a2e36", NIGHT, 1.0, r=1.2) + rect(-3 * k, 11 * k, 6 * k, 4 * k, "#fff3c4", NIGHT, 0.9, r=1)
+        b = rect(-2.2 * k, -2 * k, 4.4 * k, 15 * k, "#2a2e36", NIGHT, 1.0, r=1.2) + rect(-3 * k, 11 * k, 6 * k, 4 * k, "#5a6068", NIGHT, 0.9, r=1) + \
+            rect(-2.2 * k, 13.2 * k, 4.4 * k, 1.4 * k, "#c8ccd0", None) + rect(-0.8 * k, 2 * k, 1.6 * k, 4 * k, "#5a5f66", None)
         return group(b, at[0], at[1], -angle, rc=(0, 0))
-    if kind == "candle":
-        fl = 1 + 0.25 * glow
-        b = circle((0, -9 * k), 16 * k * fl, "#ffcf7a", None, extra=' opacity="0.22" filter="url(#glow)"')
-        b += rect(-4 * k, -2 * k, 8 * k, 4 * k, "#8a7a5a", NIGHT, 0.9, r=1) + rect(-2 * k, -9 * k, 4 * k, 8 * k, "#efe6d0", NIGHT, 0.9, r=1)
-        b += blob([(0, -16 * k * fl), (2 * k, -11 * k), (0, -9 * k), (-2 * k, -11 * k)], "#ffd56a", None, tension=0.5)
+    if kind == "candle":  # the flame is part of the object; its halo is the separate light
+        b = rect(-4 * k, -2 * k, 8 * k, 4 * k, "#8a7a5a", NIGHT, 0.9, r=1) + rect(-2 * k, -9 * k, 4 * k, 8 * k, "#efe6d0", NIGHT, 0.9, r=1)
+        b += blob([(0, -15 * k), (1.6 * k, -11 * k), (0, -9.5 * k), (-1.6 * k, -11 * k)], "#ffd56a", None, tension=0.5) + line((0, -9.5 * k), (0, -11 * k), "#3a2a1a", 0.8)
         return group(b, at[0], at[1], 0)
     if kind == "camera":
-        b = rect(-6 * k, -1 * k, 12 * k, 9 * k, "#2a2c30", NIGHT, 1.0, r=1.6) + circle((2 * k, 3.5 * k), 3 * k, "#4a5a6a", NIGHT, 0.9) + rect(-5 * k, -3.5 * k, 4 * k, 3 * k, "#d8dde2", NIGHT, 0.8)
-        if glow > 0.5:
-            b += circle((-3 * k, -3 * k), 26 * k * glow, "#ffffff", None, extra=' opacity="0.75" filter="url(#glow)"')
+        b = rect(-6 * k, -1 * k, 12 * k, 9 * k, "#2a2c30", NIGHT, 1.0, r=1.6) + circle((2 * k, 3.5 * k), 3 * k, "#4a5a6a", NIGHT, 0.9) + \
+            circle((2 * k, 3.5 * k), 1.4 * k, "#1a2230", None) + rect(-5 * k, -3.5 * k, 4 * k, 3 * k, "#d8dde2", NIGHT, 0.8)
         return group(b, at[0], at[1], -angle, rc=(0, 0))
     return _base_item(kind, at, angle, scale, glow)
 
 
 hs.draw_item = draw_item
-BEAM = ('<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6cf" stop-opacity="0.9"/>'
-        '<stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></linearGradient>')
+
+# Light 2D presets for WarLike Engine (js/core/light-2d.js: Spot light, radii in px at 64 px = 1 m, angles in degrees;
+# the light points along its object's up, so rotation = socket angle + 90, given per frame as light2dRotation).
+LIGHTS = {
+    "flashlight": {"name": "Lampe torche", "light2d": {"enabled": True, "lightType": "spot", "color": "#fff1cf", "intensity": 1.6, "innerRadius": 12,
+                   "outerRadius": 420, "innerAngle": 22, "outerAngle": 44, "falloffIntensity": 0.62}, "flicker": {"amplitude": 0.08, "hz": 9}},
+    "candle": {"name": "Bougie", "light2d": {"enabled": True, "lightType": "spot", "color": "#ffbf6a", "intensity": 0.9, "innerRadius": 0,
+               "outerRadius": 150, "innerAngle": 360, "outerAngle": 360, "falloffIntensity": 0.7}, "flicker": {"amplitude": 0.18, "hz": 6}},
+    "camera": {"name": "Flash d'appareil photo", "light2d": {"enabled": False, "lightType": "spot", "color": "#f4f8ff", "intensity": 3.0, "innerRadius": 20,
+               "outerRadius": 520, "innerAngle": 60, "outerAngle": 110, "falloffIntensity": 0.4}, "pulse": {"durationMs": 90, "on": "attack:2"}},
+}
 
 P = Person
 PEOPLE = [
@@ -96,125 +110,159 @@ def person_clips(p):
     return out
 
 
-# --------------------------------------------------------------------------- paranormal entities
+# --------------------------------------------------------------------------- paranormal entities (V2)
+# Spectral deformation: an feTurbulence + feDisplacementMap filter per frame (its seed changes, so the
+# outline crawls); progressive transparency: a vertical alpha mask; organic skin: turbulence multiplied in.
 
 
-def spectre(t, mode, k, cell):
-    """La Dame pâle: floating figure, long hair over the face, dress dissolving into wisps."""
-    W, H = cell
-    cx, base = W * 0.45, H - 18
-    bob = math.sin(t * 2 * math.pi) * 3
-    lean = {"move": 10, "attack": 18}.get(mode, 0)
+def spectral_defs(n=16):
     s = ""
-    # wisps
-    for i in range(5):
-        ph = (t + i * 0.2) % 1
-        x0 = -14 + i * 7
-        s += f'<path d="M{f(x0)} 40 q{f(-6+4*math.sin(ph*6.28))} 16 {f(-4+i)} {f(30+10*ph)}" stroke="#cfe0ea" stroke-width="{f(5-i*0.6)}" fill="none" opacity="{f(0.35*(1-ph*0.6))}" stroke-linecap="round" filter="url(#soft)"/>'
-    dress = [(-26, 48), (-15, 4), (-9, -30), (9, -30), (15, 4), (28, 46), (12, 54), (0, 48), (-12, 55)]
-    s += blob(dress, "#d8e4ea", NIGHT, 1.1, tension=0.4, extra=' opacity="0.82"')
-    s += blob([(x * 0.6, y) for x, y in dress[1:5]] + [(0, 10)], "#ffffff", None, extra=' opacity="0.35" filter="url(#soft)"')
-    # arms
-    reach = 1.0 if mode == "attack" else 0.0
-    for side, ph in ((1, 0), (-1, 0.5)):
+    for i in range(n):
+        s += (f'<filter id="warp{i}" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.028 0.06" '
+              f'numOctaves="2" seed="{i * 7 + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>')
+        s += (f'<filter id="glitch{i}" x="-40%" y="-20%" width="180%" height="140%"><feTurbulence type="turbulence" baseFrequency="0.002 0.35" numOctaves="1" '
+              f'seed="{i * 13 + 1}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="B"/></filter>')
+    s += ('<linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.55" stop-color="#fff" stop-opacity="0.85"/>'
+          '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+          '<mask id="fadeDown" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fadeGrad)"/></mask>'
+          '<filter id="skin" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="5" result="n"/>'
+          '<feColorMatrix in="n" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0.55 0" result="m"/>'
+          '<feComposite in="m" in2="SourceGraphic" operator="in" result="mm"/><feBlend in="SourceGraphic" in2="mm" mode="multiply"/></filter>')
+    return s
+
+
+def organic(a, b, w0, w1, col, joint=True):
+    """Bony, tapered limb segment with a knuckle at its end."""
+    s = hs.limb(a, b, w0, w1, col, shade(col, 0.15), ow=1.1, line_col=NIGHT)
+    if joint:
+        s += circle(b, w1 * 0.62, shade(col, -0.12), NIGHT, 0.8)
+    return s
+
+
+def spectre(t, mode, fr, cell):
+    """La Dame pâle: floats and drifts, hair over the face, the body fades out toward the hem."""
+    W, H = cell
+    cx = W * 0.45 + 4 * math.sin(t * 2 * math.pi + 0.7)          # drift
+    base = H - 26 + 5 * math.sin(t * 2 * math.pi)                # float
+    lean = {"move": 12, "attack": 20}.get(mode, 3 * math.sin(t * 6.28))
+    s = ""
+    hem = [(-30 + 6 * math.sin(t * 6.28 + i), 52 + 8 * ((i % 2) - 0.5) + 6 * math.sin(t * 9 + i)) for i in range(6)]
+    dress = [(-9, -30), (9, -30), (16, 4), (30, 44)] + [(30 - i * 12, hem[i][1]) for i in range(6)] + [(-30, 44), (-16, 4)]
+    s += blob(dress, "#d4e0e8", None, tension=0.42)
+    s += blob([(-6, -28), (6, -28), (10, 10), (0, 30), (-10, 10)], "#ffffff", None, extra=' opacity="0.25"')
+    for i in range(4):  # folds of the dress, moving
+        x = -12 + i * 8
+        s += f'<path d="M{f(x)} -12 q{f(3*math.sin(t*6.28+i))} 30 {f(-4+i*2)} 62" stroke="#9fb2c0" stroke-width="1.1" fill="none" opacity="0.6"/>'
+    reach = {"attack": 1.0}.get(mode, 0.0)
+    for side in (1, -1):
         ax = 8 * side
-        hx, hy = ax + side * 4 + reach * 26 * (side > 0), 8 - reach * 18 * (side > 0)
-        s += polyline([(ax, -26), (ax + side * 3 + reach * 14 * (side > 0), -6 - reach * 10 * (side > 0)), (hx, hy)], "#c8d6de", 4.2)
-        s += polyline([(hx, hy), (hx + 2, hy + 6), (hx - 1, hy + 7)], "#c8d6de", 1.6)
-    # head + hair
+        el = (ax + side * 4 + reach * 16 * (side > 0), -8 - reach * 12 * (side > 0))
+        hx = (el[0] + side * 2 + reach * 18 * (side > 0), 12 - reach * 26 * (side > 0) + 2 * math.sin(t * 6.28 + side))
+        s += organic((ax, -26), el, 4.2, 3.4, "#c8d6de") + organic(el, hx, 3.4, 2.4, "#c8d6de", joint=False)
+        for fgr in range(4):  # long fingers
+            s += polyline([hx, (hx[0] + side * (1 + fgr) + reach * 6, hx[1] + 8 + fgr)], "#c8d6de", 1.2)
     s += ellipse((0, -40), 9, 11, "#e2ecf0", NIGHT, 1.0)
-    hair = [(-11, -46), (-6, -54), (6, -54), (11, -46), (12, -16 + 3 * math.sin(t * 6.28)), (7, -14), (5, -34), (-1, -36), (-6, -18), (-13, -16 - 3 * math.sin(t * 6.28))]
+    sw = 4 * math.sin(t * 6.28)
+    hair = [(-11, -46), (-6, -54), (6, -54), (11, -46), (12 + sw * 0.5, -14 + sw), (7, -12), (5, -34), (-1, -36), (-6, -16), (-13 - sw * 0.5, -14 - sw)]
     s += blob(hair, "#0c0d12", None, tension=0.4)
-    s += blob([(-1, -44), (4, -46), (5, -36), (0, -34)], "#eef4f6", None, tension=0.5) + circle((3, -41), 1.0, "#0a0a0f", None)  # a sliver of face
-    if mode == "attack":  # the hair parts: a dark open mouth and eyes
-        s += ellipse((3, -40), 3, 5, "#0a0a0f", None) + circle((-2, -45), 1.4, "#f2f6ff", None) + circle((6, -45), 1.4, "#f2f6ff", None)
-    body = group(s, cx, base - 52 + bob, lean, rc=(0, 0))
-    return body
+    s += blob([(-1, -44), (4, -46), (5, -36), (0, -34)], "#eef4f6", None, tension=0.5) + circle((3, -41), 1.0, "#0a0a0f", None)
+    if mode == "attack":
+        s += ellipse((3, -36), 2.6, 4.5, "#0a0a0f", None)
+    body = f'<g mask="url(#fadeDown)" filter="url(#warp{fr % 16})">{s}</g>'
+    return group(body, cx, base - 52, lean, rc=(0, 0))
 
 
-def ombre(t, mode, k, cell):
+def ombre(t, mode, fr, cell):
     W, H = cell
-    cx, base = W * 0.45, H - 6
-    sway = math.sin(t * 2 * math.pi) * 2
-    stretch = 1.15 if mode == "attack" else 1.0
+    jitter = rng("ombre", fr).uniform(-2, 2)
+    cx, base = W * 0.45 + jitter, H - 6
+    stretch = 1.18 if mode == "attack" else 1.0 + 0.03 * math.sin(t * 6.28)
     s = ""
-    pts = [(-10, 0), (-12, -60), (-16, -110 * stretch), (-9, -140 * stretch), (0, -150 * stretch), (9, -140 * stretch), (16, -110 * stretch), (12, -60), (10, 0)]
-    s += blob(pts, "#05060a", None, tension=0.35, extra=' filter="url(#soft)"')
-    s += blob([(x * 1.25, y) for x, y in pts], "#0a0c14", None, tension=0.35, extra=' opacity="0.45" filter="url(#haze)"')
-    arm = 46 if mode == "attack" else 0
-    s += polyline([(10, -118 * stretch), (22 + arm, -90 * stretch - arm * 0.3), (26 + arm * 1.4, -60 * stretch - arm * 0.5)], "#05060a", 5)
-    s += polyline([(-10, -118 * stretch), (-20, -86), (-22 + sway, -50)], "#05060a", 5)
-    e = 1.0 if mode != "hit" else 0.4
+    pts = [(-10, 0), (-13, -60), (-17, -110 * stretch), (-9, -140 * stretch), (0, -150 * stretch), (9, -140 * stretch), (16, -110 * stretch), (13, -60), (10, 0)]
+    s += blob([(x * 1.4, y) for x, y in pts], "#0a0c14", None, tension=0.35, extra=' opacity="0.5" filter="url(#haze)"')
+    s += f'<g filter="url(#warp{fr % 16})">' + blob(pts, "#05060a", None, tension=0.35)
+    arm = 50 if mode == "attack" else 0
+    s += organic((11, -118 * stretch), (24 + arm, -90 * stretch - arm * 0.3), 6, 4.5, "#07080d") + organic((24 + arm, -90 * stretch - arm * 0.3), (28 + arm * 1.4, -58 * stretch - arm * 0.5), 4.5, 3, "#07080d", False)
+    s += organic((-11, -118 * stretch), (-22, -86), 6, 4.5, "#07080d") + organic((-22, -86), (-24 + jitter, -48), 4.5, 3, "#07080d", False)
+    for i in range(5):
+        y = -60 + i * 12
+        s += f'<path d="M{f(-10+i)} {f(y)} q-12 {f(8+i)} {f(-18-i*3)} {f(4+i*2)}" stroke="#05060a" stroke-width="3" fill="none" opacity="{f(0.6-i*0.1)}"/>'  # trailing smoke
+    s += "</g>"
+    e = 0.35 if mode == "hit" else 1.0
     s += circle((3, -138 * stretch), 2.4 * e, "#f4f6ff", None) + circle((9, -138 * stretch), 2.4 * e, "#f4f6ff", None)
-    s += circle((6, -138 * stretch), 9, "#c8d0ff", None, extra=' opacity="0.25" filter="url(#glow)"')
-    return group(s, cx + sway, base)
-
-
-def rampant(t, mode, k, cell):
-    """Contorted pale crawler on all fours, long limbs, head twisted toward the viewer."""
-    W, H = cell
-    cx, base = W * 0.42, H - 6
-    ph = t * 2 * math.pi
-    lunge = 18 if mode == "attack" else 0
-    s = ""
-    skin, dark = "#cfd4cc", "#8a9088"
-    body_y = -34 + 2 * math.sin(ph * 2)
-    hip, sh = (-20, body_y + 2), (16 + lunge, body_y - 6)
-    limbs = [(hip, 0.0, -1), (sh, 0.5, -1), (hip, 0.5, 1), (sh, 0.0, 1)]
-    for (jx, jy), off, depth in limbs:
-        a = math.sin(ph + off * 2 * math.pi)
-        foot = (jx + a * 12 + (12 if jx > 0 else -4), 0)
-        knee = (jx + a * 6 + (8 if jx > 0 else -10), jy - 22 + max(0, a) * -6)  # joints bent the wrong way, above the body
-        col = skin if depth > 0 else dark
-        s += polyline([(jx, jy), knee, foot], NIGHT, 8.4) + polyline([(jx, jy), knee, foot], col, 6.0)
-        s += circle(knee, 2.6, shade(col, -0.15), None)
-        for fgr in (-3, 0, 3):
-            s += polyline([foot, (foot[0] + 6 + fgr, foot[1] + 1)], col, 1.6)
-    s += blob([(hip[0] - 8, hip[1] + 6), (hip[0] - 6, hip[1] - 12), (-2, body_y - 18), (sh[0] + 6, sh[1] - 12), (sh[0] + 10, sh[1] + 6), (0, body_y + 10)], skin, NIGHT, 1.2, tension=0.45)
-    s += blob([(hip[0] - 6, hip[1] + 6), (hip[0] + 4, hip[1] + 2), (hip[0] + 2, hip[1] + 10)], "#5a5e58", None, tension=0.4)  # torn cloth
-    for i in range(4):  # ribs and spine
-        s += polyline([(hip[0] + 10 + i * 7, body_y - 15), (hip[0] + 12 + i * 7, body_y - 4)], dark, 1.0)
-        s += circle((hip[0] + 9 + i * 8 + lunge * i / 5, body_y - 16 - math.sin(i) * 1.5), 1.8, dark, None)
-    s += f'<path d="M{f(hip[0]-4)} {f(body_y-12)} q-6 -14 4 -22" stroke="#1a1a1e" stroke-width="3" fill="none"/>'  # hair trailing over the back
-    hx, hy = sh[0] + 13, sh[1] + 6
-    s += polyline([(sh[0] + 4, sh[1] - 4), (hx, hy)], skin, 5)
-    s += group(ellipse((0, 0), 8, 9, skin, NIGHT, 1.1) + blob([(-8, -2), (-6, -10), (6, -10), (8, -4), (4, -6), (-4, -6)], "#1a1a1e", None) +
-               circle((-2, 1), 1.6, "#0a0a0a", None) + circle((4, 1), 1.6, "#0a0a0a", None) + ellipse((1, 6), 2.4 if mode != "attack" else 3.6, 1.2 if mode != "attack" else 3, "#1a0a0a", None),
-               hx, hy, 160 if mode != "hit" else 140, rc=(0, 0))
+    s += circle((6, -138 * stretch), 9, "#c8d0ff", None, extra=' opacity="0.22" filter="url(#glow)"')
     return group(s, cx, base)
 
 
-def poupee(t, mode, k, cell):
-    """Porcelain doll: cracked face, head tilt, tiny jerky steps."""
+def rampant(t, mode, fr, cell):
+    """Le Rampant: an emaciated body on all fours, elbows and knees bent backward above the spine, head
+    turned upside down, long fingers. Organic tapered limbs, mottled skin, irregular twitching."""
+    W, H = cell
+    cx, base = W * 0.42, H - 6
+    ph = t * 2 * math.pi
+    twitch = rng("tw", fr).uniform(-1, 1) * (2.5 if mode != "attack" else 1)
+    lunge = 22 if mode == "attack" else 0
+    skin, dark = "#c9cfc4", "#7e857a"
+    body_y = -36 + 2 * math.sin(ph * 2) + twitch * 0.4
+    hip, sh = (-22, body_y + 3), (16 + lunge, body_y - 7)
+    s = ""
+    for (jx, jy), off, depth in ((hip, 0.0, -1), (sh, 0.5, -1), (hip, 0.5, 1), (sh, 0.0, 1)):
+        a = math.sin(ph + off * 2 * math.pi)
+        foot = (jx + a * 13 + (15 if jx > 0 else -2), 0)
+        knee = (jx + a * 5 + (9 if jx > 0 else -11), jy - 15 + max(0, a) * -6 + twitch)
+        col = skin if depth > 0 else dark
+        mid = ((knee[0] + foot[0]) / 2 + (3 if jx > 0 else -3), (knee[1] + foot[1]) / 2)
+        s += organic((jx, jy), knee, 11, 7, col) + organic(knee, mid, 7, 5, col, False) + organic(mid, foot, 5, 3.2, col, False)
+        for fgr in (-4, -1, 2, 5):
+            s += polyline([foot, (foot[0] + 7 + fgr * 0.6, foot[1] + 0.5 + abs(fgr) * 0.2)], col, 1.3)
+    torso = [(hip[0] - 12, hip[1] + 6), (hip[0] - 10, hip[1] - 14), (-4, body_y - 23), (sh[0] + 8, sh[1] - 15), (sh[0] + 14, sh[1] + 6), (4, body_y + 12), (hip[0] + 4, hip[1] + 12)]
+    s += f'<g filter="url(#skin)">' + blob(torso, skin, NIGHT, 1.2, tension=0.45) + "</g>"
+    for i in range(5):  # ribs under the skin, vertebrae on the back
+        s += f'<path d="M{f(hip[0]+9+i*6)} {f(body_y-14)} q2 6 0 {f(11-i)}" stroke="{dark}" stroke-width="1" fill="none" opacity="0.8"/>'
+        s += circle((hip[0] + 7 + i * 7.5 + lunge * i / 6, body_y - 17 - math.sin(i * 1.3) * 1.5), 1.9, shade(skin, -0.25), NIGHT, 0.6)
+    s += f'<path d="M{f(hip[0]-4)} {f(body_y-13)} q-8 -12 4 -24 q4 6 -1 12" stroke="#151517" stroke-width="3" fill="none"/>'
+    neck = (sh[0] + 9, sh[1] + 2)
+    hx, hy = sh[0] + 16, sh[1] + 9 + twitch
+    s += organic(neck, (hx, hy), 4.6, 3.8, skin, False)
+    head = ellipse((0, 0), 10, 11.5, skin, NIGHT, 1.1) + blob([(-10, -1), (-9, -13), (9, -13), (10, -4), (5, -8), (-5, -8)], "#141416", None)
+    head += f'<path d="M-9 -6 q-4 10 -2 22 M-5 -8 q-3 12 0 24 M6 -8 q3 12 1 22" stroke="#141416" stroke-width="1.6" fill="none"/>' 
+    head += circle((-2.5, 1), 1.8, "#050505", None) + circle((3.5, 1), 1.8, "#050505", None)
+    head += ellipse((0.5, 6), 2.0 if mode != "attack" else 3.4, 1.0 if mode != "attack" else 3.4, "#160808", None)
+    s += group(head, hx, hy, 172 + twitch * 4 if mode != "hit" else 140, rc=(0, 0))
+    return group(s, cx + twitch * 0.6, base)
+
+
+def poupee(t, mode, fr, cell):
     W, H = cell
     cx, base = W * 0.45, H - 6
-    tilt = {"idle": 14 * math.sin(t * 6.28) ** 3, "attack": -8}.get(mode, 6 * math.sin(t * 6.28))
-    step = math.sin(t * 2 * math.pi) * 3 if mode == "move" else 0
-    s = ""
-    s += polyline([(-4, -14), (-5 + step, 0)], "#e8e0d8", 3.4) + polyline([(4, -14), (5 - step, 0)], "#e8e0d8", 3.4)
-    s += rect(-7, 0 - 3, 6, 3, "#2a1a1a", NIGHT, 0.8, r=1) + rect(1, -3, 6, 3, "#2a1a1a", NIGHT, 0.8, r=1)
-    s += blob([(-12, -12), (-8, -34), (8, -34), (12, -12), (0, -9)], "#7a2a3a", NIGHT, 1.1, tension=0.3)
-    s += polyline([(-10, -12), (10, -12)], "#e8dcd0", 2.2)
-    reach = 8 if mode == "attack" else 0
+    r = rng("doll", fr)
+    snap = r.random() < 0.25  # sudden head snaps
+    tilt = {"attack": -10}.get(mode, (28 if snap else 10) * math.sin(t * 6.28) ** 3)
+    step = (2.6 if r.random() < 0.5 else -2.6) if mode == "move" else 0
+    s = polyline([(-4, -14), (-5 + step, 0)], "#e8e0d8", 3.4) + polyline([(4, -14), (5 - step, 0)], "#e8e0d8", 3.4)
+    s += rect(-7, -3, 6, 3, "#2a1a1a", NIGHT, 0.8, r=1) + rect(1, -3, 6, 3, "#2a1a1a", NIGHT, 0.8, r=1)
+    s += blob([(-12, -12), (-8, -34), (8, -34), (12, -12), (0, -9)], "#6a2232", NIGHT, 1.1, tension=0.3)
+    s += f'<path d="M-11 -12 q3 3 5 0 q3 3 5 0 q3 3 5 0 q3 3 5 0" stroke="#e8dcd0" stroke-width="1.6" fill="none"/>'  # lace
+    s += polyline([(-6, -33), (-2, -20)], "#4a1622", 0.8) + polyline([(5, -33), (2, -20)], "#4a1622", 0.8)
+    reach = 9 if mode == "attack" else 0
     s += polyline([(-8, -30), (-12, -18)], "#e8e0d8", 2.8) + polyline([(8, -30), (12 + reach, -20 - reach)], "#e8e0d8", 2.8)
-    head = ellipse((0, 0), 10, 11, "#f2ece6", NIGHT, 1.1) + blob([(-11, -2), (-8, -12), (8, -12), (11, -2), (12, 8), (8, 2), (-8, 2), (-12, 8)], "#6a3a1e", NIGHT, 0.9)
-    head += circle((-4, 1), 2.2, "#1a2a3a", None) + circle((4, 1), 2.2, "#1a2a3a", None) + circle((-3.5, 0.5), 0.6, "#ffffff", None)
-    head += polyline([(3, -6), (5, -1), (3, 3), (6, 7)], "#5a4a48", 0.8)  # crack
-    head += ellipse((0, 6), 1.6, 1.0 if mode != "attack" else 3.0, "#5a1a2a", None)
+    head = ellipse((0, 0), 10, 11, "#f2ece6", NIGHT, 1.1) + blob([(-11, -2), (-8, -12), (8, -12), (11, -2), (12, 8), (8, 2), (-8, 2), (-12, 8)], "#5a321a", NIGHT, 0.9)
+    head += circle((-4, 1), 2.4, "#16222e", None) + circle((4, 1), 2.4, "#16222e", None) + circle((-3.4, 0.4), 0.6, "#ffffff", None)
+    head += polyline([(3, -6), (5, -1), (3, 3), (6, 7)], "#4a3a38", 0.8) + polyline([(5, -1), (8, 0)], "#4a3a38", 0.6)
+    head += ellipse((0, 6), 1.6, 1.0 if mode != "attack" else 3.2, "#4a1222", None)
     s += group(head, 0, -44, tilt, rc=(0, 8))
     return group(s, cx, base)
 
 
-def poltergeist(t, mode, k, cell):
+def poltergeist(t, mode, fr, cell):
     W, H = cell
     cx, cy = W * 0.5, H * 0.52
-    s = circle((0, 0), 16 + 4 * math.sin(t * 6.28), "#aac0d8", None, extra=' opacity="0.25" filter="url(#glow)"')
-    objs = ["chair", "book", "plate", "frame", "book", "cup"]
-    spin = t * 360
+    s = f'<g filter="url(#warp{fr % 16})">' + circle((0, 0), 16 + 5 * math.sin(t * 6.28), "#aac0d8", None, extra=' opacity="0.25" filter="url(#glow)"') + "</g>"
+    spin = t * 360 + rng("pg", fr).uniform(-8, 8)
     r_ = 34 if mode != "attack" else 20
-    for i, o in enumerate(objs):
+    for i, o in enumerate(["chair", "book", "plate", "frame", "book", "cup"]):
         a = math.radians(spin + i * 60)
-        x, y = math.cos(a) * r_ * 1.3, math.sin(a) * r_ * 0.7
+        x, y = math.cos(a) * r_ * 1.3, math.sin(a) * r_ * 0.7 + 3 * math.sin(t * 12 + i)
         if mode == "attack" and i == 0:
             x, y = 40 + t * 30, -4
         rot = spin * (1 if i % 2 else -1) + i * 30
@@ -232,62 +280,71 @@ def poltergeist(t, mode, k, cell):
     return group(s, cx, cy)
 
 
-def veilleur(t, mode, k, cell):
-    """Le Veilleur (boss): towering robed wraith, elongated arms, a cluster of eyes."""
+def veilleur(t, mode, fr, cell):
+    """Le Veilleur (boss): towering, robe warping like smoke, arms with too many joints, a cluster of eyes."""
     W, H = cell
     cx, base = W * 0.45, H - 8
     bob = math.sin(t * 2 * math.pi) * 4
-    s = ""
-    robe = [(-40, 0), (-30, -120), (-22, -200), (22, -200), (30, -120), (46, 0), (20, -10), (0, 4), (-20, -8)]
-    s += blob(robe, "#1a1c26", NIGHT, 1.4, tension=0.35)
-    for i in range(6):
-        x = -36 + i * 15
-        s += polyline([(x, -4), (x + 3, 10 + (i % 2) * 6 + 3 * math.sin(t * 6.28 + i))], "#1a1c26", 5)
-    sweep = {"attack": 1.0}.get(mode, 0.0)
+    s = f'<g filter="url(#warp{fr % 16})">'
+    robe = [(-44, 0), (-30, -120), (-22, -200), (22, -200), (30, -120), (50, 0), (24, -12), (6, 6), (-14, -10), (-30, 4)]
+    s += blob(robe, "#161822", NIGHT, 1.4, tension=0.35)
+    for i in range(7):
+        x = -40 + i * 14
+        s += polyline([(x, -4), (x + 3, 14 + (i % 2) * 8 + 4 * math.sin(t * 6.28 + i))], "#161822", 5)
+    s += "</g>"
+    sweep = 1.0 if mode == "attack" else 0.0
     for side in (1, -1):
-        a0 = (-190, -160) if side > 0 else (-188, -150)
-        el = (side * 50 + sweep * 40 * (side > 0), -150 + sweep * -40 * (side > 0))
-        hand = (side * 70 + sweep * 90 * (side > 0), -70 + sweep * -60 * (side > 0) + bob)
-        sx_ = side * 22
-        s += polyline([(sx_, -186), el, hand], NIGHT, 7.4) + polyline([(sx_, -186), el, hand], "#2a2e3a", 5)
-        for fgr in range(4):
-            s += polyline([hand, (hand[0] + side * (8 + fgr * 2), hand[1] + 10 + fgr * 4)], "#c8ccd4", 1.4)
+        p0 = (side * 22, -186)
+        j1 = (side * 46 + sweep * 30 * (side > 0), -168 - sweep * 20 * (side > 0))
+        j2 = (side * 58 + sweep * 70 * (side > 0), -128 - sweep * 46 * (side > 0) + bob * 0.5)
+        hand = (side * 66 + sweep * 104 * (side > 0), -82 - sweep * 70 * (side > 0) + bob)
+        s += organic(p0, j1, 13, 9, "#2a2e3a") + organic(j1, j2, 9, 7, "#2a2e3a") + organic(j2, hand, 6.5, 4.2, "#b8bcc6", False)
+        for fgr in range(5):
+            s += polyline([hand, (hand[0] + side * (4 + fgr * 2.5), hand[1] + 9 + fgr * 4), (hand[0] + side * (6 + fgr * 3), hand[1] + 15 + fgr * 5)], "#c8ccd4", 1.3)
     s += blob([(-26, -196), (-20, -238), (0, -250), (20, -238), (26, -196), (0, -186)], "#10121a", NIGHT, 1.4)
     glow = 1.4 if mode in ("summon", "attack") else 1.0
-    for i, (ex, ey) in enumerate([(-8, -224), (6, -228), (-2, -214), (10, -214), (-12, -210), (2, -236)]):
-        blink = (mode == "idle" and int(t * 8 + i) % 7 == 0)
-        s += circle((ex, ey), 4 * glow, "#ff3a2a", None, extra=' opacity="0.35" filter="url(#soft)"')
-        s += ellipse((ex, ey), 2.2, 0.4 if blink else 1.8, "#ffe2d0", None)
+    for i, (ex, ey) in enumerate([(-8, -224), (6, -228), (-2, -214), (10, -214), (-12, -210), (2, -236), (14, -222)]):
+        blink = int(t * 8 + i * 3) % 7 == 0
+        s += circle((ex, ey), 4 * glow, "#ff3a2a", None, extra=' opacity="0.35" filter="url(#soft)"') + ellipse((ex, ey), 2.2, 0.4 if blink else 1.8, "#ffe2d0", None)
     if mode == "summon":
         s += circle((0, -120), 60 + t * 30, "none", "#7a1a2a", 2.4, extra=f' opacity="{f(0.7*(1-t))}"')
     return group(s, cx, base + bob)
 
 
 ENTITIES = [
-    ("spectre", "La Dame pâle (spectre)", spectre, (128, 144), "Spectres"),
-    ("ombre", "L'Ombre (silhouette)", ombre, (128, 176), "Ombres"),
-    ("rampant", "Le Rampant (apparition)", rampant, (176, 96), "Apparitions"),
+    ("spectre", "La Dame pâle (spectre)", spectre, (144, 160), "Spectres"),
+    ("ombre", "L'Ombre (silhouette)", ombre, (144, 176), "Ombres"),
+    ("rampant", "Le Rampant (apparition)", rampant, (176, 104), "Apparitions"),
     ("poupee", "La Poupée", poupee, (80, 96), "Objets hantés"),
     ("poltergeist", "Poltergeist", poltergeist, (160, 128), "Esprits frappeurs"),
-    ("veilleur", "Le Veilleur (boss)", veilleur, (288, 288), "Boss"),
+    ("veilleur", "Le Veilleur (boss)", veilleur, (320, 288), "Boss"),
 ]
+
+# Irregular rhythm: each clip has uneven frame durations (Engine reads grid.durations) plus tremor frames.
+RHYTHM = {"idle": [1, 1, 2.5, 0.6, 1, 1.8, 0.5, 1.4], "move": [1, 0.7, 1.6, 0.6, 1.2, 0.5, 1.8, 0.8],
+          "appear": [2, 0.4, 1.5, 0.3, 0.8, 2.5], "vanish": [1.5, 0.3, 0.8, 0.4, 1.2, 2], "attack": [2.2, 0.5, 0.4, 0.6, 1, 1.6],
+          "hit": [0.5, 0.5, 1.5], "death": [0.6, 0.6, 1, 0.5, 1.4, 2], "summon": [1.4, 1, 1, 0.8, 1, 2]}
 
 
 def entity_clips(fn, cell):
-    def F(mode, t, alpha=1.0, flicker=0.0, shift=0.0):
-        body = fn(t, mode if mode in ("idle", "move", "attack", "hit", "summon") else "idle", 1, cell)
-        if flicker:
-            body = group(body, shift, 0) + group(body, -shift * 1.5, 0, opacity=0.35)
+    def F(mode, t, fr, alpha=1.0, glitch=False, tremor=0.0):
+        body = fn(t, mode if mode in ("idle", "move", "attack", "hit", "summon") else "idle", fr, cell)
+        if tremor:
+            r = rng("tremor", fr)
+            body = group(body, r.uniform(-tremor, tremor), r.uniform(-tremor * 0.5, tremor * 0.5))
+        if glitch:  # torn horizontal bands + a ghost double
+            body = f'<g filter="url(#glitch{fr % 16})">{body}</g>' + group(body, 4 - (fr % 3) * 3, 0, opacity=0.3)
         return group(body, opacity=alpha) if alpha < 1 else body
-    out = [("idle", [F("idle", i / 8) for i in range(8)], 8, True), ("move", [F("move", i / 8) for i in range(8)], 10, True),
-           ("appear", [F("idle", i / 6, alpha=a, flicker=1 if i % 2 else 0, shift=3) for i, a in enumerate([0.08, 0.2, 0.15, 0.45, 0.7, 1.0])], 10, False),
-           ("vanish", [F("idle", i / 6, alpha=a, flicker=1 if i % 2 == 0 else 0, shift=4) for i, a in enumerate([1.0, 0.7, 0.85, 0.4, 0.18, 0.04])], 10, False),
-           ("attack", [F("attack", i / 6) for i in range(6)], 12, False),
-           ("hit", [F("hit", 0, flicker=1, shift=5), F("hit", 0.3, alpha=0.6, flicker=1, shift=-4), F("idle", 0.5)], 14, False),
-           ("death", [F("hit", i / 6, alpha=max(0.0, 1 - i / 5), flicker=1, shift=2 + i * 2) for i in range(6)], 9, False)]
+    out = [("idle", [F("idle", i / 8, i, tremor=1.6 if i in (3, 6) else 0) for i in range(8)], 9, True),
+           ("move", [F("move", i / 8, 20 + i, tremor=2.2 if i in (1, 5) else 0) for i in range(8)], 10, True),
+           ("appear", [F("idle", i / 6, 40 + i, alpha=a, glitch=i in (1, 3, 4)) for i, a in enumerate([0.05, 0.35, 0.12, 0.55, 0.8, 1.0])], 12, False),
+           ("vanish", [F("idle", i / 6, 50 + i, alpha=a, glitch=i in (1, 2, 4)) for i, a in enumerate([1.0, 0.6, 0.9, 0.35, 0.15, 0.03])], 12, False),
+           ("attack", [F("attack", i / 6, 60 + i, tremor=3 if i == 0 else 0) for i in range(6)], 12, False),
+           ("hit", [F("hit", 0, 70, glitch=True, tremor=4), F("hit", 0.3, 71, alpha=0.6, glitch=True), F("idle", 0.5, 72, tremor=1.5)], 14, False),
+           ("death", [F("hit", i / 6, 80 + i, alpha=max(0.0, 1 - i / 5), glitch=i % 2 == 0, tremor=3 - i * 0.4) for i in range(6)], 10, False)]
     if fn is veilleur:
-        out.append(("summon", [F("summon", i / 6) for i in range(6)], 8, False))
-    return out
+        out.append(("summon", [F("summon", i / 6, 90 + i, tremor=1.2) for i in range(6)], 8, False))
+    return [(name, frames, fps, loop, RHYTHM.get(name)) for name, frames, fps, loop in out]
 
 
 # --------------------------------------------------------------------------- environment
@@ -506,39 +563,41 @@ def build():
                      "Horreur paranormale : proportions réalistes, trait fin bleu nuit, étalonnage désaturé et froid, grain animé, "
                      "lumières diégétiques (torche, bougie, flash), entités au flou spectral.",
                      "Profil (side-scroller), regard vers la droite. 64 px = 1 m. Le grain change à chaque image : c'est voulu (effet pellicule).")
-    hs.STYLE["head"] = 0.86
+    hs.STYLE.update(head=0.86, mature=True, outline=NIGHT)
     try:
-        defs_people = FILTERS + BEAM
         for slug, label, person in PEOPLE:
-            sh = AnimatedSheet(slug, person.name, hs.CELL_W, hs.CELL_H, (0.5, hs.GROUND / hs.CELL_H), columns=8, defs=defs_people)
-            for name, frames, fps, loop in person_clips(person):
-                if name == "attack":
-                    frames = [hs.draw(person, replace(hs.attack(i, 5, 0, person), tool_glow=[0, 0.3, 1, 0.6, 0.2][i])) for i in range(5)]
+            sh = AnimatedSheet(slug, person.name, hs.CELL_W, hs.CELL_H, (0.5, hs.GROUND / hs.CELL_H), columns=8, defs=FILTERS)
+            hs.SOCKETS.clear()
+            clips = person_clips(person)
+            sockets, i = {}, 0
+            for name, frames, fps, loop in clips:
                 sh.add(name, [fr.replace(OUTLINE, NIGHT) for fr in frames], fps, loop)
+                sockets[name] = hs.SOCKETS[i:i + len(frames)]
+                i += len(frames)
+            assert i == len(hs.SOCKETS)
             sh.key_frames = [fr.replace(OUTLINE, NIGHT) for _, frames, _, _ in person_clips(hs.keyed_person(person)) for fr in frames]
-            # attack frames of the keyed pass must match the graded pass frame for frame
-            kp = hs.keyed_person(person)
-            names = [c[0] for c in person_clips(person)]
-            sh.key_frames = []
-            for name, frames, fps, loop in person_clips(kp):
-                if name == "attack":
-                    frames = [hs.draw(kp, replace(hs.attack(i, 5, 0, kp), tool_glow=[0, 0.3, 1, 0.6, 0.2][i])) for i in range(5)]
-                sh.key_frames += [fr.replace(OUTLINE, NIGHT) for fr in frames]
             sh.materials = hs.material_slots(person)
             sh.post = lambda img: grade(img, 1.0, 11)
+            light = LIGHTS.get(person.held)
+            if light:
+                sh.meta = {"sockets": {"light": {"units": "px", "origin": "pivot (pieds)", "item": person.held,
+                                                 "doc": "x/y : position de l'ampoule par rapport au pivot ; angle : direction (0 = +x, sens horaire) ; "
+                                                        "light2dRotation : rotation à donner à l'objet portant la Light 2D (Spot) d'Engine.",
+                                                 "clips": sockets}},
+                           "light2dPreset": light}
             d = hs.dims(person)
             collider = {"shape": "capsule", "units": "px", "offsetX": 0, "offsetY": round(-person.H / 2, 1), "width": round(d["depth"] * 1.1, 1),
                         "height": round(person.H * 0.96, 1)}
             col.write_animated(sh, category="Characters", kind="actor", perspective="side", family="Protagonistes",
-                               tags=("the-unseen", "horreur", "protagoniste", person.held), recipe={"rig": "humanoid_side", "style": "unseen", "person": asdict(person)},
+                               tags=("the-unseen", "horreur", "protagoniste", person.held), recipe={"rig": "humanoid_side", "style": "unseen-mature", "person": asdict(person)},
                                collider=collider, scale_m=person.height_m)
     finally:
-        hs.STYLE["head"] = 1.0
+        hs.STYLE.update(head=1.0, mature=False, outline=None)
     for slug, label, fn, cell, family in ENTITIES:
-        sh = AnimatedSheet(slug, label, cell[0], cell[1], (0.45, 1.0 - 8 / cell[1]), columns=max(1, min(8, 4096 // cell[0])), defs=FILTERS)
-        for name, frames, fps, loop in entity_clips(fn, cell):
-            sh.add(name, frames, fps, loop)
-        sh.post = lambda img: grade(img, 0.7, 23)
+        sh = AnimatedSheet(slug, label, cell[0], cell[1], (0.45, 1.0 - 8 / cell[1]), columns=max(1, min(8, 4096 // cell[0])), defs=FILTERS + spectral_defs())
+        for name, frames, fps, loop, durations in entity_clips(fn, cell):
+            sh.add(name, frames, fps, loop, durations)
+        sh.post = (lambda img: grade(img, 0.6, 23, indexed=True)) if slug == "veilleur" else (lambda img: grade(img, 0.7, 23))
         col.write_animated(sh, category="Monsters", kind="actor", perspective="side", family=family, tags=("the-unseen", "horreur", "entite", "paranormal"),
                            recipe={"entity": slug, "generator": "unseen.py"})
     at, tile = build_tileset()
@@ -557,6 +616,30 @@ def build():
         for name, frames, fps, loop in vfx_clips(kind, cell):
             sh.add(name, frames, fps, loop)
         col.write_animated(sh, category="Effects", kind="vfx", perspective="fx", family="Effets", tags=("the-unseen", "vfx", "paranormal"))
+    beam_defs = FILTERS + ('<linearGradient id="beamx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4d2" stop-opacity="0.85"/>'
+                           '<stop offset="0.6" stop-color="#fff4d2" stop-opacity="0.25"/><stop offset="1" stop-color="#fff4d2" stop-opacity="0"/></linearGradient>')
+    def beam(i, on=True):
+        fl = [1.0, 0.92, 1.0, 0.97, 0.7, 1.0, 0.95, 1.0][i]
+        if not on:
+            return ""
+        return (f'<path d="M0 64 L384 {64-74} L384 {64+74} Z" fill="url(#beamx)" opacity="{f(0.55*fl)}" filter="url(#soft)"/>'
+                f'<path d="M0 64 L384 {64-34} L384 {64+34} Z" fill="url(#beamx)" opacity="{f(0.45*fl)}"/>' + circle((2, 64), 5, "#fffbe8", None, extra=f' opacity="{f(0.9*fl)}" filter="url(#soft)"'))
+    sh = AnimatedSheet("lumiere-faisceau-torche", "Lumière · faisceau de lampe torche (séparé)", 384, 128, (0.0, 0.5), columns=4, defs=beam_defs)
+    sh.add("on", [beam(i) for i in range(8)], 10, True, [3, 0.4, 2, 1, 0.3, 2.5, 1, 1.6])
+    sh.add("off", [beam(0, False)], 1, True)
+    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["flashlight"],
+               "doc": "Pivot à l'ampoule, faisceau vers +x : rotation = angle de l'ancrage. Pour un vrai éclairage, utiliser la Light 2D (Spot) du préréglage."}
+    col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "torche", "separe"))
+    sh = AnimatedSheet("lumiere-flash-photo", "Lumière · flash d'appareil photo (séparé)", 192, 192, (0.5, 0.5), columns=6, defs=FILTERS)
+    sh.add("flash", [circle((96, 96), 10 + i * 18, "#ffffff", None, extra=f' opacity="{f([0.95,0.8,0.55,0.3,0.12,0.0][i])}" filter="url(#glow)"') for i in range(6)], 20, False)
+    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["camera"]}
+    col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "flash", "separe"))
+    sh = AnimatedSheet("lumiere-halo-bougie", "Lumière · halo de bougie (séparé)", 128, 128, (0.5, 0.5), columns=6, defs=FILTERS)
+    sh.add("on", [circle((64, 64), 34 + [0, 3, -2, 4, -1, 2][i], "#ffbf6a", None, extra=f' opacity="{f(0.3+0.04*[0,1,-1,2,0,1][i])}" filter="url(#glow)"') for i in range(6)], 8, True, [1, 1.6, 0.5, 1.2, 2, 0.7])
+    sh.meta = {"attach": "socket light", "light2dPreset": LIGHTS["candle"]}
+    col.write_animated(sh, category="Effects", kind="light", perspective="fx", family="Lumières", tags=("the-unseen", "lumiere", "bougie", "separe"))
+    col._write("lumieres.light2d.json", (json.dumps({"schema": "warlike.originals.light2d-presets.v1", "engine": "js/core/light-2d.js (Light 2D, Spot)",
+                                                     "presets": LIGHTS}, ensure_ascii=False, indent=1) + "\n").encode())
     return col.finish()
 
 
