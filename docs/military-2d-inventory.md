@@ -51,14 +51,14 @@ Inventaire des assets militaires **2D et 2.5D** déjà présents dans WarLike As
 | Élément | 2D profil | 2D dessus | 2.5D iso | Statut | Note |
 |---|---|---|---|---|---|
 | Char léger | — | ✔ vehicles-topdown `char-leger` (+ tourelle) | — | **incomplet** |  |
-| Char moyen | — | ✔ vehicles-topdown `char-moyen` (+ tourelle) | ◐ kit2 statique `tank` | **incomplet** |  |
+| Char moyen | ◐ kit2 statique `tank` | ✔ vehicles-topdown `char-moyen` (+ tourelle) | ◐ kit2 statique `tank` | **incomplet** |  |
 | Char lourd | — | ✔ vehicles-topdown `char-lourd` (+ tourelle) | — | **incomplet** |  |
 | Char de combat principal (MBT) | — | — | — | **manquant** |  |
 | Chasseur de chars | — | — | — | **manquant** |  |
 | IFV chenillé | — | ✔ vehicles-topdown `vbci-chenille` (+ tourelle) | — | **incomplet** |  |
-| IFV à roues | — | — | ◐ kit2 statique `armored-car` | **incomplet** |  |
+| IFV à roues | ◐ kit2 statique `armored-car` | — | ◐ kit2 statique `armored-car` | **incomplet** |  |
 | APC chenillé | — | — | — | **manquant** |  |
-| APC à roues | — | ✔ vehicles-topdown `vtt-8x8` (+ tourelle) | ◐ kit2 statique `apc` | **incomplet** |  |
+| APC à roues | ◐ kit2 statique `apc` | ✔ vehicles-topdown `vtt-8x8` (+ tourelle) | ◐ kit2 statique `apc` | **incomplet** |  |
 | Blindé amphibie | — | — | — | **manquant** |  |
 | Blindé de reconnaissance | — | ✔ vehicles-topdown `blinde-reco` (+ tourelle) | — | **incomplet** |  |
 | Blindé de commandement | — | — | — | **manquant** |  |
@@ -99,7 +99,7 @@ Inventaire des assets militaires **2D et 2.5D** déjà présents dans WarLike As
 
 | Élément | 2D profil | 2D dessus | 2.5D iso | Statut | Note |
 |---|---|---|---|---|---|
-| Canon antiaérien fixe | — | — | ◐ kit2 statique `turret-base` (générique) | **incomplet** |  |
+| Canon antiaérien fixe | ◐ kit2 statique `turret-base` (générique) | — | ◐ kit2 statique `turret-base` (générique) | **incomplet** |  |
 | Canon antiaérien mobile | — | — | — | **manquant** |  |
 | Blindé antiaérien | — | ✔ vehicles-topdown `antiaerien-chenille` (+ tourelle) | — | **incomplet** |  |
 | Système antiaérien courte portée | — | — | — | **manquant** |  |
