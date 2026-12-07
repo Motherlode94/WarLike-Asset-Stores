@@ -57,7 +57,29 @@ Les tests `tests/gameplay-store-packs.test.mjs` vérifient que les fichiers exis
 
 `npm test` includes tests that check GLB signatures, their embedded mesh/material definitions, thumbnails and extension files.
 
-## WarLike Genre Starter — 176 assets 2D/3D générés au build
+## WarLike Prototyping Kit — greybox 3D, 2D et isométrique
+
+Le catalogue actif remplace Genre Starter par un kit de prototypage CC0 original : formes géométriques, modules de level design, mannequins statiques, véhicules proxies, nature, objets interactifs visuels, surfaces de mesure, repères, routes. Les GLB utilisent des mètres et une origine au sol. Chaque GLB possède trois projections PNG transparentes (profil, dessus, isométrie) calculées depuis les mêmes triangles à 64 px/m, avec pivot documenté dans le manifeste. La vignette 3D est la vraie projection isométrique, non un cube de substitution. Les fichiers sont générés par `scripts/generate-prototype-assets.mjs` au build sous `assets/free/warlike-genre-packs/prototype/`. Ils utilisent de nouveaux identifiants ; les fichiers et manifestes historiques restent générés aux mêmes URL, mais sont retirés des catalogues actifs. Les autres collections sont inchangées. Les mannequins et véhicules sont statiques : aucun rig, animation, collider, effet dynamique ou gameplay n'est fourni par cette première version. Les surfaces sont des meshes de mesure, pas des shaders. L'import réel Library → Engine reste à certifier en navigateur.
+
+### STORE.P02 — Mannequins de prototypage riggés
+
+Deux nouveaux mannequins segmentés (1,80 m et 1,65 m) complètent les 49 proxies statiques, sans changer leurs IDs. Chaque GLB contient 22 articulations nommées selon la convention Mixamo, un skin rigide à une influence par sommet, des matrices inverse-bind, une T-pose et six animations originales : Idle, Walk, Run, Jump, Crouch, Interact. Les PNG restent des vues statiques de la pose de référence. Les articulations sont volontairement mécaniques ; il ne s'agit pas de personnages à skinning organique. Le retargeting Mixamo et les parcours réels Animator, Store → Library → Engine et export Web restent à certifier. Aucun script de gameplay, aucune scène imposée.
+
+### STORE.P03 — Sprites animés et VFX de prototypage
+
+Six nouvelles entrées de personnages animés (deux mannequins × profil, dessus et isométrie) sont calculées depuis les véritables poses des six clips GLB, via transformations hiérarchiques des articulations. Les images d'une entrée ont une taille et un pivot communs sur l'ensemble des clips. Les trois cycles locomoteurs excluent la pose finale répétée. Les métadonnées documentent les durées et cadences sources ; le lecteur du Store conserve son contrôle manuel de cadence.
+
+Six VFX PNG animés originaux (impulsion, impact stylisé, fumée, soin, portail, étincelles) complètent le rayon 2D, catégorie Effets. Ce sont des images transparentes, pas des shaders ni des systèmes de particules 3D. Les anciennes vues statiques et GLB restent inchangés. La validation du transfert des séquences complètes et de leur lecture dans Library et Engine reste distincte des tests de fichiers.
+
+### STORE.P04 — Grilles et architecture modulaire
+
+Douze nouveaux proxies statiques originaux, chacun avec ses trois vues PNG : grilles métriques 1/2/8 m, murs modulaires, angle, ouvertures de porte et fenêtre, muret, escalier avec palier, toiture, passerelle et route en angle. Les matériaux de chaque proxy statique sont recensés dans le manifeste sous `materialSlots` (index, nom et valeurs PBR réelles du GLB). Les anciennes identités, géométries et textures restent inchangées. Ces surfaces de mesure sont des maillages avec matériaux simples, non des shaders ou textures autonomes ; la modification des slots dans Engine est un chantier distinct. Les tests contrôlent les dimensions, les ouvertures et les métadonnées ; validation en navigateur à confirmer.
+
+### STORE.P05a — Contrat de transfert Store vers Library
+
+Les références des frames PNG et les vignettes sont résolues en URL absolues du Store avant le transfert. Les références externes ou hors du répertoire autorisé sont refusées. Le test utilise les véritables fichiers générés du Prototyping Kit et contrôle les octets, SHA-256, identité, licence, dimensions et références de toutes les animations après sérialisation JSON. Le schéma v1 est conservé. Le paquet embarque uniquement le GLB ou PNG principal : les frames référencées ne sont pas encore des dépendances binaires hors ligne. La persistance des frames, pivots, cadences et matériaux dans Library ainsi que l'instanciation et l'export dans Engine restent à traiter et tester dans leurs dépôts respectifs. Aucun résultat de certification navigateur inter-applications n'est revendiqué.
+
+## WarLike Genre Starter — archive de compatibilité (176 assets 2D/3D)
 
 Le script `scripts/generate-genre-models.mjs` produit **88 modèles GLB autonomes** et **88 sprites PNG transparents de 64×64 pixels** sous `assets/free/warlike-genre-packs/`. Les GLB contiennent de vrais maillages, normales et matériaux PBR simples ; le catalogue est alimenté par les manifestes générés `models.json` et `sprites.json`. Le build copie les fichiers générés vers `dist/assets/free/` avant le déploiement Cloudflare.
 
