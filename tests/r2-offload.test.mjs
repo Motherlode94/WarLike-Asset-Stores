@@ -14,6 +14,11 @@ test('the R2 plan keeps catalogues on Pages and sends the heavy files of listed 
  assert.equal(isOffloaded('warlike-originals-2d/military/sprites.json',config),false,'catalogue stays on Pages');
  assert.equal(isOffloaded('warlike-originals-2d/index.json',config),false);
  assert.equal(isOffloaded('warlike-originals-2d/military/preview.png',config),false);
+ // R2.02: the 3D WarLike Originals (Kit 2, characters, soldiers, creatures, vehicles) follow; their catalogue stays on Pages.
+ assert.ok(config.folders.includes('warlike-originals'));
+ assert.equal(isOffloaded('warlike-originals/military/hexa-rifleman.glb',config),true);assert.equal(isOffloaded('warlike-originals/military/previews/hexa-rifleman.png',config),true);
+ assert.equal(isOffloaded('warlike-originals/kit2/iso/tank.png',config),true);assert.equal(isOffloaded('warlike-originals/models.json',config),false,'the 3D catalogue stays on Pages');
+ assert.equal(isOffloaded('warlike-originals/sprites.json',config),false);assert.equal(config.enabled,false,'nothing leaves Pages until the copy is attested and the offload is switched on');
  assert.equal(isOffloaded('kenney/tanks/tank.png',config),false,'folders not listed stay on Pages');
  assert.equal(isOffloaded('warlike-originals-2d/../kenney/x.png',config),false);
  assert.deepEqual(routesFor(config,false),{version:1,include:config.folders.map(f=>'/assets/free/'+f+'/.r2-receipt.json'),exclude:[]},'disabled: only the receipts reach the Function');
