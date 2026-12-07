@@ -1,6 +1,7 @@
 // Original greybox meshes and true orthographic sprites. No external assets or runtime dependency.
 import {mkdir,writeFile} from 'node:fs/promises';
 import {deflateSync} from 'node:zlib';
+import {buildMannequin,encodeRiggedGlb,prototypeClipNames} from './prototype-rig.mjs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -165,6 +166,17 @@ export async function generatePrototypeAssets(out=output){
    sprites.push({id:'free-'+id+'-'+view,name:d.name+' · '+label,category:d.category,pack:pack+'-'+view,packName:packName+' · '+label,sourceType:'png',spriteUrl:prefix+name,width:img.width,height:img.height,pivot:img.pivot,pixelsPerMeter:64,projection:view,sha256:hash(img.bytes),license:'CC0-1.0',author,sourceUrl,frames:{}});
   }
   models.push({id,name:d.name,category:d.category,pack,packName,shape:'glb',url:prefix+file,thumbnailUrl:prefix+d.id+'-iso.png',license:'CC0-1.0',author,sourceUrl,animationClips:[],bytes:bytes.length,sha256:hash(bytes),triangles:ts.length,notes:'Proxy statique original, mètres, pivot au sol. Sans logique de gameplay ni rig.',prototype:true});
+ }
+ // Append new identities; the two original static mannequins remain byte-for-byte unchanged.
+ for(const [slug,name,h,w,color] of [['mannequin-rig-a','Mannequin A · riggé',1.8,.43,'blue'],['mannequin-rig-b','Mannequin B · riggé',1.65,.36,'purple']]){
+  const rig=buildMannequin(shape,h,w,color),ts=rig.triangles,id='warlike-prototype-'+slug,bytes=encodeRiggedGlb(rig,colors,id),file=slug+'.glb',pack='warlike-prototype-rigged',packName='Prototype · Mannequins riggés';
+  await writeFile(path.join(out,file),bytes);
+  for(const [view,label] of [['side','Face'],['top','Dessus'],['iso','Isométrique']]){
+   const img=render(ts,view),nameFile=slug+'-'+view+'.png';
+   await writeFile(path.join(out,nameFile),img.bytes);
+   sprites.push({id:'free-'+id+'-'+view,name:name+' · '+label,category:'Characters',pack:pack+'-'+view,packName:packName+' · '+label,sourceType:'png',spriteUrl:prefix+nameFile,width:img.width,height:img.height,pivot:img.pivot,pixelsPerMeter:64,projection:view,sha256:hash(img.bytes),license:'CC0-1.0',author,sourceUrl,frames:{}});
+  }
+  models.push({id,name,category:'Characters',pack,packName,shape:'glb',url:prefix+file,thumbnailUrl:prefix+slug+'-iso.png',license:'CC0-1.0',author,sourceUrl,animationClips:prototypeClipNames,bytes:bytes.length,sha256:hash(bytes),triangles:ts.length,notes:'Mannequin segmenté, skin rigide à une influence, T-pose, six clips originaux sur place. PNG statiques. Retargeting et lecture Engine à certifier.',prototype:true});
  }
  await writeFile(path.join(out,'models.json'),JSON.stringify(models,null,2)+'\n');
  await writeFile(path.join(out,'sprites.json'),JSON.stringify(sprites,null,2)+'\n');
