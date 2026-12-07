@@ -153,15 +153,21 @@ test('the 2D page loads the collections index and offers the Engine zip and the 
  const build=String(await read('./scripts/build-store.mjs'));assert.match(build,/warlike\.originals\.2d\.index\.v1/);
 });
 
-test('lights are separate from the sprites: per-frame sockets and Engine Light 2D presets',async()=>{
- const withSockets=all.filter(a=>a.sockets?.light);
+test('sprite sockets (hand, head, body, light) follow every frame, lights are separate assets with Light 2D presets',async()=>{
+ const withSockets=all.filter(a=>a.sockets);
  for(const a of withSockets){
-  for(const [clip,cells] of Object.entries(a.sheet.clips))assert.equal(a.sockets.light.clips[clip]?.length,cells.sequence.length,a.id+' '+clip+': one socket per frame');
-  const s=Object.values(a.sockets.light.clips).flat().find(Boolean);assert.ok(Number.isFinite(s.x)&&Number.isFinite(s.y)&&Math.abs(s.light2dRotation-s.angle-90)<1e-6);
-  const l=a.light2dPreset.light2d;assert.equal(l.lightType,'spot');assert.ok(l.outerRadius>0&&l.outerAngle>=l.innerAngle&&l.outerAngle<=360&&/^#[0-9a-f]{6}$/.test(l.color));
+  const doc=await json(a.sheet.json);
+  for(const name of Object.keys(a.sockets)){
+   for(const [clip,cells] of Object.entries(a.sheet.clips)){
+    const frames=doc.sockets[name].clips[clip];assert.equal(frames?.length,cells.sequence.length,a.id+' '+name+' '+clip+': one entry per frame');
+    for(const f of frames.filter(Boolean))assert.ok(Number.isFinite(f.x)&&Number.isFinite(f.y)&&Number.isFinite(f.angle)&&f.x>=-48&&f.x<=doc.cell.width+48&&f.y>=-48&&f.y<=doc.cell.height+48,a.id+' '+name+' near its cell (a swimming arm may reach past the edge)');
+   }
+  }
  }
+ for(const a of all.filter(a=>a.light2dPreset)){const l=a.light2dPreset.light2d;assert.equal(l.lightType,'spot');assert.ok(l.outerRadius>0&&l.outerAngle>=l.innerAngle&&l.outerAngle<=360&&/^#[0-9a-f]{6}$/.test(l.color))}
  if(collections.some(c=>c.id==='the-unseen')){
-  assert.ok(withSockets.length>=3,'every Unseen protagonist carries its light socket');
+  const hero=all.find(a=>a.id.endsWith('the-unseen-enqueteuse'));assert.deepEqual(Object.keys(hero.sockets).sort(),['body','hand','head','light']);
+  assert.equal(hero.light2dPreset.socket2d.rotationOffset,90,'a Light 2D shines along its up axis');
   assert.ok(all.some(a=>a.kind==='light'&&a.id.endsWith('faisceau-torche')&&a.sheet.clips.on&&a.sheet.clips.off),'the beam is its own asset with on / off');
   const ghost=all.find(a=>a.id.endsWith('the-unseen-spectre'));assert.ok(new Set(ghost.sheet.clips.idle.durations).size>2,'irregular rhythm');
  }

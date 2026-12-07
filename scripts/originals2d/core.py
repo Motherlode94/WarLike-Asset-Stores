@@ -271,6 +271,7 @@ class AnimatedSheet:
     key_defs: str = ""
     materials: list | None = None  # [{id, label, default}]
     post: object = None  # optional colour grading applied to the rendered sheet (after the material mask)
+    sockets: dict | None = None  # {name: {clips: {clip: [{x, y, angle} | None per frame]}}} in cell pixels
 
     def layout(self):
         """Clips follow each other in reading order (optionally each on a new row)."""
@@ -417,8 +418,10 @@ class Collection:
             "pivot": pivot, "pixelsPerMeter": self.ppm, "facing": facing,
             "collider": collider, "generator": f"scripts/originals2d (v{GENERATOR_VERSION})", "license": "CC0-1.0",
         }
-        if sheet.meta:  # sockets, light presets… (kept in the Engine JSON and in the catalogue entry)
+        if sheet.meta:  # light presets… (kept in the Engine JSON and in the catalogue entry)
             doc["warlikeOriginals"].update(sheet.meta)
+        if sheet.sockets:  # read by WarLike Engine's Sprite Socket 2D (js/core/sprite-sockets-2d.js)
+            doc["sockets"] = sheet.sockets
         mat_entry = None
         raw = img
         if sheet.post is not None:
@@ -450,6 +453,8 @@ class Collection:
         })
         if sheet.meta:
             entry.update(sheet.meta)
+        if sheet.sockets:
+            entry["sockets"] = {n: sorted(v["clips"]) for n, v in sheet.sockets.items()}
         if mat_entry:
             entry["materials"] = {"mask": f"{STORE_PREFIX}/{self.cid}/{sub}/{sheet.slug}.materials.png",
                                   "slots": mat_entry["slots"]}
