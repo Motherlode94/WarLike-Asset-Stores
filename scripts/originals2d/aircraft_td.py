@@ -87,8 +87,10 @@ def build(cid="aircraft-topdown"):
         spec = dict(real, L=real["L"] * k, W=real["W"] * k)
         col.ppm = int(V.PPM * k)
         paint, key = Paint(*colors), Paint(V.K1, V.K2, V.K3)
-        clips, cell, pivot = VH.hull_frames(arch, spec, paint, slug)
-        kclips, _, _ = VH.hull_frames(arch, spec, key, slug)
+        # helicopter tails reach about 0.57 L behind the centre: room behind the hull, pivot unchanged
+        pad = dict(back=0.1 * spec["L"] * V.PPM + 8) if arch == "heli2" else {}
+        clips, cell, pivot = A.hull_frames_padded(arch, spec, paint, slug, **pad)
+        kclips, _, _ = A.hull_frames_padded(arch, spec, key, slug, **pad)
         sh = VH.sheet_for(slug, name, clips, cell, pivot, kclips, paint)
         L, W = spec["L"] * V.PPM, spec["W"] * V.PPM
         collider = {"shape": "box", "units": "px", "width": round(L, 1), "height": round(W, 1), "offsetX": 0, "offsetY": 0}
