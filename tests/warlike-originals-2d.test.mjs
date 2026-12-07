@@ -204,7 +204,8 @@ test('WAR MILITARY COLLECTION — infantry roles: 7 roles × 7 factions, their c
   if(a.id.endsWith('-grenadier'))assert.ok(d.sockets.muzzle_gl.clips.attack_gl.every(Boolean),'grenade launcher muzzle on every frame');
   if(/-(mitrailleur-lourd|mortier)$/.test(a.id))assert.ok(d.sockets.muzzle.clips.attack_deployed.every(Boolean),a.id+' muzzle of the deployed weapon');
   if(a.id.endsWith('-parachutiste'))assert.ok(d.sockets.risers.clips.parachute.every(Boolean),'risers socket while under canopy');
-  if(a.id.endsWith('-mitrailleur-lourd')){const mz=d.sockets.muzzle.clips.attack_deployed;assert.ok(mz.every(f=>f.x<=d.cell.width-2),'the tripod gun fits its wider cell')}
+  if(a.id.endsWith('-mitrailleur-lourd'))for(const [clip,frames] of Object.entries(d.sockets.muzzle.clips))for(const f of frames.filter(Boolean))
+   assert.ok(f.x>=0&&f.x<=d.cell.width-2&&f.y>=0&&f.y<=d.cell.height,a.id+' '+clip+': the machine gun stays inside its cell ('+f.x+', '+f.y+')');
  }
  const canopy=all.find(a=>a.id==='free-wlo2d-infantry-parachute');assert.ok(canopy?.sheet.clips.deploy&&canopy.sheet.clips.open&&canopy.sheet.clips.collapse);
  assert.equal(canopy.materials.slots[0].id,'fabric');

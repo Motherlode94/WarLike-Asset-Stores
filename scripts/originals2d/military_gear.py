@@ -492,6 +492,9 @@ def slung_weapon(p, pose, d, hip, to_world):
                      at[0], at[1], pose.lean, rc=(0, 0))
     at = to_world(hip, pose.lean, -0.72 * D, 0.38 * T)
     ang = pose.lean - 108 if kind not in ("launcher_at", "launcher_aa", "detector") else pose.lean - 96
+    if kind == "hmg":  # too long to hang muzzle up: it rests on the shoulder, barrel forward
+        at = to_world(hip, pose.lean, -0.62 * D, 0.78 * T)
+        ang = pose.lean - 14
     strap = line(to_world(hip, pose.lean, -0.4 * D, 1.0 * T), to_world(hip, pose.lean, 0.35 * D, 0.15 * T), "#3a3528", 2.2)
     if muzzle_local(kind, k):
         LAST["muzzle"] = _tip(at, ang, muzzle_local(kind, k))

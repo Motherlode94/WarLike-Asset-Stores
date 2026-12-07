@@ -208,7 +208,7 @@ def build(cid="infantry", only=None):
         p, defs, key_defs = m.soldier(fid, role, None)
         slug = f"{fid}-{role}"
         # The heavy machine gun on its tripod reaches 1.6 m in front of the gunner: a wider cell, extra room on the right.
-        cw = hs.CELL_W + (72 if role == "mitrailleur-lourd" else 0)
+        cw = hs.CELL_W + (96 if role == "mitrailleur-lourd" else 0)
         sheet = AnimatedSheet(slug, p.name, cw, hs.CELL_H, (hs.ROOT_X / cw, hs.GROUND / hs.CELL_H), columns=8 if cw == hs.CELL_W else 6, defs=defs)
         hs.SOCKETS.clear()
         poses = role_poses(p, role)
