@@ -36,8 +36,11 @@ test('store indexes generated GLBs and 2D sprites through the independent Librar
  const catalog=await readFile(new URL('../catalog-bundled.js',import.meta.url),'utf8');
  const twoD=await readFile(new URL('../2d.html',import.meta.url),'utf8');
  const build=await readFile(new URL('../scripts/build-store.mjs',import.meta.url),'utf8');
- assert.match(catalog,/warlike-genre-packs\/models\.json/);
- assert.match(twoD,/warlike-genre-packs\/sprites\.json/);
+ assert.match(catalog,/warlike-genre-packs\/prototype\/models\.json/);
+ assert.doesNotMatch(catalog,/warlike-genre-packs\/models\.json/);
+ assert.match(twoD,/warlike-genre-packs\/prototype\/sprites\.json/);
+ assert.doesNotMatch(twoD,/warlike-genre-packs\/sprites\.json/);
  assert.match(build,/generateGenreAssets\(\)/);
+ assert.match(build,/generatePrototypeAssets\(\)/);
  assert.match(twoD,/repeat\(7,minmax\(0,1fr\)\)/);
 });
