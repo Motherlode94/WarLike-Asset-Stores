@@ -193,20 +193,20 @@ def soldier_clips(p: Person):
     clips.append(("land", [S(hs.land(i, 2, 0), wmode="low", carry=(w == "crate")) for i in range(2)], 12, False))
     clips.append(("crouch", [S(hs.crouch(i, 2, math.pi * i), wmode="low", carry=(w == "crate")) for i in range(2)], 3, True))
     if w not in ("crate", "detector"):
-        aim = Pose(lean=4, head=7, far_hip=-12, near_hip=10, far_knee=8, near_knee=8, wmode="aim")
+        aim = Pose(lean=4, head=7, far_hip=-12, near_hip=10, far_knee=8, near_knee=8, wmode="aim", face="focus")
         if w in ("launcher_at", "launcher_aa"):
             aim = S(aim, head=4, far_hip=-16, near_hip=14, near_knee=14)
         clips.append(("aim", [aim, S(aim, dy=-0.6)], 3, True))
         clips.append(("crouch_aim", [S(aim, lean=10, near_hip=74, far_hip=34, near_knee=128, far_knee=104, near_foot=88, far_foot=94)] * 1 +
                       [S(aim, lean=10, near_hip=74, far_hip=34, near_knee=128, far_knee=104, near_foot=88, far_foot=94, dy=-0.6)], 3, True))
         if w in ("launcher_at", "launcher_aa"):
-            shoot = [S(aim, flash=1, recoil=1, head=2), S(aim, flash=1, recoil=0.6), S(aim, recoil=0.3), S(aim)]
+            shoot = [S(aim, flash=1, recoil=1, head=2, face="effort"), S(aim, flash=1, recoil=0.6, face="effort"), S(aim, recoil=0.3), S(aim)]
             clips.append(("attack", shoot, 10, False))
         else:
-            shoot = [S(aim, flash=1, recoil=1), S(aim, recoil=0.5), S(aim, flash=1, recoil=1), S(aim, recoil=0.3)]
+            shoot = [S(aim, flash=1, recoil=1, face="angry"), S(aim, recoil=0.5, face="angry"), S(aim, flash=1, recoil=1, face="angry"), S(aim, recoil=0.3, face="angry")]
             clips.append(("attack", shoot, 16 if w in ("lmg", "smg", "carbine", "rifle_curved", "bullpup") else 8, True))
         if two:
-            clips.append(("reload", [S(hs.idle(0, 6, 0), wmode="reload", mag=i / 7, lean=5, head=8) for i in range(8)], 9, False))
+            clips.append(("reload", [S(hs.idle(0, 6, 0), wmode="reload", mag=i / 7, lean=5, head=8, face="focus") for i in range(8)], 9, False))
     else:
         clips.append(("gather", [S(hs.gather(i, 4, 0), wmode="down" if w == "detector" else "low", carry=(w == "crate")) for i in range(4)], 6, True))
         if w == "detector":
@@ -228,6 +228,8 @@ def soldier_clips(p: Person):
     clips.append(("walk_unarmed", [S(hs.walk(i, 8, 2 * math.pi * i / 8), wmode=free) for i in range(8)], 10, True))
     clips.append(("climb", [S(hs.climb(i, 6, 2 * math.pi * i / 6, p), wmode=free) for i in range(6)], 8, True))
     clips.append(("interact", [S(hs.interact(i, 6, 0, p), wmode=free) for i in range(6)], 9, False))
+    # Emotions and speech, weapon slung so the hands are free
+    clips += [(name, [S(x, wmode=free) for x in poses], fps, loop) for name, poses, fps, loop in hs.emote_clips(p)]
     clips.append(("hit", [S(hs.hit(i, 3, 0), wmode="low", carry=(w == "crate")) for i in range(3)], 12, False))
     # Death: the weapon leaves the hands and falls separately, then lies on the ground.
     drop = [0, 0, 0.35, 0.75, 1, 1]
