@@ -156,3 +156,9 @@ test('the live HTTP check exists and only reports what it really requested',asyn
  const s=await readFile(new URL('../scripts/check-r2-http.mjs',import.meta.url),'utf8');
  for(const w of ['if-none-match','bytes=0-11','416','OPTIONS','sha256','process.exit(report.failures.length?1:0)'])assert.ok(s.includes(w),w);
 });
+
+test('the configured file limit stays under the Cloudflare Pages ceiling of the Free plan',()=>{
+ // Cloudflare Pages refuses a deployment above 20,000 files on the Free plan (developers.cloudflare.com/pages/platform/limits).
+ // The margin is what protects a deployment from a miscount; it must not reach zero.
+ assert.ok(config.maxPagesFiles<=19960,'limit '+config.maxPagesFiles);assert.ok(20000-config.maxPagesFiles>=40,'at least 40 files of margin under the 20,000 ceiling');
+});
