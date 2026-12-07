@@ -12,4 +12,13 @@ async function copy(source,target){await mkdir(target,{recursive:true});for(cons
 await copy(path.join(root,'design-system'),path.join(out,'design-system'));
 await copy(path.join(root,'css'),path.join(out,'css'));
 await copy(assets,path.join(out,'assets/free'));
-await copy(path.join(root,'extensions'),path.join(out,'extensions'));console.log('Independent Store built: own catalog and files, no Engine runtime imports.');
+await copy(path.join(root,'extensions'),path.join(out,'extensions'));
+// WarLike Originals 2D: the index of the collection folders present (each folder brings its collection.json).
+{const {readFile,writeFile}=await import('node:fs/promises'),dir=path.join(assets,'warlike-originals-2d'),collections=[];
+ try{for(const e of (await readdir(dir,{withFileTypes:true})).filter(e=>e.isDirectory()).sort((a,b)=>a.name.localeCompare(b.name))){
+  let info;try{info=JSON.parse(await readFile(path.join(dir,e.name,'collection.json'),'utf8'))}catch{continue}
+  const base='./assets/free/warlike-originals-2d/'+e.name;
+  collections.push({id:info.id,name:info.name,game:info.game,assetCount:info.assetCount,animatedCount:info.animatedCount,manifest:base+'/sprites.json',preview:info.preview,collection:base+'/collection.json'});
+ }}catch{}
+ await mkdir(path.join(out,'assets/free/warlike-originals-2d'),{recursive:true});
+ await writeFile(path.join(out,'assets/free/warlike-originals-2d/index.json'),JSON.stringify({schema:'warlike.originals.2d.index.v1',license:'CC0-1.0',collections},null,1)+'\n');}console.log('Independent Store built: own catalog and files, no Engine runtime imports.');
