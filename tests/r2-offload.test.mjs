@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {isOffloaded,routesFor,offloadEnabled,prunable,receiptFor} from '../scripts/r2-plan.mjs';
-import {r2Key,serveFromR2} from '../functions/_r2-assets.js';
+import {r2Key,serveFromR2,preconditionStatus} from '../functions/_r2-assets.js';
 
 const config=JSON.parse(await readFile(new URL('../r2-offload.json',import.meta.url),'utf8'));
 
@@ -40,6 +40,7 @@ test('R2 hit: bytes, type, ETag, cache and CORS; miss or no binding: the static 
  assert.equal(r.headers.get('etag'),'"e1"');assert.equal(r.headers.get('access-control-allow-origin'),'*');assert.equal(r.headers.get('x-warlike-source'),'r2');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'GET',{'if-none-match':'"e1"'}));assert.equal(r.status,304);
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'GET',{'if-match':'"other"'}));assert.equal(r.status,412,'failed If-Match → 412, not 304');
+ r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'GET',{'if-match':'"e1"','if-none-match':'"e1"'}));assert.equal(r.status,304,'If-Match passes, If-None-Match matches → 304, not 412 (RFC 9110 §13.2.2)');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/b.png',env,'HEAD'));assert.equal(r.status,200);assert.equal(r.headers.get('content-length'),'7');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/missing.png',env));assert.equal(r.headers.get('x-from'),'pages','missing in R2 → Pages');
  r=await serveFromR2(ctx('/assets/free/warlike-originals-2d/a/sprites.json',env));assert.equal(r.headers.get('x-from'),'pages','catalogue → Pages');
@@ -61,4 +62,16 @@ test('a file leaves Pages only when the R2 receipt attests the same SHA-256',()=
  assert.deepEqual(prunable(files,config,{}),[],'no receipt: nothing is removed');
  assert.deepEqual(prunable(files,config,{'warlike-originals-2d':{...receipt,bucket:'other'}}),[],'receipt of another bucket ignored');
  assert.equal(r2Key('/assets/free/warlike-originals-2d/.r2-receipt.json'),'assets/free/warlike-originals-2d/.r2-receipt.json','the receipt is read from R2');
+});
+
+test('R2 conditional requests follow RFC 9110 §13.2.2 order',()=>{
+ const H=o=>new Headers(o),etag='"e1"',up=new Date('2026-12-01T10:00:00Z');
+ assert.equal(preconditionStatus(H({'if-match':'"x"'}),etag,up),412);
+ assert.equal(preconditionStatus(H({'if-match':'"e1"','if-none-match':'"e1"'}),etag,up),304,'If-Match passes, then If-None-Match decides');
+ assert.equal(preconditionStatus(H({'if-match':'*','if-none-match':'W/"e1"'}),etag,up),304,'weak comparison for If-None-Match');
+ assert.equal(preconditionStatus(H({'if-match':'W/"e1"'}),etag,up),412,'strong comparison for If-Match');
+ assert.equal(preconditionStatus(H({'if-unmodified-since':'Sun, 30 Nov 2026 00:00:00 GMT'}),etag,up),412);
+ assert.equal(preconditionStatus(H({'if-match':'"e1"','if-unmodified-since':'Sun, 30 Nov 2026 00:00:00 GMT','if-modified-since':'Wed, 02 Dec 2026 00:00:00 GMT'}),etag,up),304,'If-Unmodified-Since ignored with If-Match');
+ assert.equal(preconditionStatus(H({'if-modified-since':'Wed, 02 Dec 2026 00:00:00 GMT'}),etag,up),304);
+ assert.equal(preconditionStatus(H({'if-none-match':'"zz"','if-modified-since':'Wed, 02 Dec 2026 00:00:00 GMT'}),etag,up),412,'If-Modified-Since ignored with If-None-Match');
 });
