@@ -16,6 +16,18 @@ The origin is `https://warlike-asset-stores.pages.dev`; Library receives at `htt
 The `assets/free/warlike-originals/` package contains eight original low-poly modular models with per-model GLB files, SVG preview illustrations, a JSON manifest, and a CC0 declaration. They are simple prototypes intended for simulation, RTS/FPS scenery, buildings and props, not animated high-fidelity characters. The binaries are committed to this repository and are served as assets, not fabricated catalog links.
 
 
+### WarLike Originals · Soldats, créatures et blindés (import depuis WarLike Engine)
+
+`node scripts/import-warlike-collections.mjs ../WarLike-Engine` copie à l'identique les collections 3D produites dans Engine, avec leurs vignettes, et les inscrit dans `assets/free/warlike-originals/models.json` :
+
+- `military/` : 112 soldats riggés et animés (sept armées × seize rôles) et 7 armes en objets séparés ;
+- `creatures/` : slimes, gobelins, squelettes, gobelins sans équipement, et leurs 9 armes ;
+- `military-vehicles/` : 14 chars et blindés en pièces indépendantes.
+
+La boutique est proche de la limite de fichiers de Cloudflare Pages : elle ne prend que le fichier principal de chaque modèle. Restent dans Engine seulement : les niveaux de détail, les épaves, l'équipement des créatures (coiffes, paquetages) et les fusiliers en camouflage désert, urbain, hiver ou forêt (les palettes du fusilier d'origine donnent ces couleurs).
+
+Chaque entrée garde l'identifiant du modèle dans Engine (`engineId`). Relancer le script après une mise à jour d'Engine remplace ces trois dossiers.
+
 ### WarLike Originals · Kit 2 (125 modèles, 3D + 2D + 2.5D)
 
 `assets/free/warlike-originals/kit2/` contient 125 modèles originaux CC0, dont 38 véhicules militaires et civils à taille réelle, en dix thèmes : nature, survie, RPG, aventure, action, stratégie (RTS), simulation, militaire, ville moderne et médiéval. Chaque modèle existe en trois formes :
@@ -95,6 +107,7 @@ Pour reproduire le catalogue : `npm test` puis `npm run build`. Les fichiers pro
 |---|---|---|
 | `population` | 29 civils animés : métiers (BTP, ingénieure, agriculteurs, commerce, cuisine, santé, police, pompier, transport, mécanique, science, cadre), familles (2 enfants, adolescente, 2 aînés), médiéval (aventurière, marchand, forgeron, villageoise), survie (survivant, réfugiée), espace (exploratrice) | profil, 64 px = 1 m |
 | `military` | 7 identités de faction inspirées (congolaise, française, américaine, russe, chinoise, ukrainienne, japonaise) × 15 rôles (fusilier, fusilier lourd, officier, commandant, tireur de précision, radio, médecin, sapeur, éclaireur, forces spéciales, équipage, pilote, antichar, antiaérien, logisticien) + le fusilier de chaque faction en forêt, désert, urbain et hiver = 133 soldats | profil, 64 px = 1 m |
+| `infantry` | **WAR MILITARY COLLECTION — infanterie complémentaire.** 7 rôles × 7 factions, dans la même direction artistique que `military`. Recrue ; grenadier (lance-grenades sous le canon, clip `attack_gl`, socket `muzzle_gl`) ; mitrailleur lourd (trépied : `deploy`, `idle_deployed`, `attack_deployed`, `pack`) ; opérateur mortier (mise en batterie, chargement d'obus et tir) ; ingénieur (`repair`) ; opérateur drone (`drone_control`, `drone_launch`) ; parachutiste (`freefall`, `parachute`, `parachute_land`, socket `risers`). S'y ajoute une voile de parachute à part (`deploy`, `open`, `collapse`, toile recoloriable), qui s'attache au socket `risers` dans Engine. | profil, 64 px = 1 m |
 | `artillery-topdown` | **WAR MILITARY COLLECTION — artillerie, défense antiaérienne et surveillance.** 13 systèmes : mortiers léger et lourd (positions creusées), mortier automoteur, canon et obusier tractés (affûts ouverts en `idle`, attelés en `move`, `travelRotation` 180°), artillerie sur camion, canons antiaériens fixe et mobile, systèmes sol-air courte, moyenne et longue portée, radar mobile (antenne tournante), véhicule de guerre électronique. | dessus, 32 px = 1 m |
 | `aircraft-topdown` | **WAR MILITARY COLLECTION — hélicoptères, avions et drones manquants.** 6 hélicoptères (léger, reconnaissance, multirôle, transport lourd à rotors en tandem, médical, convertible à rotors basculants), 8 avions (chasseur léger, chasseur furtif, intercepteur, attaque au sol, bombardier tactique, bombardier stratégique en aile volante, avion de surveillance avec radôme tournant, ravitailleur avec perche) et 10 drones (micro, FPV, hexacoptère, octocoptère, transport, guerre électronique, combat, surveillance longue portée, furtif, relais de communication). Rotors et radôme sont des pièces séparées avec leur point de montage (x, y). | dessus, 32 px = 1 m (16 px = 1 m au-delà de 32 m, indiqué dans la feuille) |
 | `naval-topdown` | **WAR MILITARY COLLECTION — forces navales manquantes.** Zodiac, vedette rapide d'attaque, navire de débarquement (rampe avant, pont à véhicules), corvette, destroyer, croiseur (canons avant et arrière séparés), porte-avions (pont oblique, îlot, appareils parqués), drone naval de surface, drone sous-marin. Proportions réelles : l'échelle de chaque feuille (32, 16, 8 ou 4 px = 1 m) est indiquée dans `pixelsPerMeter`. | dessus |
