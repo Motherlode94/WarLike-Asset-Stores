@@ -1,8 +1,11 @@
 import {recommendedGenres} from './genre-relevance.js';
 // WarLike bundled CC0 catalog adapter, no invented product records.
-const categories={Characters:'Personnages',Character:'Personnages',Monsters:'Personnages',Animals:'Personnages',Vehicles:'Véhicules',Weapons:'Armes',Buildings:'Bâtiments',Nature:'Nature',Props:'Objets'};
+const categories={Characters:'Personnages',Character:'Personnages',Monsters:'Personnages',Animals:'Personnages',Vehicles:'Véhicules',Weapons:'Armes',Buildings:'Bâtiments',Nature:'Nature',Props:'Objets',Food:'Objets',Terrain:'Nature'};
 export function categoryFor(asset){
- if(categories[asset.category])return categories[asset.category];
+ // An explicitly tagged weapon attachment is a weapon in the Store, even if Engine stores it as a prop.
+ if(asset.category==='Props'&&asset.taxonomy?.family==='weapon')return 'Armes';
+ if(Object.hasOwn(categories,asset.category))return categories[asset.category];
+ if(Object.values(categories).includes(asset.category))return asset.category;
  const p=(asset.pack+' '+asset.category+' '+asset.name).toLowerCase();
  if(/character|person|human|monster|animal|creature|zombie/.test(p))return 'Personnages';
  if(/vehicle|car|truck|ship|tank|motorcycle|train/.test(p))return 'Véhicules';
@@ -10,6 +13,21 @@ export function categoryFor(asset){
  if(/building|house|town|city|castle|factory|dungeon/.test(p))return 'Bâtiments';
  if(/nature|tree|forest|plant|crop|rock/.test(p))return 'Nature';
  return 'Objets';
+}
+const utilities=Object.freeze({'Personnages':'characters','Véhicules':'vehicles','Armes':'weapons','Bâtiments':'buildings','Nature':'world','Objets':'props'});
+export function utilityFor(asset){return utilities[categoryFor(asset)]||'props'}
+export function matchesStoreDepartment(asset,section){
+ if(section==='armes')return utilityFor(asset)==='weapons';
+ if(section==='maisons')return utilityFor(asset)==='buildings';
+ if(section==='animations')return asset.animationClips>0;
+ return false;
+}
+const normalizeSearch=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+export function matchesModelSearch(asset,query){
+ const tax=asset.taxonomy||{};
+ const words=normalizeSearch(query).split(' ').filter(Boolean);
+ const text=normalizeSearch([asset.name,asset.pack,asset.packName,asset.category,asset.author,asset.refModel,asset.theme,asset.family,asset.game,tax.family,tax.role,tax.faction,tax.universe,...(Array.isArray(tax.games)?tax.games:[]),...(Array.isArray(asset.genres)?asset.genres:[]),...(Array.isArray(asset.tags)?asset.tags:[])].join(' '));
+ return words.every(word=>text.includes(word));
 }
 function assetUrl(path,extension){
  if(typeof path!=='string')return null;
@@ -29,7 +47,7 @@ export function toStoreAsset(a,author){
  const url=assetUrl(a.url,'glb');if(!url)return null;
  const pack=String(a.pack||'sans-pack');
  return {id:a.id,name:a.name,author,pack,packName:String(a.packName||pack),
-  genres:recommendedGenres(a),category:categoryFor(a),url,thumb:assetUrl(a.thumbnailUrl,'(?:png|webp|jpg|jpeg|svg)'),
+  genres:recommendedGenres(a),category:categoryFor(a),taxonomy:a.taxonomy,theme:a.theme,family:a.family,game:a.game,tags:a.tags,url,thumb:assetUrl(a.thumbnailUrl,'(?:png|webp|jpg|jpeg|svg)'),
   size:Number(a.bytes)||0,triangles:Number(a.triangles)||0,
   animationClips:Array.isArray(a.animationClips)?a.animationClips.length:0,
   animationNames:Array.isArray(a.animationClips)?a.animationClips.map(c=>typeof c==='string'?c:String(c?.name||'')).filter(Boolean):[],
