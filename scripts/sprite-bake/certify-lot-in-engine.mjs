@@ -111,10 +111,18 @@ for(const model of models){
    const cv=document.getElementById('canvas'),gx=cv.getContext('2d'),dpr=cv.width/cv.clientWidth,cam=state.camera;
    // drawn = the pixels of its rectangle change when the object alone is hidden (thin parts such as a rotor seen edge-on included)
    const frame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),drawn=[];
-   for(const o of state.entities.filter(o=>o.spriteAnimation2d)){const x=Math.max(0,Math.floor((o.x*cam.zoom+cam.x)*dpr)),y=Math.max(0,Math.floor((o.y*cam.zoom+cam.y)*dpr)),w=Math.max(1,Math.ceil(o.w*cam.zoom*dpr)),h=Math.max(1,Math.ceil(o.h*cam.zoom*dpr));
+   const saved={x:cam.x,y:cam.y,zoom:cam.zoom};
+   for(const o of state.entities.filter(o=>o.spriteAnimation2d)){
+    // an object too small at the overview zoom (a part of a ship at 16 px/m) is framed alone before sampling
+    if(Math.max(o.w,o.h)*saved.zoom*dpr<60){cam.zoom=Math.min(8,320/Math.max(o.w,o.h));cam.x=20-o.x*cam.zoom;cam.y=20-o.y*cam.zoom;notify();await frame()}
+    else if(cam.zoom!==saved.zoom){Object.assign(cam,saved);notify();await frame()}
+    const x=Math.max(0,Math.floor((o.x*cam.zoom+cam.x)*dpr)),y=Math.max(0,Math.floor((o.y*cam.zoom+cam.y)*dpr)),w=Math.max(1,Math.ceil(o.w*cam.zoom*dpr)),h=Math.max(1,Math.ceil(o.h*cam.zoom*dpr));
     if(x+w>cv.width||y+h>cv.height){drawn.push({name:o.name,colours:-1});continue}
-    const a=gx.getImageData(x,y,w,h).data;o.visible=false;await frame();const b=gx.getImageData(x,y,w,h).data;o.visible=true;await frame();
+    // a mounted part is sampled with its base hidden: a small part (periscope seen from above) may share the hull's colours
+    const base=o.socket2d?state.entities.find(e=>e.id===o.socket2d.targetId):null;if(base){base.visible=false;await frame()}
+    const a=gx.getImageData(x,y,w,h).data;o.visible=false;await frame();const b=gx.getImageData(x,y,w,h).data;o.visible=true;if(base)base.visible=true;await frame();
     let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>12)n++;drawn.push({name:o.name,colours:n})}
+   Object.assign(cam,saved);notify();await frame();
    return {socks,drawn,playing:state.playing}`);
   stage('play checked');await page.screenshot({path:path.join(out,model+'.play.png')});
   for(const s of live.socks)ok('sockets',s.d!==null&&s.d<1.5*(UNITS?UNITS/32:1),s.c+' is '+(s.d===null?'without socket':s.d.toFixed(2)+' px')+' from its mount in Play');
