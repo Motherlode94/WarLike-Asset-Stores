@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/off-roader.glb",
   "sha256": "651cc5250174fc8c44bc148abbf9cec46b4e604da5ad8720ea3be323925e0743",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/off-roader.glb",
-  "destroyedSha256": "5b99e01b05fb892e72c9e6a2e8ed4dc13aa644be5345b3881c18dedfcf249597"
+  "destroyedSha256": "5b99e01b05fb892e72c9e6a2e8ed4dc13aa644be5345b3881c18dedfcf249597",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/off-roader.glb",
+  "damagedLightSha256": "25177ecdaa71cd02c7c9e2a1c40791e1c8af2b1aeaea528229eeac8bc33aa653"
  },
  "sizeMeters": {
   "width": 2.2,
@@ -1084,5 +1086,175 @@
  "previews": {
   "thumbnail": "previews/off-roader.png",
   "board": "previews/off-roader.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.top.64.png",
+   "mask": "masks/damaged/off-roader.damaged.top.64.materials.png",
+   "json": "damaged/off-roader.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    316,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78545,
+   "pivotPx": [
+    157.3,
+    157.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.top.32.png",
+   "mask": "masks/damaged/off-roader.damaged.top.32.materials.png",
+   "json": "damaged/off-roader.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    158,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 66519,
+   "pivotPx": [
+    78.7,
+    78.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.iso.64.png",
+   "mask": "masks/damaged/off-roader.damaged.iso.64.materials.png",
+   "json": "damaged/off-roader.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    316,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 112873,
+   "pivotPx": [
+    157.3,
+    177.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.iso.32.png",
+   "mask": "masks/damaged/off-roader.damaged.iso.32.materials.png",
+   "json": "damaged/off-roader.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    158,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78433,
+   "pivotPx": [
+    78.7,
+    88.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.side.64.png",
+   "mask": "masks/damaged/off-roader.damaged.side.64.materials.png",
+   "json": "damaged/off-roader.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    318,
+    132
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 20576,
+   "pivotPx": [
+    159.2,
+    129.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.side.32.png",
+   "mask": "masks/damaged/off-roader.damaged.side.32.materials.png",
+   "json": "damaged/off-roader.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    159,
+    66
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15229,
+   "pivotPx": [
+    79.6,
+    64.9
+   ]
+  }
+ ]
 }

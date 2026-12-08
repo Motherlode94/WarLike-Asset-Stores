@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/pickup-double.glb",
   "sha256": "7205dbbf6f3848f89842574a534caefa6a97d3461eae5f0a631c7ffba412f914",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/pickup-double.glb",
-  "destroyedSha256": "578af3e8cf88ca001230390a0be6c7a4db054532a128ae8ff5e4d62bc6dcc1a0"
+  "destroyedSha256": "578af3e8cf88ca001230390a0be6c7a4db054532a128ae8ff5e4d62bc6dcc1a0",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/pickup-double.glb",
+  "damagedLightSha256": "51681837e36030da1e15bc0ba21a9c34d1b97b31baea0f09e7c3f1f0de9e5046"
  },
  "sizeMeters": {
   "width": 2.24,
@@ -1084,5 +1086,175 @@
  "previews": {
   "thumbnail": "previews/pickup-double.png",
   "board": "previews/pickup-double.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pickup-double.damaged.top.64.png",
+   "mask": "masks/damaged/pickup-double.damaged.top.64.materials.png",
+   "json": "damaged/pickup-double.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    370
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 81987,
+   "pivotPx": [
+    184.5,
+    184.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pickup-double.damaged.top.32.png",
+   "mask": "masks/damaged/pickup-double.damaged.top.32.materials.png",
+   "json": "damaged/pickup-double.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    185,
+    185
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 63413,
+   "pivotPx": [
+    92.2,
+    92.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pickup-double.damaged.iso.64.png",
+   "mask": "masks/damaged/pickup-double.damaged.iso.64.materials.png",
+   "json": "damaged/pickup-double.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    224
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 104672,
+   "pivotPx": [
+    184.5,
+    152.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pickup-double.damaged.iso.32.png",
+   "mask": "masks/damaged/pickup-double.damaged.iso.32.materials.png",
+   "json": "damaged/pickup-double.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    185,
+    112
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 70287,
+   "pivotPx": [
+    92.2,
+    76.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pickup-double.damaged.side.64.png",
+   "mask": "masks/damaged/pickup-double.damaged.side.64.materials.png",
+   "json": "damaged/pickup-double.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    370,
+    124
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18496,
+   "pivotPx": [
+    184.3,
+    120.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pickup-double.damaged.side.32.png",
+   "mask": "masks/damaged/pickup-double.damaged.side.32.materials.png",
+   "json": "damaged/pickup-double.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    185,
+    62
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 12231,
+   "pivotPx": [
+    92.2,
+    60.2
+   ]
+  }
+ ]
 }

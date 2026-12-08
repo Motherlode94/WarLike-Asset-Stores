@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/estate.glb",
   "sha256": "a52c466db252fc63629242a7975a9c31d75693b25a0d639dedde32bf39d99eee",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/estate.glb",
-  "destroyedSha256": "7c551cec3a760499b99b10b60a09c975e4ae2164304e51206ca63a194fb2600f"
+  "destroyedSha256": "7c551cec3a760499b99b10b60a09c975e4ae2164304e51206ca63a194fb2600f",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/estate.glb",
+  "damagedLightSha256": "6633a9cdf42f2454c7f8f9a9beb32be6caa7cab472c68624eeea1bf7651d10e5"
  },
  "sizeMeters": {
   "width": 2.17,
@@ -1084,5 +1086,175 @@
  "previews": {
   "thumbnail": "previews/estate.png",
   "board": "previews/estate.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.damaged.top.64.png",
+   "mask": "masks/damaged/estate.damaged.top.64.materials.png",
+   "json": "damaged/estate.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    328,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 98025,
+   "pivotPx": [
+    163.4,
+    163.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.damaged.top.32.png",
+   "mask": "masks/damaged/estate.damaged.top.32.materials.png",
+   "json": "damaged/estate.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    164,
+    164
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 73808,
+   "pivotPx": [
+    81.7,
+    81.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.damaged.iso.64.png",
+   "mask": "masks/damaged/estate.damaged.iso.64.materials.png",
+   "json": "damaged/estate.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    328,
+    222
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108681,
+   "pivotPx": [
+    163.4,
+    151.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.damaged.iso.32.png",
+   "mask": "masks/damaged/estate.damaged.iso.32.materials.png",
+   "json": "damaged/estate.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    164,
+    111
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71005,
+   "pivotPx": [
+    81.7,
+    75.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.damaged.side.64.png",
+   "mask": "masks/damaged/estate.damaged.side.64.materials.png",
+   "json": "damaged/estate.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    330,
+    108
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18237,
+   "pivotPx": [
+    165.2,
+    104.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.damaged.side.32.png",
+   "mask": "masks/damaged/estate.damaged.side.32.materials.png",
+   "json": "damaged/estate.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    165,
+    54
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 12582,
+   "pivotPx": [
+    82.6,
+    52.2
+   ]
+  }
+ ]
 }

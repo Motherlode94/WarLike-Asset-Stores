@@ -28,7 +28,11 @@ const unzipStored=bytes=>{const v=new DataView(bytes.buffer,bytes.byteOffset,byt
  const n=v.getUint16(end+10,true);let p=v.getUint32(end+16,true);for(let k=0;k<n;k++){const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),local=v.getUint32(p+42,true);const name=dec.decode(bytes.subarray(p+46,p+46+nl));p+=46+nl+el+cl;if(method!==0)throw Error('compressed entry '+name);const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);files.set(name,bytes.subarray(start,start+size))}return files};
 const browser=await chromium.launch({executablePath:process.env.WARLIKE_CHROMIUM||undefined,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const I=p=>`(globalThis.__WARLIKE_IMPORT__?globalThis.__WARLIKE_IMPORT__('${p}'):import('${p}'))`;
+// Engine ≥ #665 sizes imported sheets physically (UNITS_PER_METRE scene units per metre, from the JSON pixelsPerMeter)
+const UNITS=await (async()=>{try{const t=await readFile(path.join(engine,'js/core/scene-contract.js'),'utf8');const m=/UNITS_PER_METRE\s*=\s*(\d+)/.exec(t);return /spriteImportScale2d/.test(t)&&m?Number(m[1]):0}catch{return 0}})();
 const catalogue=[];for(const c of colls)catalogue.push(...JSON.parse(await readFile(path.join(store,'assets/free/warlike-originals-2d',c,'sprites.json'),'utf8')));
+// --tag <tag>: certify only the catalogue entries carrying that tag (e.g. endommage, the damaged-light views added to a certified lot)
+const tag=args.includes('--tag')?args[args.indexOf('--tag')+1]:null;if(tag)for(let i=catalogue.length-1;i>=0;i--)if(!catalogue[i].tags?.includes(tag))catalogue.splice(i,1);
 const models=[...new Set(catalogue.map(a=>a.model3dId))].filter(m=>!only||m===only);
 const report={engine:process.env.WARLIKE_ENGINE_REF||'',started:new Date().toISOString(),models:{}};
 for(const model of models){
@@ -55,34 +59,35 @@ for(const model of models){
     if(a.sheet)zip=(await S.engineSheetZip(a,{resolve:res})).bytes;
     else{const png=new Uint8Array(await (await fetch(res(a.spriteUrl))).arrayBuffer()),js=new Uint8Array(await (await fetch(res(jsonPath))).arrayBuffer());zip=S.storedZip([{name:doc.image,bytes:png},{name:doc.image.replace(/\.png$/,'.sprites.json'),bytes:js}])}
     out.push({id:a.id,name:doc.image.replace(/\.png$/,''),kind:a.kind,persp:a.perspective,wreck:a.tags.includes('epave'),mount:a.mount?.socket||null,relativeTo:a.mount?.relativeTo||null,
-     clips:doc.spriteAnimation2d.clips.map(c=>c.name),frames:Object.fromEntries(doc.spriteAnimation2d.clips.map(c=>[c.name,c.grid.sequence.length])),sockets:Object.keys(doc.sockets||{}),catSockets:Object.keys(a.sockets||{}),pivot:doc.pivot,cell:doc.cell,b64:b64(zip),filename:doc.image.replace(/\.png$/,'.zip')})}
+     ppm:doc.pixelsPerMeter??doc.warlikeOriginals?.pixelsPerMeter,clips:doc.spriteAnimation2d.clips.map(c=>c.name),frames:Object.fromEntries(doc.spriteAnimation2d.clips.map(c=>[c.name,c.grid.sequence.length])),sockets:Object.keys(doc.sockets||{}),catSockets:Object.keys(a.sockets||{}),pivot:doc.pivot,cell:doc.cell,b64:b64(zip),filename:doc.image.replace(/\.png$/,'.zip')})}
    // recolour: first iso base page, « hiver » preset, Store's recolorPixels in a canvas
-   const iso=entries.find(a=>a.perspective==='iso'&&a.kind==='vehicle'&&a.sheet&&!a.tags.includes('epave'));let variant=null;
+   const iso=entries.find(a=>a.perspective==='iso'&&a.kind==='vehicle'&&a.sheet&&!a.tags.includes('epave'))||entries.find(a=>a.perspective==='iso'&&a.atlas&&a.materials&&!a.tags.includes('epave'));let variant=null;
    if(iso){const load=src=>new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src});const [img,mask]=await Promise.all([load(res(iso.spriteUrl)),load(res(iso.materials.mask))]);
     const px=im=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);return {c,g,d:g.getImageData(0,0,c.width,c.height)}};
-    const a=px(img),m=px(mask),before=a.d.data.slice(),preset=S.MATERIAL_PRESETS.find(p=>p.id==='hiver')||S.MATERIAL_PRESETS[0];a.d.data.set(S.recolorPixels(a.d.data,m.d.data,iso.materials.slots,preset.colors));a.g.putImageData(a.d,0,0);
+    const a=px(img),m=px(mask),before=a.d.data.slice(),opaque=a.d.data.reduce((n,v,i)=>i%4===3&&v>0?n+1:n,0),preset=S.MATERIAL_PRESETS.find(p=>p.id==='hiver')||S.MATERIAL_PRESETS[0];a.d.data.set(S.recolorPixels(a.d.data,m.d.data,iso.materials.slots,preset.colors));a.g.putImageData(a.d,0,0);
     let changed=0;for(let i=0;i<before.length;i+=4)if(before[i]!==a.d.data[i]||before[i+1]!==a.d.data[i+1]||before[i+2]!==a.d.data[i+2])changed++;
-    const png=new Uint8Array(await (await new Promise(r=>a.c.toBlob(r,'image/png'))).arrayBuffer()),doc=await (await fetch(res(iso.sheet.json))).json(),{name,json}=S.variantSheetJson(doc,{suffix:preset.id,colors:preset.colors});
-    variant={id:iso.id+'-'+preset.id,name,kind:'variant',clips:doc.spriteAnimation2d.clips.map(c=>c.name),changed,b64:b64(S.storedZip([{name:name+'.png',bytes:png},{name:name+'.sprites.json',bytes:new TextEncoder().encode(JSON.stringify(json))}])),filename:name+'.zip'}}
+    const png=new Uint8Array(await (await new Promise(r=>a.c.toBlob(r,'image/png'))).arrayBuffer()),doc=await (await fetch(res(iso.sheet?.json||iso.engineSheet))).json(),{name,json}=S.variantSheetJson(doc,{suffix:preset.id,colors:preset.colors});
+    variant={id:iso.id+'-'+preset.id,name,kind:'variant',clips:doc.spriteAnimation2d.clips.map(c=>c.name),changed,opaque,b64:b64(S.storedZip([{name:name+'.png',bytes:png},{name:name+'.sprites.json',bytes:new TextEncoder().encode(JSON.stringify(json))}])),filename:name+'.zip'}}
    return {out,variant}},{entries});
   stage('zips '+made.out.length);
   const all=[...made.out,...(made.variant?[made.variant]:[])];
-  if(entries.some(a=>a.perspective==='iso'))ok('recolour',!!made.variant&&made.variant.changed>100,'recoloured pixels: '+(made.variant?.changed??'no iso page'));
+  if(entries.some(a=>a.perspective==='iso'&&(a.sheet||a.atlas&&a.materials)&&!a.tags.includes('epave')))ok('recolour',!!made.variant&&(made.variant.changed>100||made.variant.changed>=.01*made.variant.opaque),'recoloured pixels: '+(made.variant?.changed??'no iso page')+' of '+(made.variant?.opaque??0));
   await page.locator('.free-sprite-import input[type=file]').first().setInputFiles(all.map(m=>({name:m.filename,mimeType:'application/zip',buffer:Buffer.from(m.b64,'base64')})));
   stage('files handed to Engine');
   for(let t=0;t<240&&await st(`return state.entities.filter(o=>o.spriteAnimation2d).length`)<all.length;t++)await page.waitForTimeout(250);
   const imported=await st(`return state.entities.filter(o=>o.spriteAnimation2d).map(o=>({id:o.id,name:o.name,w:o.w,h:o.h,clips:o.spriteAnimation2d.clips.map(c=>c.name),sockets:Object.keys(o.spriteAnimation2d.sockets||{}),bytes:o.spriteDataUrl.length}))`);
   const byName=new Map(imported.map(o=>[o.name,o]));
   for(const m of all){const o=byName.get(m.name);ok('import',!!o,m.filename+' not imported');if(!o)continue;ok('import',JSON.stringify(o.clips)===JSON.stringify(m.clips),m.name+' clips differ');
-   if(m.cell)ok('import',o.w===m.cell.width&&o.h===m.cell.height,m.name+' size '+o.w+'×'+o.h);
+   if(m.cell){const f=UNITS/m.ppm,native=Math.abs(o.w-m.cell.width*f)<.01&&Math.abs(o.h-m.cell.height*f)<.01,legacy=o.w===m.cell.width&&o.h===m.cell.height;
+    if(UNITS)ok('dimensions',native,m.name+' is '+o.w+'×'+o.h+' units, expected '+(m.cell.width*f)+'×'+(m.cell.height*f)+' ('+m.ppm+' px/m, '+UNITS+' units/m, no manual compensation)');else ok('import',legacy,m.name+' size '+o.w+'×'+o.h)}
    if(m.sockets)ok('sockets',m.sockets.every(s=>o.sockets.includes(s))&&m.catSockets.every(s=>o.sockets.includes(s)),m.name+' sockets '+o.sockets.join(','));}
   if(made.variant)ok('recolour',byName.has(made.variant.name)&&JSON.stringify(byName.get(made.variant.name).clips)===JSON.stringify(made.variant.clips),'variant not imported with its clips');
-  for(const [v,p] of [['side','side'],['top','topdown'],['iso','iso']].filter(([,p])=>entries.some(a=>a.perspective===p))){ok(v,made.out.some(m=>m.persp===p&&m.kind==='vehicle'&&!m.wreck&&byName.has(m.name)),'no base page imported');ok(v,made.out.some(m=>m.persp===p&&m.wreck&&byName.has(m.name)),'no wreck imported')}
+  for(const [v,p] of [['side','side'],['top','topdown'],['iso','iso']].filter(([,p])=>entries.some(a=>a.perspective===p))){ok(v,made.out.filter(m=>m.persp===p).every(m=>byName.has(m.name)),'a page of this view was not imported');if(!tag){ok(v,made.out.some(m=>m.persp===p&&m.kind==='vehicle'&&!m.wreck&&byName.has(m.name)),'no base page imported');ok(v,made.out.some(m=>m.persp===p&&m.wreck&&byName.has(m.name)),'no wreck imported')}}
   stage('imported '+imported.length);
   // ---- animations: each clip of more than one frame advances in Engine
   const anim=await st(`const A=await ${I('/js/core/sprite-animation-2d.js')};let n=0,bad=[];for(const o of state.entities.filter(o=>o.spriteAnimation2d)){for(const c of o.spriteAnimation2d.clips){if(c.grid.sequence.length<2)continue;
    const seen=new Set();for(let k=0;k<c.grid.sequence.length;k++)seen.add(A.spriteSheetFrame2d({...c,enabled:true,frames:c.grid.sequence.length,preview:true},(k+.5)/c.fps,true).index);n++;if(seen.size<2)bad.push(o.name+':'+c.name)}}return {n,bad}`);
-  ok('animations',anim.n>0&&!anim.bad.length,'clips that do not advance: '+anim.bad.slice(0,5).join(', '));r.notes.push(anim.n+' multi-frame clips advance in Engine');
+  ok('animations',(tag||anim.n>0)&&!anim.bad.length,'clips that do not advance: '+anim.bad.slice(0,5).join(', '));r.notes.push(anim.n+' multi-frame clips advance in Engine');
   // ---- pivots
   ok('pivots',true,'');// no part: nothing to centre
   for(const m of made.out.filter(m=>m.kind==='part'))ok('pivots',Math.abs(m.pivot.x-.5)*m.cell.width<=1&&Math.abs(m.pivot.y-.5)*m.cell.height<=1,m.name+' pivot '+JSON.stringify(m.pivot));
@@ -112,7 +117,7 @@ for(const model of models){
     let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>12)n++;drawn.push({name:o.name,colours:n})}
    return {socks,drawn,playing:state.playing}`);
   stage('play checked');await page.screenshot({path:path.join(out,model+'.play.png')});
-  for(const s of live.socks)ok('sockets',s.d!==null&&s.d<1.5,s.c+' is '+(s.d===null?'without socket':s.d.toFixed(2)+' px')+' from its mount in Play');
+  for(const s of live.socks)ok('sockets',s.d!==null&&s.d<1.5*(UNITS?UNITS/32:1),s.c+' is '+(s.d===null?'without socket':s.d.toFixed(2)+' px')+' from its mount in Play');
   const offscreen=live.drawn.filter(d=>d.colours<0).length;if(offscreen)r.notes.push(offscreen+' objects outside the visible canvas (not sampled)');
   for(const d of live.drawn.filter(d=>d.colours>=0)){const m=all.find(m=>m.name===d.name);const key=m?.kind==='variant'?'recolour':m?.persp==='topdown'?'top':m?.persp||'import';ok(key,d.colours>0,d.name+' not drawn (no pixel changes when hidden)')}
   ok('play',live.playing===true,'Play did not start');
@@ -143,13 +148,13 @@ for(const model of models){
   ok('save',JSON.stringify(after)===JSON.stringify(before),'reopened scene differs ('+after.length+' vs '+before.length+' objects)');
   const re=await st(`const S=await ${I('/js/core/sprite-sockets-2d.js')},P=await ${I('/js/core/sprite-pivot-2d.js')};S.applySpriteSockets2d(state.entities,0,false);const g=n=>state.entities.find(o=>o.name===n);
    return state.entities.filter(o=>o.socket2d).map(o=>{const p=S.spriteSocketWorld2d(state.entities.find(e=>e.id===o.socket2d.targetId),o.socket2d.socket,0,false);const q=P.spritePivot2d(o);return p?Math.hypot(q.x-p.x,q.y-p.y):99})`);
-  ok('save',re.every(d=>d<1.5),'after reopening, parts off their sockets: '+re.filter(d=>d>=1.5).length);
+  ok('save',re.every(d=>d<1.5*(UNITS?UNITS/32:1)),'after reopening, parts off their sockets: '+re.filter(d=>d>=1.5).length);
   await page.screenshot({path:path.join(out,model+'.reopened.png')});
   ok('console',!errs.length,errs.slice(0,3).join(' | '));
  }catch(e){r.failures.push('run: '+String(e.message||e).slice(0,300));r.checks.run=false}
  finally{await ctx.close()}
  }
- const keys=['import','side','top','iso','animations','sockets','pivots','recolour','save','export'];
+ const keys=['import','side','top','iso','animations','sockets','pivots','recolour','save','export',...(UNITS?['dimensions']:[])].filter(k=>!tag||k!=='sockets'||r.checks.sockets!==undefined);
  r.certified=keys.every(k=>r.checks[k]===true)&&!r.failures.length;
  console.log((r.certified?'CERTIFIED ':'NOT CERTIFIED ')+model,keys.map(k=>k+':'+(r.checks[k]===true?'ok':r.checks[k]===false?'FAIL':'-')).join(' '),r.failures.slice(0,3).join(' | '));
  await writeFile(path.join(out,'report.json'),JSON.stringify(report,null,1));

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/city-car.glb",
   "sha256": "7ba50101ca38649d53c62ef904887ea15435d84eca6baca2b354cdbc239d4ac5",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/city-car.glb",
-  "destroyedSha256": "50cac898a6c01c28575337af8f8a2c774519bebf1265ef3387dee4a753366dd9"
+  "destroyedSha256": "50cac898a6c01c28575337af8f8a2c774519bebf1265ef3387dee4a753366dd9",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/city-car.glb",
+  "damagedLightSha256": "c18bc292bf50bc6490d46abaec43630e55e3a1e7023aff2e30c291806861eebc"
  },
  "sizeMeters": {
   "width": 2,
@@ -1062,5 +1064,175 @@
  "previews": {
   "thumbnail": "previews/city-car.png",
   "board": "previews/city-car.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/city-car.damaged.top.64.png",
+   "mask": "masks/damaged/city-car.damaged.top.64.materials.png",
+   "json": "damaged/city-car.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    258,
+    258
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 81834,
+   "pivotPx": [
+    129.5,
+    129.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/city-car.damaged.top.32.png",
+   "mask": "masks/damaged/city-car.damaged.top.32.materials.png",
+   "json": "damaged/city-car.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    129,
+    129
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 61137,
+   "pivotPx": [
+    64.8,
+    64.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/city-car.damaged.iso.64.png",
+   "mask": "masks/damaged/city-car.damaged.iso.64.materials.png",
+   "json": "damaged/city-car.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    258,
+    190
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 91044,
+   "pivotPx": [
+    129.5,
+    133.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/city-car.damaged.iso.32.png",
+   "mask": "masks/damaged/city-car.damaged.iso.32.materials.png",
+   "json": "damaged/city-car.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    129,
+    95
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 60782,
+   "pivotPx": [
+    64.8,
+    66.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/city-car.damaged.side.64.png",
+   "mask": "masks/damaged/city-car.damaged.side.64.materials.png",
+   "json": "damaged/city-car.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    258,
+    106
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 14877,
+   "pivotPx": [
+    129.4,
+    103.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/city-car.damaged.side.32.png",
+   "mask": "masks/damaged/city-car.damaged.side.32.materials.png",
+   "json": "damaged/city-car.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    129,
+    53
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 10628,
+   "pivotPx": [
+    64.7,
+    51.8
+   ]
+  }
+ ]
 }

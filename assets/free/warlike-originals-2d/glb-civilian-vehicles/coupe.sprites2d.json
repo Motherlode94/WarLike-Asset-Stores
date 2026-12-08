@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/coupe.glb",
   "sha256": "42ef8e6fd922991bfd8944b595155968e4df4df8ce134fc4e3666c848c28e494",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/coupe.glb",
-  "destroyedSha256": "7f5cba3be4965c8ee64b3fa1f3df496a643da3f84a84325b4d992884e335f216"
+  "destroyedSha256": "7f5cba3be4965c8ee64b3fa1f3df496a643da3f84a84325b4d992884e335f216",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/coupe.glb",
+  "damagedLightSha256": "25a5a997a4511129d9ea6ae930719c08a547db349a40c18610494cb249c8bb36"
  },
  "sizeMeters": {
   "width": 2.2,
@@ -1059,5 +1061,175 @@
  "previews": {
   "thumbnail": "previews/coupe.png",
   "board": "previews/coupe.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/coupe.damaged.top.64.png",
+   "mask": "masks/damaged/coupe.damaged.top.64.materials.png",
+   "json": "damaged/coupe.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    306,
+    306
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 98006,
+   "pivotPx": [
+    153.1,
+    153.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/coupe.damaged.top.32.png",
+   "mask": "masks/damaged/coupe.damaged.top.32.materials.png",
+   "json": "damaged/coupe.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    153,
+    153
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71276,
+   "pivotPx": [
+    76.5,
+    76.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/coupe.damaged.iso.64.png",
+   "mask": "masks/damaged/coupe.damaged.iso.64.materials.png",
+   "json": "damaged/coupe.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    306,
+    194
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 100952,
+   "pivotPx": [
+    153.1,
+    130.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/coupe.damaged.iso.32.png",
+   "mask": "masks/damaged/coupe.damaged.iso.32.materials.png",
+   "json": "damaged/coupe.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    153,
+    97
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 68200,
+   "pivotPx": [
+    76.5,
+    65.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/coupe.damaged.side.64.png",
+   "mask": "masks/damaged/coupe.damaged.side.64.materials.png",
+   "json": "damaged/coupe.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    306,
+    96
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15162,
+   "pivotPx": [
+    152.9,
+    93.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/coupe.damaged.side.32.png",
+   "mask": "masks/damaged/coupe.damaged.side.32.materials.png",
+   "json": "damaged/coupe.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    153,
+    48
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 10764,
+   "pivotPx": [
+    76.5,
+    46.6
+   ]
+  }
+ ]
 }

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/civilian-vehicles/microcar.glb",
   "sha256": "67dcc1f63e23606da20f6798c7eff33dadf9a0a136da6041ea4e06dba7d567b6",
   "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/microcar.glb",
-  "destroyedSha256": "067ec56ee70dca5c89c8ce9545775e61a9adc87b7b5fc28121c0716fc53f3e63"
+  "destroyedSha256": "067ec56ee70dca5c89c8ce9545775e61a9adc87b7b5fc28121c0716fc53f3e63",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/microcar.glb",
+  "damagedLightSha256": "6dd7a327b4b80ac7c706165474362aef439e5f1481d61f3e619c114c216e3dca"
  },
  "sizeMeters": {
   "width": 1.84,
@@ -1037,5 +1039,175 @@
  "previews": {
   "thumbnail": "previews/microcar.png",
   "board": "previews/microcar.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/microcar.damaged.top.64.png",
+   "mask": "masks/damaged/microcar.damaged.top.64.materials.png",
+   "json": "damaged/microcar.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    196,
+    196
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 61952,
+   "pivotPx": [
+    97.6,
+    97.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/microcar.damaged.top.32.png",
+   "mask": "masks/damaged/microcar.damaged.top.32.materials.png",
+   "json": "damaged/microcar.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    98,
+    98
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 48984,
+   "pivotPx": [
+    48.8,
+    48.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/microcar.damaged.iso.64.png",
+   "mask": "masks/damaged/microcar.damaged.iso.64.materials.png",
+   "json": "damaged/microcar.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    192,
+    172
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 75498,
+   "pivotPx": [
+    95.6,
+    127.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/microcar.damaged.iso.32.png",
+   "mask": "masks/damaged/microcar.damaged.iso.32.materials.png",
+   "json": "damaged/microcar.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    96,
+    86
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 52430,
+   "pivotPx": [
+    47.8,
+    63.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/microcar.damaged.side.64.png",
+   "mask": "masks/damaged/microcar.damaged.side.64.materials.png",
+   "json": "damaged/microcar.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    192,
+    112
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13283,
+   "pivotPx": [
+    95.5,
+    108.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/microcar.damaged.side.32.png",
+   "mask": "masks/damaged/microcar.damaged.side.32.materials.png",
+   "json": "damaged/microcar.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    96,
+    56
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 9648,
+   "pivotPx": [
+    47.8,
+    54.2
+   ]
+  }
+ ]
 }
