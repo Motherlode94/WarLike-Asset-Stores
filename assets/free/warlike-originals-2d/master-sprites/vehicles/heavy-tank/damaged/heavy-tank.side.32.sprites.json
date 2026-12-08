@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "heavy-tank.side.32.png",
+ "cell": {
+  "width": 344,
+  "height": 93
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49997,
+  "y": 0.99005
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-heavy-tank.destroyed.side.32",
+  "model": "warlike-vehicle-heavy-tank",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "2098e05cd0f22336f1be8f28790e71053c4f12f65e4f15a6376d72212951162f",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49997,
+   "y": 0.99005
+  },
+  "pivotPx": [
+   171.99,
+   92.07
+  ],
+  "materials": {
+   "mask": "heavy-tank.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

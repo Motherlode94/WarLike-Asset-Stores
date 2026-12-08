@@ -1,0 +1,1101 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-vehicle-apc-tracked",
+ "name": "Transport de troupes chenillé",
+ "kind": "vehicle",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/military-vehicles/apc-tracked.glb",
+  "sha256": "cd57383fd36b8fb27913d4e7a7b2342063017beae9b1a4e3d9972da51d852c16",
+  "destroyed": "./assets/free/warlike/military-vehicles/damaged/apc-tracked.glb",
+  "destroyedSha256": "e78be662de1fe0d1ad87ee23c6a7a0dd0c76a2574c08ce019ce9d8c9b66a5b9f"
+ },
+ "sizeMeters": {
+  "width": 3.034,
+  "height": 2.44,
+  "length": 5.82
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine moves, turns and simulates the vehicle",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-vehicles/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "driver",
+    "passengers"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "RampOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "cupola": {
+   "root": "Cupola",
+   "drawOrder": 1,
+   "sockets": [
+    "muzzle",
+    "commander"
+   ],
+   "clips": [
+    "Idle",
+    "TurretSweep",
+    "GunElevate",
+    "Fire",
+    "HatchOpen"
+   ],
+   "pivotNode": "Cupola",
+   "pivotMeters": [
+    -0.45,
+    1.85,
+    0.9
+   ],
+   "composite": "its pivot (the Cupola node) goes on the base socket mount_cupola; drawn above the base",
+   "pivotInCell": "centre (Sprite Socket 2D attaches the centre of the cell to mount_cupola)"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "cupola"
+   ]
+  },
+  "Drive": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "RampOpen": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [
+    "Ramp"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TurretSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Cupola"
+   ],
+   "layers": [
+    "cupola"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "GunElevate": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "cupola"
+   ]
+  },
+  "Fire": {
+   "duration": 0.8,
+   "loop": false,
+   "fps": 5.0,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "cupola"
+   ]
+  },
+  "HatchOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Hatch_Commander"
+   ],
+   "layers": [
+    "cupola"
+   ]
+  }
+ },
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.top.64.p1.png",
+   "mask": "apc-tracked.top.64.p1.mask.png",
+   "json": "apc-tracked.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "RampOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "RampOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    484,
+    484
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 62,
+   "bytes": 296442,
+   "pivotPx": [
+    242.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.top.64.p2.png",
+   "mask": "apc-tracked.top.64.p2.mask.png",
+   "json": "apc-tracked.top.64.p2.sprites.json",
+   "clips": [
+    "RampOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    484,
+    484
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 26,
+   "bytes": 154977,
+   "pivotPx": [
+    242.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.top.32.png",
+   "mask": "apc-tracked.top.32.mask.png",
+   "json": "apc-tracked.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "RampOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "RampOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    242,
+    242
+   ],
+   "columns": 10,
+   "rows": 9,
+   "cells": 87,
+   "bytes": 284682,
+   "pivotPx": [
+    121.1,
+    121.1
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.cupola.top.64.png",
+   "mask": "apc-tracked.cupola.top.64.mask.png",
+   "json": "apc-tracked.cupola.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "HatchOpen_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "HatchOpen_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "HatchOpen_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "HatchOpen_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "HatchOpen_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "HatchOpen_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "HatchOpen_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne",
+    "HatchOpen_ne"
+   ],
+   "cell": [
+    168,
+    168
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 216401,
+   "pivotPx": [
+    84,
+    84
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.cupola.top.32.png",
+   "mask": "apc-tracked.cupola.top.32.mask.png",
+   "json": "apc-tracked.cupola.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "HatchOpen_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "HatchOpen_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "HatchOpen_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "HatchOpen_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "HatchOpen_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "HatchOpen_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "HatchOpen_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne",
+    "HatchOpen_ne"
+   ],
+   "cell": [
+    83,
+    83
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 125499,
+   "pivotPx": [
+    41.1,
+    41.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.iso.64.png",
+   "mask": "apc-tracked.iso.64.mask.png",
+   "json": "apc-tracked.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "RampOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "RampOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    484,
+    308
+   ],
+   "columns": 8,
+   "rows": 11,
+   "cells": 87,
+   "bytes": 655516,
+   "pivotPx": [
+    242.2,
+    208.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.iso.32.png",
+   "mask": "apc-tracked.iso.32.mask.png",
+   "json": "apc-tracked.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "RampOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "RampOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    242,
+    154
+   ],
+   "columns": 8,
+   "rows": 11,
+   "cells": 87,
+   "bytes": 413757,
+   "pivotPx": [
+    121.1,
+    104.2
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.cupola.iso.64.png",
+   "mask": "apc-tracked.cupola.iso.64.mask.png",
+   "json": "apc-tracked.cupola.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "HatchOpen_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "HatchOpen_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "HatchOpen_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "HatchOpen_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "HatchOpen_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "HatchOpen_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "HatchOpen_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne",
+    "HatchOpen_ne"
+   ],
+   "cell": [
+    168,
+    186
+   ],
+   "columns": 13,
+   "rows": 11,
+   "cells": 132,
+   "bytes": 190978,
+   "pivotPx": [
+    84,
+    93
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.cupola.iso.32.png",
+   "mask": "apc-tracked.cupola.iso.32.mask.png",
+   "json": "apc-tracked.cupola.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "HatchOpen_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "HatchOpen_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "HatchOpen_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "HatchOpen_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "HatchOpen_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "HatchOpen_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "HatchOpen_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne",
+    "HatchOpen_ne"
+   ],
+   "cell": [
+    84,
+    94
+   ],
+   "columns": 13,
+   "rows": 11,
+   "cells": 132,
+   "bytes": 123350,
+   "pivotPx": [
+    42,
+    47
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.side.64.png",
+   "mask": "apc-tracked.side.64.mask.png",
+   "json": "apc-tracked.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "RampOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "RampOpen_left"
+   ],
+   "cell": [
+    484,
+    136
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 17,
+   "bytes": 138168,
+   "pivotPx": [
+    242.1,
+    133.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.side.32.png",
+   "mask": "apc-tracked.side.32.mask.png",
+   "json": "apc-tracked.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "RampOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "RampOpen_left"
+   ],
+   "cell": [
+    242,
+    68
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 89803,
+   "pivotPx": [
+    121.0,
+    66.9
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "apc-tracked.cupola.side.64.png",
+   "mask": "apc-tracked.cupola.side.64.mask.png",
+   "json": "apc-tracked.cupola.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "HatchOpen_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left",
+    "HatchOpen_left"
+   ],
+   "cell": [
+    166,
+    136
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 47118,
+   "pivotPx": [
+    83,
+    68
+   ]
+  },
+  {
+   "layer": "cupola",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "apc-tracked.cupola.side.32.png",
+   "mask": "apc-tracked.cupola.side.32.mask.png",
+   "json": "apc-tracked.cupola.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "HatchOpen_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left",
+    "HatchOpen_left"
+   ],
+   "cell": [
+    84,
+    68
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 39562,
+   "pivotPx": [
+    42,
+    34
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/apc-tracked.top.64.png",
+   "mask": "damaged/apc-tracked.top.64.mask.png",
+   "json": "damaged/apc-tracked.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    512,
+    512
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 103161,
+   "pivotPx": [
+    256.2,
+    256.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/apc-tracked.top.32.png",
+   "mask": "damaged/apc-tracked.top.32.mask.png",
+   "json": "damaged/apc-tracked.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    256,
+    256
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 74309,
+   "pivotPx": [
+    128.1,
+    128.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/apc-tracked.iso.64.png",
+   "mask": "damaged/apc-tracked.iso.64.mask.png",
+   "json": "damaged/apc-tracked.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    472,
+    344
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 142048,
+   "pivotPx": [
+    236.2,
+    208.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/apc-tracked.iso.32.png",
+   "mask": "damaged/apc-tracked.iso.32.mask.png",
+   "json": "damaged/apc-tracked.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    236,
+    172
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 96688,
+   "pivotPx": [
+    118.1,
+    104.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/apc-tracked.side.64.png",
+   "mask": "damaged/apc-tracked.side.64.mask.png",
+   "json": "damaged/apc-tracked.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    472,
+    162
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22922,
+   "pivotPx": [
+    236.1,
+    159.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/apc-tracked.side.32.png",
+   "mask": "damaged/apc-tracked.side.32.mask.png",
+   "json": "damaged/apc-tracked.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    236,
+    81
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15696,
+   "pivotPx": [
+    118.0,
+    79.9
+   ]
+  }
+ ]
+}

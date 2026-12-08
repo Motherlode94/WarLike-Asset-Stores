@@ -1,0 +1,725 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-vehicle-military-jeep",
+ "name": "Jeep militaire",
+ "kind": "vehicle",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/military-vehicles/military-jeep.glb",
+  "sha256": "ed417930fcb24dd35f079f7e38e2d549dbf2110492b8510e9bf72ab997b1c061",
+  "destroyed": "./assets/free/warlike/military-vehicles/damaged/military-jeep.glb",
+  "destroyedSha256": "df2befaea9f4a142835511b4df2159dfc73c1f0a50405e4f033780532ff0dfa5"
+ },
+ "sizeMeters": {
+  "width": 1.95,
+  "height": 3.04,
+  "length": 4.19
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine moves, turns and simulates the vehicle",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-vehicles/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "commander",
+    "passengers",
+    "cargo",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "WindshieldFold"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "WindshieldFold": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Windshield"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "military-jeep.top.64.png",
+   "mask": "military-jeep.top.64.mask.png",
+   "json": "military-jeep.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WindshieldFold_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WindshieldFold_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WindshieldFold_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WindshieldFold_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WindshieldFold_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WindshieldFold_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WindshieldFold_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WindshieldFold_ne"
+   ],
+   "cell": [
+    278,
+    278
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 408654,
+   "pivotPx": [
+    138.7,
+    138.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "military-jeep.top.32.png",
+   "mask": "military-jeep.top.32.mask.png",
+   "json": "military-jeep.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WindshieldFold_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WindshieldFold_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WindshieldFold_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WindshieldFold_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WindshieldFold_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WindshieldFold_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WindshieldFold_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WindshieldFold_ne"
+   ],
+   "cell": [
+    139,
+    139
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 290398,
+   "pivotPx": [
+    69.3,
+    69.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "military-jeep.iso.64.png",
+   "mask": "military-jeep.iso.64.mask.png",
+   "json": "military-jeep.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WindshieldFold_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WindshieldFold_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WindshieldFold_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WindshieldFold_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WindshieldFold_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WindshieldFold_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WindshieldFold_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WindshieldFold_ne"
+   ],
+   "cell": [
+    278,
+    280
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 126,
+   "bytes": 518123,
+   "pivotPx": [
+    138.7,
+    230.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "military-jeep.iso.32.png",
+   "mask": "military-jeep.iso.32.mask.png",
+   "json": "military-jeep.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WindshieldFold_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WindshieldFold_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WindshieldFold_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WindshieldFold_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WindshieldFold_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WindshieldFold_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WindshieldFold_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WindshieldFold_ne"
+   ],
+   "cell": [
+    139,
+    140
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 126,
+   "bytes": 324076,
+   "pivotPx": [
+    69.3,
+    115.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "military-jeep.side.64.png",
+   "mask": "military-jeep.side.64.mask.png",
+   "json": "military-jeep.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "WindshieldFold_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "WindshieldFold_left"
+   ],
+   "cell": [
+    276,
+    200
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 112448,
+   "pivotPx": [
+    138.6,
+    197.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "military-jeep.side.32.png",
+   "mask": "military-jeep.side.32.mask.png",
+   "json": "military-jeep.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "WindshieldFold_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "WindshieldFold_left"
+   ],
+   "cell": [
+    138,
+    100
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 74696,
+   "pivotPx": [
+    69.3,
+    98.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/military-jeep.top.64.png",
+   "mask": "damaged/military-jeep.top.64.mask.png",
+   "json": "damaged/military-jeep.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    278,
+    278
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69595,
+   "pivotPx": [
+    138.7,
+    138.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/military-jeep.top.32.png",
+   "mask": "damaged/military-jeep.top.32.mask.png",
+   "json": "damaged/military-jeep.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    139,
+    139
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53958,
+   "pivotPx": [
+    69.3,
+    69.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/military-jeep.iso.64.png",
+   "mask": "damaged/military-jeep.iso.64.mask.png",
+   "json": "damaged/military-jeep.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    278,
+    280
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 85520,
+   "pivotPx": [
+    138.7,
+    230.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/military-jeep.iso.32.png",
+   "mask": "damaged/military-jeep.iso.32.mask.png",
+   "json": "damaged/military-jeep.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    139,
+    140
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 57387,
+   "pivotPx": [
+    69.3,
+    115.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/military-jeep.side.64.png",
+   "mask": "damaged/military-jeep.side.64.mask.png",
+   "json": "damaged/military-jeep.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    276,
+    200
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15359,
+   "pivotPx": [
+    138.6,
+    197.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/military-jeep.side.32.png",
+   "mask": "damaged/military-jeep.side.32.mask.png",
+   "json": "damaged/military-jeep.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    138,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11800,
+   "pivotPx": [
+    69.3,
+    98.9
+   ]
+  }
+ ]
+}

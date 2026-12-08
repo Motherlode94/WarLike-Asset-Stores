@@ -1,0 +1,197 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ifv-tracked.iso.64.p2.png",
+ "cell": {
+  "width": 550,
+  "height": 340
+ },
+ "spriteAnimation2d": {
+  "activeClip": "RampOpen_ne",
+  "clips": [
+   {
+    "name": "RampOpen_ne",
+    "fps": 2.5,
+    "loop": false,
+    "grid": {
+     "columns": 2,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50064,
+  "y": 0.65947
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-ifv-tracked.base.iso.64",
+  "model": "warlike-vehicle-ifv-tracked",
+  "layer": "base",
+  "view": "iso",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "24eeaaff386929a09930d7e7d9f8f9d684b8675e4c9bdb7dad9b70f64aca978e",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50064,
+   "y": 0.65947
+  },
+  "pivotPx": [
+   275.35,
+   224.22
+  ],
+  "materials": {
+   "mask": "ifv-tracked.iso.64.p2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_turret": {
+   "clips": {
+    "RampOpen_ne": [
+     {
+      "x": 289.7,
+      "y": 109.0,
+      "angle": 0.0
+     },
+     {
+      "x": 289.7,
+      "y": 109.0,
+      "angle": 0.0
+     },
+     {
+      "x": 289.7,
+      "y": 109.0,
+      "angle": 0.0
+     },
+     {
+      "x": 289.7,
+      "y": 109.0,
+      "angle": 0.0
+     },
+     {
+      "x": 289.7,
+      "y": 109.0,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "RampOpen_ne": [
+     {
+      "x": 96.8,
+      "y": 209.5,
+      "angle": -45.0
+     },
+     {
+      "x": 96.8,
+      "y": 209.5,
+      "angle": -45.0
+     },
+     {
+      "x": 96.8,
+      "y": 209.5,
+      "angle": -45.0
+     },
+     {
+      "x": 96.8,
+      "y": 209.5,
+      "angle": -45.0
+     },
+     {
+      "x": 96.8,
+      "y": 209.5,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "RampOpen_ne": [
+     {
+      "x": 262.4,
+      "y": 112.0,
+      "angle": -45.0
+     },
+     {
+      "x": 262.4,
+      "y": 112.0,
+      "angle": -45.0
+     },
+     {
+      "x": 262.4,
+      "y": 112.0,
+      "angle": -45.0
+     },
+     {
+      "x": 262.4,
+      "y": 112.0,
+      "angle": -45.0
+     },
+     {
+      "x": 262.4,
+      "y": 112.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "RampOpen_ne": [
+     {
+      "x": 215.2,
+      "y": 220.6,
+      "angle": -45.0
+     },
+     {
+      "x": 215.2,
+      "y": 220.6,
+      "angle": -45.0
+     },
+     {
+      "x": 215.2,
+      "y": 220.6,
+      "angle": -45.0
+     },
+     {
+      "x": 215.2,
+      "y": 220.6,
+      "angle": -45.0
+     },
+     {
+      "x": 215.2,
+      "y": 220.6,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

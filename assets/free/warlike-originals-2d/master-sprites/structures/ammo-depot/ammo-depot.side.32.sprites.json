@@ -1,0 +1,128 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ammo-depot.side.32.png",
+ "cell": {
+  "width": 205,
+  "height": 97
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49944,
+  "y": 0.98309
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-ammo-depot.base.side.32",
+  "model": "warlike-structure-ammo-depot",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "8df4bdbbe9638ec9fecfdcaaa4edffe6d34c472aa390fe88f12f50ae231a64ef",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49944,
+   "y": 0.98309
+  },
+  "pivotPx": [
+   102.38,
+   95.36
+  ],
+  "materials": {
+   "mask": "ammo-depot.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 96.0,
+      "y": 95.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 108.8,
+      "y": 95.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "entrance": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 204.8,
+      "y": 95.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": -0.0,
+      "y": 95.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "guard": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 211.2,
+      "y": 95.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": -6.4,
+      "y": 95.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

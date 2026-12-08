@@ -1,0 +1,92 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "concrete-barrier.side.32.png",
+ "cell": {
+  "width": 29,
+  "height": 37
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.4969,
+  "y": 0.96608
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-concrete-barrier.base.side.32",
+  "model": "warlike-structure-concrete-barrier",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "cef9a393df569fa16c7b635b70370195a62ca4ef32ce208e2300326afc6ba24b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.4969,
+   "y": 0.96608
+  },
+  "pivotPx": [
+   14.41,
+   35.75
+  ],
+  "materials": {
+   "mask": "concrete-barrier.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "cover": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -14.4,
+      "y": 35.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 43.2,
+      "y": 35.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

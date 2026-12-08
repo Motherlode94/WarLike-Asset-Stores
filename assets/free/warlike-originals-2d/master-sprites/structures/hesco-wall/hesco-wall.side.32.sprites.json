@@ -1,0 +1,92 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "hesco-wall.side.32.png",
+ "cell": {
+  "width": 156,
+  "height": 86
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50128,
+  "y": 0.98465
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-hesco-wall.base.side.32",
+  "model": "warlike-structure-hesco-wall",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "0da2189f45205b2b042e7155010f51a0a8cee1d7188e2fc7ced0a12b29a8a392",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50128,
+   "y": 0.98465
+  },
+  "pivotPx": [
+   78.2,
+   84.68
+  ],
+  "materials": {
+   "mask": "hesco-wall.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "cover": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 78.2,
+      "y": 84.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 78.2,
+      "y": 84.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

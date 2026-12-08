@@ -1,0 +1,346 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "watchtower.searchlight.side.32.png",
+ "cell": {
+  "width": 32,
+  "height": 34
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "SearchlightSweep_right",
+    "fps": 2.0,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      6,
+      7,
+      8,
+      7,
+      6,
+      5
+     ],
+     "durations": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      9
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "SearchlightSweep_left",
+    "fps": 2.0,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      12,
+      11,
+      10,
+      9,
+      14,
+      15,
+      16,
+      17,
+      16,
+      15,
+      14
+     ],
+     "durations": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-watchtower.searchlight.side.32",
+  "model": "warlike-structure-watchtower",
+  "layer": "searchlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "f2278cad43c91bd077ce83ff1c3c88337192faec10a60a0dd8e8989dd861dec1",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   16,
+   17
+  ],
+  "materials": {
+   "mask": "watchtower.searchlight.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 27.1,
+      "y": 10.9,
+      "angle": 0.0
+     }
+    ],
+    "SearchlightSweep_right": [
+     {
+      "x": 27.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 26.6,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 25.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 22.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 19.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 22.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 25.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 26.6,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 27.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 26.6,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 25.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 22.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 19.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 22.7,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 25.1,
+      "y": 10.9,
+      "angle": 0.0
+     },
+     {
+      "x": 26.6,
+      "y": 10.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 4.7,
+      "y": 10.9,
+      "angle": 180.0
+     }
+    ],
+    "SearchlightSweep_left": [
+     {
+      "x": 4.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 5.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 9.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 12.1,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 9.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 5.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 4.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 5.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 9.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 12.1,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 9.2,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 10.9,
+      "angle": 180.0
+     },
+     {
+      "x": 5.2,
+      "y": 10.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

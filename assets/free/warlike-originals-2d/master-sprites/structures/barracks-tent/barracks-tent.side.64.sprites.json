@@ -1,0 +1,128 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "barracks-tent.side.64.png",
+ "cell": {
+  "width": 416,
+  "height": 300
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50106,
+  "y": 0.9872
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-barracks-tent.base.side.64",
+  "model": "warlike-structure-barracks-tent",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "a953fcb711ccfd6e3997844aab07a00ccdb1d58170ad7bece0b80ade82ab9a2b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50106,
+   "y": 0.9872
+  },
+  "pivotPx": [
+   208.44,
+   296.16
+  ],
+  "materials": {
+   "mask": "barracks-tent.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "entrance": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 208.4,
+      "y": 296.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 208.4,
+      "y": 296.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "bunks": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 208.4,
+      "y": 296.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 208.4,
+      "y": 296.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "guard": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 285.2,
+      "y": 296.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 131.6,
+      "y": 296.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

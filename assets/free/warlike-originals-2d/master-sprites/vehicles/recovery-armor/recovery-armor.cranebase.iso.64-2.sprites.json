@@ -1,0 +1,502 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "recovery-armor.cranebase.iso.64-2.png",
+ "cell": {
+  "width": 558,
+  "height": 602
+ },
+ "spriteAnimation2d": {
+  "activeClip": "CraneLift_nw",
+  "clips": [
+   {
+    "name": "CraneLift_nw",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      6,
+      9,
+      10,
+      11,
+      12
+     ],
+     "durations": [
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502
+     ]
+    }
+   },
+   {
+    "name": "Idle_n",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      4
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "CraneTurn_n",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      4,
+      5,
+      5,
+      7,
+      8,
+      8,
+      0,
+      1,
+      1,
+      1,
+      0,
+      8,
+      8,
+      7,
+      5,
+      5
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "CraneLift_n",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      4,
+      13,
+      14,
+      15,
+      16
+     ],
+     "durations": [
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502
+     ]
+    }
+   },
+   {
+    "name": "Idle_ne",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      17
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "CraneTurn_ne",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      5,
+      7,
+      7,
+      8,
+      0,
+      1,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1,
+      0,
+      8,
+      7,
+      7
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "CraneLift_ne",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 5,
+     "sequence": [
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "durations": [
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-recovery-armor.cranebase.iso.64",
+  "model": "warlike-vehicle-recovery-armor",
+  "layer": "cranebase",
+  "view": "iso",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "52a91e81e7e9765347d0cd378da2e40dc335f255661676d4b21e822766beb981",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   279,
+   301
+  ],
+  "materials": {
+   "mask": "recovery-armor.cranebase.iso.64-2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "hook": {
+   "clips": {
+    "CraneLift_nw": [
+     {
+      "x": 399.3,
+      "y": 429.2,
+      "angle": -135.0
+     },
+     {
+      "x": 400.2,
+      "y": 381.5,
+      "angle": -149.3
+     },
+     {
+      "x": 395.8,
+      "y": 328.2,
+      "angle": -172.2
+     },
+     {
+      "x": 386.1,
+      "y": 272.5,
+      "angle": 157.5
+     },
+     {
+      "x": 372.1,
+      "y": 218.2,
+      "angle": 131.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 279.1,
+      "y": 443.4,
+      "angle": -90.0
+     }
+    ],
+    "CraneTurn_n": [
+     {
+      "x": 279.1,
+      "y": 443.4,
+      "angle": -90.0
+     },
+     {
+      "x": 217.8,
+      "y": 439.8,
+      "angle": -64.9
+     },
+     {
+      "x": 153.7,
+      "y": 427.9,
+      "angle": -43.5
+     },
+     {
+      "x": 93.8,
+      "y": 406.4,
+      "angle": -27.7
+     },
+     {
+      "x": 46.3,
+      "y": 376.2,
+      "angle": -16.1
+     },
+     {
+      "x": 17.8,
+      "y": 340.5,
+      "angle": -6.9
+     },
+     {
+      "x": 10.5,
+      "y": 303.8,
+      "angle": 1.1
+     },
+     {
+      "x": 21.8,
+      "y": 270.1,
+      "angle": 8.6
+     },
+     {
+      "x": 46.3,
+      "y": 241.8,
+      "angle": 16.1
+     },
+     {
+      "x": 21.8,
+      "y": 270.1,
+      "angle": 8.6
+     },
+     {
+      "x": 10.5,
+      "y": 303.8,
+      "angle": 1.1
+     },
+     {
+      "x": 17.8,
+      "y": 340.5,
+      "angle": -6.9
+     },
+     {
+      "x": 46.3,
+      "y": 376.2,
+      "angle": -16.1
+     },
+     {
+      "x": 93.8,
+      "y": 406.4,
+      "angle": -27.7
+     },
+     {
+      "x": 153.7,
+      "y": 427.9,
+      "angle": -43.5
+     },
+     {
+      "x": 217.8,
+      "y": 439.8,
+      "angle": -64.9
+     }
+    ],
+    "CraneLift_n": [
+     {
+      "x": 279.1,
+      "y": 443.4,
+      "angle": -90.0
+     },
+     {
+      "x": 279.1,
+      "y": 395.8,
+      "angle": -90.0
+     },
+     {
+      "x": 279.1,
+      "y": 341.9,
+      "angle": -90.0
+     },
+     {
+      "x": 279.1,
+      "y": 285.1,
+      "angle": 90.0
+     },
+     {
+      "x": 279.1,
+      "y": 229.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 158.9,
+      "y": 429.2,
+      "angle": -45.0
+     }
+    ],
+    "CraneTurn_ne": [
+     {
+      "x": 158.9,
+      "y": 429.2,
+      "angle": -45.0
+     },
+     {
+      "x": 107.2,
+      "y": 412.3,
+      "angle": -31.0
+     },
+     {
+      "x": 60.6,
+      "y": 387.3,
+      "angle": -19.7
+     },
+     {
+      "x": 26.3,
+      "y": 354.6,
+      "angle": -10.2
+     },
+     {
+      "x": 10.8,
+      "y": 317.0,
+      "angle": -1.7
+     },
+     {
+      "x": 17.2,
+      "y": 278.8,
+      "angle": 6.6
+     },
+     {
+      "x": 43.5,
+      "y": 244.3,
+      "angle": 15.4
+     },
+     {
+      "x": 83.7,
+      "y": 216.6,
+      "angle": 25.3
+     },
+     {
+      "x": 131.0,
+      "y": 196.8,
+      "angle": 37.1
+     },
+     {
+      "x": 83.7,
+      "y": 216.6,
+      "angle": 25.3
+     },
+     {
+      "x": 43.5,
+      "y": 244.3,
+      "angle": 15.4
+     },
+     {
+      "x": 17.2,
+      "y": 278.8,
+      "angle": 6.6
+     },
+     {
+      "x": 10.8,
+      "y": 317.0,
+      "angle": -1.7
+     },
+     {
+      "x": 26.3,
+      "y": 354.6,
+      "angle": -10.2
+     },
+     {
+      "x": 60.6,
+      "y": 387.3,
+      "angle": -19.7
+     },
+     {
+      "x": 107.2,
+      "y": 412.3,
+      "angle": -31.0
+     }
+    ],
+    "CraneLift_ne": [
+     {
+      "x": 158.9,
+      "y": 429.2,
+      "angle": -45.0
+     },
+     {
+      "x": 158.0,
+      "y": 381.5,
+      "angle": -30.7
+     },
+     {
+      "x": 162.4,
+      "y": 328.2,
+      "angle": -7.8
+     },
+     {
+      "x": 172.0,
+      "y": 272.5,
+      "angle": 22.5
+     },
+     {
+      "x": 186.1,
+      "y": 218.2,
+      "angle": 49.0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,328 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "amphibious-armor.turret.iso.64-2.png",
+ "cell": {
+  "width": 398,
+  "height": 304
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Fire_ne",
+  "clips": [
+   {
+    "name": "Fire_ne",
+    "fps": 5.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0
+     ],
+     "durations": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   },
+   {
+    "name": "HatchOpen_ne",
+    "fps": 4.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      4,
+      5,
+      6,
+      7
+     ],
+     "durations": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-amphibious-armor.turret.iso.64",
+  "model": "warlike-vehicle-amphibious-armor",
+  "layer": "turret",
+  "view": "iso",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "394b4957987a7cf87ac38229ab18447afdeb550a7d84271eb51084ee8d5fb88d",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   199,
+   152
+  ],
+  "materials": {
+   "mask": "amphibious-armor.turret.iso.64-2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Fire_ne": [
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     },
+     {
+      "x": 284.3,
+      "y": 53.2,
+      "angle": -45.0
+     },
+     {
+      "x": 287.0,
+      "y": 50.5,
+      "angle": -45.0
+     },
+     {
+      "x": 287.6,
+      "y": 49.9,
+      "angle": -45.0
+     },
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     }
+    ],
+    "HatchOpen_ne": [
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     },
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     },
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     },
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     },
+     {
+      "x": 288.1,
+      "y": 49.4,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "commander": {
+   "clips": {
+    "Fire_ne": [
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     }
+    ],
+    "HatchOpen_ne": [
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     },
+     {
+      "x": 172.8,
+      "y": 153.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "gunner": {
+   "clips": {
+    "Fire_ne": [
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     }
+    ],
+    "HatchOpen_ne": [
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     },
+     {
+      "x": 222.9,
+      "y": 154.3,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "smoke": {
+   "clips": {
+    "Fire_ne": [
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     }
+    ],
+    "HatchOpen_ne": [
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     },
+     {
+      "x": 209.7,
+      "y": 125.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

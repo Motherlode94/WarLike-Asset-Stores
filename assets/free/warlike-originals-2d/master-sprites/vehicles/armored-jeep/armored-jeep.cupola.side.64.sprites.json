@@ -1,0 +1,688 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "armored-jeep.cupola.side.64.png",
+ "cell": {
+  "width": 166,
+  "height": 138
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "TurretSweep_right",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      6,
+      7,
+      8,
+      7,
+      6,
+      5
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "GunElevate_right",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      0,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "Fire_right",
+    "fps": 5.0,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      0,
+      16,
+      17,
+      18,
+      0
+     ],
+     "durations": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   },
+   {
+    "name": "HatchOpen_right",
+    "fps": 4.0,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      0,
+      19,
+      20,
+      21,
+      22
+     ],
+     "durations": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      23
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "TurretSweep_left",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      26,
+      25,
+      24,
+      23,
+      28,
+      29,
+      30,
+      31,
+      30,
+      29,
+      28
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "GunElevate_left",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      23,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "Fire_left",
+    "fps": 5.0,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      23,
+      39,
+      40,
+      41,
+      23
+     ],
+     "durations": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+     ]
+    }
+   },
+   {
+    "name": "HatchOpen_left",
+    "fps": 4.0,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 7,
+     "sequence": [
+      23,
+      42,
+      43,
+      44,
+      45
+     ],
+     "durations": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-armored-jeep.cupola.side.64",
+  "model": "warlike-vehicle-armored-jeep",
+  "layer": "cupola",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "792571e3605c1dfb80c0d6fc8124faae1b99e7f1f6881ffe2747b5e8beab1437",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   83,
+   69
+  ],
+  "materials": {
+   "mask": "armored-jeep.cupola.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     }
+    ],
+    "TurretSweep_right": [
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 164.4,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.5,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 149.0,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 136.6,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 149.0,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.5,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 164.4,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 164.4,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.5,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 149.0,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 136.6,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 149.0,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.5,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 164.4,
+      "y": 40.6,
+      "angle": 0.0
+     }
+    ],
+    "GunElevate_right": [
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 162.6,
+      "y": 20.6,
+      "angle": -16.6
+     },
+     {
+      "x": 153.3,
+      "y": 2.3,
+      "angle": -33.4
+     },
+     {
+      "x": 156.8,
+      "y": 7.7,
+      "angle": -28.1
+     },
+     {
+      "x": 165.3,
+      "y": 31.0,
+      "angle": -7.9
+     },
+     {
+      "x": 166.0,
+      "y": 49.8,
+      "angle": 7.5
+     },
+     {
+      "x": 166.3,
+      "y": 46.8,
+      "angle": 5.0
+     },
+     {
+      "x": 166.3,
+      "y": 43.7,
+      "angle": 2.5
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 161.1,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 163.7,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 165.0,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     }
+    ],
+    "HatchOpen_right": [
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     },
+     {
+      "x": 166.3,
+      "y": 40.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     }
+    ],
+    "TurretSweep_left": [
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 1.8,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 7.7,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 17.2,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 29.6,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 17.2,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 7.7,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 1.8,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 1.8,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 7.7,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 17.2,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 29.6,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 17.2,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 7.7,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 1.8,
+      "y": 40.6,
+      "angle": 180.0
+     }
+    ],
+    "GunElevate_left": [
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 3.6,
+      "y": 20.6,
+      "angle": -163.4
+     },
+     {
+      "x": 12.9,
+      "y": 2.3,
+      "angle": -146.6
+     },
+     {
+      "x": 9.4,
+      "y": 7.7,
+      "angle": -151.9
+     },
+     {
+      "x": 0.9,
+      "y": 31.0,
+      "angle": -172.1
+     },
+     {
+      "x": 0.2,
+      "y": 49.8,
+      "angle": 172.5
+     },
+     {
+      "x": -0.1,
+      "y": 46.8,
+      "angle": 175.0
+     },
+     {
+      "x": -0.1,
+      "y": 43.7,
+      "angle": 177.5
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 5.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 2.5,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": 1.2,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     }
+    ],
+    "HatchOpen_left": [
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     },
+     {
+      "x": -0.1,
+      "y": 40.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

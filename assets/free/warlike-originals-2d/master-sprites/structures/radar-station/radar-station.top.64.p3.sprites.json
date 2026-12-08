@@ -1,0 +1,371 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "radar-station.top.64.p3.png",
+ "cell": {
+  "width": 838,
+  "height": 838
+ },
+ "spriteAnimation2d": {
+  "activeClip": "DoorOpen_n",
+  "clips": [
+   {
+    "name": "DoorOpen_n",
+    "fps": 3.333,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   },
+   {
+    "name": "Idle_ne",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 4,
+     "rows": 3,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "DoorOpen_ne",
+    "fps": 3.333,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 3,
+     "sequence": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "durations": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50033,
+  "y": 0.50033
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-radar-station.base.top.64",
+  "model": "warlike-structure-radar-station",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "d7a52148601653645bcdab6babc10cc66f7ee7be569968341985bfa9a0446374",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50033,
+   "y": 0.50033
+  },
+  "pivotPx": [
+   419.28,
+   419.28
+  ],
+  "materials": {
+   "mask": "radar-station.top.64.p3.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_radar": {
+   "clips": {
+    "DoorOpen_n": [
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     }
+    ],
+    "DoorOpen_ne": [
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     },
+     {
+      "x": 419.3,
+      "y": 419.3,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "entrance": {
+   "clips": {
+    "DoorOpen_n": [
+     {
+      "x": 115.3,
+      "y": 291.3,
+      "angle": -90.0
+     },
+     {
+      "x": 115.3,
+      "y": 291.3,
+      "angle": -90.0
+     },
+     {
+      "x": 115.3,
+      "y": 291.3,
+      "angle": -90.0
+     },
+     {
+      "x": 115.3,
+      "y": 291.3,
+      "angle": -90.0
+     },
+     {
+      "x": 115.3,
+      "y": 291.3,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     }
+    ],
+    "DoorOpen_ne": [
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     },
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     },
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     },
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     },
+     {
+      "x": 294.8,
+      "y": 113.8,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "operator": {
+   "clips": {
+    "DoorOpen_n": [
+     {
+      "x": 86.5,
+      "y": 419.3,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 419.3,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 419.3,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 419.3,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 419.3,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     }
+    ],
+    "DoorOpen_ne": [
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     },
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     },
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     },
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     },
+     {
+      "x": 184.0,
+      "y": 184.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "DoorOpen_n": [
+     {
+      "x": 86.5,
+      "y": 572.9,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 572.9,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 572.9,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 572.9,
+      "angle": -90.0
+     },
+     {
+      "x": 86.5,
+      "y": 572.9,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     }
+    ],
+    "DoorOpen_ne": [
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     },
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     },
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     },
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     },
+     {
+      "x": 75.3,
+      "y": 292.6,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

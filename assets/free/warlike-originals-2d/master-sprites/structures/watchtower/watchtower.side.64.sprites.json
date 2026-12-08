@@ -1,0 +1,128 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "watchtower.side.64.png",
+ "cell": {
+  "width": 276,
+  "height": 620
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49938,
+  "y": 0.99445
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-watchtower.base.side.64",
+  "model": "warlike-structure-watchtower",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "f2278cad43c91bd077ce83ff1c3c88337192faec10a60a0dd8e8989dd861dec1",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49938,
+   "y": 0.99445
+  },
+  "pivotPx": [
+   137.83,
+   616.56
+  ],
+  "materials": {
+   "mask": "watchtower.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_searchlight": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 246.6,
+      "y": 200.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 29.0,
+      "y": 200.6,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "guard": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 137.8,
+      "y": 276.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 137.8,
+      "y": 276.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "entrance": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -20.6,
+      "y": 616.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 296.2,
+      "y": 616.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

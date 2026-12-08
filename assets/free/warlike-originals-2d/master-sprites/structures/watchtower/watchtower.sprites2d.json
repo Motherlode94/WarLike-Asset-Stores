@@ -1,0 +1,755 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-structure-watchtower",
+ "name": "Mirador",
+ "kind": "structure",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-structures/metadata.json",
+  "glb": "./assets/free/warlike/military-structures/watchtower.glb",
+  "sha256": "f2278cad43c91bd077ce83ff1c3c88337192faec10a60a0dd8e8989dd861dec1",
+  "destroyed": "./assets/free/warlike/military-structures/damaged/watchtower.glb",
+  "destroyedSha256": "7d0969615f420dea39ff8ef14a9c81975dfbafcb367ad943b87bbab80d2f6602"
+ },
+ "sizeMeters": {
+  "width": 4.25,
+  "height": 9.607,
+  "length": 4.25
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "static: Hull is the root and never moves",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-structures/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "guard",
+    "entrance"
+   ],
+   "clips": [
+    "Idle"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "searchlight": {
+   "root": "Searchlight",
+   "drawOrder": 1,
+   "sockets": [
+    "light"
+   ],
+   "clips": [
+    "Idle",
+    "SearchlightSweep"
+   ],
+   "pivotNode": "Searchlight",
+   "pivotMeters": [
+    1.3,
+    6.5,
+    1.7
+   ],
+   "composite": "its pivot (the Searchlight node) goes on the base socket mount_searchlight; drawn above the base",
+   "pivotInCell": "centre (Sprite Socket 2D attaches the centre of the cell to mount_searchlight)"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "searchlight"
+   ]
+  },
+  "SearchlightSweep": {
+   "duration": 8,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 16,
+   "nodes": [
+    "Searchlight"
+   ],
+   "layers": [
+    "searchlight"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  }
+ },
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.top.64.png",
+   "mask": "watchtower.top.64.mask.png",
+   "json": "watchtower.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 47374,
+   "pivotPx": [
+    194.0,
+    194.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.top.32.png",
+   "mask": "watchtower.top.32.mask.png",
+   "json": "watchtower.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 45455,
+   "pivotPx": [
+    97.0,
+    97.0
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.searchlight.top.64.png",
+   "mask": "watchtower.searchlight.top.64.mask.png",
+   "json": "watchtower.searchlight.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    56,
+    56
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 21403,
+   "pivotPx": [
+    28.0,
+    28.0
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.searchlight.top.32.png",
+   "mask": "watchtower.searchlight.top.32.mask.png",
+   "json": "watchtower.searchlight.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    28,
+    28
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 14535,
+   "pivotPx": [
+    14.0,
+    14.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.iso.64.png",
+   "mask": "watchtower.iso.64.mask.png",
+   "json": "watchtower.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    368,
+    694
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 344965,
+   "pivotPx": [
+    184.0,
+    602.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.iso.32.png",
+   "mask": "watchtower.iso.32.mask.png",
+   "json": "watchtower.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    184,
+    347
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 259290,
+   "pivotPx": [
+    92.0,
+    301.2
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.searchlight.iso.64.png",
+   "mask": "watchtower.searchlight.iso.64.mask.png",
+   "json": "watchtower.searchlight.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    60,
+    78
+   ],
+   "columns": 6,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 34136,
+   "pivotPx": [
+    30,
+    39
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.searchlight.iso.32.png",
+   "mask": "watchtower.searchlight.iso.32.mask.png",
+   "json": "watchtower.searchlight.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    30,
+    40
+   ],
+   "columns": 6,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 22476,
+   "pivotPx": [
+    15,
+    20
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.side.64.png",
+   "mask": "watchtower.side.64.mask.png",
+   "json": "watchtower.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    276,
+    620
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 38588,
+   "pivotPx": [
+    137.8,
+    616.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.side.32.png",
+   "mask": "watchtower.side.32.mask.png",
+   "json": "watchtower.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    138,
+    310
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 32874,
+   "pivotPx": [
+    68.9,
+    308.3
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "watchtower.searchlight.side.64.png",
+   "mask": "watchtower.searchlight.side.64.mask.png",
+   "json": "watchtower.searchlight.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "SearchlightSweep_right",
+    "Idle_left",
+    "SearchlightSweep_left"
+   ],
+   "cell": [
+    62,
+    66
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 18,
+   "bytes": 24756,
+   "pivotPx": [
+    31,
+    33
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "watchtower.searchlight.side.32.png",
+   "mask": "watchtower.searchlight.side.32.mask.png",
+   "json": "watchtower.searchlight.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "SearchlightSweep_right",
+    "Idle_left",
+    "SearchlightSweep_left"
+   ],
+   "cell": [
+    32,
+    34
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 18,
+   "bytes": 17106,
+   "pivotPx": [
+    16,
+    17
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/watchtower.top.64.png",
+   "mask": "damaged/watchtower.top.64.mask.png",
+   "json": "damaged/watchtower.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 46952,
+   "pivotPx": [
+    194.0,
+    194.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/watchtower.top.32.png",
+   "mask": "damaged/watchtower.top.32.mask.png",
+   "json": "damaged/watchtower.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 49685,
+   "pivotPx": [
+    97.0,
+    97.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/watchtower.iso.64.png",
+   "mask": "damaged/watchtower.iso.64.mask.png",
+   "json": "damaged/watchtower.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    368,
+    694
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 330083,
+   "pivotPx": [
+    184.0,
+    602.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/watchtower.iso.32.png",
+   "mask": "damaged/watchtower.iso.32.mask.png",
+   "json": "damaged/watchtower.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    184,
+    347
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 259959,
+   "pivotPx": [
+    92.0,
+    301.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/watchtower.side.64.png",
+   "mask": "damaged/watchtower.side.64.mask.png",
+   "json": "damaged/watchtower.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    276,
+    620
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 32518,
+   "pivotPx": [
+    137.8,
+    616.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/watchtower.side.32.png",
+   "mask": "damaged/watchtower.side.32.mask.png",
+   "json": "damaged/watchtower.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    138,
+    310
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 31421,
+   "pivotPx": [
+    68.9,
+    308.3
+   ]
+  }
+ ]
+}

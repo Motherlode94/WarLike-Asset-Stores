@@ -1,0 +1,92 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "barbed-wire.side.64.png",
+ "cell": {
+  "width": 104,
+  "height": 92
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49423,
+  "y": 0.96815
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-barbed-wire.base.side.64",
+  "model": "warlike-structure-barbed-wire",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "08c414e798a185f67d54fbfbc5bcb3805352856f757fd8d38e4dce866a86c6ae",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49423,
+   "y": 0.96815
+  },
+  "pivotPx": [
+   51.4,
+   89.07
+  ],
+  "materials": {
+   "mask": "barbed-wire.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "cover": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -25.4,
+      "y": 89.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 128.2,
+      "y": 89.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

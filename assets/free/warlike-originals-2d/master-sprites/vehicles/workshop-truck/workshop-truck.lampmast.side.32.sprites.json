@@ -1,0 +1,346 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "workshop-truck.lampmast.side.32.png",
+ "cell": {
+  "width": 20,
+  "height": 96
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "LampSweep_right",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      6,
+      7,
+      8,
+      7,
+      6,
+      5
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      9
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "LampSweep_left",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      12,
+      11,
+      10,
+      9,
+      14,
+      15,
+      16,
+      17,
+      16,
+      15,
+      14
+     ],
+     "durations": [
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375,
+      0.375
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-workshop-truck.lampmast.side.32",
+  "model": "warlike-vehicle-workshop-truck",
+  "layer": "lampmast",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "8dbf42bdf65e561b19a879e021266a5db8466613c84cfecd976683a4b63e923d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   10,
+   48
+  ],
+  "materials": {
+   "mask": "workshop-truck.lampmast.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "lamp": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 13.0,
+      "y": 4.1,
+      "angle": 0.0
+     }
+    ],
+    "LampSweep_right": [
+     {
+      "x": 13.0,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.9,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.6,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.1,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 11.4,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.1,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.6,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.9,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 13.0,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.9,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.6,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.1,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 11.4,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.1,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.6,
+      "y": 4.1,
+      "angle": 0.0
+     },
+     {
+      "x": 12.9,
+      "y": 4.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 6.6,
+      "y": 4.1,
+      "angle": 180.0
+     }
+    ],
+    "LampSweep_left": [
+     {
+      "x": 6.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.0,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 8.2,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.0,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 6.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.0,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 8.2,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.6,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 7.0,
+      "y": 4.1,
+      "angle": 180.0
+     },
+     {
+      "x": 6.7,
+      "y": 4.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

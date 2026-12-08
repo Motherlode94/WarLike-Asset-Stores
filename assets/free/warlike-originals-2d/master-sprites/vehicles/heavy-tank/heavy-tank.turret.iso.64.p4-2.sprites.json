@@ -1,0 +1,197 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "heavy-tank.turret.iso.64.p4-2.png",
+ "cell": {
+  "width": 818,
+  "height": 590
+ },
+ "spriteAnimation2d": {
+  "activeClip": "HatchOpen_ne",
+  "clips": [
+   {
+    "name": "HatchOpen_ne",
+    "fps": 4.0,
+    "loop": false,
+    "grid": {
+     "columns": 2,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.25,
+      0.25,
+      0.25,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-heavy-tank.turret.iso.64",
+  "model": "warlike-vehicle-heavy-tank",
+  "layer": "turret",
+  "view": "iso",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "eb174b1077af375002d6d52a9070fce446c7b28a8a541dc0b047d668cc350cc2",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   409,
+   295
+  ],
+  "materials": {
+   "mask": "heavy-tank.turret.iso.64.p4-2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "HatchOpen_ne": [
+     {
+      "x": 591.0,
+      "y": 88.8,
+      "angle": -45.0
+     },
+     {
+      "x": 591.0,
+      "y": 88.8,
+      "angle": -45.0
+     },
+     {
+      "x": 591.0,
+      "y": 88.8,
+      "angle": -45.0
+     },
+     {
+      "x": 591.0,
+      "y": 88.8,
+      "angle": -45.0
+     },
+     {
+      "x": 591.0,
+      "y": 88.8,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "commander": {
+   "clips": {
+    "HatchOpen_ne": [
+     {
+      "x": 361.0,
+      "y": 276.6,
+      "angle": -45.0
+     },
+     {
+      "x": 361.0,
+      "y": 276.6,
+      "angle": -45.0
+     },
+     {
+      "x": 361.0,
+      "y": 276.6,
+      "angle": -45.0
+     },
+     {
+      "x": 361.0,
+      "y": 276.6,
+      "angle": -45.0
+     },
+     {
+      "x": 361.0,
+      "y": 276.6,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "gunner": {
+   "clips": {
+    "HatchOpen_ne": [
+     {
+      "x": 451.9,
+      "y": 274.2,
+      "angle": -45.0
+     },
+     {
+      "x": 451.9,
+      "y": 274.2,
+      "angle": -45.0
+     },
+     {
+      "x": 451.9,
+      "y": 274.2,
+      "angle": -45.0
+     },
+     {
+      "x": 451.9,
+      "y": 274.2,
+      "angle": -45.0
+     },
+     {
+      "x": 451.9,
+      "y": 274.2,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "smoke": {
+   "clips": {
+    "HatchOpen_ne": [
+     {
+      "x": 428.2,
+      "y": 246.9,
+      "angle": -45.0
+     },
+     {
+      "x": 428.2,
+      "y": 246.9,
+      "angle": -45.0
+     },
+     {
+      "x": 428.2,
+      "y": 246.9,
+      "angle": -45.0
+     },
+     {
+      "x": 428.2,
+      "y": 246.9,
+      "angle": -45.0
+     },
+     {
+      "x": 428.2,
+      "y": 246.9,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

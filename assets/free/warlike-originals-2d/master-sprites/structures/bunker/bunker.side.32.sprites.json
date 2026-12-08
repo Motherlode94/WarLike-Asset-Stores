@@ -1,0 +1,408 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "bunker.side.32.png",
+ "cell": {
+  "width": 226,
+  "height": 137
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "DoorOpen_right",
+    "fps": 3.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "DoorOpen_left",
+    "fps": 3.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "durations": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50075,
+  "y": 0.98803
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-bunker.base.side.32",
+  "model": "warlike-structure-bunker",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "1c5a4e7aea16ca4d1595fdb7c48f7dbed9cebc6dbdce9bd340e2503995373764",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50075,
+   "y": 0.98803
+  },
+  "pivotPx": [
+   113.17,
+   135.36
+  ],
+  "materials": {
+   "mask": "bunker.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "gunner": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     }
+    ],
+    "DoorOpen_right": [
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     },
+     {
+      "x": 158.0,
+      "y": 106.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     }
+    ],
+    "DoorOpen_left": [
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     },
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     },
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     },
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     },
+     {
+      "x": 68.4,
+      "y": 106.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     }
+    ],
+    "DoorOpen_right": [
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     },
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     },
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     },
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     },
+     {
+      "x": 199.6,
+      "y": 89.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     }
+    ],
+    "DoorOpen_left": [
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     },
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     },
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     },
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     },
+     {
+      "x": 26.8,
+      "y": 89.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "entrance": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     }
+    ],
+    "DoorOpen_right": [
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 4.4,
+      "y": 135.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     }
+    ],
+    "DoorOpen_left": [
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 222.0,
+      "y": 135.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "guard": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     }
+    ],
+    "DoorOpen_right": [
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     }
+    ],
+    "DoorOpen_left": [
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     },
+     {
+      "x": 113.2,
+      "y": 135.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

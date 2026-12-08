@@ -1,0 +1,240 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "vehicle-hangar.top.64.p3.png",
+ "cell": {
+  "width": 1364,
+  "height": 1364
+ },
+ "spriteAnimation2d": {
+  "activeClip": "DoorsOpen_s",
+  "clips": [
+   {
+    "name": "DoorsOpen_s",
+    "fps": 1.667,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.5999,
+      0.5999,
+      0.5999,
+      0.5999,
+      0.5999
+     ]
+    }
+   },
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49997,
+  "y": 0.49997
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-vehicle-hangar.base.top.64",
+  "model": "warlike-structure-vehicle-hangar",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "baaa722ca7d04b2c420b8b2699030c7e94b91b3bf8a792647548110aebc05d22",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49997,
+   "y": 0.49997
+  },
+  "pivotPx": [
+   681.96,
+   681.96
+  ],
+  "materials": {
+   "mask": "vehicle-hangar.top.64.p3.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "vehicle": {
+   "clips": {
+    "DoorsOpen_s": [
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 682.0,
+      "y": 682.0,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "entrance": {
+   "clips": {
+    "DoorsOpen_s": [
+     {
+      "x": 1162.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1162.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1162.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1162.0,
+      "y": 682.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1162.0,
+      "y": 682.0,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 1021.4,
+      "y": 1021.4,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "workbench": {
+   "clips": {
+    "DoorsOpen_s": [
+     {
+      "x": 522.0,
+      "y": 317.2,
+      "angle": 90.0
+     },
+     {
+      "x": 522.0,
+      "y": 317.2,
+      "angle": 90.0
+     },
+     {
+      "x": 522.0,
+      "y": 317.2,
+      "angle": 90.0
+     },
+     {
+      "x": 522.0,
+      "y": 317.2,
+      "angle": 90.0
+     },
+     {
+      "x": 522.0,
+      "y": 317.2,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 826.8,
+      "y": 310.9,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "guard": {
+   "clips": {
+    "DoorsOpen_s": [
+     {
+      "x": 1194.0,
+      "y": 970.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1194.0,
+      "y": 970.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1194.0,
+      "y": 970.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1194.0,
+      "y": 970.0,
+      "angle": 90.0
+     },
+     {
+      "x": 1194.0,
+      "y": 970.0,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 840.4,
+      "y": 1247.6,
+      "angle": 135.0
+     }
+    ]
+   }
+  }
+ }
+}

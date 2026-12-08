@@ -1,0 +1,162 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "command-post.dish.side.32.png",
+ "cell": {
+  "width": 50,
+  "height": 148
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "DishScan_right",
+    "fps": 2.286,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      6,
+      7,
+      8,
+      7,
+      6,
+      5
+     ],
+     "durations": [
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 3,
+     "sequence": [
+      9
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "DishScan_left",
+    "fps": 2.286,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 3,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      12,
+      11,
+      10,
+      9,
+      14,
+      15,
+      16,
+      17,
+      16,
+      15,
+      14
+     ],
+     "durations": [
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374,
+      0.4374
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-command-post.dish.side.32",
+  "model": "warlike-structure-command-post",
+  "layer": "dish",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "edeb595f24147aba8a0c61c6a7ee89fa5af1616dfacc5527f60bbb83a4ca30a9",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   25,
+   74
+  ],
+  "materials": {
+   "mask": "command-post.dish.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

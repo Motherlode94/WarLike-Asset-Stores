@@ -1,0 +1,92 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "tank-trap.side.64.png",
+ "cell": {
+  "width": 160,
+  "height": 96
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50044,
+  "y": 0.98146
+ },
+ "warlikeOriginals": {
+  "id": "warlike-structure-tank-trap.base.side.64",
+  "model": "warlike-structure-tank-trap",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "1544cb6ff25e8106ab66f5d60ab5b3104c9df5ce431d3e0e010c663e2ccf8ea9",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50044,
+   "y": 0.98146
+  },
+  "pivotPx": [
+   80.07,
+   94.22
+  ],
+  "materials": {
+   "mask": "tank-trap.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "cover": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 3.3,
+      "y": 94.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 156.9,
+      "y": 94.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

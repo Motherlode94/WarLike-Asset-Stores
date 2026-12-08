@@ -1,0 +1,754 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-structure-command-post",
+ "name": "Poste de commandement",
+ "kind": "structure",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-structures/metadata.json",
+  "glb": "./assets/free/warlike/military-structures/command-post.glb",
+  "sha256": "edeb595f24147aba8a0c61c6a7ee89fa5af1616dfacc5527f60bbb83a4ca30a9",
+  "destroyed": "./assets/free/warlike/military-structures/damaged/command-post.glb",
+  "destroyedSha256": "e0138b01e771d80170f0499594410af6326da49f41167d65709e885ec6176859"
+ },
+ "sizeMeters": {
+  "width": 10.636,
+  "height": 9.205,
+  "length": 8.936
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "static: Hull is the root and never moves",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-structures/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "entrance",
+    "commander",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "dish": {
+   "root": "Dish",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "DishScan"
+   ],
+   "pivotNode": "Dish",
+   "pivotMeters": [
+    1.2,
+    0,
+    -3.4
+   ],
+   "composite": "its pivot (the Dish node) goes on the base socket mount_dish; drawn above the base",
+   "pivotInCell": "centre (Sprite Socket 2D attaches the centre of the cell to mount_dish)"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "dish"
+   ]
+  },
+  "DishScan": {
+   "duration": 7,
+   "loop": true,
+   "fps": 2.286,
+   "frames": 16,
+   "nodes": [
+    "Dish"
+   ],
+   "layers": [
+    "dish"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  }
+ },
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.top.64.png",
+   "mask": "command-post.top.64.mask.png",
+   "json": "command-post.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    786,
+    786
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 92009,
+   "pivotPx": [
+    393.2,
+    393.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.top.32.png",
+   "mask": "command-post.top.32.mask.png",
+   "json": "command-post.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    393,
+    393
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 80652,
+   "pivotPx": [
+    196.6,
+    196.6
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.dish.top.64.png",
+   "mask": "command-post.dish.top.64.mask.png",
+   "json": "command-post.dish.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DishScan_e",
+    "Idle_se",
+    "DishScan_se",
+    "Idle_s",
+    "DishScan_s",
+    "Idle_sw",
+    "DishScan_sw",
+    "Idle_w",
+    "DishScan_w",
+    "Idle_nw",
+    "DishScan_nw",
+    "Idle_n",
+    "DishScan_n",
+    "Idle_ne",
+    "DishScan_ne"
+   ],
+   "cell": [
+    94,
+    94
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 40977,
+   "pivotPx": [
+    47.2,
+    47.2
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.dish.top.32.png",
+   "mask": "command-post.dish.top.32.mask.png",
+   "json": "command-post.dish.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DishScan_e",
+    "Idle_se",
+    "DishScan_se",
+    "Idle_s",
+    "DishScan_s",
+    "Idle_sw",
+    "DishScan_sw",
+    "Idle_w",
+    "DishScan_w",
+    "Idle_nw",
+    "DishScan_nw",
+    "Idle_n",
+    "DishScan_n",
+    "Idle_ne",
+    "DishScan_ne"
+   ],
+   "cell": [
+    47,
+    47
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 26201,
+   "pivotPx": [
+    23.6,
+    23.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.iso.64.png",
+   "mask": "command-post.iso.64.mask.png",
+   "json": "command-post.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    808,
+    832
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 200170,
+   "pivotPx": [
+    403.2,
+    649.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.iso.32.png",
+   "mask": "command-post.iso.32.mask.png",
+   "json": "command-post.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    404,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 179779,
+   "pivotPx": [
+    201.6,
+    324.7
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.dish.iso.64.png",
+   "mask": "command-post.dish.iso.64.mask.png",
+   "json": "command-post.dish.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DishScan_e",
+    "Idle_se",
+    "DishScan_se",
+    "Idle_s",
+    "DishScan_s",
+    "Idle_sw",
+    "DishScan_sw",
+    "Idle_w",
+    "DishScan_w",
+    "Idle_nw",
+    "DishScan_nw",
+    "Idle_n",
+    "DishScan_n",
+    "Idle_ne",
+    "DishScan_ne"
+   ],
+   "cell": [
+    96,
+    288
+   ],
+   "columns": 8,
+   "rows": 3,
+   "cells": 20,
+   "bytes": 65839,
+   "pivotPx": [
+    48,
+    144
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.dish.iso.32.png",
+   "mask": "command-post.dish.iso.32.mask.png",
+   "json": "command-post.dish.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DishScan_e",
+    "Idle_se",
+    "DishScan_se",
+    "Idle_s",
+    "DishScan_s",
+    "Idle_sw",
+    "DishScan_sw",
+    "Idle_w",
+    "DishScan_w",
+    "Idle_nw",
+    "DishScan_nw",
+    "Idle_n",
+    "DishScan_n",
+    "Idle_ne",
+    "DishScan_ne"
+   ],
+   "cell": [
+    48,
+    144
+   ],
+   "columns": 8,
+   "rows": 3,
+   "cells": 20,
+   "bytes": 42554,
+   "pivotPx": [
+    24,
+    72
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.side.64.png",
+   "mask": "command-post.side.64.mask.png",
+   "json": "command-post.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    674,
+    594
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 33467,
+   "pivotPx": [
+    336.9,
+    591.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.side.32.png",
+   "mask": "command-post.side.32.mask.png",
+   "json": "command-post.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    337,
+    297
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 28330,
+   "pivotPx": [
+    168.4,
+    295.6
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "command-post.dish.side.64.png",
+   "mask": "command-post.dish.side.64.mask.png",
+   "json": "command-post.dish.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "DishScan_right",
+    "Idle_left",
+    "DishScan_left"
+   ],
+   "cell": [
+    98,
+    296
+   ],
+   "columns": 8,
+   "rows": 3,
+   "cells": 18,
+   "bytes": 41498,
+   "pivotPx": [
+    49,
+    148
+   ]
+  },
+  {
+   "layer": "dish",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "command-post.dish.side.32.png",
+   "mask": "command-post.dish.side.32.mask.png",
+   "json": "command-post.dish.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "DishScan_right",
+    "Idle_left",
+    "DishScan_left"
+   ],
+   "cell": [
+    50,
+    148
+   ],
+   "columns": 8,
+   "rows": 3,
+   "cells": 18,
+   "bytes": 28074,
+   "pivotPx": [
+    25,
+    74
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/command-post.top.64.png",
+   "mask": "damaged/command-post.top.64.mask.png",
+   "json": "damaged/command-post.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    786,
+    786
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 117356,
+   "pivotPx": [
+    393.2,
+    393.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/command-post.top.32.png",
+   "mask": "damaged/command-post.top.32.mask.png",
+   "json": "damaged/command-post.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    393,
+    393
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 100900,
+   "pivotPx": [
+    196.6,
+    196.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/command-post.iso.64.png",
+   "mask": "damaged/command-post.iso.64.mask.png",
+   "json": "damaged/command-post.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    808,
+    832
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 215544,
+   "pivotPx": [
+    403.2,
+    649.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/command-post.iso.32.png",
+   "mask": "damaged/command-post.iso.32.mask.png",
+   "json": "damaged/command-post.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    404,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 181933,
+   "pivotPx": [
+    201.6,
+    324.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/command-post.side.64.png",
+   "mask": "damaged/command-post.side.64.mask.png",
+   "json": "damaged/command-post.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    674,
+    594
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 34070,
+   "pivotPx": [
+    336.9,
+    591.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/command-post.side.32.png",
+   "mask": "damaged/command-post.side.32.mask.png",
+   "json": "damaged/command-post.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    337,
+    297
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 27094,
+   "pivotPx": [
+    168.4,
+    295.6
+   ]
+  }
+ ]
+}

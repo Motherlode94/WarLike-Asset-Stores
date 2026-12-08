@@ -1,0 +1,590 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-structure-bunker",
+ "name": "Bunker",
+ "kind": "structure",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-structures/metadata.json",
+  "glb": "./assets/free/warlike/military-structures/bunker.glb",
+  "sha256": "1c5a4e7aea16ca4d1595fdb7c48f7dbed9cebc6dbdce9bd340e2503995373764",
+  "destroyed": "./assets/free/warlike/military-structures/damaged/bunker.glb",
+  "destroyedSha256": "b72c58df601d02d09bed4df72d8717bed8207ee113515a5043a1ac7392c5d780"
+ },
+ "sizeMeters": {
+  "width": 9.2,
+  "height": 4.2,
+  "length": 6.2
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "static: Hull is the root and never moves",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-structures/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "gunner",
+    "muzzle",
+    "entrance",
+    "guard"
+   ],
+   "clips": [
+    "Idle",
+    "DoorOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Door"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "bunker.top.64.p1.png",
+   "mask": "bunker.top.64.p1.mask.png",
+   "json": "bunker.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "DoorOpen_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    658,
+    658
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 322941,
+   "pivotPx": [
+    328.6,
+    328.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "bunker.top.64.p2.png",
+   "mask": "bunker.top.64.p2.mask.png",
+   "json": "bunker.top.64.p2.sprites.json",
+   "clips": [
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    658,
+    658
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 64573,
+   "pivotPx": [
+    328.6,
+    328.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "bunker.top.32.png",
+   "mask": "bunker.top.32.mask.png",
+   "json": "bunker.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "DoorOpen_n",
+    "Idle_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    329,
+    329
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 238849,
+   "pivotPx": [
+    164.3,
+    164.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "bunker.iso.64.png",
+   "mask": "bunker.iso.64.mask.png",
+   "json": "bunker.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "DoorOpen_n",
+    "Idle_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    682,
+    462
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 37,
+   "bytes": 432487,
+   "pivotPx": [
+    340.6,
+    311.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "bunker.iso.32.png",
+   "mask": "bunker.iso.32.mask.png",
+   "json": "bunker.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "DoorOpen_n",
+    "Idle_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    341,
+    231
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 37,
+   "bytes": 326844,
+   "pivotPx": [
+    170.3,
+    155.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "bunker.side.64.png",
+   "mask": "bunker.side.64.mask.png",
+   "json": "bunker.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    452,
+    274
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 47210,
+   "pivotPx": [
+    226.3,
+    270.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "bunker.side.32.png",
+   "mask": "bunker.side.32.mask.png",
+   "json": "bunker.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    226,
+    137
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 54139,
+   "pivotPx": [
+    113.2,
+    135.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bunker.top.64.png",
+   "mask": "damaged/bunker.top.64.mask.png",
+   "json": "damaged/bunker.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    658,
+    658
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 120306,
+   "pivotPx": [
+    328.6,
+    328.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bunker.top.32.png",
+   "mask": "damaged/bunker.top.32.mask.png",
+   "json": "damaged/bunker.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    329,
+    329
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 101265,
+   "pivotPx": [
+    164.3,
+    164.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bunker.iso.64.png",
+   "mask": "damaged/bunker.iso.64.mask.png",
+   "json": "damaged/bunker.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    682,
+    462
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 155488,
+   "pivotPx": [
+    340.6,
+    311.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bunker.iso.32.png",
+   "mask": "damaged/bunker.iso.32.mask.png",
+   "json": "damaged/bunker.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    341,
+    231
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 137051,
+   "pivotPx": [
+    170.3,
+    155.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bunker.side.64.png",
+   "mask": "damaged/bunker.side.64.mask.png",
+   "json": "damaged/bunker.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    440,
+    274
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13259,
+   "pivotPx": [
+    220.3,
+    270.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bunker.side.32.png",
+   "mask": "damaged/bunker.side.32.mask.png",
+   "json": "damaged/bunker.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    220,
+    137
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15879,
+   "pivotPx": [
+    110.2,
+    135.4
+   ]
+  }
+ ]
+}

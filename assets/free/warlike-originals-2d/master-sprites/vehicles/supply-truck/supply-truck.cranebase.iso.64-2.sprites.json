@@ -1,0 +1,104 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "supply-truck.cranebase.iso.64-2.png",
+ "cell": {
+  "width": 480,
+  "height": 598
+ },
+ "spriteAnimation2d": {
+  "activeClip": "CraneLift_ne",
+  "clips": [
+   {
+    "name": "CraneLift_ne",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502,
+      0.7502
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "warlike-vehicle-supply-truck.cranebase.iso.64",
+  "model": "warlike-vehicle-supply-truck",
+  "layer": "cranebase",
+  "view": "iso",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "e7a5716f3fd350a87f5a44650d434ebc81481d136b1eda75b1de4d155a485636",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5,
+   "y": 0.5
+  },
+  "pivotPx": [
+   240,
+   299
+  ],
+  "materials": {
+   "mask": "supply-truck.cranebase.iso.64-2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "hook": {
+   "clips": {
+    "CraneLift_ne": [
+     {
+      "x": 137.1,
+      "y": 361.2,
+      "angle": -45.0
+     },
+     {
+      "x": 135.2,
+      "y": 333.3,
+      "angle": -35.5
+     },
+     {
+      "x": 135.7,
+      "y": 302.5,
+      "angle": -22.2
+     },
+     {
+      "x": 138.5,
+      "y": 269.9,
+      "angle": -4.3
+     },
+     {
+      "x": 143.5,
+      "y": 236.6,
+      "angle": 17.0
+     }
+    ]
+   }
+  }
+ }
+}
