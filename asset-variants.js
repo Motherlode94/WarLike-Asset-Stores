@@ -29,3 +29,23 @@ export function preferTexturedVariants(items,all=items){
   return !info||info.textured||!textured.has([a.author,a.pack,info.key,info.shape].join('|'));
  });
 }
+
+const damageAuthor=a=>['WarLike','WarLike Originals'].includes(a?.author);
+export function damageFamily(asset,all){
+ if(!damageAuthor(asset))return [];
+ const same=a=>a.author===asset.author&&a.pack===asset.pack;
+ const baseId=asset.stateOf||asset.id.replace(/-damaged(?:-light)?$/,'');
+ const master=all.find(a=>same(a)&&a.id===baseId)||all.find(a=>same(a)&&Object.values(a.damageIds||{}).includes(asset.id));
+ if(!master)return [];
+ const family=[{key:'master',label:'Intact',asset:master}];
+ for(const [key,suffix,label] of [['damagedLight','-damaged-light','Endommagé'],['damaged','-damaged','Détruit']]){
+  const id=master.damageIds?.[key]||master.id+suffix;
+  const variant=all.find(a=>same(a)&&a.id===id&&a.id!==master.id);
+  if(variant)family.push({key,label,asset:variant});
+ }
+ return family.length>1&&family.some(v=>v.asset.id===asset.id)?family:[];
+}
+export function preferMasterStates(items,all=items){
+ const visible=new Set(items.map(a=>a.id));
+ return items.filter(a=>{const family=damageFamily(a,all);return !family.length||family[0].asset.id===a.id||!visible.has(family[0].asset.id)});
+}

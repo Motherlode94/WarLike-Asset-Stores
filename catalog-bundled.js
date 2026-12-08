@@ -32,7 +32,7 @@ export function matchesModelSearch(asset,query){
 function assetUrl(path,extension){
  if(typeof path!=='string')return null;
  const clean=path.replace(/^\.\//,'');
- if(clean.includes('..')||!new RegExp('^assets/free/(kenney|quaternius|kaykit|warlike-originals|warlike-genre-packs)/[a-z0-9_./-]+\\.'+extension+'$','i').test(clean))return null;
+ if(clean.includes('..')||!new RegExp('^assets/free/(kenney|quaternius|kaykit|warlike-originals|warlike-genre-packs|warlike)/[a-z0-9_./-]+\\.'+extension+'$','i').test(clean))return null;
  return new URL('./'+clean,import.meta.url).href;
 }
 // Downloadable variants of a model (LOD levels, compressed encodings), as written by scripts/build-model-variants.mjs.
@@ -48,6 +48,7 @@ export function toStoreAsset(a,author){
  const pack=String(a.pack||'sans-pack');
  return {id:a.id,name:a.name,author,pack,packName:String(a.packName||pack),
   genres:recommendedGenres(a),category:categoryFor(a),taxonomy:a.taxonomy,theme:a.theme,family:a.family,game:a.game,tags:a.tags,url,thumb:assetUrl(a.thumbnailUrl,'(?:png|webp|jpg|jpeg|svg)'),
+  stateOf:a.stateOf,assetState:a.assetState,damageIds:{damagedLight:a.states?.damagedLight?.id||a.damagedLight?.id||a.id+'-damaged-light',damaged:a.states?.damaged?.id||a.damaged?.id||a.id+'-damaged'},
   size:Number(a.bytes)||0,triangles:Number(a.triangles)||0,
   animationClips:Array.isArray(a.animationClips)?a.animationClips.length:0,
   animationNames:Array.isArray(a.animationClips)?a.animationClips.map(c=>typeof c==='string'?c:String(c?.name||'')).filter(Boolean):[],
@@ -55,13 +56,29 @@ export function toStoreAsset(a,author){
   source:typeof a.sourceUrl==='string'&&a.sourceUrl.startsWith('https://')?a.sourceUrl:author==='KayKit'?'https://kaylousberg.com/game-assets':author==='Kenney'?'https://kenney.nl/assets':'https://quaternius.com/',
   license:String(a.license||'CC0-1.0'),...(Array.isArray(a.materialSlots)?{materialSlots:a.materialSlots}:{}),...(storeVariants(a.variants).length?{variants:storeVariants(a.variants)}:{}),bundled:true};
 }
+// Expand explicit damage resources before adaptation; never overwrite a historical record.
+export function expandStoreStates(list,author){
+ if(author!=='WarLike Originals'&&author!=='WarLike')return list;
+ const ids=new Set(list.map(a=>a?.id)),out=[...list];
+ for(const a of list){
+  if(!a||typeof a.id!=='string'||/-damaged(?:-light)?$/.test(a.id))continue;
+  for(const [key,suffix,label] of [['damagedLight','-damaged-light','Endommagé'],['damaged','-damaged','Détruit']]){
+   const state=a.states?.[key],legacy=a[key],id=state?.id||legacy?.id||a.id+suffix,url=state?.url||legacy?.url;
+   if(!state||typeof id!=='string'||ids.has(id)||!assetUrl(url,'glb')||url===a.url)continue;
+   const variant={...a,id,name:a.name+' · '+label,url,stateOf:a.id,assetState:key,thumbnailUrl:state.thumbnailUrl,bytes:state.bytes,triangles:state.triangles};
+   delete variant.states;delete variant.damaged;delete variant.damagedLight;delete variant.variants;delete variant.lods;
+   ids.add(id);out.push(variant);
+  }
+ }
+ return out;
+}
 export async function loadBundledCatalog(){
  const entries=[['KayKit','./assets/free/kaykit/models.json'],['Kenney','./assets/free/kenney/models.json'],['Quaternius','./assets/free/quaternius/models.json'],['WarLike Originals','./assets/free/warlike-originals/models.json'],['WarLike Prototyping Kit','./assets/free/warlike-genre-packs/prototype/models.json']];
  const settled=await Promise.allSettled(entries.map(async ([author,path])=>{
   const r=await fetch(new URL(path,import.meta.url),{credentials:'same-origin'});
   if(!r.ok)throw Error(author+' : HTTP '+r.status);
   const list=await r.json();if(!Array.isArray(list))throw Error(author+' : manifeste invalide');
-  return list.map(a=>toStoreAsset(a,author)).filter(Boolean);
+  return expandStoreStates(list,author).map(a=>toStoreAsset(a,author)).filter(Boolean);
  }));
  const assets=[],errors=[];
  settled.forEach((r,i)=>{if(r.status==='fulfilled')assets.push(...r.value);else errors.push(entries[i][0]+': '+r.reason.message)});
