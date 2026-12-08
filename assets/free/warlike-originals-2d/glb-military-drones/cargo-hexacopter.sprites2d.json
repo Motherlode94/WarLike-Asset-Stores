@@ -1,0 +1,843 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-drone-cargo-hexacopter",
+ "name": "Hexacoptère de ravitaillement",
+ "kind": "military-drones",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-drones/metadata.json",
+  "glb": "./assets/free/warlike/military-drones/cargo-hexacopter.glb",
+  "sha256": "cf86b9393c3f39bcc9b82cb900dc48f833b49b48ac753d773dc831875225e466",
+  "destroyed": "./assets/free/warlike/military-drones/damaged/cargo-hexacopter.glb",
+  "destroyedSha256": "402ad2d61d3f8103a4701a9cde47f9ac396208a407bf703ddb09bdad616b21a3"
+ },
+ "sizeMeters": {
+  "width": 2.766,
+  "height": 1.378,
+  "length": 2.579
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies, drives or sails the drone",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-drones/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "camera",
+    "payload"
+   ],
+   "clips": [
+    "Idle",
+    "RotorSpin",
+    "PayloadLower",
+    "CameraTilt"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RotorSpin": {
+   "duration": 0.25,
+   "loop": true,
+   "fps": 32.0,
+   "frames": 8,
+   "nodes": [
+    "Rotor_1",
+    "Rotor_2",
+    "Rotor_3",
+    "Rotor_4",
+    "Rotor_5",
+    "Rotor_6"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PayloadLower": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Payload"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "CameraTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Camera"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/cargo-hexacopter.static.top.64.png",
+   "mask": "masks/top/cargo-hexacopter.static.top.64.materials.png",
+   "json": "top/cargo-hexacopter.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    188,
+    188
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 72510,
+   "pivotPx": [
+    93.9,
+    93.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/cargo-hexacopter.static.top.32.png",
+   "mask": "masks/top/cargo-hexacopter.static.top.32.materials.png",
+   "json": "top/cargo-hexacopter.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    94,
+    94
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 56787,
+   "pivotPx": [
+    47.0,
+    47.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/cargo-hexacopter.static.iso.64.png",
+   "mask": "masks/iso/cargo-hexacopter.static.iso.64.materials.png",
+   "json": "iso/cargo-hexacopter.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    188,
+    132
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 74479,
+   "pivotPx": [
+    93.9,
+    104.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/cargo-hexacopter.static.iso.32.png",
+   "mask": "masks/iso/cargo-hexacopter.static.iso.32.materials.png",
+   "json": "iso/cargo-hexacopter.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    94,
+    66
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 54094,
+   "pivotPx": [
+    47.0,
+    52.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/cargo-hexacopter.static.side.64.png",
+   "mask": "masks/side/cargo-hexacopter.static.side.64.materials.png",
+   "json": "side/cargo-hexacopter.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    172,
+    94
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 7339,
+   "pivotPx": [
+    85.8,
+    91.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/cargo-hexacopter.static.side.32.png",
+   "mask": "masks/side/cargo-hexacopter.static.side.32.materials.png",
+   "json": "side/cargo-hexacopter.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    86,
+    47
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 6023,
+   "pivotPx": [
+    42.9,
+    45.8
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cargo-hexacopter.top.64.png",
+   "mask": "masks/animations/cargo-hexacopter.top.64.materials.png",
+   "json": "animations/cargo-hexacopter.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadLower_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadLower_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadLower_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadLower_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadLower_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadLower_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadLower_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadLower_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    188,
+    188
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 58,
+   "bytes": 213081,
+   "pivotPx": [
+    93.9,
+    93.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-hexacopter.top.32.png",
+   "mask": "masks/animations/cargo-hexacopter.top.32.materials.png",
+   "json": "animations/cargo-hexacopter.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadLower_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadLower_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadLower_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadLower_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadLower_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadLower_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadLower_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadLower_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    94,
+    94
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 57,
+   "bytes": 172849,
+   "pivotPx": [
+    47.0,
+    47.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cargo-hexacopter.iso.64.png",
+   "mask": "masks/animations/cargo-hexacopter.iso.64.materials.png",
+   "json": "animations/cargo-hexacopter.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadLower_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadLower_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadLower_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadLower_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadLower_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadLower_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadLower_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadLower_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    188,
+    132
+   ],
+   "columns": 9,
+   "rows": 11,
+   "cells": 94,
+   "bytes": 288183,
+   "pivotPx": [
+    93.9,
+    104.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-hexacopter.iso.32.png",
+   "mask": "masks/animations/cargo-hexacopter.iso.32.materials.png",
+   "json": "animations/cargo-hexacopter.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadLower_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadLower_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadLower_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadLower_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadLower_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadLower_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadLower_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadLower_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    94,
+    66
+   ],
+   "columns": 9,
+   "rows": 11,
+   "cells": 92,
+   "bytes": 223835,
+   "pivotPx": [
+    47.0,
+    52.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cargo-hexacopter.side.64.png",
+   "mask": "masks/animations/cargo-hexacopter.side.64.materials.png",
+   "json": "animations/cargo-hexacopter.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PayloadLower_right",
+    "CameraTilt_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PayloadLower_left",
+    "CameraTilt_left"
+   ],
+   "cell": [
+    172,
+    94
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 26,
+   "bytes": 41505,
+   "pivotPx": [
+    85.8,
+    91.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-hexacopter.side.32.png",
+   "mask": "masks/animations/cargo-hexacopter.side.32.materials.png",
+   "json": "animations/cargo-hexacopter.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PayloadLower_right",
+    "CameraTilt_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PayloadLower_left",
+    "CameraTilt_left"
+   ],
+   "cell": [
+    86,
+    47
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 26,
+   "bytes": 36482,
+   "pivotPx": [
+    42.9,
+    45.8
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.wreck.top.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.top.64.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    184,
+    184
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 57577,
+   "pivotPx": [
+    91.9,
+    91.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.wreck.top.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.top.32.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    92,
+    92
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41781,
+   "pivotPx": [
+    46.0,
+    46.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.wreck.iso.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.iso.64.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    164,
+    132
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 57999,
+   "pivotPx": [
+    81.9,
+    104.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.wreck.iso.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.iso.32.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    82,
+    66
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 39528,
+   "pivotPx": [
+    41.0,
+    52.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.wreck.side.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.side.64.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    160,
+    94
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 6016,
+   "pivotPx": [
+    79.8,
+    91.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.wreck.side.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.wreck.side.32.materials.png",
+   "json": "damaged/cargo-hexacopter.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    80,
+    47
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 4733,
+   "pivotPx": [
+    39.9,
+    45.8
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/cargo-hexacopter.png",
+  "board": "previews/cargo-hexacopter.board.png"
+ }
+}

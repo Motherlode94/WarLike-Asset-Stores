@@ -15,16 +15,18 @@ import sys
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..", "..", "assets", "free", "warlike-originals-2d", "master-sprites")
+ROOT = os.path.join(HERE, "..", "..", "assets", "free", "warlike-originals-2d")
 ENGINE = os.environ.get("WARLIKE_ENGINE", os.path.join(HERE, "..", "..", "..", "WarLike-Engine"))
+sizes = []
 O8 = ["e", "se", "s", "sw", "w", "nw", "n", "ne"]
 VIEWS = (("top", O8), ("iso", O8), ("side", ["right", "left"]))
 
 
 def check(coll):
     meta = {m["id"]: m for m in json.load(open(os.path.join(ENGINE, "assets/free/warlike", coll, "metadata.json")))["models"]}
-    base = os.path.join(ROOT, coll)
+    base = os.path.join(ROOT, "glb-" + coll)
     problems, files, size = {}, 0, 0
+    global sizes
     for mid, m in meta.items():
         key = mid.split("-", 2)[2]
         p = []
@@ -68,6 +70,26 @@ def check(coll):
                             p.append(f"missing {view} {ppm} {c['name']}_{o}")
                     if (m.get("destroyed") or m.get("wreck")) and (view, ppm, f"Destroyed_{o}") not in have:
                         p.append(f"missing wreck {view} {ppm} {o}")
+        # displayed size = master size, whatever the scale: static Idle bounding box ÷ px/m vs metadata size (side right: length × height,
+        # top e: length × width), at every resolution of the model
+        sz = m["size"]
+        for a in r["static"]:
+            want = {"side": ("Idle_right", sz["length"], sz["height"]), "top": ("Idle_e", sz["length"], sz["width"])}.get(a["view"])
+            if not want:
+                continue
+            d = json.load(open(os.path.join(base, a["json"])))
+            c = next((c for c in d["spriteAnimation2d"]["clips"] if c["name"] == want[0]), None)
+            if not c:
+                continue
+            im = Image.open(os.path.join(base, a["atlas"]))
+            cw, ch, cols, k = d["cell"]["width"], d["cell"]["height"], c["grid"]["columns"], c["grid"]["sequence"][0]
+            bb = im.crop(((k % cols) * cw, (k // cols) * ch, (k % cols + 1) * cw, (k // cols + 1) * ch)).getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+            ppm = a["pixelsPerMeter"]
+            got = ((bb[2] - bb[0]) / ppm, (bb[3] - bb[1]) / ppm)
+            sizes.append((mid, a["view"], ppm, round(got[0], 2), round(got[1], 2), want[1], want[2]))
+            for g, w in zip(got, want[1:]):
+                if abs(g - w) > max(3 / ppm, 0.03 * w):
+                    p.append(f"displayed size {a['view']} {ppm} px/m: {got[0]:.2f} × {got[1]:.2f} m vs master {want[1]} × {want[2]} m")
         for k in ("thumbnail", "board"):
             if not os.path.exists(os.path.join(base, r["previews"][k])):
                 p.append("missing preview " + k)
@@ -82,4 +104,6 @@ if __name__ == "__main__":
     bad = {}
     for c in sys.argv[1:]:
         bad.update(check(c))
+    if os.environ.get("SIZES"):
+        json.dump(sizes, open(os.environ["SIZES"], "w"), indent=0)
     sys.exit(1 if bad else 0)

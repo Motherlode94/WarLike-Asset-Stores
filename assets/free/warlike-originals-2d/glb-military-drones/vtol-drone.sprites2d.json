@@ -1,0 +1,841 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-drone-vtol-drone",
+ "name": "Drone VTOL de surveillance",
+ "kind": "military-drones",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-drones/metadata.json",
+  "glb": "./assets/free/warlike/military-drones/vtol-drone.glb",
+  "sha256": "a49b0b52d73560a7d266e3cff49bd1fe5fce4ebe65ff8ca5c2318aba2ce89bb1",
+  "destroyed": "./assets/free/warlike/military-drones/damaged/vtol-drone.glb",
+  "destroyedSha256": "8f02d330b79a67a49b06e86c049d8573dcdf88d08fc62167587422e285e3d330"
+ },
+ "sizeMeters": {
+  "width": 4.13,
+  "height": 1.234,
+  "length": 2.95
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies, drives or sails the drone",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-drones/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "camera",
+    "payload"
+   ],
+   "clips": [
+    "Idle",
+    "RotorSpin",
+    "PropSpin",
+    "CameraTilt"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RotorSpin": {
+   "duration": 0.2,
+   "loop": true,
+   "fps": 40.0,
+   "frames": 8,
+   "nodes": [
+    "Rotor_1",
+    "Rotor_2",
+    "Rotor_3",
+    "Rotor_4"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.25,
+   "loop": true,
+   "fps": 32.0,
+   "frames": 8,
+   "nodes": [
+    "Prop"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "CameraTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Camera"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/vtol-drone.static.top.64.png",
+   "mask": "masks/top/vtol-drone.static.top.64.materials.png",
+   "json": "top/vtol-drone.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    270,
+    270
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69925,
+   "pivotPx": [
+    134.7,
+    134.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/vtol-drone.static.top.32.png",
+   "mask": "masks/top/vtol-drone.static.top.32.materials.png",
+   "json": "top/vtol-drone.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    135,
+    135
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 70460,
+   "pivotPx": [
+    67.3,
+    67.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/vtol-drone.static.iso.64.png",
+   "mask": "masks/iso/vtol-drone.static.iso.64.materials.png",
+   "json": "iso/vtol-drone.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    270,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 64108,
+   "pivotPx": [
+    134.7,
+    130.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/vtol-drone.static.iso.32.png",
+   "mask": "masks/iso/vtol-drone.static.iso.32.materials.png",
+   "json": "iso/vtol-drone.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    135,
+    78
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 59011,
+   "pivotPx": [
+    67.3,
+    65.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/vtol-drone.static.side.64.png",
+   "mask": "masks/side/vtol-drone.static.side.64.materials.png",
+   "json": "side/vtol-drone.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    222,
+    84
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 7813,
+   "pivotPx": [
+    110.6,
+    82.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/vtol-drone.static.side.32.png",
+   "mask": "masks/side/vtol-drone.static.side.32.materials.png",
+   "json": "side/vtol-drone.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    111,
+    42
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6879,
+   "pivotPx": [
+    55.3,
+    41.0
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/vtol-drone.top.64.png",
+   "mask": "masks/animations/vtol-drone.top.64.materials.png",
+   "json": "animations/vtol-drone.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PropSpin_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PropSpin_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PropSpin_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PropSpin_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PropSpin_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PropSpin_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PropSpin_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PropSpin_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    270,
+    270
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 76,
+   "bytes": 269771,
+   "pivotPx": [
+    134.7,
+    134.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/vtol-drone.top.32.png",
+   "mask": "masks/animations/vtol-drone.top.32.materials.png",
+   "json": "animations/vtol-drone.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PropSpin_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PropSpin_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PropSpin_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PropSpin_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PropSpin_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PropSpin_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PropSpin_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PropSpin_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    135,
+    135
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 75,
+   "bytes": 220271,
+   "pivotPx": [
+    67.3,
+    67.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/vtol-drone.iso.64.png",
+   "mask": "masks/animations/vtol-drone.iso.64.materials.png",
+   "json": "animations/vtol-drone.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PropSpin_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PropSpin_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PropSpin_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PropSpin_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PropSpin_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PropSpin_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PropSpin_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PropSpin_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    270,
+    156
+   ],
+   "columns": 8,
+   "rows": 14,
+   "cells": 107,
+   "bytes": 302543,
+   "pivotPx": [
+    134.7,
+    130.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/vtol-drone.iso.32.png",
+   "mask": "masks/animations/vtol-drone.iso.32.materials.png",
+   "json": "animations/vtol-drone.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PropSpin_e",
+    "CameraTilt_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PropSpin_se",
+    "CameraTilt_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PropSpin_s",
+    "CameraTilt_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PropSpin_sw",
+    "CameraTilt_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PropSpin_w",
+    "CameraTilt_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PropSpin_nw",
+    "CameraTilt_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PropSpin_n",
+    "CameraTilt_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PropSpin_ne",
+    "CameraTilt_ne"
+   ],
+   "cell": [
+    135,
+    78
+   ],
+   "columns": 8,
+   "rows": 14,
+   "cells": 106,
+   "bytes": 243670,
+   "pivotPx": [
+    67.3,
+    65.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/vtol-drone.side.64.png",
+   "mask": "masks/animations/vtol-drone.side.64.materials.png",
+   "json": "animations/vtol-drone.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PropSpin_right",
+    "CameraTilt_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PropSpin_left",
+    "CameraTilt_left"
+   ],
+   "cell": [
+    222,
+    84
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 30,
+   "bytes": 56410,
+   "pivotPx": [
+    110.6,
+    82.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/vtol-drone.side.32.png",
+   "mask": "masks/animations/vtol-drone.side.32.materials.png",
+   "json": "animations/vtol-drone.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PropSpin_right",
+    "CameraTilt_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PropSpin_left",
+    "CameraTilt_left"
+   ],
+   "cell": [
+    111,
+    42
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 30,
+   "bytes": 44065,
+   "pivotPx": [
+    55.3,
+    41.0
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.wreck.top.64.png",
+   "mask": "masks/damaged/vtol-drone.wreck.top.64.materials.png",
+   "json": "damaged/vtol-drone.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    270,
+    270
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 54423,
+   "pivotPx": [
+    134.7,
+    134.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.wreck.top.32.png",
+   "mask": "masks/damaged/vtol-drone.wreck.top.32.materials.png",
+   "json": "damaged/vtol-drone.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    135,
+    135
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53641,
+   "pivotPx": [
+    67.3,
+    67.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.wreck.iso.64.png",
+   "mask": "masks/damaged/vtol-drone.wreck.iso.64.materials.png",
+   "json": "damaged/vtol-drone.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    270,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 52663,
+   "pivotPx": [
+    134.7,
+    130.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.wreck.iso.32.png",
+   "mask": "masks/damaged/vtol-drone.wreck.iso.32.materials.png",
+   "json": "damaged/vtol-drone.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    135,
+    78
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 47954,
+   "pivotPx": [
+    67.3,
+    65.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.wreck.side.64.png",
+   "mask": "masks/damaged/vtol-drone.wreck.side.64.materials.png",
+   "json": "damaged/vtol-drone.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    222,
+    84
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6864,
+   "pivotPx": [
+    110.6,
+    82.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.wreck.side.32.png",
+   "mask": "masks/damaged/vtol-drone.wreck.side.32.materials.png",
+   "json": "damaged/vtol-drone.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    111,
+    42
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6096,
+   "pivotPx": [
+    55.3,
+    41.0
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/vtol-drone.png",
+  "board": "previews/vtol-drone.board.png"
+ }
+}

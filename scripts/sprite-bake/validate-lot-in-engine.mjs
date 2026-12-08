@@ -3,7 +3,7 @@
 // is attached by Sprite Socket 2D to its base's mount_<layer> socket and must sit on it; the chosen clips play in Play
 // with no console error. A screenshot is written next to the spec.
 // Usage: WARLIKE_ENGINE=<Engine checkout> WARLIKE_STORE=<Store checkout> node validate-lot-in-engine.mjs <spec.json>
-//   spec: {"pages":["military-aircraft/animations/attack-helicopter.iso.32", …],
+//   spec: {"pages":["glb-military-aircraft/animations/attack-helicopter.iso.32", …],
 //          "attach":[["military-aircraft/animations/attack-helicopter.rotor.iso.32","military-aircraft/animations/attack-helicopter.iso.32","mount_rotor"]],
 //          "play":{"<page>":"<clip>"}, "screenshot":"/tmp/lot.png"}
 import {createServer} from 'node:http';import {readFile,stat} from 'node:fs/promises';import path from 'node:path';import assert from 'node:assert/strict';
@@ -21,7 +21,7 @@ try{
  const st=code=>page.evaluate(`(async()=>{const {state,notify}=await ${I('/js/core/state.js')};${code}})()`);
  await page.evaluate(`(async()=>{(await ${I('/js/core/project-hub.js')}).createProject('Sprites GLB','2d')})()`);if(await page.locator('#hubOverlay').isVisible())await page.locator('#hubClose').click().catch(()=>{});
  await page.waitForTimeout(1000);
- const R='/store/assets/free/warlike-originals-2d/master-sprites/';
+ const R='/store/assets/free/warlike-originals-2d/';
  const made=await page.evaluate(async({R,pages})=>{const S=await import('/store/sprite-sheet.js');
   const b64=u8=>{let t='';for(let i=0;i<u8.length;i+=32768)t+=String.fromCharCode(...u8.subarray(i,i+32768));return btoa(t)};
   const out=[];for(const p of pages){const name=p.split('/').pop();const png=new Uint8Array(await (await fetch(R+p+'.png')).arrayBuffer()),json=new Uint8Array(await (await fetch(R+p+'.sprites.json')).arrayBuffer());

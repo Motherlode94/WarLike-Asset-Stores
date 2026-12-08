@@ -1,0 +1,351 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-mil-air",
+ "collections": [
+  "glb-military-aircraft",
+  "glb-military-drones"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "d7e31220"
+ },
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export"
+ ],
+ "certified": 13,
+ "models": {
+  "warlike-aircraft-attack-helicopter": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "58 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/16 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 23102 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-cargo-plane": {
+   "entries": 34,
+   "checks": {
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true,
+    "top": true,
+    "recolour": true,
+    "iso": true
+   },
+   "failures": [],
+   "notes": [
+    "pages decode to 942 MB: certified in 3 projects (one per view)",
+    "10 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/3 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 48194 sprite pixels drawn",
+    "40 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/17 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 63243 sprite pixels drawn",
+    "42 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/15 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 129155 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-fighter-jet": {
+   "entries": 19,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "58 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/20 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 69725 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-recon-drone": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "40 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/11 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 9885 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-transport-helicopter": {
+   "entries": 17,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "75 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/18 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 38410 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-cargo-hexacopter": {
+   "entries": 6,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/7 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 11081 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-combat-robot": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "124 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/13 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 26644 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-fpv-drone": {
+   "entries": 6,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "52 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/7 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 1047 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-loitering-munition": {
+   "entries": 6,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "26 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/7 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 6546 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-mule-robot": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "70 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/10 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 24379 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-quadcopter": {
+   "entries": 6,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "52 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/7 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 2428 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-sea-drone": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "44 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/10 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 19372 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-vtol-drone": {
+   "entries": 6,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied by Engine import: 0/7 (known anomaly: centre used; parts are centred so they attach exactly)",
+    "export: 1021 files, game started, 19694 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

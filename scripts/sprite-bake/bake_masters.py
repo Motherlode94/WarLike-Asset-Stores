@@ -47,7 +47,7 @@ sys.path.insert(0, HERE)
 import glb_pose as GP  # noqa: E402
 
 ENGINE = os.path.abspath(os.environ.get("WARLIKE_ENGINE", os.path.join(STORE, "..", "WarLike-Engine")))
-OUT = os.path.join(STORE, "assets", "free", "warlike-originals-2d", "master-sprites")
+OUT = os.path.join(STORE, "assets", "free", "warlike-originals-2d")  # one Store collection folder per source: glb-<collection>/
 SOURCES_ROOT = "assets/free/warlike"  # every <collection>/metadata.json of schema warlike.master-models.v1
 LAYER_DIR = ".sprite-bake-layers"  # temporary layer GLBs, served from the Engine checkout, never committed
 MASTER_PPM, RTS_PPM = 64, 32
@@ -58,7 +58,9 @@ MOUNTED = ("Turret", "Mount", "Cupola", "Mast", "CraneBase", "ArmBase", "LampMas
 KEY = {"Paint1": "#ff0000", "Paint2": "#00ff00", "Paint3": "#0000ff", "Insignia": "#ffffff"}
 MARGIN = 2
 HEADINGS = 16  # a mounted part turning about the vertical (turret sweep, radar spin…): 16 headings, shared by all clips
-LIMITS = {"master": 16 * 1024 * 1024, "rts": 1024 * 1024}
+# Engine pages: Engine imports ≤ 1 MB, and a faction variant re-encoded by the browser (Store « Variante pour Engine »,
+# canvas PNG) weighs up to 2.75 × the optimised page (measured on the air lot): 350 KB keeps every variant under 1 MB.
+LIMITS = {"master": 16 * 1024 * 1024, "rts": 350 * 1024}
 SUPERSAMPLE = 2  # the Sprite Baker frame is at most 2048 px: larger models get a lower master scale instead
 MAX_SIDE = 4096
 
@@ -206,7 +208,7 @@ def plan_model(key, meta):
         span = max(max(e[2] - e[0], e[3] - e[1]) for e in (canvas_ext(rt, tips, y, p, master) for _, _, y, p in views()))
         if span + 16 + 2 * max((math.hypot(q[0], q[2]) + abs(q[1]) for q in rings.values()), default=0) * master <= 2048:
             break
-    MASTER_PPM, RTS_PPM = master, master // 2
+    MASTER_PPM, RTS_PPM = master, min(32, master)  # Engine pages stay at 32 px/m (same scene scale) whenever the master allows it
     for fam, o, yaw, pitch in views():  # one canvas per view family: one pivot pixel for the 8 orientations
         e = canvas_ext(rt, tips, yaw, pitch, MASTER_PPM)
         a = ext.get(fam, e)
@@ -344,14 +346,14 @@ def write_pages(units, cw, ch, pivot, stem, sheet_meta, limit, mask_dir=None):
         name = os.path.basename(s)
         os.makedirs(os.path.dirname(s), exist_ok=True)
         open(s + ".png", "wb").write(data)
-        mpath = os.path.join(mask_dir, name + ".mask.png") if mask_dir else s + ".mask.png"
+        mpath = os.path.join(mask_dir, name + ".materials.png") if mask_dir else s + ".materials.png"
         os.makedirs(os.path.dirname(mpath), exist_ok=True)
         open(mpath, "wb").write(png_bytes(matlas))
         mrel = os.path.relpath(mpath, os.path.dirname(s))
         clips_json, sockets = [], {}
         for cname, frames, fps, loop in page:
             clips_json.append({"name": cname, "fps": fps, "loop": loop,
-                               "grid": {"columns": c, "rows": rows, "sequence": seqs[cname], "durations": [round(1 / fps, 4)] * len(seqs[cname])}})
+                               "grid": {"columns": c, "rows": rows, "sequence": seqs[cname], "durations": [1] * len(seqs[cname])}})
             for fr in frames:
                 for sn, v in fr[2].items():
                     sockets.setdefault(sn, {"clips": {}})["clips"].setdefault(cname, []).append(v)
@@ -386,7 +388,7 @@ def sockets_at(glb, names, clip, t, loop, cam, crop, scale, pivot=(0, 0, 0), mou
 def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, rings):
     coll, rel, m, doc = meta
     kind = coll
-    out_dir = os.path.join(OUT, coll)
+    out_dir = os.path.join(OUT, "glb-" + coll)
     os.makedirs(out_dir, exist_ok=True)
     par = {n["name"]: n["parent"] for n in m["nodes"]}
 
@@ -402,7 +404,7 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                       "destroyed": dest.get("url"), "destroyedSha256": dest.get("sha256")},
            "sizeMeters": m["size"], "units": "metres", "facing": doc["facing"], "bodyMotion": doc.get("bodyMotion"),
            "pixelsPerMeter": {"master": MASTER_PPM, "rts": RTS_PPM, "supersample": SUPERSAMPLE,
-                              "note": "rts = master downscaled ×0.5 (Engine imports these pages, ≤ 1 MB); 64 / 32 px/m, halved for the largest models"},
+                              "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"},
            "palettes": {"source": f"{rel}/metadata.json#palettes", "names": list(doc["palettes"]),
                         "slots": {"r": "Paint1", "g": "Paint2", "b": "Paint3", "white": "Insignia"},
                         "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"},
@@ -455,7 +457,8 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
             loadk = lambda n: Image.open(os.path.join(fdir, n + ".key.png")).convert("RGBA") if os.path.exists(os.path.join(fdir, n + ".key.png")) else load(n)
             lsockets = [] if ly in ("destroyed", "static") else [s for s in sockets if layer_of_socket(s) == ly]
             mounts = {k: v for k, v in rings.items() if k != "base"} if ly == "base" else None
-            for ppm, scale in ((MASTER_PPM, 1.0), (RTS_PPM, 0.5)):
+            # master pages (≤ 16 MB) and Engine pages (32 px/m, ≤ 1 MB); one set only when the master is already at 32 px/m (no duplicates)
+            for ppm, scale in ((MASTER_PPM, 1.0), (RTS_PPM, 0.5)) if RTS_PPM != MASTER_PPM else ((RTS_PPM, 1.0),):
                 units, cache = [], {}
                 for _, o, _, _ in vs:
                     cam = cams[(fam, o)]
@@ -496,11 +499,11 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                             units.append((f"{clip}_{o}", frames, fps, loop))
                 cw, ch = units[0][1][0][0].size
                 sub = {"destroyed": "damaged", "static": fam}.get(ly, "animations")
-                stem = os.path.join(out_dir, sub, f"{key}.{'' if ly in ('base', 'destroyed', 'static') else ly + '.'}{fam}.{ppm}")
+                stem = os.path.join(out_dir, sub, f"{key}.{'' if ly == 'base' else {'destroyed': 'wreck', 'static': 'static'}.get(ly, ly) + '.'}{fam}.{ppm}")  # unique names: Engine names objects after them
                 meta_sheet = {"id": f"{m['id']}.{ly}.{fam}.{ppm}", "model": m["id"], "layer": ly, "view": fam, "pixelsPerMeter": ppm,
                               "sourceSha256": dest.get("sha256") if ly == "destroyed" else m["glb"]["sha256"], "orientations": [o for _, o, _, _ in vs],
                               "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)"}
-                files = write_pages(units, cw, ch, (pivot64[0] * scale, pivot64[1] * scale), stem, meta_sheet, LIMITS["master" if ppm == MASTER_PPM else "rts"], os.path.join(out_dir, "masks", sub))
+                files = write_pages(units, cw, ch, (pivot64[0] * scale, pivot64[1] * scale), stem, meta_sheet, LIMITS["rts" if ppm == RTS_PPM else "master"], os.path.join(out_dir, "masks", sub))
                 tgt = {"destroyed": rec["destroyed"], "static": rec["static"]}.get(ly, rec["atlases"])
                 pre = sub + "/"
                 for f_ in files:
