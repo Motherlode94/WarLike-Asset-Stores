@@ -27,3 +27,10 @@ export function prunable(files,config,receipts){
 export function receiptFor(config,folder,entries,now=new Date().toISOString()){
  return {schema:'warlike.store.r2-receipt.v1',bucket:config.bucket,folder,copiedAt:now,files:Object.fromEntries(entries.map(e=>[e.rel,e.sha256]))};
 }
+
+/** The final, real dist count is authoritative, after receipt-verified pruning. */
+export function assertPagesFileBudget(total,config){
+ if(!Number.isSafeInteger(total)||total<0||!Number.isSafeInteger(config.maxPagesFiles)||config.maxPagesFiles<1||config.maxPagesFiles>19960)throw new Error('Invalid Pages file budget');
+ if(total>config.maxPagesFiles)throw new Error('Too many files for Cloudflare Pages ('+total+' / '+config.maxPagesFiles+'). Enable the R2 offload, run the R2 sync, or add a folder to "folders".');
+ return total;
+}

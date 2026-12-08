@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {isOffloaded,routesFor,offloadEnabled,prunable,receiptFor} from '../scripts/r2-plan.mjs';
+import {isOffloaded,routesFor,offloadEnabled,prunable,receiptFor,assertPagesFileBudget} from '../scripts/r2-plan.mjs';
 import {createHash} from 'node:crypto';
 import {toStoreAsset,storeVariants} from '../catalog-bundled.js';
 import {variantsFor} from '../scripts/build-model-variants.mjs';
-import {r2Key,serveFromR2,preconditionStatus,parseRange,contentTypeFor,cacheControlFor,CORS} from '../functions/_r2-assets.js';
+import {r2Key,serveFromR2,serveStoreAsset,preconditionStatus,parseRange,contentTypeFor,cacheControlFor,CORS} from '../functions/_r2-assets.js';
 
 const config=JSON.parse(await readFile(new URL('../r2-offload.json',import.meta.url),'utf8'));
 
@@ -161,4 +161,19 @@ test('the configured file limit stays under the Cloudflare Pages ceiling of the 
  // Cloudflare Pages refuses a deployment above 20,000 files on the Free plan (developers.cloudflare.com/pages/platform/limits).
  // The margin is what protects a deployment from a miscount; it must not reach zero.
  assert.ok(config.maxPagesFiles<=19960,'limit '+config.maxPagesFiles);assert.ok(20000-config.maxPagesFiles>=40,'at least 40 files of margin under the 20,000 ceiling');
+});
+
+test('the actual Pages budget permits the limit and rejects even one extra deployed file',()=>{
+ assert.equal(assertPagesFileBudget(config.maxPagesFiles,config),config.maxPagesFiles);
+ assert.throws(()=>assertPagesFileBudget(config.maxPagesFiles+1,config),/Too many files/);
+ assert.throws(()=>assertPagesFileBudget(1,{maxPagesFiles:20000}),/Invalid Pages file budget/);
+ assert.throws(()=>assertPagesFileBudget(NaN,config),/Invalid Pages file budget/);
+});
+
+test('new or changed local files take precedence over stale R2 objects in GET and HEAD',async()=>{
+ const key='assets/free/warlike-originals-2d/a/b.png';
+ const env={STORE_R2:fakeBucket({[key]:{body:'STALE',etag:'old',type:'image/png'}})};
+ const local=new Set([key]);
+ for(const method of ['GET','HEAD']){const r=await serveStoreAsset(ctx('/'+key+'?v=latest',env,method),local);assert.equal(r.headers.get('x-from'),'pages');}
+ const r=await serveStoreAsset(ctx('/'+key,env),new Set());assert.equal(r.headers.get('x-warlike-source'),'r2');assert.equal(await r.text(),'STALE');
 });

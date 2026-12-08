@@ -188,7 +188,7 @@ test('sprite sockets (hand, head, body, light) follow every frame, lights are se
 
 test('WAR MILITARY COLLECTION — infantry roles: 7 roles × 7 factions, their clips, crew weapons and the parachute',{skip:!has('infantry')},async()=>{
  const roles=['recrue','grenadier','mitrailleur-lourd','mortier','ingenieur','operateur-drone','parachutiste'];
- const people=all.filter(a=>a.id.startsWith('free-wlo2d-infantry-')&&a.kind==='actor');
+ const people=all.filter(a=>a.id.startsWith('free-wlo2d-infantry-')&&!a.id.startsWith('free-wlo2d-infantry-iso-')&&a.kind==='actor');
  assert.equal(people.length,49);assert.equal(new Set(people.map(a=>a.faction)).size,7);
  for(const r of roles)assert.equal(people.filter(a=>a.id.endsWith('-'+r)).length,7,r);
  const clip=(r,c)=>people.filter(a=>a.id.endsWith('-'+r)).every(a=>a.sheet.clips[c]);
@@ -209,6 +209,22 @@ test('WAR MILITARY COLLECTION — infantry roles: 7 roles × 7 factions, their c
  }
  const canopy=all.find(a=>a.id==='free-wlo2d-infantry-parachute');assert.ok(canopy?.sheet.clips.deploy&&canopy.sheet.clips.open&&canopy.sheet.clips.collapse);
  assert.equal(canopy.materials.slots[0].id,'fabric');
+});
+
+test('WAR MILITARY COLLECTION — MIL.06 isometric infantry: 22 roles × 8 clips × 8 directions, faction presets',{skip:!has('infantry-iso')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-infantry-iso-'));assert.equal(list.length,22);
+ const dirs=['e','se','s','sw','w','nw','n','ne'];
+ for(const a of list){
+  const d=await json(a.sheet.json),names=engineAccepts(d);assert.equal(names.size,64,a.id+': 8 clips × 8 directions');
+  for(const base of ['idle','walk','run','death'])for(const dir of dirs)assert.ok(names.has(base+'_'+dir),a.id+' '+base+'_'+dir);
+  assert.deepEqual(a.directions,dirs);assert.equal(a.perspective,'iso');assert.equal(Object.keys(a.factionPaints).length,7);
+  assert.ok((await read(a.spriteUrl)).length<=1048576,a.id+' under 1 MB');
+  assert.ok(d.sockets.hand.clips['walk_se'].every(Boolean)&&d.sockets.head.clips['idle_n'].every(Boolean),a.id+' hand and head sockets on every frame');
+  for(const dir of dirs)for(const f of d.sockets.head.clips['death_'+dir])assert.ok(f.x>=0&&f.x<=d.cell.width&&f.y>=0&&f.y<=d.cell.height,a.id+' death_'+dir+': the fallen body stays inside its cell ('+f.x+', '+f.y+')');
+  if(d.sockets.muzzle?.clips.attack_w?.[0])assert.ok(Math.abs(Math.abs(d.sockets.muzzle.clips.attack_w[0].angle)-180)<60,a.id+': the muzzle socket points left when facing west');
+  for(const [fid,p] of Object.entries(a.factionPaints))assert.ok(/^#[0-9a-f]{6}$/i.test(p.uniform)&&/^#[0-9a-f]{6}$/i.test(p.gear)&&/^#[0-9a-f]{6}$/i.test(p.faction),fid);
+ }
+ const hmg=list.find(a=>a.id.endsWith('-mitrailleur-lourd'));assert.ok(hmg.sheet.clips.attack_deployed_se,'the tripod gun fires in 2.5D too');
 });
 
 test('WAR MILITARY COLLECTION — armour and land vehicles from above: the 17 missing vehicles, states, turrets, faction paints',{skip:!has('armor-topdown')},async()=>{
