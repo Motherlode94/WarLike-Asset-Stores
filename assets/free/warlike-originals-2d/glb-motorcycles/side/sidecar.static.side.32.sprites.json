@@ -1,0 +1,272 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "sidecar.static.side.32.png",
+ "cell": {
+  "width": 73,
+  "height": 47
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49781,
+  "y": 0.96936
+ },
+ "warlikeOriginals": {
+  "id": "warlike-moto-sidecar.static.side.32",
+  "model": "warlike-moto-sidecar",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "e6ed019cf75a8d72a60abd092ff08916569c5dae9b4f23dd42ffd018cfd040b5",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49781,
+   "y": 0.96936
+  },
+  "pivotPx": [
+   36.34,
+   45.56
+  ],
+  "materials": {
+   "mask": "../masks/side/sidecar.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "hand_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 44.0,
+      "y": 8.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 28.7,
+      "y": 8.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "hand_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 44.0,
+      "y": 8.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 28.7,
+      "y": 8.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 56.9,
+      "y": 15.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 15.7,
+      "y": 15.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 2.1,
+      "y": 35.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 70.6,
+      "y": 35.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "foot_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 31.9,
+      "y": 34.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 40.8,
+      "y": 34.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "foot_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 31.9,
+      "y": 34.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 40.8,
+      "y": 34.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 29.9,
+      "y": 23.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 42.7,
+      "y": 23.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "rider": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 35.0,
+      "y": 18.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 37.6,
+      "y": 18.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pillion": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 26.2,
+      "y": 18.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 46.5,
+      "y": 18.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_chase": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -70.2,
+      "y": -8.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 142.9,
+      "y": -8.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 35.7,
+      "y": 0.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 37.0,
+      "y": 0.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
