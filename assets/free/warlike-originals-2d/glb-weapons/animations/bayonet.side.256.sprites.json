@@ -1,0 +1,111 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "bayonet.side.256.png",
+ "cell": {
+  "width": 142,
+  "height": 20
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50056,
+  "y": 0.498
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-bayonet-side",
+  "model": "warlike-weapon-bayonet",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "a4672ee1f959934a6c62edc182a5626b21563c6bc56fa14555c144081376146d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50056,
+   "y": 0.498
+  },
+  "pivotPx": [
+   71.08,
+   9.96
+  ],
+  "materials": {
+   "mask": "../masks/animations/bayonet.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-bayonet.base.side.256"
+ },
+ "sockets": {
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 71.1,
+      "y": 10.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 71.1,
+      "y": 10.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 139.4,
+      "y": 10.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 2.7,
+      "y": 10.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

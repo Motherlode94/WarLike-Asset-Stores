@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "rocket-launcher.wreck.side.256.png",
+ "cell": {
+  "width": 344,
+  "height": 72
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50035,
+  "y": 0.73597
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-rocket-launcher-side-epave",
+  "model": "warlike-weapon-rocket-launcher",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "24ea762329a159047e7317cba213fd470429d041fca04d11d89b5af5289dd688",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50035,
+   "y": 0.73597
+  },
+  "pivotPx": [
+   172.12,
+   52.99
+  ],
+  "materials": {
+   "mask": "../masks/damaged/rocket-launcher.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-rocket-launcher.destroyed.side.256"
+ }
+}

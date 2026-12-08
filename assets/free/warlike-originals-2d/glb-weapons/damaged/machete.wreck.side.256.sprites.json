@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "machete.wreck.side.256.png",
+ "cell": {
+  "width": 260,
+  "height": 24
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50358,
+  "y": 0.47875
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-machete-side-epave",
+  "model": "warlike-weapon-machete",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "a4f87586b6712a05af732bce83fe4363cf0c50fd2cd1e8063b42ed4b271de8e7",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50358,
+   "y": 0.47875
+  },
+  "pivotPx": [
+   130.93,
+   11.49
+  ],
+  "materials": {
+   "mask": "../masks/damaged/machete.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-machete.destroyed.side.256"
+ }
+}

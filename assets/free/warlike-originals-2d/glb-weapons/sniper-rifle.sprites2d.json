@@ -1,0 +1,535 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-sniper-rifle",
+ "name": "Fusil de précision à verrou",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/sniper-rifle.glb",
+  "sha256": "4d1f63df3415646791cbc11b1a3fe580dbeced324f7a19422590e73162392b09",
+  "destroyed": "./assets/free/warlike/weapons/damaged/sniper-rifle.glb",
+  "destroyedSha256": "a3ed951991f367522c41cef3475869edb589078926a2c5a3c28638aa1e0e23d1",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.22,
+  "height": 0.377,
+  "length": 1.372
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "stock",
+    "support",
+    "muzzle",
+    "magazine",
+    "eject",
+    "optic",
+    "grip"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Reload",
+    "BipodFold"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Bolt",
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reload": {
+   "duration": 1.8,
+   "loop": false,
+   "fps": 2.222,
+   "frames": 5,
+   "nodes": [
+    "Magazine"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BipodFold": {
+   "duration": 0.5,
+   "loop": false,
+   "fps": 8.0,
+   "frames": 5,
+   "nodes": [
+    "Bipod"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/sniper-rifle.static.top.256.png",
+   "mask": "masks/top/sniper-rifle.static.top.256.materials.png",
+   "json": "top/sniper-rifle.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    476,
+    476
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 46279,
+   "pivotPx": [
+    237.7,
+    237.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/sniper-rifle.static.iso.256.png",
+   "mask": "masks/iso/sniper-rifle.static.iso.256.materials.png",
+   "json": "iso/sniper-rifle.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    476,
+    250
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 55152,
+   "pivotPx": [
+    237.7,
+    139.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/sniper-rifle.static.side.256.png",
+   "mask": "masks/side/sniper-rifle.static.side.256.materials.png",
+   "json": "side/sniper-rifle.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    476,
+    102
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9011,
+   "pivotPx": [
+    237.4,
+    47.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/sniper-rifle.top.256.png",
+   "mask": "masks/animations/sniper-rifle.top.256.materials.png",
+   "json": "animations/sniper-rifle.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "BipodFold_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "BipodFold_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "BipodFold_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "BipodFold_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "BipodFold_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "BipodFold_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "BipodFold_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne",
+    "BipodFold_ne"
+   ],
+   "cell": [
+    476,
+    476
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 165322,
+   "pivotPx": [
+    237.7,
+    237.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/sniper-rifle.iso.256.png",
+   "mask": "masks/animations/sniper-rifle.iso.256.materials.png",
+   "json": "animations/sniper-rifle.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "BipodFold_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "BipodFold_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "BipodFold_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "BipodFold_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "BipodFold_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "BipodFold_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "BipodFold_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne",
+    "BipodFold_ne"
+   ],
+   "cell": [
+    476,
+    254
+   ],
+   "columns": 7,
+   "rows": 11,
+   "cells": 76,
+   "bytes": 223834,
+   "pivotPx": [
+    237.7,
+    139.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/sniper-rifle.side.256.png",
+   "mask": "masks/animations/sniper-rifle.side.256.materials.png",
+   "json": "animations/sniper-rifle.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Reload_right",
+    "BipodFold_right",
+    "Idle_left",
+    "Fire_left",
+    "Reload_left",
+    "BipodFold_left"
+   ],
+   "cell": [
+    476,
+    102
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 20,
+   "bytes": 51379,
+   "pivotPx": [
+    237.4,
+    47.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/sniper-rifle.wreck.top.256.png",
+   "mask": "masks/damaged/sniper-rifle.wreck.top.256.materials.png",
+   "json": "damaged/sniper-rifle.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    476,
+    476
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44330,
+   "pivotPx": [
+    237.7,
+    237.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/sniper-rifle.wreck.iso.256.png",
+   "mask": "masks/damaged/sniper-rifle.wreck.iso.256.materials.png",
+   "json": "damaged/sniper-rifle.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    476,
+    250
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53243,
+   "pivotPx": [
+    237.7,
+    139.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/sniper-rifle.wreck.side.256.png",
+   "mask": "masks/damaged/sniper-rifle.wreck.side.256.materials.png",
+   "json": "damaged/sniper-rifle.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    476,
+    102
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 8569,
+   "pivotPx": [
+    237.4,
+    47.2
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/sniper-rifle.png",
+  "board": "previews/sniper-rifle.board.png"
+ }
+}

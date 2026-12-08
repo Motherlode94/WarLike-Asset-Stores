@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "revolver-long.wreck.side.256.png",
+ "cell": {
+  "width": 148,
+  "height": 48
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50209,
+  "y": 0.57708
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-revolver-long-side-epave",
+  "model": "warlike-weapon-revolver-long",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "8e1105f2e41d8f10f87f4168b7516c8912e66348b76c82cadb62da552a308dd1",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50209,
+   "y": 0.57708
+  },
+  "pivotPx": [
+   74.31,
+   27.7
+  ],
+  "materials": {
+   "mask": "../masks/damaged/revolver-long.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-revolver-long.destroyed.side.256"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "smg-tactical.wreck.side.256.png",
+ "cell": {
+  "width": 246,
+  "height": 82
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50163,
+  "y": 0.52963
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-smg-tactical-side-epave",
+  "model": "warlike-weapon-smg-tactical",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "3675e2b37ed2b473729d8b79eb1925e9d75cc87d34150ff3fba2707d96bb213d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50163,
+   "y": 0.52963
+  },
+  "pivotPx": [
+   123.4,
+   43.43
+  ],
+  "materials": {
+   "mask": "../masks/damaged/smg-tactical.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-smg-tactical.destroyed.side.256"
+ }
+}

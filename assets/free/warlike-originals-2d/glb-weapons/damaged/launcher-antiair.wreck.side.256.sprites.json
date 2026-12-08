@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "launcher-antiair.wreck.side.256.png",
+ "cell": {
+  "width": 412,
+  "height": 62
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49942,
+  "y": 0.67145
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-launcher-antiair-side-epave",
+  "model": "warlike-weapon-launcher-antiair",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "96d9421f51f8a147932b3f8b75c85219bb4517f39fda7a6483ffa5f0a334ce79",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49942,
+   "y": 0.67145
+  },
+  "pivotPx": [
+   205.76,
+   41.63
+  ],
+  "materials": {
+   "mask": "../masks/damaged/launcher-antiair.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-launcher-antiair.destroyed.side.256"
+ }
+}

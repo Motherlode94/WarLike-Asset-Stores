@@ -1,0 +1,497 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-grenade-frag",
+ "name": "Grenade à fragmentation",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/grenade-frag.glb",
+  "sha256": "c7d69d1c718ac03445e8b890250cfa86845799205050509f83e406ed6ed210a6",
+  "destroyed": "./assets/free/warlike/weapons/damaged/grenade-frag.glb",
+  "destroyedSha256": "6169fa23f46169b8218e586d1d45801913d1de28dd6e505a955453d8acc7f4ee",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.066,
+  "height": 0.086,
+  "length": 0.071
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "grip"
+   ],
+   "clips": [
+    "Idle",
+    "PullPin",
+    "LeverRelease"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PullPin": {
+   "duration": 0.3,
+   "loop": false,
+   "fps": 13.333,
+   "frames": 5,
+   "nodes": [
+    "Pin"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "LeverRelease": {
+   "duration": 0.25,
+   "loop": false,
+   "fps": 16.0,
+   "frames": 5,
+   "nodes": [
+    "Lever"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/grenade-frag.static.top.256.png",
+   "mask": "masks/top/grenade-frag.static.top.256.materials.png",
+   "json": "top/grenade-frag.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    26,
+    26
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 5123,
+   "pivotPx": [
+    12.5,
+    12.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/grenade-frag.static.iso.256.png",
+   "mask": "masks/iso/grenade-frag.static.iso.256.materials.png",
+   "json": "iso/grenade-frag.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    26,
+    32
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 6693,
+   "pivotPx": [
+    12.9,
+    19.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/grenade-frag.static.side.256.png",
+   "mask": "masks/side/grenade-frag.static.side.256.materials.png",
+   "json": "side/grenade-frag.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    26,
+    28
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1491,
+   "pivotPx": [
+    12.4,
+    17.1
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-frag.top.256.png",
+   "mask": "masks/animations/grenade-frag.top.256.materials.png",
+   "json": "animations/grenade-frag.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PullPin_e",
+    "LeverRelease_e",
+    "Idle_se",
+    "PullPin_se",
+    "LeverRelease_se",
+    "Idle_s",
+    "PullPin_s",
+    "LeverRelease_s",
+    "Idle_sw",
+    "PullPin_sw",
+    "LeverRelease_sw",
+    "Idle_w",
+    "PullPin_w",
+    "LeverRelease_w",
+    "Idle_nw",
+    "PullPin_nw",
+    "LeverRelease_nw",
+    "Idle_n",
+    "PullPin_n",
+    "LeverRelease_n",
+    "Idle_ne",
+    "PullPin_ne",
+    "LeverRelease_ne"
+   ],
+   "cell": [
+    70,
+    70
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 18281,
+   "pivotPx": [
+    34.5,
+    34.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-frag.iso.256.png",
+   "mask": "masks/animations/grenade-frag.iso.256.materials.png",
+   "json": "animations/grenade-frag.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PullPin_e",
+    "LeverRelease_e",
+    "Idle_se",
+    "PullPin_se",
+    "LeverRelease_se",
+    "Idle_s",
+    "PullPin_s",
+    "LeverRelease_s",
+    "Idle_sw",
+    "PullPin_sw",
+    "LeverRelease_sw",
+    "Idle_w",
+    "PullPin_w",
+    "LeverRelease_w",
+    "Idle_nw",
+    "PullPin_nw",
+    "LeverRelease_nw",
+    "Idle_n",
+    "PullPin_n",
+    "LeverRelease_n",
+    "Idle_ne",
+    "PullPin_ne",
+    "LeverRelease_ne"
+   ],
+   "cell": [
+    70,
+    48
+   ],
+   "columns": 8,
+   "rows": 9,
+   "cells": 72,
+   "bytes": 30052,
+   "pivotPx": [
+    34.9,
+    35.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-frag.side.256.png",
+   "mask": "masks/animations/grenade-frag.side.256.materials.png",
+   "json": "animations/grenade-frag.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "PullPin_right",
+    "LeverRelease_right",
+    "Idle_left",
+    "PullPin_left",
+    "LeverRelease_left"
+   ],
+   "cell": [
+    64,
+    38
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 15,
+   "bytes": 4288,
+   "pivotPx": [
+    32.4,
+    27.1
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-frag.wreck.top.256.png",
+   "mask": "masks/damaged/grenade-frag.wreck.top.256.materials.png",
+   "json": "damaged/grenade-frag.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    26,
+    26
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 4873,
+   "pivotPx": [
+    12.5,
+    12.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-frag.wreck.iso.256.png",
+   "mask": "masks/damaged/grenade-frag.wreck.iso.256.materials.png",
+   "json": "damaged/grenade-frag.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    26,
+    30
+   ],
+   "columns": 4,
+   "rows": 2,
+   "cells": 8,
+   "bytes": 5870,
+   "pivotPx": [
+    12.9,
+    17.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-frag.wreck.side.256.png",
+   "mask": "masks/damaged/grenade-frag.wreck.side.256.materials.png",
+   "json": "damaged/grenade-frag.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    26,
+    28
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1449,
+   "pivotPx": [
+    12.4,
+    17.1
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/grenade-frag.png",
+  "board": "previews/grenade-frag.board.png"
+ }
+}

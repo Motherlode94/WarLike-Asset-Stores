@@ -1,0 +1,502 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-pistol-suppressed",
+ "name": "Pistolet silencieux",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/pistol-suppressed.glb",
+  "sha256": "60194cc27b66de84bec88efc70f7e0f4c44a8b8bc0b2c6b5f838b107784c21a6",
+  "destroyed": "./assets/free/warlike/weapons/damaged/pistol-suppressed.glb",
+  "destroyedSha256": "66a3d382a135dec18804adc526c2777d31e34f7bfd0d7117147123581212752a",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.032,
+  "height": 0.166,
+  "length": 0.357
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "muzzle",
+    "eject",
+    "magazine",
+    "grip",
+    "optic"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Reload"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.14,
+   "loop": false,
+   "fps": 28.571,
+   "frames": 5,
+   "nodes": [
+    "Slide",
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reload": {
+   "duration": 1.4,
+   "loop": false,
+   "fps": 2.857,
+   "frames": 5,
+   "nodes": [
+    "Magazine"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/pistol-suppressed.static.top.256.png",
+   "mask": "masks/top/pistol-suppressed.static.top.256.materials.png",
+   "json": "top/pistol-suppressed.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    162,
+    162
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 8097,
+   "pivotPx": [
+    81.4,
+    81.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/pistol-suppressed.static.iso.256.png",
+   "mask": "masks/iso/pistol-suppressed.static.iso.256.materials.png",
+   "json": "iso/pistol-suppressed.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    164,
+    90
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 12315,
+   "pivotPx": [
+    82.0,
+    57.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/pistol-suppressed.static.side.256.png",
+   "mask": "masks/side/pistol-suppressed.static.side.256.materials.png",
+   "json": "side/pistol-suppressed.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    162,
+    48
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 2678,
+   "pivotPx": [
+    81.2,
+    24.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/pistol-suppressed.top.256.png",
+   "mask": "masks/animations/pistol-suppressed.top.256.materials.png",
+   "json": "animations/pistol-suppressed.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    162,
+    162
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 31074,
+   "pivotPx": [
+    81.4,
+    81.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/pistol-suppressed.iso.256.png",
+   "mask": "masks/animations/pistol-suppressed.iso.256.materials.png",
+   "json": "animations/pistol-suppressed.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    164,
+    116
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 48,
+   "bytes": 33265,
+   "pivotPx": [
+    82.0,
+    57.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/pistol-suppressed.side.256.png",
+   "mask": "masks/animations/pistol-suppressed.side.256.materials.png",
+   "json": "animations/pistol-suppressed.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Reload_right",
+    "Idle_left",
+    "Fire_left",
+    "Reload_left"
+   ],
+   "cell": [
+    162,
+    82
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 9338,
+   "pivotPx": [
+    81.2,
+    24.5
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/pistol-suppressed.wreck.top.256.png",
+   "mask": "masks/damaged/pistol-suppressed.wreck.top.256.materials.png",
+   "json": "damaged/pistol-suppressed.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    162,
+    162
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7788,
+   "pivotPx": [
+    81.4,
+    81.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/pistol-suppressed.wreck.iso.256.png",
+   "mask": "masks/damaged/pistol-suppressed.wreck.iso.256.materials.png",
+   "json": "damaged/pistol-suppressed.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    164,
+    90
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 11551,
+   "pivotPx": [
+    82.0,
+    57.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/pistol-suppressed.wreck.side.256.png",
+   "mask": "masks/damaged/pistol-suppressed.wreck.side.256.materials.png",
+   "json": "damaged/pistol-suppressed.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    162,
+    44
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 2468,
+   "pivotPx": [
+    81.2,
+    24.5
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/pistol-suppressed.png",
+  "board": "previews/pistol-suppressed.board.png"
+ }
+}
