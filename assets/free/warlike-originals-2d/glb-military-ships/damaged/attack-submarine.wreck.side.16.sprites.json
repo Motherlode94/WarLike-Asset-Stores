@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "attack-submarine.wreck.side.16.png",
+ "cell": {
+  "width": 614,
+  "height": 168
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49883,
+  "y": 0.97899
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-attack-submarine-side-epave",
+  "model": "warlike-ship-attack-submarine",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "ec78ffbc67f52054a6c37a9750d03e97bdc21f6e32003df5176cc6a8d2e1b0e4",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49883,
+   "y": 0.97899
+  },
+  "pivotPx": [
+   306.28,
+   164.47
+  ],
+  "materials": {
+   "mask": "../masks/damaged/attack-submarine.wreck.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-attack-submarine.destroyed.side.16"
+ }
+}

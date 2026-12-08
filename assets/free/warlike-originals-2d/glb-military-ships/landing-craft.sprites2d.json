@@ -1,0 +1,782 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-ship-landing-craft",
+ "name": "Barge de débarquement",
+ "kind": "military-ships",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-ships/metadata.json",
+  "glb": "./assets/free/warlike/military-ships/landing-craft.glb",
+  "sha256": "ec37fa048d4e2311dc8de74004b4707560aa5b0273136b728e25ac638c6089ac",
+  "destroyed": "./assets/free/warlike/military-ships/damaged/landing-craft.glb",
+  "destroyedSha256": "4b5c28df00b912fab8eca0f01bf0ac59c38d1709c272af22cb806f97168654e1"
+ },
+ "sizeMeters": {
+  "width": 6.28,
+  "height": 7.404,
+  "length": 21.01
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine sails, rolls and pitches the ship; wakes are separate effects",
+ "pixelsPerMeter": {
+  "master": 32,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages: the master itself here (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-ships/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "vehicle",
+    "passengers",
+    "helm",
+    "waterline",
+    "wake",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "PropSpin",
+    "RudderTurn",
+    "RampOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "radar": {
+   "root": "Radar",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "RadarSpin"
+   ],
+   "pivotNode": "Radar",
+   "pivotMeters": [
+    0,
+    6,
+    -8.06
+   ],
+   "composite": "its pivot (the Radar node) goes on the base socket mount_radar; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "radar"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.5,
+   "loop": true,
+   "fps": 16.0,
+   "frames": 8,
+   "nodes": [
+    "Prop_L",
+    "Prop_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder_L",
+    "Rudder_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RadarSpin": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Radar"
+   ],
+   "layers": [
+    "radar"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "RampOpen": {
+   "duration": 2.5,
+   "loop": false,
+   "fps": 1.6,
+   "frames": 5,
+   "nodes": [
+    "Ramp"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/landing-craft.static.top.32.png",
+   "mask": "masks/top/landing-craft.static.top.32.materials.png",
+   "json": "top/landing-craft.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    700,
+    700
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 138213,
+   "pivotPx": [
+    350.85,
+    350.85
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/landing-craft.static.iso.32.png",
+   "mask": "masks/iso/landing-craft.static.iso.32.materials.png",
+   "json": "iso/landing-craft.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    700,
+    520
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 144833,
+   "pivotPx": [
+    350.85,
+    348.06
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/landing-craft.static.side.32.png",
+   "mask": "masks/side/landing-craft.static.side.32.materials.png",
+   "json": "side/landing-craft.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    700,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 14986,
+   "pivotPx": [
+    350.59,
+    240.39
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.top.32.p1.png",
+   "mask": "masks/animations/landing-craft.top.32.p1.materials.png",
+   "json": "animations/landing-craft.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "RampOpen_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "RampOpen_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s"
+   ],
+   "cell": [
+    798,
+    798
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 23,
+   "bytes": 228193,
+   "pivotPx": [
+    398.85,
+    398.85
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.top.32.p2.png",
+   "mask": "masks/animations/landing-craft.top.32.p2.materials.png",
+   "json": "animations/landing-craft.top.32.p2.sprites.json",
+   "clips": [
+    "RampOpen_s",
+    "Idle_sw",
+    "PropSpin_sw",
+    "RudderTurn_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "PropSpin_nw"
+   ],
+   "cell": [
+    798,
+    798
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 228529,
+   "pivotPx": [
+    398.85,
+    398.85
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.top.32.p3.png",
+   "mask": "masks/animations/landing-craft.top.32.p3.materials.png",
+   "json": "animations/landing-craft.top.32.p3.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "PropSpin_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    798,
+    798
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 23,
+   "bytes": 242116,
+   "pivotPx": [
+    398.85,
+    398.85
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.top.32.p4.png",
+   "mask": "masks/animations/landing-craft.top.32.p4.materials.png",
+   "json": "animations/landing-craft.top.32.p4.sprites.json",
+   "clips": [
+    "RampOpen_ne"
+   ],
+   "cell": [
+    798,
+    798
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 70255,
+   "pivotPx": [
+    398.85,
+    398.85
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.radar.top.32.png",
+   "mask": "masks/animations/landing-craft.radar.top.32.materials.png",
+   "json": "animations/landing-craft.radar.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    60,
+    60
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 1888,
+   "pivotPx": [
+    29.85,
+    29.85
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.iso.32.p1.png",
+   "mask": "masks/animations/landing-craft.iso.32.p1.materials.png",
+   "json": "animations/landing-craft.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "RampOpen_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "RampOpen_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "PropSpin_sw",
+    "RudderTurn_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    798,
+    520
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 35,
+   "bytes": 307859,
+   "pivotPx": [
+    398.85,
+    348.06
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.iso.32.p2.png",
+   "mask": "masks/animations/landing-craft.iso.32.p2.materials.png",
+   "json": "animations/landing-craft.iso.32.p2.sprites.json",
+   "clips": [
+    "RampOpen_w",
+    "Idle_nw",
+    "PropSpin_nw",
+    "RudderTurn_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    798,
+    520
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 291428,
+   "pivotPx": [
+    398.85,
+    348.06
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.iso.32.p3.png",
+   "mask": "masks/animations/landing-craft.iso.32.p3.materials.png",
+   "json": "animations/landing-craft.iso.32.p3.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    798,
+    520
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 114427,
+   "pivotPx": [
+    398.85,
+    348.06
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.radar.iso.32.png",
+   "mask": "masks/animations/landing-craft.radar.iso.32.materials.png",
+   "json": "animations/landing-craft.radar.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    60,
+    54
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 9791,
+   "pivotPx": [
+    29.85,
+    27.06
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.side.32.png",
+   "mask": "masks/animations/landing-craft.side.32.materials.png",
+   "json": "animations/landing-craft.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "PropSpin_right",
+    "RudderTurn_right",
+    "RampOpen_right",
+    "Idle_left",
+    "PropSpin_left",
+    "RudderTurn_left",
+    "RampOpen_left"
+   ],
+   "cell": [
+    796,
+    244
+   ],
+   "columns": 3,
+   "rows": 9,
+   "cells": 25,
+   "bytes": 119073,
+   "pivotPx": [
+    398.59,
+    240.39
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/landing-craft.radar.side.32.png",
+   "mask": "masks/animations/landing-craft.radar.side.32.materials.png",
+   "json": "animations/landing-craft.radar.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RadarSpin_right",
+    "Idle_left",
+    "RadarSpin_left"
+   ],
+   "cell": [
+    58,
+    34
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 1402,
+   "pivotPx": [
+    28.59,
+    17.39
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.wreck.top.32.png",
+   "mask": "masks/damaged/landing-craft.wreck.top.32.materials.png",
+   "json": "damaged/landing-craft.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    754,
+    754
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 138010,
+   "pivotPx": [
+    376.85,
+    376.85
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.wreck.iso.32.png",
+   "mask": "masks/damaged/landing-craft.wreck.iso.32.materials.png",
+   "json": "damaged/landing-craft.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    754,
+    520
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 161330,
+   "pivotPx": [
+    376.85,
+    348.06
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.wreck.side.32.png",
+   "mask": "masks/damaged/landing-craft.wreck.side.32.materials.png",
+   "json": "damaged/landing-craft.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    754,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16071,
+   "pivotPx": [
+    376.59,
+    240.39
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/landing-craft.png",
+  "board": "previews/landing-craft.board.png"
+ }
+}

@@ -1,0 +1,1080 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-ship-assault-rib",
+ "name": "Semi-rigide d'assaut",
+ "kind": "military-ships",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-ships/metadata.json",
+  "glb": "./assets/free/warlike/military-ships/assault-rib.glb",
+  "sha256": "79068a8102d36ff65dd88cbd0cd93b1f9651e9d25bae5f5586c0064b874c9aba",
+  "destroyed": "./assets/free/warlike/military-ships/damaged/assault-rib.glb",
+  "destroyedSha256": "c7de45a59ee9c153c02e04ff8e07935ea546f57b08067a49c03c34b534cdf0ea"
+ },
+ "sizeMeters": {
+  "width": 2.84,
+  "height": 2.43,
+  "length": 7.788
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine sails, rolls and pitches the ship; wakes are separate effects",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = master downscaled ×0.5 (Engine imports these pages, ≤ 1 MB); 64 / 32 px/m, halved for the largest models"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-ships/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "gunner",
+    "helm",
+    "passengers",
+    "waterline",
+    "wake",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "OutboardTurn"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "mount": {
+   "root": "Mount",
+   "drawOrder": 1,
+   "sockets": [
+    "muzzle"
+   ],
+   "clips": [
+    "Idle",
+    "TurretSweep",
+    "GunElevate",
+    "Fire"
+   ],
+   "pivotNode": "Mount",
+   "pivotMeters": [
+    0,
+    0.85,
+    1.9
+   ],
+   "composite": "its pivot (the Mount node) goes on the base socket mount_mount; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "mount"
+   ]
+  },
+  "OutboardTurn": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Outboard"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TurretSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Mount"
+   ],
+   "layers": [
+    "mount"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "GunElevate": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  },
+  "Fire": {
+   "duration": 0.8,
+   "loop": false,
+   "fps": 5.0,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/assault-rib.static.top.64.png",
+   "mask": "masks/top/assault-rib.static.top.64.materials.png",
+   "json": "top/assault-rib.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    504,
+    504
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 150713,
+   "pivotPx": [
+    252.6,
+    252.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/assault-rib.static.top.32.png",
+   "mask": "masks/top/assault-rib.static.top.32.materials.png",
+   "json": "top/assault-rib.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    252,
+    252
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 105217,
+   "pivotPx": [
+    126.3,
+    126.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/assault-rib.static.iso.64.png",
+   "mask": "masks/iso/assault-rib.static.iso.64.materials.png",
+   "json": "iso/assault-rib.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    504,
+    366
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 159226,
+   "pivotPx": [
+    252.6,
+    241.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/assault-rib.static.iso.32.png",
+   "mask": "masks/iso/assault-rib.static.iso.32.materials.png",
+   "json": "iso/assault-rib.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    252,
+    183
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 109599,
+   "pivotPx": [
+    126.3,
+    120.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/assault-rib.static.side.64.png",
+   "mask": "masks/side/assault-rib.static.side.64.materials.png",
+   "json": "side/assault-rib.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    504,
+    162
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 13472,
+   "pivotPx": [
+    252.4,
+    158.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/assault-rib.static.side.32.png",
+   "mask": "masks/side/assault-rib.static.side.32.materials.png",
+   "json": "side/assault-rib.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    252,
+    81
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 14014,
+   "pivotPx": [
+    126.2,
+    79.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.top.64.png",
+   "mask": "masks/animations/assault-rib.top.64.materials.png",
+   "json": "animations/assault-rib.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "OutboardTurn_e",
+    "Idle_se",
+    "OutboardTurn_se",
+    "Idle_s",
+    "OutboardTurn_s",
+    "Idle_sw",
+    "OutboardTurn_sw",
+    "Idle_w",
+    "OutboardTurn_w",
+    "Idle_nw",
+    "OutboardTurn_nw",
+    "Idle_n",
+    "OutboardTurn_n",
+    "Idle_ne",
+    "OutboardTurn_ne"
+   ],
+   "cell": [
+    524,
+    524
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 393223,
+   "pivotPx": [
+    262.6,
+    262.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.top.32.png",
+   "mask": "masks/animations/assault-rib.top.32.materials.png",
+   "json": "animations/assault-rib.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "OutboardTurn_e",
+    "Idle_se",
+    "OutboardTurn_se",
+    "Idle_s",
+    "OutboardTurn_s",
+    "Idle_sw",
+    "OutboardTurn_sw",
+    "Idle_w",
+    "OutboardTurn_w",
+    "Idle_nw",
+    "OutboardTurn_nw",
+    "Idle_n",
+    "OutboardTurn_n",
+    "Idle_ne",
+    "OutboardTurn_ne"
+   ],
+   "cell": [
+    262,
+    262
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 234421,
+   "pivotPx": [
+    131.3,
+    131.3
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.mount.top.64.png",
+   "mask": "masks/animations/assault-rib.mount.top.64.materials.png",
+   "json": "animations/assault-rib.mount.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    162,
+    162
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 112670,
+   "pivotPx": [
+    80.6,
+    80.6
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.mount.top.32.png",
+   "mask": "masks/animations/assault-rib.mount.top.32.materials.png",
+   "json": "animations/assault-rib.mount.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    81,
+    81
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 79904,
+   "pivotPx": [
+    40.3,
+    40.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.iso.64.png",
+   "mask": "masks/animations/assault-rib.iso.64.materials.png",
+   "json": "animations/assault-rib.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "OutboardTurn_e",
+    "Idle_se",
+    "OutboardTurn_se",
+    "Idle_s",
+    "OutboardTurn_s",
+    "Idle_sw",
+    "OutboardTurn_sw",
+    "Idle_w",
+    "OutboardTurn_w",
+    "Idle_nw",
+    "OutboardTurn_nw",
+    "Idle_n",
+    "OutboardTurn_n",
+    "Idle_ne",
+    "OutboardTurn_ne"
+   ],
+   "cell": [
+    524,
+    370
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 40,
+   "bytes": 391965,
+   "pivotPx": [
+    262.6,
+    241.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.iso.32.png",
+   "mask": "masks/animations/assault-rib.iso.32.materials.png",
+   "json": "animations/assault-rib.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "OutboardTurn_e",
+    "Idle_se",
+    "OutboardTurn_se",
+    "Idle_s",
+    "OutboardTurn_s",
+    "Idle_sw",
+    "OutboardTurn_sw",
+    "Idle_w",
+    "OutboardTurn_w",
+    "Idle_nw",
+    "OutboardTurn_nw",
+    "Idle_n",
+    "OutboardTurn_n",
+    "Idle_ne",
+    "OutboardTurn_ne"
+   ],
+   "cell": [
+    262,
+    185
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 40,
+   "bytes": 260017,
+   "pivotPx": [
+    131.3,
+    120.8
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.mount.iso.64.png",
+   "mask": "masks/animations/assault-rib.mount.iso.64.materials.png",
+   "json": "animations/assault-rib.mount.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    162,
+    240
+   ],
+   "columns": 13,
+   "rows": 8,
+   "cells": 103,
+   "bytes": 154151,
+   "pivotPx": [
+    80.6,
+    119.6
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.mount.iso.32.png",
+   "mask": "masks/animations/assault-rib.mount.iso.32.materials.png",
+   "json": "animations/assault-rib.mount.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    81,
+    120
+   ],
+   "columns": 13,
+   "rows": 8,
+   "cells": 102,
+   "bytes": 97487,
+   "pivotPx": [
+    40.3,
+    59.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.side.64.png",
+   "mask": "masks/animations/assault-rib.side.64.materials.png",
+   "json": "animations/assault-rib.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "OutboardTurn_right",
+    "Idle_left",
+    "OutboardTurn_left"
+   ],
+   "cell": [
+    524,
+    162
+   ],
+   "columns": 2,
+   "rows": 5,
+   "cells": 10,
+   "bytes": 51269,
+   "pivotPx": [
+    262.4,
+    158.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.side.32.png",
+   "mask": "masks/animations/assault-rib.side.32.materials.png",
+   "json": "animations/assault-rib.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "OutboardTurn_right",
+    "Idle_left",
+    "OutboardTurn_left"
+   ],
+   "cell": [
+    262,
+    81
+   ],
+   "columns": 2,
+   "rows": 5,
+   "cells": 10,
+   "bytes": 47904,
+   "pivotPx": [
+    131.2,
+    79.4
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/assault-rib.mount.side.64.png",
+   "mask": "masks/animations/assault-rib.mount.side.64.materials.png",
+   "json": "animations/assault-rib.mount.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    162,
+    202
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 39,
+   "bytes": 46349,
+   "pivotPx": [
+    81.4,
+    100.9
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/assault-rib.mount.side.32.png",
+   "mask": "masks/animations/assault-rib.mount.side.32.materials.png",
+   "json": "animations/assault-rib.mount.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    81,
+    101
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 34713,
+   "pivotPx": [
+    40.7,
+    50.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/assault-rib.wreck.top.64.png",
+   "mask": "masks/damaged/assault-rib.wreck.top.64.materials.png",
+   "json": "damaged/assault-rib.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    504,
+    504
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146174,
+   "pivotPx": [
+    252.6,
+    252.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/assault-rib.wreck.top.32.png",
+   "mask": "masks/damaged/assault-rib.wreck.top.32.materials.png",
+   "json": "damaged/assault-rib.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    252,
+    252
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 96328,
+   "pivotPx": [
+    126.3,
+    126.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/assault-rib.wreck.iso.64.png",
+   "mask": "masks/damaged/assault-rib.wreck.iso.64.materials.png",
+   "json": "damaged/assault-rib.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    504,
+    366
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 158404,
+   "pivotPx": [
+    252.6,
+    241.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/assault-rib.wreck.iso.32.png",
+   "mask": "masks/damaged/assault-rib.wreck.iso.32.materials.png",
+   "json": "damaged/assault-rib.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    252,
+    183
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 100266,
+   "pivotPx": [
+    126.3,
+    120.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/assault-rib.wreck.side.64.png",
+   "mask": "masks/damaged/assault-rib.wreck.side.64.materials.png",
+   "json": "damaged/assault-rib.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    504,
+    162
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16203,
+   "pivotPx": [
+    252.4,
+    158.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/assault-rib.wreck.side.32.png",
+   "mask": "masks/damaged/assault-rib.wreck.side.32.materials.png",
+   "json": "damaged/assault-rib.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    252,
+    81
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 13846,
+   "pivotPx": [
+    126.2,
+    79.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/assault-rib.png",
+  "board": "previews/assault-rib.board.png"
+ }
+}
