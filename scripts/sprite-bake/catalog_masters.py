@@ -89,7 +89,7 @@ def migrate(coll):
             elif f.endswith(".sprites2d.json"):
                 r = json.load(open(p))
                 for g in ("static", "atlases", "destroyed", "damagedLight"):
-                    for e in r[g]:
+                    for e in r.get(g, []):
                         e["mask"] = e["mask"].replace(".mask.png", ".materials.png")
                 json.dump(r, open(p, "w"), ensure_ascii=False, indent=1)
     rename_pages(new)
