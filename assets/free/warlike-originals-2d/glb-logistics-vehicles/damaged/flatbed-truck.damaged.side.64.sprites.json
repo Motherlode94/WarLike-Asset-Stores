@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "flatbed-truck.damaged.side.64.png",
+ "cell": {
+  "width": 566,
+  "height": 198
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50072,
+  "y": 0.98222
+ },
+ "warlikeOriginals": {
+  "id": "warlike-logistics-flatbed-truck.damagedlight.side.64",
+  "model": "warlike-logistics-flatbed-truck",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "0c29547c85e3f3ba79be36e3a28396d27743a54f07fc02921d0cc3b53356fbd4",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50072,
+   "y": 0.98222
+  },
+  "pivotPx": [
+   283.41,
+   194.48
+  ],
+  "materials": {
+   "mask": "../masks/damaged/flatbed-truck.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}
