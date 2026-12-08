@@ -4,6 +4,9 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /assets/free/*
   Access-Control-Allow-Origin: *
+  Access-Control-Expose-Headers: ETag, Content-Length, Content-Range, Accept-Ranges, Last-Modified, X-WarLike-Source
+  Timing-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
 /*.html
   Cache-Control: no-cache
 /*.js
