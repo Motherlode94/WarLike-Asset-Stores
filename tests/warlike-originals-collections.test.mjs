@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
-import {join} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {readFileSync,existsSync,statSync} from 'node:fs';
 import {toStoreAsset} from '../catalog-bundled.js';
 import {recommendedGenres} from '../genre-relevance.js';
 const file=path=>new URL('../'+path.replace(/^\.\//,''),import.meta.url);
@@ -35,9 +33,4 @@ test('the imported files are the real models: rigs, clips, independent parts, le
   assert.equal(Object.keys(m.materialPalettes).filter(k=>k.startsWith('faction · ')).length,7,m.id)}
 });
 
-test('the Store still fits Cloudflare Pages: the built site stays under the limit of r2-offload.json',()=>{
- // The build adds about a thousand generated and root files (the generated warlike-genre-packs folder among them):
- // count the committed assets and add them.
- const limit=JSON.parse(readFileSync(file('r2-offload.json'),'utf8')).maxPagesFiles,count=d=>{let n=0;for(const e of readdirSync(d,{withFileTypes:true}))n+=e.isDirectory()?(e.name==='warlike-genre-packs'?0:count(join(d,e.name))):1;return n};
- const assets=count(fileURLToPath(file('assets'))),BUILD_EXTRA=1001;assert.ok(assets+BUILD_EXTRA<=limit,assets+' files in assets + '+BUILD_EXTRA+' added by the build (measured with npm run build), for a limit of '+limit);
-});
+// The real postbuild file budget is tested in r2-offload.test.mjs and enforced in CI by npm run build.

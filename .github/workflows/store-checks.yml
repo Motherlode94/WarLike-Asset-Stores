@@ -22,6 +22,8 @@ jobs:
         run: npm test
 
       - name: Build and verify deployable Store assets
+        env:
+          WARLIKE_R2_OFFLOAD: '1'
         run: |
           npm run build
           test -f dist/assets/free/warlike-genre-packs/models.json
