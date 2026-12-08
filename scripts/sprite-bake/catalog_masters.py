@@ -315,7 +315,16 @@ def catalogue(coll):
                 a["sheet"] = {**grid, "pivot": d["pivot"], "clips": {c["name"]: {"sequence": c["grid"]["sequence"], "fps": c["fps"], "loop": c["loop"],
                                                                                   "durations": c["grid"]["durations"]} for c in clips}}
                 if d.get("sockets"):
-                    a["sockets"] = {s: sorted(v["clips"]) for s, v in d["sockets"].items()}
+                    # sockets drawn on (or next to) the sprite; points far off it (a chase camera behind a car) stay in the
+                    # Engine JSON and are listed apart, the Store only previews the near ones
+                    cw_, ch_ = d["cell"]["width"], d["cell"]["height"]
+                    near = lambda v: all(-48 <= f["x"] <= cw_ + 48 and -48 <= f["y"] <= ch_ + 48 for fs in v["clips"].values() for f in fs if f)
+                    a["sockets"] = {s: sorted(v["clips"]) for s, v in d["sockets"].items() if near(v)}
+                    far = sorted(s for s, v in d["sockets"].items() if not near(v))
+                    if far:
+                        a["remoteSockets"] = far
+                    if not a["sockets"]:
+                        del a["sockets"]
                 distinct = {k for c in clips for k in c["grid"]["sequence"]}
                 if len(distinct) < 5 or not any(len(c["grid"]["sequence"]) > 1 for c in clips):  # the Store's rule for an animated sheet
                     as_atlas(a, e, d, grid, clips, name)
