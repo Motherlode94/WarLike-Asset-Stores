@@ -18,7 +18,7 @@
   "LICENSE.txt",
   "README.md"
  ],
- "maxPagesFiles": 19900,
+ "maxPagesFiles": 19960,
  "note": "Folders listed here are copied to R2 by .github/workflows/r2-sync.yml (never deleted there), which then publishes <folder>/.r2-receipt.json (SHA-256 of every copied file). When enabled (or WARLIKE_R2_OFFLOAD=1 in the Pages build), the build removes from Pages only the files whose SHA-256 matches that receipt, read from receiptOrigin; functions/assets/free/[[path]].js serves them from R2 at the same URLs.",
  "receipt": ".r2-receipt.json",
  "receiptOrigin": "https://warlike-asset-stores.pages.dev"

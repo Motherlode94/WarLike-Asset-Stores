@@ -65,3 +65,10 @@ export async function serveFromR2({request,env,next},binding='STORE_R2'){
  if(range){headers.set('content-range','bytes '+range.offset+'-'+(range.offset+range.length-1)+'/'+object.size);headers.set('content-length',String(range.length));return new Response(object.body,{status:206,headers})}
  headers.set('content-length',String(object.size));return new Response(object.body,{status:200,headers});
 }
+
+/** A new/changed asset kept by this deployment must never be shadowed by stale R2 bytes. */
+export function serveStoreAsset(context,keptKeys){
+ const key=r2Key(new URL(context.request.url).pathname);
+ if(key&&keptKeys.has(key)&&['GET','HEAD'].includes(context.request.method))return context.next();
+ return serveFromR2(context);
+}
