@@ -1,0 +1,1081 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-farm-tipping-trailer",
+ "name": "Benne agricole",
+ "kind": "agricultural-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/agricultural-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/agricultural-vehicles/tipping-trailer.glb",
+  "sha256": "0ac7715ed1ecca4948837d4c337ffbfc55337e64b703f5744787bded91b6115a",
+  "destroyed": "./assets/free/warlike/agricultural-vehicles/damaged/tipping-trailer.glb",
+  "destroyedSha256": "e3b19d8d4c2650467108fa22d80882b9949d4c0179f4813d8bf1a810891eadbb",
+  "damagedLight": "./assets/free/warlike/agricultural-vehicles/damaged-light/tipping-trailer.glb",
+  "damagedLightSha256": "547b3573c87d7347bb4182da234b9e9dd3ac1d7b817868541f11f2309fe02047"
+ },
+ "sizeMeters": {
+  "width": 2.688,
+  "height": 2.53,
+  "length": 8.037
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine and couples tractors, implements and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/agricultural-vehicles/metadata.json#palettes",
+  "names": [
+   "ferme · vert",
+   "ferme · rouge",
+   "ferme · bleu",
+   "ferme · orange",
+   "ferme · jaune",
+   "ferme · gris",
+   "ferme · blanc",
+   "ferme · bordeaux",
+   "ferme · turquoise",
+   "ferme · noir"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "hitch",
+    "tow",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "BedRaise"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.9599999999999997,
+   "loop": true,
+   "fps": 4.082,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "BedRaise": {
+   "duration": 3,
+   "loop": false,
+   "fps": 1.333,
+   "frames": 5,
+   "nodes": [
+    "Bed"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/tipping-trailer.static.top.64.png",
+   "mask": "masks/top/tipping-trailer.static.top.64.materials.png",
+   "json": "top/tipping-trailer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    624,
+    624
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 57488,
+   "pivotPx": [
+    312.7,
+    312.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/tipping-trailer.static.top.32.png",
+   "mask": "masks/top/tipping-trailer.static.top.32.materials.png",
+   "json": "top/tipping-trailer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 50136,
+   "pivotPx": [
+    156.3,
+    156.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/tipping-trailer.static.iso.64.png",
+   "mask": "masks/iso/tipping-trailer.static.iso.64.materials.png",
+   "json": "iso/tipping-trailer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    624,
+    396
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 109482,
+   "pivotPx": [
+    311.6,
+    270.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/tipping-trailer.static.iso.32.png",
+   "mask": "masks/iso/tipping-trailer.static.iso.32.materials.png",
+   "json": "iso/tipping-trailer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    312,
+    198
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 90653,
+   "pivotPx": [
+    155.8,
+    135.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/tipping-trailer.static.side.64.png",
+   "mask": "masks/side/tipping-trailer.static.side.64.materials.png",
+   "json": "side/tipping-trailer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    624,
+    166
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18330,
+   "pivotPx": [
+    312.4,
+    163.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/tipping-trailer.static.side.32.png",
+   "mask": "masks/side/tipping-trailer.static.side.32.materials.png",
+   "json": "side/tipping-trailer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    312,
+    83
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 17060,
+   "pivotPx": [
+    156.2,
+    81.8
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tipping-trailer.top.64.p1.png",
+   "mask": "masks/animations/tipping-trailer.top.64.p1.materials.png",
+   "json": "animations/tipping-trailer.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BedRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    624,
+    624
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 183197,
+   "pivotPx": [
+    312.7,
+    312.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tipping-trailer.top.64.p2.png",
+   "mask": "masks/animations/tipping-trailer.top.64.p2.materials.png",
+   "json": "animations/tipping-trailer.top.64.p2.sprites.json",
+   "clips": [
+    "BedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BedRaise_ne"
+   ],
+   "cell": [
+    624,
+    624
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 120463,
+   "pivotPx": [
+    312.7,
+    312.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tipping-trailer.top.32.png",
+   "mask": "masks/animations/tipping-trailer.top.32.materials.png",
+   "json": "animations/tipping-trailer.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BedRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "BedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BedRaise_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 49,
+   "bytes": 237438,
+   "pivotPx": [
+    156.3,
+    156.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tipping-trailer.iso.64.p1.png",
+   "mask": "masks/animations/tipping-trailer.iso.64.p1.materials.png",
+   "json": "animations/tipping-trailer.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BedRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BedRaise_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    624,
+    556
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 40,
+   "bytes": 417947,
+   "pivotPx": [
+    311.6,
+    430.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tipping-trailer.iso.64.p2.png",
+   "mask": "masks/animations/tipping-trailer.iso.64.p2.materials.png",
+   "json": "animations/tipping-trailer.iso.64.p2.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "BedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BedRaise_ne"
+   ],
+   "cell": [
+    624,
+    556
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 299268,
+   "pivotPx": [
+    311.6,
+    430.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tipping-trailer.iso.32.p1.png",
+   "mask": "masks/animations/tipping-trailer.iso.32.p1.materials.png",
+   "json": "animations/tipping-trailer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BedRaise_sw"
+   ],
+   "cell": [
+    312,
+    278
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 27,
+   "bytes": 251139,
+   "pivotPx": [
+    155.8,
+    215.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tipping-trailer.iso.32.p2.png",
+   "mask": "masks/animations/tipping-trailer.iso.32.p2.materials.png",
+   "json": "animations/tipping-trailer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "BedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BedRaise_ne"
+   ],
+   "cell": [
+    312,
+    278
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 28,
+   "bytes": 292147,
+   "pivotPx": [
+    155.8,
+    215.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tipping-trailer.side.64.png",
+   "mask": "masks/animations/tipping-trailer.side.64.materials.png",
+   "json": "animations/tipping-trailer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "BedRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "BedRaise_left"
+   ],
+   "cell": [
+    624,
+    454
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 114738,
+   "pivotPx": [
+    312.4,
+    451.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tipping-trailer.side.32.png",
+   "mask": "masks/animations/tipping-trailer.side.32.materials.png",
+   "json": "animations/tipping-trailer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "BedRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "BedRaise_left"
+   ],
+   "cell": [
+    312,
+    227
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 100903,
+   "pivotPx": [
+    156.2,
+    225.8
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.wreck.top.64.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.top.64.materials.png",
+   "json": "damaged/tipping-trailer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    624,
+    624
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 46934,
+   "pivotPx": [
+    312.7,
+    312.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.wreck.top.32.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.top.32.materials.png",
+   "json": "damaged/tipping-trailer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36156,
+   "pivotPx": [
+    156.3,
+    156.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.wreck.iso.64.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.iso.64.materials.png",
+   "json": "damaged/tipping-trailer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    624,
+    396
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 101535,
+   "pivotPx": [
+    311.6,
+    270.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.wreck.iso.32.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.iso.32.materials.png",
+   "json": "damaged/tipping-trailer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    312,
+    198
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 83893,
+   "pivotPx": [
+    155.8,
+    135.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.wreck.side.64.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.side.64.materials.png",
+   "json": "damaged/tipping-trailer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    624,
+    166
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16137,
+   "pivotPx": [
+    312.4,
+    163.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.wreck.side.32.png",
+   "mask": "masks/damaged/tipping-trailer.wreck.side.32.materials.png",
+   "json": "damaged/tipping-trailer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    312,
+    83
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15175,
+   "pivotPx": [
+    156.2,
+    81.8
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.damaged.top.64.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.top.64.materials.png",
+   "json": "damaged/tipping-trailer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    624,
+    624
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 56847,
+   "pivotPx": [
+    312.7,
+    312.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.damaged.top.32.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.top.32.materials.png",
+   "json": "damaged/tipping-trailer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 49996,
+   "pivotPx": [
+    156.3,
+    156.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.damaged.iso.64.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.iso.64.materials.png",
+   "json": "damaged/tipping-trailer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    624,
+    396
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 111641,
+   "pivotPx": [
+    311.6,
+    270.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.damaged.iso.32.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.iso.32.materials.png",
+   "json": "damaged/tipping-trailer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    312,
+    198
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 107385,
+   "pivotPx": [
+    155.8,
+    135.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tipping-trailer.damaged.side.64.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.side.64.materials.png",
+   "json": "damaged/tipping-trailer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    624,
+    166
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 17735,
+   "pivotPx": [
+    312.4,
+    163.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tipping-trailer.damaged.side.32.png",
+   "mask": "masks/damaged/tipping-trailer.damaged.side.32.materials.png",
+   "json": "damaged/tipping-trailer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    312,
+    83
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19326,
+   "pivotPx": [
+    156.2,
+    81.8
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/tipping-trailer.png",
+  "board": "previews/tipping-trailer.board.png"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "combine-harvester.wreck.side.64.png",
+ "cell": {
+  "width": 760,
+  "height": 282
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50039,
+  "y": 0.98181
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-combine-harvester.destroyed.side.64",
+  "model": "warlike-farm-combine-harvester",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "4aac5dea1389f5ff2902aab5f198a8b455fd016b050579b66c914bfdbbe3ab8a",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50039,
+   "y": 0.98181
+  },
+  "pivotPx": [
+   380.3,
+   276.87
+  ],
+  "materials": {
+   "mask": "../masks/damaged/combine-harvester.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

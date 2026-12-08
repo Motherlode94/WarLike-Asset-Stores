@@ -1,0 +1,236 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "compact-tractor.static.side.32.png",
+ "cell": {
+  "width": 110,
+  "height": 92
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49791,
+  "y": 0.96946
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-compact-tractor.static.side.32",
+  "model": "warlike-farm-compact-tractor",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "8707486a38b10dec530affb55ed58b4a8e2d43339c9ab16b7dfa95abcf3d5891",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49791,
+   "y": 0.96946
+  },
+  "pivotPx": [
+   54.77,
+   89.19
+  ],
+  "materials": {
+   "mask": "../masks/side/compact-tractor.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 70.8,
+      "y": 22.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 38.8,
+      "y": 22.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 103.7,
+      "y": 47.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 5.8,
+      "y": 47.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 103.7,
+      "y": 47.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 5.8,
+      "y": 47.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "threepoint": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 1.9,
+      "y": 79.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 107.6,
+      "y": 79.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "drawbar": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.3,
+      "y": 80.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 101.2,
+      "y": 80.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pto": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 21.1,
+      "y": 75.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 88.4,
+      "y": 75.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 37.2,
+      "y": 47.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 72.4,
+      "y": 47.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 42.0,
+      "y": 23.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 67.6,
+      "y": 23.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.3,
+      "y": 80.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 101.2,
+      "y": 80.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
