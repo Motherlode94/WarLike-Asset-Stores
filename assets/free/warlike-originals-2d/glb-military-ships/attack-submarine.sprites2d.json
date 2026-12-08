@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-ships/attack-submarine.glb",
   "sha256": "6250dc9cc5aa2d060e26571479d6cff71b01d9dbf2f2031321893274eb640534",
   "destroyed": "./assets/free/warlike/military-ships/damaged/attack-submarine.glb",
-  "destroyedSha256": "ec78ffbc67f52054a6c37a9750d03e97bdc21f6e32003df5176cc6a8d2e1b0e4"
+  "destroyedSha256": "ec78ffbc67f52054a6c37a9750d03e97bdc21f6e32003df5176cc6a8d2e1b0e4",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/attack-submarine.glb",
+  "damagedLightSha256": "32bb07b2d30268abdc6c8019ff1524d2759cf4e38dd10e8788176bed6ac648e8"
  },
  "sizeMeters": {
   "width": 5.2,
@@ -797,5 +799,91 @@
  "previews": {
   "thumbnail": "previews/attack-submarine.png",
   "board": "previews/attack-submarine.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/attack-submarine.damaged.top.16.png",
+   "mask": "masks/damaged/attack-submarine.damaged.top.16.materials.png",
+   "json": "damaged/attack-submarine.damaged.top.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    614,
+    614
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 178536,
+   "pivotPx": [
+    306.5,
+    306.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/attack-submarine.damaged.iso.16.png",
+   "mask": "masks/damaged/attack-submarine.damaged.iso.16.materials.png",
+   "json": "damaged/attack-submarine.damaged.iso.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    614,
+    350
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 147531,
+   "pivotPx": [
+    306.5,
+    210.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/attack-submarine.damaged.side.16.png",
+   "mask": "masks/damaged/attack-submarine.damaged.side.16.materials.png",
+   "json": "damaged/attack-submarine.damaged.side.16.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    614,
+    168
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23165,
+   "pivotPx": [
+    306.3,
+    164.5
+   ]
+  }
+ ]
 }

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-ships/landing-craft.glb",
   "sha256": "ec37fa048d4e2311dc8de74004b4707560aa5b0273136b728e25ac638c6089ac",
   "destroyed": "./assets/free/warlike/military-ships/damaged/landing-craft.glb",
-  "destroyedSha256": "4b5c28df00b912fab8eca0f01bf0ac59c38d1709c272af22cb806f97168654e1"
+  "destroyedSha256": "4b5c28df00b912fab8eca0f01bf0ac59c38d1709c272af22cb806f97168654e1",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/landing-craft.glb",
+  "damagedLightSha256": "1fd72a2e628db44946fd28c9e62f37ce7ad38326f67be2ad61d3641912b5e5c1"
  },
  "sizeMeters": {
   "width": 6.28,
@@ -778,5 +780,91 @@
  "previews": {
   "thumbnail": "previews/landing-craft.png",
   "board": "previews/landing-craft.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.damaged.top.32.png",
+   "mask": "masks/damaged/landing-craft.damaged.top.32.materials.png",
+   "json": "damaged/landing-craft.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    700,
+    700
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 137060,
+   "pivotPx": [
+    350.9,
+    350.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.damaged.iso.32.png",
+   "mask": "masks/damaged/landing-craft.damaged.iso.32.materials.png",
+   "json": "damaged/landing-craft.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    700,
+    520
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146313,
+   "pivotPx": [
+    350.9,
+    348.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/landing-craft.damaged.side.32.png",
+   "mask": "masks/damaged/landing-craft.damaged.side.32.materials.png",
+   "json": "damaged/landing-craft.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    700,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15042,
+   "pivotPx": [
+    350.6,
+    240.4
+   ]
+  }
+ ]
 }

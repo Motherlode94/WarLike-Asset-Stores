@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-ships/corvette.glb",
   "sha256": "1f23b3feaea4e8c0e1e176037f78134a2f7011462ae445c4137fc5615bebd74f",
   "destroyed": "./assets/free/warlike/military-ships/damaged/corvette.glb",
-  "destroyedSha256": "739966b65585043448b50e8b73496941407d7879685619d21c865f471ffedf71"
+  "destroyedSha256": "739966b65585043448b50e8b73496941407d7879685619d21c865f471ffedf71",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/corvette.glb",
+  "damagedLightSha256": "722509c7f67e2983356312f28bd5a15339522f73e1d1993d1d0f0d9719d76130"
  },
  "sizeMeters": {
   "width": 8.05,
@@ -1035,5 +1037,91 @@
  "previews": {
   "thumbnail": "previews/corvette.png",
   "board": "previews/corvette.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.top.16.png",
+   "mask": "masks/damaged/corvette.damaged.top.16.materials.png",
+   "json": "damaged/corvette.damaged.top.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    710,
+    710
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 240780,
+   "pivotPx": [
+    355.0,
+    355.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.iso.16.png",
+   "mask": "masks/damaged/corvette.damaged.iso.16.materials.png",
+   "json": "damaged/corvette.damaged.iso.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 234495,
+   "pivotPx": [
+    367.0,
+    268.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.side.16.png",
+   "mask": "masks/damaged/corvette.damaged.side.16.materials.png",
+   "json": "damaged/corvette.damaged.side.16.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    732,
+    224
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23124,
+   "pivotPx": [
+    366.7,
+    220.8
+   ]
+  }
+ ]
 }

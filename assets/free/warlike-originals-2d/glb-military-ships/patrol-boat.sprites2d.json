@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-ships/patrol-boat.glb",
   "sha256": "e6a9daf3808b1029da18ec7471977c4d7e344681222c756640ad050796b27418",
   "destroyed": "./assets/free/warlike/military-ships/damaged/patrol-boat.glb",
-  "destroyedSha256": "fcf5c5775ddde5062d8ee1159326974fc954c9b2e1d9748675b7de8fac480db4"
+  "destroyedSha256": "fcf5c5775ddde5062d8ee1159326974fc954c9b2e1d9748675b7de8fac480db4",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/patrol-boat.glb",
+  "damagedLightSha256": "0aff82fd3cb2dd7c84af3436a09c964fd612f956244897896abecf986cc10045"
  },
  "sizeMeters": {
   "width": 4.822,
@@ -990,5 +992,91 @@
  "previews": {
   "thumbnail": "previews/patrol-boat.png",
   "board": "previews/patrol-boat.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.top.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.top.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    542,
+    542
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146475,
+   "pivotPx": [
+    271.1,
+    271.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.iso.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.iso.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    542,
+    364
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 147372,
+   "pivotPx": [
+    271.1,
+    234.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.side.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.side.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    542,
+    214
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15112,
+   "pivotPx": [
+    270.9,
+    211.4
+   ]
+  }
+ ]
 }
