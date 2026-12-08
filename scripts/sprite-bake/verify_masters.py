@@ -37,6 +37,8 @@ def check(coll):
         r = json.load(open(rp))
         if r["source"]["sha256"] != m["glb"]["sha256"]:
             p.append("source sha256 differs from metadata.json")
+        if m.get("damagedLight") and r["source"].get("damagedLightSha256") != m["damagedLight"]["sha256"]:
+            p.append("damaged-light sha256 differs from metadata.json (bake it again from the current GLB)")
         have = set()
         for group in ("static", "atlases", "destroyed", "damagedLight"):
             for a in r.get(group, []):
