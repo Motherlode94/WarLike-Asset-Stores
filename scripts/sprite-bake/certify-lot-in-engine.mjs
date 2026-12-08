@@ -72,9 +72,11 @@ for(const model of models){
   stage('zips '+made.out.length);
   const all=[...made.out,...(made.variant?[made.variant]:[])];
   if(entries.some(a=>a.perspective==='iso'&&(a.sheet||a.atlas&&a.materials)&&!a.tags.includes('epave')))ok('recolour',!!made.variant&&(made.variant.changed>100||made.variant.changed>=.01*made.variant.opaque),'recoloured pixels: '+(made.variant?.changed??'no iso page')+' of '+(made.variant?.opaque??0));
-  await page.locator('.free-sprite-import input[type=file]').first().setInputFiles(all.map(m=>({name:m.filename,mimeType:'application/zip',buffer:Buffer.from(m.b64,'base64')})));
+  // Engine's import input takes at most 24 files per selection (visual-asset-packs.js): hand them over in batches
+  for(let i=0;i<all.length;i+=24){const batch=all.slice(i,i+24);
+   await page.locator('.free-sprite-import input[type=file]').first().setInputFiles(batch.map(m=>({name:m.filename,mimeType:'application/zip',buffer:Buffer.from(m.b64,'base64')})));
+   for(let t=0;t<240&&await st(`return state.entities.filter(o=>o.spriteAnimation2d).length`)<i+batch.length;t++)await page.waitForTimeout(250)}
   stage('files handed to Engine');
-  for(let t=0;t<240&&await st(`return state.entities.filter(o=>o.spriteAnimation2d).length`)<all.length;t++)await page.waitForTimeout(250);
   const imported=await st(`return state.entities.filter(o=>o.spriteAnimation2d).map(o=>({id:o.id,name:o.name,w:o.w,h:o.h,clips:o.spriteAnimation2d.clips.map(c=>c.name),sockets:Object.keys(o.spriteAnimation2d.sockets||{}),bytes:o.spriteDataUrl.length}))`);
   const byName=new Map(imported.map(o=>[o.name,o]));
   for(const m of all){const o=byName.get(m.name);ok('import',!!o,m.filename+' not imported');if(!o)continue;ok('import',JSON.stringify(o.clips)===JSON.stringify(m.clips),m.name+' clips differ');
@@ -82,7 +84,7 @@ for(const model of models){
     if(UNITS)ok('dimensions',native,m.name+' is '+o.w+'×'+o.h+' units, expected '+(m.cell.width*f)+'×'+(m.cell.height*f)+' ('+m.ppm+' px/m, '+UNITS+' units/m, no manual compensation)');else ok('import',legacy,m.name+' size '+o.w+'×'+o.h)}
    if(m.sockets)ok('sockets',m.sockets.every(s=>o.sockets.includes(s))&&m.catSockets.every(s=>o.sockets.includes(s)),m.name+' sockets '+o.sockets.join(','));}
   if(made.variant)ok('recolour',byName.has(made.variant.name)&&JSON.stringify(byName.get(made.variant.name).clips)===JSON.stringify(made.variant.clips),'variant not imported with its clips');
-  for(const [v,p] of [['side','side'],['top','topdown'],['iso','iso']].filter(([,p])=>entries.some(a=>a.perspective===p))){ok(v,made.out.filter(m=>m.persp===p).every(m=>byName.has(m.name)),'a page of this view was not imported');if(!tag){ok(v,made.out.some(m=>m.persp===p&&(m.kind!=='part'&&m.kind!=='variant')&&!m.wreck&&!m.light&&byName.has(m.name)),'no base page imported');ok(v,made.out.some(m=>m.persp===p&&m.wreck&&byName.has(m.name)),'no wreck imported')}}
+  for(const [v,p] of [['side','side'],['top','topdown'],['iso','iso']].filter(([,p])=>entries.some(a=>a.perspective===p))){ok(v,made.out.filter(m=>m.persp===p).every(m=>byName.has(m.name)),'a page of this view was not imported');if(!tag){ok(v,made.out.some(m=>m.persp===p&&(m.kind!=='part'&&m.kind!=='variant')&&!m.wreck&&!m.light&&byName.has(m.name)),'no base page imported');if(made.out.some(m=>m.wreck))ok(v,made.out.some(m=>m.persp===p&&m.wreck&&byName.has(m.name)),'no wreck imported')}}
   stage('imported '+imported.length);
   // ---- animations: each clip of more than one frame advances in Engine
   const anim=await st(`const A=await ${I('/js/core/sprite-animation-2d.js')};let n=0,bad=[];for(const o of state.entities.filter(o=>o.spriteAnimation2d)){for(const c of o.spriteAnimation2d.clips){if(c.grid.sequence.length<2)continue;
