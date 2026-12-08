@@ -40,6 +40,8 @@ for(const col of COLLECTIONS){if(!col.entries?.length)throw Error('Collection in
 execFileSync('python3',['-c',`import json,sys
 from PIL import Image
 for sheet,x,y,w,h,out in json.load(open(sys.argv[1])):Image.open(sheet).crop((x,y,x+w,y+h)).convert('RGB').save(out,optimize=True)`,(()=>{const f=join(store,'.import-crops.json');writeFileSync(f,JSON.stringify(crops));return f})()]);rmSync(join(store,'.import-crops.json'));
+// Same look as the Kit 2 thumbnails on a Store card: no grey square, the model on the card itself.
+execFileSync('python3',[join(store,'scripts/matte-previews.py')],{stdio:'inherit'});
 const manifest=join(store,'assets/free/warlike-originals/models.json'),mine=COLLECTIONS.map(c=>c.idPrefix);
 const kept=JSON.parse(readFileSync(manifest,'utf8')).filter(a=>!mine.some(p=>String(a.id).startsWith(p)));
 writeFileSync(manifest,JSON.stringify([...kept,...models],null,2)+'\n');
