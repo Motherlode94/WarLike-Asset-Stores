@@ -1,0 +1,290 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "rescue-ambulance.static.side.32.png",
+ "cell": {
+  "width": 230,
+  "height": 118
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49798,
+  "y": 0.98903
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-rescue-ambulance.static.side.32",
+  "model": "warlike-emergency-rescue-ambulance",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3f48209a597b92d8005bc6f9a49f966bc61d4046fb90f204eb2932159cec8f2b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49798,
+   "y": 0.98903
+  },
+  "pivotPx": [
+   114.53,
+   116.71
+  ],
+  "materials": {
+   "mask": "../masks/side/rescue-ambulance.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 226.5,
+      "y": 95.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 2.5,
+      "y": 95.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 226.5,
+      "y": 95.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 2.5,
+      "y": 95.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 160.6,
+      "y": 86.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 68.5,
+      "y": 86.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 160.6,
+      "y": 86.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 68.5,
+      "y": 86.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 159.0,
+      "y": 63.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 70.1,
+      "y": 63.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 76.5,
+      "y": 90.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 152.6,
+      "y": 90.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 172.1,
+      "y": 41.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 56.9,
+      "y": 41.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 172.1,
+      "y": 41.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 56.9,
+      "y": 41.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "siren": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 176.6,
+      "y": 45.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 52.5,
+      "y": 45.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "patient": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 82.5,
+      "y": 76.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 146.5,
+      "y": 76.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.9,
+      "y": 107.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 220.1,
+      "y": 107.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 5.7,
+      "y": 103.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 223.3,
+      "y": 103.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

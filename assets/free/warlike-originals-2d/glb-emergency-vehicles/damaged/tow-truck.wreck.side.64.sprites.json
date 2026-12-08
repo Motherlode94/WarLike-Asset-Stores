@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "tow-truck.wreck.side.64.png",
+ "cell": {
+  "width": 650,
+  "height": 202
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49994,
+  "y": 0.98436
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-tow-truck.destroyed.side.64",
+  "model": "warlike-emergency-tow-truck",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "b37af5f1998e57a6f30a6f3f60fbe8b7c76d6f125085330d5162e8ddbd40835a",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49994,
+   "y": 0.98436
+  },
+  "pivotPx": [
+   324.96,
+   198.84
+  ],
+  "materials": {
+   "mask": "../masks/damaged/tow-truck.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

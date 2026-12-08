@@ -1,0 +1,272 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ambulance.static.side.32.png",
+ "cell": {
+  "width": 202,
+  "height": 110
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50161,
+  "y": 0.98459
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-ambulance.static.side.32",
+  "model": "warlike-emergency-ambulance",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "40cc1b111b12a852c0b81a3a3318705a1f955888e3a0e84bb82dfcf957e78be5",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50161,
+   "y": 0.98459
+  },
+  "pivotPx": [
+   101.32,
+   108.31
+  ],
+  "materials": {
+   "mask": "../masks/side/ambulance.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 202.1,
+      "y": 87.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 0.5,
+      "y": 87.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 202.1,
+      "y": 87.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 0.5,
+      "y": 87.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 136.2,
+      "y": 78.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 66.4,
+      "y": 78.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 136.2,
+      "y": 78.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 66.4,
+      "y": 78.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 134.6,
+      "y": 55.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 68.0,
+      "y": 55.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 51.7,
+      "y": 94.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 150.9,
+      "y": 94.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 5.0,
+      "y": 98.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 197.6,
+      "y": 98.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 2.4,
+      "y": 97.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 200.2,
+      "y": 97.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 139.7,
+      "y": 15.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 62.9,
+      "y": 15.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 139.7,
+      "y": 15.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 62.9,
+      "y": 15.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "siren": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 144.2,
+      "y": 19.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 58.4,
+      "y": 19.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

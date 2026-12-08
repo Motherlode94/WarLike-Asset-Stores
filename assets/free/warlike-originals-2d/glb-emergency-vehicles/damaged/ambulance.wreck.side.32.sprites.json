@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ambulance.wreck.side.32.png",
+ "cell": {
+  "width": 202,
+  "height": 110
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50161,
+  "y": 0.98459
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-emergency-vehicles-ambulance-side-epave",
+  "model": "warlike-emergency-ambulance",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "c281e9b4d7c1fb25ac7d28b6d10ff047db148ffd8d981dd322711a834b54869d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50161,
+   "y": 0.98459
+  },
+  "pivotPx": [
+   101.32,
+   108.31
+  ],
+  "materials": {
+   "mask": "../masks/damaged/ambulance.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-emergency-ambulance.destroyed.side.32"
+ }
+}
