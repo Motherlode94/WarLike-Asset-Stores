@@ -241,3 +241,13 @@ test('WAR MILITARY COLLECTION — armour and land vehicles from above: the 17 mi
  assert.equal(parts.length,vehicles.filter(v=>v.parts).length,'one turret sheet per turreted vehicle');
  assert.equal(vehicles.find(v=>v.id.endsWith('chasseur-de-chars')).parts[0].mount.traverseDegrees,24,'the casemate gun has a narrow traverse');
 });
+
+test('WAR MILITARY COLLECTION — effects kept apart from the sprites: smoke, fire, explosions, flashes, sparks, dust and wakes',{skip:!has('effects-military')},async()=>{
+ const list=all.filter(a=>a.id.startsWith('free-wlo2d-effects-military-'));assert.equal(list.length,14);
+ for(const a of list){const d=await json(a.sheet.json);engineAccepts(d);assert.equal(a.kind,'effect');assert.ok(!a.materials,a.id+' no paint slots')}
+ for(const [slug,socket] of [['fumee-legere','damage'],['feu','damage'],['echappement','exhaust'],['eclair-tir-lourd','muzzle']])assert.equal(list.find(a=>a.id.endsWith('-'+slug)).attachTo.socket,socket,slug);
+ const wake=list.find(a=>a.id.endsWith('-sillage-iso'));assert.deepEqual(wake.directions,['e','se','s','sw','w','nw','n','ne']);
+ for(const dir of wake.directions)assert.ok(wake.sheet.clips['loop_'+dir],dir);
+ const big=await json(list.find(a=>a.id.endsWith('-explosion-grande')).sheet.json);assert.equal(big.spriteAnimation2d.clips[0].loop,false);
+ const flash=list.find(a=>a.id.endsWith('-eclair-tir-leger'));assert.ok(flash.sheet.pivot.x<0.1,'the flash starts at the muzzle');
+});
