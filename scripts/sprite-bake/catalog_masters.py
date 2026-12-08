@@ -43,10 +43,13 @@ COLLECTION = {
     "civilian-vehicles": ("Voitures civiles", ["civil", "voiture", "trafic"]),
     "rail": ("Ferroviaire", ["train", "rail"]),
     "airport": ("Aéroport", ["aeroport", "civil"]),
+    "racing-vehicles": ("Véhicules de course", ["course", "voiture", "racing"]),
+    "weapons": ("Armes", ["arme", "weapon"]),
 }
+CATEGORY = {"weapons": ("Weapons", "arme"), "military-structures": ("Buildings", "structure"), "airport": ("Buildings", "aeroport")}
 FAMILY = [("helicopter", "Hélicoptères"), ("jet", "Avions"), ("plane", "Avions"), ("robot", "Robots"), ("ugv", "Robots"), ("usv", "Drones"),
           ("drone", "Drones"), ("copter", "Drones"), ("fpv", "Drones"), ("loitering", "Drones"), ("vtol", "Drones"), ("submarine", "Sous-marins"),
-          ("boat", "Bateaux"), ("rib", "Bateaux"), ("craft", "Bateaux"), ("corvette", "Navires"), ("car", "Voitures")]
+          ("boat", "Bateaux"), ("machine-pistol", "Pistolets-mitrailleurs"), ("smg", "Pistolets-mitrailleurs"), ("pistol", "Armes de poing"), ("revolver", "Armes de poing"), ("rifle", "Fusils"), ("carbine", "Fusils"), ("shotgun", "Fusils à pompe"), ("machine-gun", "Mitrailleuses"), ("launcher", "Lance-roquettes et lance-grenades"), ("grenade", "Grenades"), ("knife", "Armes blanches"), ("bayonet", "Armes blanches"), ("machete", "Armes blanches"), ("kart", "Karts"), ("formula", "Monoplaces"), ("buggy", "Tout-terrain"), ("truck", "Tout-terrain"), ("rib", "Bateaux"), ("craft", "Bateaux"), ("corvette", "Navires"), ("car", "Voitures")]
 PART = {"turret": "Tourelle", "mount": "Affût", "cupola": "Coupole", "mast": "Mât", "cranebase": "Grue", "armbase": "Bras", "lampmast": "Mât d'éclairage",
         "searchlight": "Projecteur", "dish": "Antenne", "radar": "Radar", "rotor": "Rotor", "ciws": "Défense rapprochée", "periscope": "Périscope", "crown": "Couronne"}
 SLOTS = [("r", "Paint1", "paint", "Peinture principale"), ("g", "Paint2", "secondary", "Peinture secondaire"), ("b", "Paint3", "detail", "Détails peints")]
@@ -85,8 +88,8 @@ def migrate(coll):
                 open(p, "a").write("\n")
             elif f.endswith(".sprites2d.json"):
                 r = json.load(open(p))
-                for g in ("static", "atlases", "destroyed"):
-                    for e in r[g]:
+                for g in ("static", "atlases", "destroyed", "damagedLight"):
+                    for e in r.get(g, []):
                         e["mask"] = e["mask"].replace(".mask.png", ".materials.png")
                 json.dump(r, open(p, "w"), ensure_ascii=False, indent=1)
     rename_pages(new)
@@ -154,9 +157,9 @@ def engine_scale(base, key, rec):
     M = ppm["master"]
     if M > 32 or ppm["rts"] == M:
         return False
-    for g in ("static", "atlases", "destroyed"):
+    for g in ("static", "atlases", "destroyed", "damagedLight"):
         groups = {}
-        for e in rec[g]:
+        for e in rec.get(g, []):
             groups.setdefault((e["layer"], e["view"]), []).append(e)
         kept = []
         for (ly, view), es in groups.items():
@@ -189,9 +192,9 @@ def engine_scale(base, key, rec):
 def variant_safe(base, key, rec):
     """Engine pages over the variant-safe budget (bake_masters.LIMITS["rts"]) are paged again, group by group."""
     ppm, changed = rec["pixelsPerMeter"]["rts"], False
-    for g in ("static", "atlases", "destroyed"):
+    for g in ("static", "atlases", "destroyed", "damagedLight"):
         groups, keep = {}, []
-        for e in rec[g]:
+        for e in rec.get(g, []):
             (groups.setdefault((e["layer"], e["view"]), []) if e["pixelsPerMeter"] == ppm else keep).append(e)
         for (ly, view), es in groups.items():
             es.sort(key=lambda e: e["json"])
@@ -226,7 +229,8 @@ def variant_safe(base, key, rec):
 
 def family_of(m, coll):
     text = (m.get("role", "") + " " + m["id"]).lower()
-    return next((f for k, f in FAMILY if k in text), COLLECTION.get(coll, ("Véhicules",))[0])
+    f = next((f for k, f in FAMILY if k in text), COLLECTION.get(coll, ("Véhicules",))[0])
+    return "Voitures de course" if coll == "racing-vehicles" and f in ("Voitures", "Véhicules de course") else f
 
 
 def collection_preview(base, keys):
@@ -247,8 +251,8 @@ def catalogue(coll):
     cid, pack = "glb-" + coll, "wlo2d-glb-" + coll
     pack_name = f"WarLike Originals 2D · {cname} · masters GLB"
     military = coll.startswith("military")
-    game = "iron-defiance / broken-front" if military else "warlike-city / simulation"
-    genres = ["battlefield", "tactical", "rts"] if military else ["simulation", "openworld", "racing"]
+    game = "iron-defiance / broken-front" if military or coll == "weapons" else "warlike-racing" if coll == "racing-vehicles" else "warlike-city / simulation"
+    genres = ["battlefield", "tactical", "rts"] if military or coll == "weapons" else ["racing", "arcade", "simulation"] if coll == "racing-vehicles" else ["simulation", "openworld", "racing"]
     entries, keys = [], []
     for m in md["models"]:
         key = m["id"].split("-", 2)[2]
@@ -262,15 +266,16 @@ def catalogue(coll):
         ppm = rec["pixelsPerMeter"]["rts"]
         mats = {x["name"]: x["color"] for x in m.get("materials", [])}
         slots = [{"channel": ch, "id": sid, "label": lab, "default": mats[n]} for ch, n, sid, lab in SLOTS if n in mats]
-        common = {"category": "Vehicles", "pack": pack, "packName": pack_name, "game": game, "family": family_of(m, coll), "genres": genres,
+        category, noun = CATEGORY.get(coll, ("Vehicles", "vehicule"))
+        common = {"category": category, "pack": pack, "packName": pack_name, "game": game, "family": family_of(m, coll), "genres": genres,
                   "sourceType": "png", "license": "CC0-1.0", "author": "WarLike Originals", "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
                   "model3dId": m["id"], "source": {"glb": m["glb"]["url"], "sha256": m["glb"]["sha256"], "metadata": f"assets/free/warlike/{coll}/metadata.json", "repo": "WarLike-Engine"},
                   "sizeMeters": m["size"], "pixelsPerMeter": ppm, "masterPixelsPerMeter": rec["pixelsPerMeter"]["master"],
-                  "sceneScale": round(32 / ppm, 3),  # scale to give the object in a 32 px/m scene (1 except for the largest ships)
+                  "sceneScale": round(32 / ppm, 3),  # temporary compatibility metadata only: never applied by the Store, and never on top of Engine's native pixelsPerMeter conversion (#665)
                   "manifest": rel(rp), "previews": {k: rel(os.path.join(base, v)) for k, v in rec["previews"].items()}}
-        tags0 = ["vehicule", "militaire" if military else "civil", *ctags, key, m.get("role", ""), "glb-master", cid]
+        tags0 = [noun, "militaire" if military else "civil", *ctags, key, m.get("role", ""), "glb-master", cid]
         for view, (persp, plabel, vlabel) in VIEW.items():
-            pages = lambda g, ly: sorted((e for e in rec[g] if e["layer"] == ly and e["view"] == view and e["pixelsPerMeter"] == ppm), key=lambda e: e["json"])
+            pages = lambda g, ly: sorted((e for e in rec.get(g, []) if e["layer"] == ly and e["view"] == view and e["pixelsPerMeter"] == ppm), key=lambda e: e["json"])
 
             def entry(e, eid, name, kind, extra):
                 png, doc_path = os.path.join(base, e["atlas"]), os.path.join(base, e["json"])
@@ -339,6 +344,15 @@ def catalogue(coll):
                     a["attachTo"] = base_ids[0] if base_ids else None
                     a["mount"] = {"socket": f"mount_{ly}", "relativeTo": base_ids, "units": "px", "pivot": "cell centre (Sprite Socket 2D)"}
                     entries.append(a)
+            for i, e in enumerate(pages("damagedLight", "damagedlight")):
+                n = len(pages("damagedLight", "damagedlight"))
+                eid = f"free-wlo2d-{cid}-{key}-{view}-endommage" + (f"-p{i + 1}" if n > 1 else "")
+                name = f"{rec['name']} · endommagé · {vlabel}" + (f" ({i + 1}/{n})" if n > 1 else "")
+                a, d, grid, clips = entry(e, eid, name, "vehicle" if category == "Vehicles" else "prop", {"tags": ["endommage", "damaged-light", "impacts"]})
+                as_atlas(a, e, d, grid, clips, name)
+                a["damagedOf"] = base_ids
+                a["source"] = {**common["source"], "glb": m["damagedLight"]["url"], "sha256": m["damagedLight"]["sha256"]}
+                entries.append(a)
             for i, e in enumerate(pages("destroyed", "destroyed")):
                 n = len(pages("destroyed", "destroyed"))
                 eid = f"free-wlo2d-{cid}-{key}-{view}-epave" + (f"-p{i + 1}" if n > 1 else "")
@@ -354,7 +368,7 @@ def catalogue(coll):
             "artDirection": "Rendu par le Sprite Baker de WarLike Engine depuis les GLB maîtres (caméra orthographique, éclairage standard, PBR conservé). "
                             "Aucun effet (fumée, poussière, lumière, sillage) cuit dans les sprites.",
             "note": "Une entrée par vue (profil, dessus, ISO) et par pièce montée ; épaves à part. Pages Engine à 32 px/m (≤ 1 MB) ; masters à "
-                    "64 px/m référencés. Recoloration par masque (R/G/B = Paint1/2/3, blanc = insigne). Manifestes techniques : <modèle>.sprites2d.json.",
+                    "64 px/m référencés. Recoloration par masque (R/G/B = Paint1/2/3, blanc = insigne). Manifestes techniques : <modèle>.sprites2d.json. « sceneScale » est une métadonnée de compatibilité temporaire : Engine convertit nativement la taille depuis warlikeOriginals.pixelsPerMeter (#665), elle ne doit jamais s'y ajouter.",
             "pixelsPerMeter": 32, "assetCount": len(entries), "animatedCount": sum(1 for e in entries if "sheet" in e),
             "models": [m["id"] for m in md["models"] if m["id"].split("-", 2)[2] in keys], "preview": rel(os.path.join(base, "preview.png")), "files": files + ["collection.json"]}
     info["files"] = sorted(set(info["files"]))

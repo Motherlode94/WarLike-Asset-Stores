@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/loitering-munition.glb",
   "sha256": "ead1b9baaf1a366cc99a2371b4a311d5ab0720e33a47182a1184a7d7669ef8b3",
   "destroyed": "./assets/free/warlike/military-drones/damaged/loitering-munition.glb",
-  "destroyedSha256": "55b21145b36b5bfd0c40ed210440cb90f8b4c002102a9d9f9e26b956dc765278"
+  "destroyedSha256": "55b21145b36b5bfd0c40ed210440cb90f8b4c002102a9d9f9e26b956dc765278",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/loitering-munition.glb",
+  "damagedLightSha256": "af689cf0b13981a96abe6b13078e8640803a83885aaa6071de65e7ca72384aa8"
  },
  "sizeMeters": {
   "width": 1.24,
@@ -736,5 +738,175 @@
  "previews": {
   "thumbnail": "previews/loitering-munition.png",
   "board": "previews/loitering-munition.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/loitering-munition.damaged.top.64.png",
+   "mask": "masks/damaged/loitering-munition.damaged.top.64.materials.png",
+   "json": "damaged/loitering-munition.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    138,
+    138
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 26146,
+   "pivotPx": [
+    68.8,
+    68.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/loitering-munition.damaged.top.32.png",
+   "mask": "masks/damaged/loitering-munition.damaged.top.32.materials.png",
+   "json": "damaged/loitering-munition.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    69,
+    69
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 24204,
+   "pivotPx": [
+    34.4,
+    34.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/loitering-munition.damaged.iso.64.png",
+   "mask": "masks/damaged/loitering-munition.damaged.iso.64.materials.png",
+   "json": "damaged/loitering-munition.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    138,
+    86
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 22741,
+   "pivotPx": [
+    68.8,
+    66.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/loitering-munition.damaged.iso.32.png",
+   "mask": "masks/damaged/loitering-munition.damaged.iso.32.materials.png",
+   "json": "damaged/loitering-munition.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    69,
+    43
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 17708,
+   "pivotPx": [
+    34.4,
+    33.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/loitering-munition.damaged.side.64.png",
+   "mask": "masks/damaged/loitering-munition.damaged.side.64.materials.png",
+   "json": "damaged/loitering-munition.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    136,
+    56
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 3071,
+   "pivotPx": [
+    68.7,
+    53.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/loitering-munition.damaged.side.32.png",
+   "mask": "masks/damaged/loitering-munition.damaged.side.32.materials.png",
+   "json": "damaged/loitering-munition.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    68,
+    28
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 3141,
+   "pivotPx": [
+    34.4,
+    26.7
+   ]
+  }
+ ]
 }

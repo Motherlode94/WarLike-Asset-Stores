@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/vtol-drone.glb",
   "sha256": "a49b0b52d73560a7d266e3cff49bd1fe5fce4ebe65ff8ca5c2318aba2ce89bb1",
   "destroyed": "./assets/free/warlike/military-drones/damaged/vtol-drone.glb",
-  "destroyedSha256": "8f02d330b79a67a49b06e86c049d8573dcdf88d08fc62167587422e285e3d330"
+  "destroyedSha256": "8f02d330b79a67a49b06e86c049d8573dcdf88d08fc62167587422e285e3d330",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/vtol-drone.glb",
+  "damagedLightSha256": "586fb56bbf5dd643ec5ccd8588e543e4e8238cd11ce22f6b161d66d23d17e739"
  },
  "sizeMeters": {
   "width": 4.13,
@@ -837,5 +839,175 @@
  "previews": {
   "thumbnail": "previews/vtol-drone.png",
   "board": "previews/vtol-drone.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.damaged.top.64.png",
+   "mask": "masks/damaged/vtol-drone.damaged.top.64.materials.png",
+   "json": "damaged/vtol-drone.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    270,
+    270
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69172,
+   "pivotPx": [
+    134.7,
+    134.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.damaged.top.32.png",
+   "mask": "masks/damaged/vtol-drone.damaged.top.32.materials.png",
+   "json": "damaged/vtol-drone.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    135,
+    135
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 64233,
+   "pivotPx": [
+    67.3,
+    67.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.damaged.iso.64.png",
+   "mask": "masks/damaged/vtol-drone.damaged.iso.64.materials.png",
+   "json": "damaged/vtol-drone.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    270,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 62570,
+   "pivotPx": [
+    134.7,
+    130.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.damaged.iso.32.png",
+   "mask": "masks/damaged/vtol-drone.damaged.iso.32.materials.png",
+   "json": "damaged/vtol-drone.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    135,
+    78
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 54802,
+   "pivotPx": [
+    67.3,
+    65.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/vtol-drone.damaged.side.64.png",
+   "mask": "masks/damaged/vtol-drone.damaged.side.64.materials.png",
+   "json": "damaged/vtol-drone.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    222,
+    84
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 7807,
+   "pivotPx": [
+    110.6,
+    82.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/vtol-drone.damaged.side.32.png",
+   "mask": "masks/damaged/vtol-drone.damaged.side.32.materials.png",
+   "json": "damaged/vtol-drone.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    111,
+    42
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6490,
+   "pivotPx": [
+    55.3,
+    41.0
+   ]
+  }
+ ]
 }

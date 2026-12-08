@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/quadcopter.glb",
   "sha256": "18befc396445dceb9b1f19da6a9edfb4010680e505141b8a18d6c27e067f6620",
   "destroyed": "./assets/free/warlike/military-drones/damaged/quadcopter.glb",
-  "destroyedSha256": "5e0995f748be60cad1d01aa1eb3aae7f023051a266d814265cd5749e32df97ac"
+  "destroyedSha256": "5e0995f748be60cad1d01aa1eb3aae7f023051a266d814265cd5749e32df97ac",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/quadcopter.glb",
+  "damagedLightSha256": "1ad909aefa96907719db75c242af1792af3aa73092b021ba6175df049b3977b4"
  },
  "sizeMeters": {
   "width": 1.06,
@@ -788,5 +790,175 @@
  "previews": {
   "thumbnail": "previews/quadcopter.png",
   "board": "previews/quadcopter.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/quadcopter.damaged.top.64.png",
+   "mask": "masks/damaged/quadcopter.damaged.top.64.materials.png",
+   "json": "damaged/quadcopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    90,
+    90
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 16391,
+   "pivotPx": [
+    45.2,
+    45.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/quadcopter.damaged.top.32.png",
+   "mask": "masks/damaged/quadcopter.damaged.top.32.materials.png",
+   "json": "damaged/quadcopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    45,
+    45
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 12973,
+   "pivotPx": [
+    22.6,
+    22.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/quadcopter.damaged.iso.64.png",
+   "mask": "masks/damaged/quadcopter.damaged.iso.64.materials.png",
+   "json": "damaged/quadcopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    86,
+    52
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 18357,
+   "pivotPx": [
+    43.2,
+    42.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/quadcopter.damaged.iso.32.png",
+   "mask": "masks/damaged/quadcopter.damaged.iso.32.materials.png",
+   "json": "damaged/quadcopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    43,
+    26
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 11494,
+   "pivotPx": [
+    21.6,
+    21.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/quadcopter.damaged.side.64.png",
+   "mask": "masks/damaged/quadcopter.damaged.side.64.materials.png",
+   "json": "damaged/quadcopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    74,
+    42
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 2095,
+   "pivotPx": [
+    37.1,
+    39.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/quadcopter.damaged.side.32.png",
+   "mask": "masks/damaged/quadcopter.damaged.side.32.materials.png",
+   "json": "damaged/quadcopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    37,
+    21
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1765,
+   "pivotPx": [
+    18.6,
+    19.6
+   ]
+  }
+ ]
 }

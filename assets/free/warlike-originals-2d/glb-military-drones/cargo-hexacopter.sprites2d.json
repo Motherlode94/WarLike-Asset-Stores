@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/cargo-hexacopter.glb",
   "sha256": "cf86b9393c3f39bcc9b82cb900dc48f833b49b48ac753d773dc831875225e466",
   "destroyed": "./assets/free/warlike/military-drones/damaged/cargo-hexacopter.glb",
-  "destroyedSha256": "402ad2d61d3f8103a4701a9cde47f9ac396208a407bf703ddb09bdad616b21a3"
+  "destroyedSha256": "402ad2d61d3f8103a4701a9cde47f9ac396208a407bf703ddb09bdad616b21a3",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/cargo-hexacopter.glb",
+  "damagedLightSha256": "0b52f3cc3de0996798353894155a004fd42e64734e8b16bd5abe0e9ecfac04e1"
  },
  "sizeMeters": {
   "width": 2.766,
@@ -839,5 +841,175 @@
  "previews": {
   "thumbnail": "previews/cargo-hexacopter.png",
   "board": "previews/cargo-hexacopter.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.damaged.top.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.top.64.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    188,
+    188
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 68720,
+   "pivotPx": [
+    93.9,
+    93.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.damaged.top.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.top.32.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    94,
+    94
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 50618,
+   "pivotPx": [
+    47.0,
+    47.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.damaged.iso.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.iso.64.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    188,
+    132
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 72663,
+   "pivotPx": [
+    93.9,
+    104.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.damaged.iso.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.iso.32.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    94,
+    66
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 48616,
+   "pivotPx": [
+    47.0,
+    52.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cargo-hexacopter.damaged.side.64.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.side.64.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    172,
+    94
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 7226,
+   "pivotPx": [
+    85.8,
+    91.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-hexacopter.damaged.side.32.png",
+   "mask": "masks/damaged/cargo-hexacopter.damaged.side.32.materials.png",
+   "json": "damaged/cargo-hexacopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    86,
+    47
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 5754,
+   "pivotPx": [
+    42.9,
+    45.8
+   ]
+  }
+ ]
 }

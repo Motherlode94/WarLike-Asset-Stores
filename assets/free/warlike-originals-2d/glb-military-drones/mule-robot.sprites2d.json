@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/mule-robot.glb",
   "sha256": "540eaa5e3cb0669a1b961ebaac7388025e8895e6a8a0961eab75a11e37d5748c",
   "destroyed": "./assets/free/warlike/military-drones/damaged/mule-robot.glb",
-  "destroyedSha256": "49a7992cb90db9bbbe8bf2bb920d4bf84ce774cc214ff0b7c5281c7b21690634"
+  "destroyedSha256": "49a7992cb90db9bbbe8bf2bb920d4bf84ce774cc214ff0b7c5281c7b21690634",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/mule-robot.glb",
+  "damagedLightSha256": "81eefb162b62120cc91d27d4f3320cd2dc73b65a18e06f86e2b00138f42a6801"
  },
  "sizeMeters": {
   "width": 1.564,
@@ -1036,5 +1038,175 @@
  "previews": {
   "thumbnail": "previews/mule-robot.png",
   "board": "previews/mule-robot.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/mule-robot.damaged.top.64.png",
+   "mask": "masks/damaged/mule-robot.damaged.top.64.materials.png",
+   "json": "damaged/mule-robot.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    190,
+    190
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44363,
+   "pivotPx": [
+    94.9,
+    94.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/mule-robot.damaged.top.32.png",
+   "mask": "masks/damaged/mule-robot.damaged.top.32.materials.png",
+   "json": "damaged/mule-robot.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    95,
+    95
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 38151,
+   "pivotPx": [
+    47.5,
+    47.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/mule-robot.damaged.iso.64.png",
+   "mask": "masks/damaged/mule-robot.damaged.iso.64.materials.png",
+   "json": "damaged/mule-robot.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    190,
+    184
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 59146,
+   "pivotPx": [
+    94.9,
+    141.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/mule-robot.damaged.iso.32.png",
+   "mask": "masks/damaged/mule-robot.damaged.iso.32.materials.png",
+   "json": "damaged/mule-robot.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    95,
+    92
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44785,
+   "pivotPx": [
+    47.5,
+    70.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/mule-robot.damaged.side.64.png",
+   "mask": "masks/damaged/mule-robot.damaged.side.64.materials.png",
+   "json": "damaged/mule-robot.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    190,
+    114
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 10735,
+   "pivotPx": [
+    94.9,
+    111.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/mule-robot.damaged.side.32.png",
+   "mask": "masks/damaged/mule-robot.damaged.side.32.materials.png",
+   "json": "damaged/mule-robot.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    95,
+    57
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 8220,
+   "pivotPx": [
+    47.4,
+    55.5
+   ]
+  }
+ ]
 }

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-aircraft/attack-helicopter.glb",
   "sha256": "733a204ce12cee0940f2f4207938285c99c5485745857e047a99587751659212",
   "destroyed": "./assets/free/warlike/military-aircraft/damaged/attack-helicopter.glb",
-  "destroyedSha256": "70aa35f7281e709cd7f3c69119ad4c120e25dc57cd5cf36c7f5c52ad04ed8930"
+  "destroyedSha256": "70aa35f7281e709cd7f3c69119ad4c120e25dc57cd5cf36c7f5c52ad04ed8930",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/attack-helicopter.glb",
+  "damagedLightSha256": "3f1aa05efbad6ae8aca5bfdeef9271c49d278db4997fac9089053a23b56a496c"
  },
  "sizeMeters": {
   "width": 13,
@@ -1442,5 +1444,175 @@
  "previews": {
   "thumbnail": "previews/attack-helicopter.png",
   "board": "previews/attack-helicopter.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.top.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.top.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 505512,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.top.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.top.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 301010,
+   "pivotPx": [
+    274.7,
+    274.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.iso.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.iso.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 422355,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.iso.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.iso.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 266186,
+   "pivotPx": [
+    274.7,
+    252.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.side.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.side.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1100,
+    292
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 65812,
+   "pivotPx": [
+    550.9,
+    289.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.side.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.side.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    550,
+    146
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 52866,
+   "pivotPx": [
+    275.4,
+    144.7
+   ]
+  }
+ ]
 }

@@ -37,9 +37,11 @@ def check(coll):
         r = json.load(open(rp))
         if r["source"]["sha256"] != m["glb"]["sha256"]:
             p.append("source sha256 differs from metadata.json")
+        if m.get("damagedLight") and r["source"].get("damagedLightSha256") != m["damagedLight"]["sha256"]:
+            p.append("damaged-light sha256 differs from metadata.json (bake it again from the current GLB)")
         have = set()
-        for group in ("static", "atlases", "destroyed"):
-            for a in r[group]:
+        for group in ("static", "atlases", "destroyed", "damagedLight"):
+            for a in r.get(group, []):
                 d = json.load(open(os.path.join(base, a["json"])))
                 im = Image.open(os.path.join(base, a["atlas"]))
                 im.load()
@@ -70,6 +72,8 @@ def check(coll):
                             p.append(f"missing {view} {ppm} {c['name']}_{o}")
                     if (m.get("destroyed") or m.get("wreck")) and (view, ppm, f"Destroyed_{o}") not in have:
                         p.append(f"missing wreck {view} {ppm} {o}")
+                    if m.get("damagedLight") and (view, ppm, f"Damaged_{o}") not in have:
+                        p.append(f"missing damaged-light {view} {ppm} {o}")
         # displayed size = master size, whatever the scale: static Idle bounding box ÷ px/m vs metadata size (side right: length × height,
         # top e: length × width), at every resolution of the model
         sz = m["size"]

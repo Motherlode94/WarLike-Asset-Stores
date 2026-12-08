@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/combat-robot.glb",
   "sha256": "58567ec622be357c6ea503a3c36795223c2c93c05b88d062eace18347817ec80",
   "destroyed": "./assets/free/warlike/military-drones/damaged/combat-robot.glb",
-  "destroyedSha256": "dc11ed70c029c6fceb8863fced44793edbe2958708c2aee38986dbca01fe388b"
+  "destroyedSha256": "dc11ed70c029c6fceb8863fced44793edbe2958708c2aee38986dbca01fe388b",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/combat-robot.glb",
+  "damagedLightSha256": "24878339212389953021b75c76a6be554a4dfbb809ffda6c30c412cd26e19efb"
  },
  "sizeMeters": {
   "width": 1.634,
@@ -1382,5 +1384,175 @@
  "previews": {
   "thumbnail": "previews/combat-robot.png",
   "board": "previews/combat-robot.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.top.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.top.64.materials.png",
+   "json": "damaged/combat-robot.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    202,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41025,
+   "pivotPx": [
+    100.2,
+    100.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.top.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.top.32.materials.png",
+   "json": "damaged/combat-robot.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    101,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 39131,
+   "pivotPx": [
+    50.1,
+    50.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.iso.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.iso.64.materials.png",
+   "json": "damaged/combat-robot.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    184,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 76997,
+   "pivotPx": [
+    92.2,
+    155.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.iso.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.iso.32.materials.png",
+   "json": "damaged/combat-robot.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    92,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53448,
+   "pivotPx": [
+    46.1,
+    77.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.side.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.side.64.materials.png",
+   "json": "damaged/combat-robot.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    184,
+    140
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15371,
+   "pivotPx": [
+    92.1,
+    137.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.side.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.side.32.materials.png",
+   "json": "damaged/combat-robot.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    92,
+    70
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 10416,
+   "pivotPx": [
+    46.0,
+    68.5
+   ]
+  }
+ ]
 }

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-aircraft/recon-drone.glb",
   "sha256": "f49f1693bcdfd6eae04cb5e1832400cadd7fcad0f250a0d98dd200d40ded942d",
   "destroyed": "./assets/free/warlike/military-aircraft/damaged/recon-drone.glb",
-  "destroyedSha256": "8bb732a6c7cbc994aec3223d5b167e08801c3fa221994fe09cc8ba51cff43792"
+  "destroyedSha256": "8bb732a6c7cbc994aec3223d5b167e08801c3fa221994fe09cc8ba51cff43792",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/recon-drone.glb",
+  "damagedLightSha256": "dcf8eb351794d8fdce3d6c059fcdb026d96cd9bdeafbbf49c28bddfddbf7109c"
  },
  "sizeMeters": {
   "width": 13.26,
@@ -1029,5 +1031,175 @@
  "previews": {
   "thumbnail": "previews/recon-drone.png",
   "board": "previews/recon-drone.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/recon-drone.damaged.top.64.png",
+   "mask": "masks/damaged/recon-drone.damaged.top.64.materials.png",
+   "json": "damaged/recon-drone.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    854,
+    854
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 235047,
+   "pivotPx": [
+    426.6,
+    426.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/recon-drone.damaged.top.32.png",
+   "mask": "masks/damaged/recon-drone.damaged.top.32.materials.png",
+   "json": "damaged/recon-drone.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    427,
+    427
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 193856,
+   "pivotPx": [
+    213.3,
+    213.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/recon-drone.damaged.iso.64.png",
+   "mask": "masks/damaged/recon-drone.damaged.iso.64.materials.png",
+   "json": "damaged/recon-drone.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    854,
+    432
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 192626,
+   "pivotPx": [
+    426.6,
+    298.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/recon-drone.damaged.iso.32.png",
+   "mask": "masks/damaged/recon-drone.damaged.iso.32.materials.png",
+   "json": "damaged/recon-drone.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    427,
+    216
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 151945,
+   "pivotPx": [
+    213.3,
+    149.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/recon-drone.damaged.side.64.png",
+   "mask": "masks/damaged/recon-drone.damaged.side.64.materials.png",
+   "json": "damaged/recon-drone.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    492,
+    166
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22638,
+   "pivotPx": [
+    246.3,
+    163.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/recon-drone.damaged.side.32.png",
+   "mask": "masks/damaged/recon-drone.damaged.side.32.materials.png",
+   "json": "damaged/recon-drone.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    246,
+    83
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18143,
+   "pivotPx": [
+    123.1,
+    81.9
+   ]
+  }
+ ]
 }

@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-aircraft/transport-helicopter.glb",
   "sha256": "c5a7dd3988cee999eeb9b2bf5e881f434b980d374d1bea552d8aba41e275a9c6",
   "destroyed": "./assets/free/warlike/military-aircraft/damaged/transport-helicopter.glb",
-  "destroyedSha256": "c1465b2f974d81a78bf3d6cd202b01b70f29adb8c443a0c310af887aac066c36"
+  "destroyedSha256": "c1465b2f974d81a78bf3d6cd202b01b70f29adb8c443a0c310af887aac066c36",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/transport-helicopter.glb",
+  "damagedLightSha256": "e24e3e82aa890ccb64987c17d35471ef213fec9a91c9e5419904b231ed86674d"
  },
  "sizeMeters": {
   "width": 14.4,
@@ -1713,5 +1715,175 @@
  "previews": {
   "thumbnail": "previews/transport-helicopter.png",
   "board": "previews/transport-helicopter.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.top.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.top.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 467649,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.top.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.top.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 272632,
+   "pivotPx": [
+    310.0,
+    310.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.iso.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.iso.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1240,
+    696
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 411611,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.iso.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.iso.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    620,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 254970,
+   "pivotPx": [
+    310.0,
+    267.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.side.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.side.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1240,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 67211,
+   "pivotPx": [
+    619.5,
+    293.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.side.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.side.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    620,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 54234,
+   "pivotPx": [
+    309.8,
+    146.5
+   ]
+  }
+ ]
 }

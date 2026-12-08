@@ -176,7 +176,7 @@ def canvas_ext(rt, tips, yaw, pitch, ppm):
     return min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)
 
 
-def plan_model(key, meta):
+def plan_model(key, meta, force=None):
     kind, rel, m, doc = meta
     src = os.path.join(ENGINE, rel, os.path.basename(m["glb"]["url"]))
     glb = GP.Glb(src)
@@ -204,11 +204,14 @@ def plan_model(key, meta):
     cams, ext = {}, {}
     rt = reach(m, glb)
     global MASTER_PPM, RTS_PPM
-    for master in (64, 32, 16):  # very large models (airliner, ships…): halve the master scale until the frame fits 2048 px
+    # collections whose spritePixelsPerMetre is above 64 (weapons: 256 px/m, a pistol would be 6 px at 32) keep that scale
+    # for both the master and the Engine pages (one set); the others: 64 px/m master, 32 px/m Engine pages
+    target = int(meta[3].get("spritePixelsPerMetre") or 32)
+    for master in ((force[0],) if force else (target,) if target > 64 else (64, 32, 16)):  # very large models (airliner, ships…): halve the master scale until the frame fits 2048 px
         span = max(max(e[2] - e[0], e[3] - e[1]) for e in (canvas_ext(rt, tips, y, p, master) for _, _, y, p in views()))
         if span + 16 + 2 * max((math.hypot(q[0], q[2]) + abs(q[1]) for q in rings.values()), default=0) * master <= 2048:
             break
-    MASTER_PPM, RTS_PPM = master, min(32, master)  # Engine pages stay at 32 px/m (same scene scale) whenever the master allows it
+    MASTER_PPM, RTS_PPM = (force if force else (master, (master if target > 64 else min(32, master))))  # Engine pages stay at 32 px/m (same scene scale) whenever the master allows it
     for fam, o, yaw, pitch in views():  # one canvas per view family: one pivot pixel for the 8 orientations
         e = canvas_ext(rt, tips, yaw, pitch, MASTER_PPM)
         a = ext.get(fam, e)
@@ -260,6 +263,16 @@ def plan_model(key, meta):
             jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
                              name=f"destroyed.{fam}.{o}.Destroyed.0", clip=None, time=0, loop=False))
         variants.append({"name": "destroyed", "url": dest["url"], "jobs": jobs, "keyColors": {k: v for k, v in KEY.items() if k in dmats}})
+    light = m.get("damagedLight")
+    if light:  # intermediate damage (impacts, torn parts, no smoke/fire): same structure as the master, static like the wreck
+        lglb = GP.Glb(os.path.join(ENGINE, rel, "damaged-light", os.path.basename(light["url"])))
+        lmats = {x["name"] for x in lglb.json.get("materials", [])}
+        jobs = []
+        for fam, o, yaw, pitch in views():
+            cam = cams[(fam, o)]
+            jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
+                             name=f"damagedlight.{fam}.{o}.Damaged.0", clip=None, time=0, loop=False))
+        variants.append({"name": "damagedlight", "url": light["url"], "jobs": jobs, "keyColors": {k: v for k, v in KEY.items() if k in lmats}})
     return {"id": key, "variants": variants}, glb, clips, cams, sockets, layers, node_layer, rings
 
 
@@ -385,7 +398,7 @@ def sockets_at(glb, names, clip, t, loop, cam, crop, scale, pivot=(0, 0, 0), mou
     return out
 
 
-def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, rings):
+def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, rings, only=None):
     coll, rel, m, doc = meta
     kind = coll
     out_dir = os.path.join(OUT, "glb-" + coll)
@@ -401,14 +414,15 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
     dest = m.get("destroyed") or m.get("wreck") or {}
     rec = {"schema": "warlike.sprites2d.v1", "id": m["id"], "name": m["name"], "kind": kind,
            "source": {"repo": "WarLike-Engine", "metadata": f"{rel}/metadata.json", "glb": m["glb"]["url"], "sha256": m["glb"]["sha256"],
-                      "destroyed": dest.get("url"), "destroyedSha256": dest.get("sha256")},
+                      "destroyed": dest.get("url"), "destroyedSha256": dest.get("sha256"),
+                      "damagedLight": (m.get("damagedLight") or {}).get("url"), "damagedLightSha256": (m.get("damagedLight") or {}).get("sha256")},
            "sizeMeters": m["size"], "units": "metres", "facing": doc["facing"], "bodyMotion": doc.get("bodyMotion"),
            "pixelsPerMeter": {"master": MASTER_PPM, "rts": RTS_PPM, "supersample": SUPERSAMPLE,
                               "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"},
            "palettes": {"source": f"{rel}/metadata.json#palettes", "names": list(doc["palettes"]),
                         "slots": {"r": "Paint1", "g": "Paint2", "b": "Paint3", "white": "Insignia"},
                         "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"},
-           "views": {}, "layers": {}, "animations": {}, "static": [], "atlases": [], "destroyed": [],
+           "views": {}, "layers": {}, "animations": {}, "static": [], "atlases": [], "destroyed": [], "damagedLight": [],
            "previews": {"thumbnail": f"previews/{key}.png", "board": f"previews/{key}.board.png"}}
     for clip, times, loop, fps, derived, on in clips:
         c = next(x for x in m["clips"] if x["name"] == clip)
@@ -436,7 +450,8 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
         rec["views"][fam] = {"orientations": {o: {"yaw": y, "pitch": p} for _, o, y, p in vs},
                              "note": {"top": "vue de dessus, avant vers l'orientation", "iso": "isométrique 2:1 (pitch 30°), avant vers l'orientation",
                                       "side": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"}[fam]}
-        for ly in ["static"] + list(layers) + (["destroyed"] if dest else []):
+        todo = ["static"] + list(layers) + (["destroyed"] if dest else []) + (["damagedlight"] if m.get("damagedLight") else [])
+        for ly in [x for x in todo if not only or x in only]:
             names = [f for f in os.listdir(fdir) if f.startswith(f"{ly}.{fam}.") and f.endswith(".png") and not f.endswith(".key.png")]
             box = None
             for f in names:
@@ -448,22 +463,22 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
             crop = [box[0] - MARGIN, box[1] - MARGIN, box[2] + MARGIN, box[3] + MARGIN]
             crop = [v - (v % 2) if i < 2 else v + (v % 2) for i, v in enumerate(crop)]
             anchor = cams[(fam, vs[0][1])]["anchor"]
-            if ly not in ("base", "static", "destroyed"):  # mounted layer: its pivot at the cell centre (Sprite Socket 2D attaches the centre)
+            if ly not in ("base", "static", "destroyed", "damagedlight"):  # mounted layer: its pivot at the cell centre (Sprite Socket 2D attaches the centre)
                 hw = math.ceil(max(anchor[0] - crop[0], crop[2] - anchor[0]))
                 hh = math.ceil(max(anchor[1] - crop[1], crop[3] - anchor[1]))
                 crop = [round(anchor[0]) - hw, round(anchor[1]) - hh, round(anchor[0]) + hw, round(anchor[1]) + hh]
             pivot64 = (anchor[0] - crop[0], anchor[1] - crop[1])
             load = lambda n: Image.open(os.path.join(fdir, n + ".png")).convert("RGBA")
             loadk = lambda n: Image.open(os.path.join(fdir, n + ".key.png")).convert("RGBA") if os.path.exists(os.path.join(fdir, n + ".key.png")) else load(n)
-            lsockets = [] if ly in ("destroyed", "static") else [s for s in sockets if layer_of_socket(s) == ly]
+            lsockets = [] if ly in ("destroyed", "static", "damagedlight") else [s for s in sockets if layer_of_socket(s) == ly]
             mounts = {k: v for k, v in rings.items() if k != "base"} if ly == "base" else None
             # master pages (≤ 16 MB) and Engine pages (32 px/m, ≤ 1 MB); one set only when the master is already at 32 px/m (no duplicates)
             for ppm, scale in ((MASTER_PPM, 1.0), (RTS_PPM, 0.5)) if RTS_PPM != MASTER_PPM else ((RTS_PPM, 1.0),):
                 units, cache = [], {}
                 for _, o, _, _ in vs:
                     cam = cams[(fam, o)]
-                    if ly in ("destroyed", "static"):
-                        clipname = "Destroyed" if ly == "destroyed" else "Idle"
+                    if ly in ("destroyed", "static", "damagedlight"):
+                        clipname = {"destroyed": "Destroyed", "static": "Idle", "damagedlight": "Damaged"}[ly]
                         n = f"{ly}.{fam}.{o}.{clipname}.0"
                         img, k_ = load(n).crop(crop), loadk(n).crop(crop)
                         if scale != 1:
@@ -498,17 +513,31 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                         if frames:
                             units.append((f"{clip}_{o}", frames, fps, loop))
                 cw, ch = units[0][1][0][0].size
-                sub = {"destroyed": "damaged", "static": fam}.get(ly, "animations")
-                stem = os.path.join(out_dir, sub, f"{key}.{'' if ly == 'base' else {'destroyed': 'wreck', 'static': 'static'}.get(ly, ly) + '.'}{fam}.{ppm}")  # unique names: Engine names objects after them
+                sub = {"destroyed": "damaged", "damagedlight": "damaged", "static": fam}.get(ly, "animations")
+                stem = os.path.join(out_dir, sub, f"{key}.{'' if ly == 'base' else {'destroyed': 'wreck', 'static': 'static', 'damagedlight': 'damaged'}.get(ly, ly) + '.'}{fam}.{ppm}")  # unique names: Engine names objects after them
                 meta_sheet = {"id": f"{m['id']}.{ly}.{fam}.{ppm}", "model": m["id"], "layer": ly, "view": fam, "pixelsPerMeter": ppm,
-                              "sourceSha256": dest.get("sha256") if ly == "destroyed" else m["glb"]["sha256"], "orientations": [o for _, o, _, _ in vs],
+                              "sourceSha256": dest.get("sha256") if ly == "destroyed" else (m.get("damagedLight") or {}).get("sha256") if ly == "damagedlight" else m["glb"]["sha256"], "orientations": [o for _, o, _, _ in vs],
                               "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)"}
                 files = write_pages(units, cw, ch, (pivot64[0] * scale, pivot64[1] * scale), stem, meta_sheet, LIMITS["rts" if ppm == RTS_PPM else "master"], os.path.join(out_dir, "masks", sub))
-                tgt = {"destroyed": rec["destroyed"], "static": rec["static"]}.get(ly, rec["atlases"])
+                tgt = {"destroyed": rec["destroyed"], "static": rec["static"], "damagedlight": rec["damagedLight"]}.get(ly, rec["atlases"])
                 pre = sub + "/"
                 for f_ in files:
                     tgt.append({"layer": ly, "view": fam, "pixelsPerMeter": ppm, **{k: (os.path.normpath(pre + v) if k in ("atlas", "mask", "json") else v) for k, v in f_.items()},
                                 "pivotPx": [round(pivot64[0] * scale, 1), round(pivot64[1] * scale, 1)]})
+    if only:  # added to an existing bake: keep its manifest, replace only the layers just built
+        old = json.load(open(os.path.join(out_dir, f"{key}.sprites2d.json")))
+        old["source"].update({k: v for k, v in rec["source"].items() if k.startswith("damagedLight")})
+        for ly in only:
+            g = {"damagedlight": "damagedLight", "destroyed": "destroyed", "static": "static"}.get(ly, "atlases")
+            gone = [e for e in old.get(g, []) if g != "atlases" or e["layer"] == ly]
+            fresh = {os.path.normpath(e[k]) for e in rec[g] for k in ("atlas", "mask", "json")}
+            for e in gone:  # files of the previous bake of these layers that the new one did not rewrite
+                for k in ("atlas", "mask", "json"):
+                    f = os.path.join(out_dir, e[k])
+                    if os.path.normpath(e[k]) not in fresh and os.path.exists(f):
+                        os.remove(f)
+            old[g] = [e for e in old.get(g, []) if g == "atlases" and e["layer"] != ly] + rec[g]
+        rec = old
     previews(out_dir, key, rec)
     json.dump(rec, open(os.path.join(out_dir, f"{key}.sprites2d.json"), "w"), ensure_ascii=False, indent=1)
     return rec
@@ -539,6 +568,9 @@ def previews(out_dir, key, rec):
     rows = []
     for view, ors in (("iso", list(ORIENT)), ("top", list(ORIENT)), ("side", ["right", "left"])):
         rows.append((f"{view} 32 px/m", [_cell(out_dir, st[(view, RTS_PPM)], f"Idle_{o}") for o in ors]))
+    lit = {(e["view"], e["pixelsPerMeter"]): e for e in rec.get("damagedLight", [])}
+    if ("iso", RTS_PPM) in lit:
+        rows.append(("damaged-light/ iso", [_cell(out_dir, lit[("iso", RTS_PPM)], f"Damaged_{o}") for o in ("se", "sw", "nw", "ne")]))
     dmg = {(e["view"], e["pixelsPerMeter"]): e for e in rec["destroyed"]}
     if ("iso", RTS_PPM) in dmg:
         rows.append(("damaged/ iso", [_cell(out_dir, dmg[("iso", RTS_PPM)], f"Destroyed_{o}") for o in ("se", "sw", "nw", "ne")]))
@@ -575,15 +607,27 @@ def previews(out_dir, key, rec):
 
 
 def main(keys):
+    """bake_masters.py [--damaged-light] key…: --damaged-light adds only the damaged-light views to models already baked."""
+    only = ["damagedlight"] if "--damaged-light" in keys else None
+    keys = [k for k in keys if not k.startswith("--")]
     meta = load_meta()
     work = tempfile.mkdtemp(prefix="masters-")
     for key in keys or list(meta):
-        plan, glb, clips, cams, sockets, layers, node_layer, rings = plan_model(key, meta[key])
+        force = None
+        if only:  # same scales as the existing bake of this model (its manifest), whatever the current fitting rule says
+            ex = json.load(open(os.path.join(OUT, "glb-" + meta[key][0], f"{key}.sprites2d.json")))["pixelsPerMeter"]
+            force = (ex["master"], ex["rts"])
+        plan, glb, clips, cams, sockets, layers, node_layer, rings = plan_model(key, meta[key], force)
+        if only:
+            if not meta[key][2].get("damagedLight"):
+                print(key, "no damagedLight in metadata.json: skipped")
+                continue
+            plan["variants"] = [v for v in plan["variants"] if v["name"] == "damagedlight"]
         pf = os.path.join(work, key + ".plan.json")
         json.dump({"models": [plan]}, open(pf, "w"))
         subprocess.run(["node", os.path.join(HERE, "bake-frames.mjs"), pf, work], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
-        rec = build_model(key, meta[key], os.path.join(work, key), glb, clips, cams, sockets, layers, node_layer, rings)
-        print(key, "layers", list(layers), len(rec["atlases"]), "atlases", len(rec["destroyed"]), "destroyed")
+        rec = build_model(key, meta[key], os.path.join(work, key), glb, clips, cams, sockets, layers, node_layer, rings, only)
+        print(key, "layers", list(layers), len(rec["atlases"]), "atlases", len(rec["destroyed"]), "destroyed", len(rec.get("damagedLight", [])), "damaged-light")
 
 
 if __name__ == "__main__":

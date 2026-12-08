@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-aircraft/cargo-plane.glb",
   "sha256": "28776d747e00e83cee37728064a014d811d66a2225f2469ebe649ccf36a6b157",
   "destroyed": "./assets/free/warlike/military-aircraft/damaged/cargo-plane.glb",
-  "destroyedSha256": "0f993820a25b066eff4faff5ddba273c4d8e7fa25c7a26234ff068fce9f554ef"
+  "destroyedSha256": "0f993820a25b066eff4faff5ddba273c4d8e7fa25c7a26234ff068fce9f554ef",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/cargo-plane.glb",
+  "damagedLightSha256": "2e6694da03bd474b6d53412495c7b77bffcdd76709097fd8492a80bf0d05a2c5"
  },
  "sizeMeters": {
   "width": 26.9,
@@ -1235,5 +1237,113 @@
  "previews": {
   "thumbnail": "previews/cargo-plane.png",
   "board": "previews/cargo-plane.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.top.32.p1.png",
+   "mask": "masks/damaged/cargo-plane.damaged.top.32.p1.materials.png",
+   "json": "damaged/cargo-plane.damaged.top.32.p1.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 172602,
+   "pivotPx": [
+    433.1,
+    433.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.top.32.p2.png",
+   "mask": "masks/damaged/cargo-plane.damaged.top.32.p2.materials.png",
+   "json": "damaged/cargo-plane.damaged.top.32.p2.sprites.json",
+   "clips": [
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 172677,
+   "pivotPx": [
+    433.1,
+    433.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.iso.32.png",
+   "mask": "masks/damaged/cargo-plane.damaged.iso.32.materials.png",
+   "json": "damaged/cargo-plane.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    866,
+    582
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 318306,
+   "pivotPx": [
+    433.1,
+    439.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.side.32.png",
+   "mask": "masks/damaged/cargo-plane.damaged.side.32.materials.png",
+   "json": "damaged/cargo-plane.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 48249,
+   "pivotPx": [
+    398.8,
+    281.1
+   ]
+  }
+ ]
 }

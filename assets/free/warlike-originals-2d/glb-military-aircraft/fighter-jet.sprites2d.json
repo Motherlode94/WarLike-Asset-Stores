@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-aircraft/fighter-jet.glb",
   "sha256": "765fdb51f31c933241aacc6ef7a11d257e3e7a9cae183d6ac5c1ff76dd6034da",
   "destroyed": "./assets/free/warlike/military-aircraft/damaged/fighter-jet.glb",
-  "destroyedSha256": "f53391d34d634d9afebcfaa3a735ae24684b44d2ab20e8b52a2ec22e9eb22a1d"
+  "destroyedSha256": "f53391d34d634d9afebcfaa3a735ae24684b44d2ab20e8b52a2ec22e9eb22a1d",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/fighter-jet.glb",
+  "damagedLightSha256": "a735c7cb56b4940c46d338bc59447c4daa3a69f1a1ed72cea2d71d90c6a43109"
  },
  "sizeMeters": {
   "width": 10.68,
@@ -1412,5 +1414,197 @@
  "previews": {
   "thumbnail": "previews/fighter-jet.png",
   "board": "previews/fighter-jet.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.top.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 511489,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.top.32.p1.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.32.p1.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.32.p1.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 184793,
+   "pivotPx": [
+    266.6,
+    266.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.top.32.p2.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.32.p2.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.32.p2.sprites.json",
+   "clips": [
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 185245,
+   "pivotPx": [
+    266.6,
+    266.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.iso.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.iso.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1068,
+    644
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 423695,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.iso.32.png",
+   "mask": "masks/damaged/fighter-jet.damaged.iso.32.materials.png",
+   "json": "damaged/fighter-jet.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    322
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 312215,
+   "pivotPx": [
+    266.6,
+    242.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.side.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.side.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1068,
+    312
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 50398,
+   "pivotPx": [
+    534.8,
+    309.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.side.32.png",
+   "mask": "masks/damaged/fighter-jet.damaged.side.32.materials.png",
+   "json": "damaged/fighter-jet.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    534,
+    156
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 43534,
+   "pivotPx": [
+    267.4,
+    154.6
+   ]
+  }
+ ]
 }

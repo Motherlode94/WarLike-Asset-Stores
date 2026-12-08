@@ -9,7 +9,9 @@
   "glb": "./assets/free/warlike/military-drones/sea-drone.glb",
   "sha256": "2732b8c23df991f50920d5309950aea86aad4479456e8f9d5bbc784d965873cd",
   "destroyed": "./assets/free/warlike/military-drones/damaged/sea-drone.glb",
-  "destroyedSha256": "65690facc027eb4cfc95eb42ebfb3117d0d1a096d59674f1afee4e3cda5beb4e"
+  "destroyedSha256": "65690facc027eb4cfc95eb42ebfb3117d0d1a096d59674f1afee4e3cda5beb4e",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/sea-drone.glb",
+  "damagedLightSha256": "e125a64f52e8cf45bcd2b11587aea6781f742883631d3df1694b897db5c071d0"
  },
  "sizeMeters": {
   "width": 1.44,
@@ -974,5 +976,175 @@
  "previews": {
   "thumbnail": "previews/sea-drone.png",
   "board": "previews/sea-drone.board.png"
- }
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/sea-drone.damaged.top.64.png",
+   "mask": "masks/damaged/sea-drone.damaged.top.64.materials.png",
+   "json": "damaged/sea-drone.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    370
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 58312,
+   "pivotPx": [
+    185.7,
+    185.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/sea-drone.damaged.top.32.png",
+   "mask": "masks/damaged/sea-drone.damaged.top.32.materials.png",
+   "json": "damaged/sea-drone.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    185,
+    185
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 50614,
+   "pivotPx": [
+    92.8,
+    92.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/sea-drone.damaged.iso.64.png",
+   "mask": "masks/damaged/sea-drone.damaged.iso.64.materials.png",
+   "json": "damaged/sea-drone.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    230
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53758,
+   "pivotPx": [
+    185.7,
+    145.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/sea-drone.damaged.iso.32.png",
+   "mask": "masks/damaged/sea-drone.damaged.iso.32.materials.png",
+   "json": "damaged/sea-drone.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    185,
+    115
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 47437,
+   "pivotPx": [
+    92.8,
+    72.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/sea-drone.damaged.side.64.png",
+   "mask": "masks/damaged/sea-drone.damaged.side.64.materials.png",
+   "json": "damaged/sea-drone.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    370,
+    112
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 7059,
+   "pivotPx": [
+    185.5,
+    110.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/sea-drone.damaged.side.32.png",
+   "mask": "masks/damaged/sea-drone.damaged.side.32.materials.png",
+   "json": "damaged/sea-drone.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    185,
+    56
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 7813,
+   "pivotPx": [
+    92.8,
+    55.0
+   ]
+  }
+ ]
 }
