@@ -1,0 +1,1088 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-car-estate",
+ "name": "Break",
+ "kind": "civilian-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/civilian-vehicles/estate.glb",
+  "sha256": "a52c466db252fc63629242a7975a9c31d75693b25a0d639dedde32bf39d99eee",
+  "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/estate.glb",
+  "destroyedSha256": "7c551cec3a760499b99b10b60a09c975e4ae2164304e51206ca63a194fb2600f"
+ },
+ "sizeMeters": {
+  "width": 2.17,
+  "height": 1.582,
+  "length": 5.05
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the car",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-vehicles/metadata.json#palettes",
+  "names": [
+   "couleur · blanc",
+   "couleur · noir",
+   "couleur · gris",
+   "couleur · argent",
+   "couleur · rouge",
+   "couleur · bleu",
+   "couleur · vert",
+   "couleur · jaune",
+   "couleur · orange",
+   "couleur · sable"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "passenger",
+    "passengers",
+    "exhaust",
+    "cargo",
+    "tow",
+    "light_l",
+    "light_r"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "HoodOpen",
+    "TrunkOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_FL",
+    "Door_FR",
+    "Door_RL",
+    "Door_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "HoodOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Hood"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TrunkOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Trunk"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/estate.static.top.64.png",
+   "mask": "masks/top/estate.static.top.64.materials.png",
+   "json": "top/estate.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    328,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 103566,
+   "pivotPx": [
+    163.4,
+    163.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/estate.static.top.32.png",
+   "mask": "masks/top/estate.static.top.32.materials.png",
+   "json": "top/estate.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    164,
+    164
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 70827,
+   "pivotPx": [
+    81.7,
+    81.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/estate.static.iso.64.png",
+   "mask": "masks/iso/estate.static.iso.64.materials.png",
+   "json": "iso/estate.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    328,
+    222
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 110370,
+   "pivotPx": [
+    163.4,
+    151.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/estate.static.iso.32.png",
+   "mask": "masks/iso/estate.static.iso.32.materials.png",
+   "json": "iso/estate.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    164,
+    111
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69729,
+   "pivotPx": [
+    81.7,
+    75.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/estate.static.side.64.png",
+   "mask": "masks/side/estate.static.side.64.materials.png",
+   "json": "side/estate.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    330,
+    108
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18373,
+   "pivotPx": [
+    165.2,
+    104.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/estate.static.side.32.png",
+   "mask": "masks/side/estate.static.side.32.materials.png",
+   "json": "side/estate.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    165,
+    54
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 12437,
+   "pivotPx": [
+    82.6,
+    52.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/estate.top.64.p1.png",
+   "mask": "masks/animations/estate.top.64.p1.materials.png",
+   "json": "animations/estate.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 97,
+   "bytes": 452563,
+   "pivotPx": [
+    193.4,
+    193.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/estate.top.64.p2.png",
+   "mask": "masks/animations/estate.top.64.p2.materials.png",
+   "json": "animations/estate.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 437128,
+   "pivotPx": [
+    193.4,
+    193.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/estate.top.32.p1.png",
+   "mask": "masks/animations/estate.top.32.p1.materials.png",
+   "json": "animations/estate.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 286307,
+   "pivotPx": [
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/estate.top.32.p2.png",
+   "mask": "masks/animations/estate.top.32.p2.materials.png",
+   "json": "animations/estate.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 285340,
+   "pivotPx": [
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/estate.iso.64.p1.png",
+   "mask": "masks/animations/estate.iso.64.p1.materials.png",
+   "json": "animations/estate.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n"
+   ],
+   "cell": [
+    388,
+    252
+   ],
+   "columns": 10,
+   "rows": 16,
+   "cells": 159,
+   "bytes": 735414,
+   "pivotPx": [
+    193.4,
+    181.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/estate.iso.64.p2.png",
+   "mask": "masks/animations/estate.iso.64.p2.materials.png",
+   "json": "animations/estate.iso.64.p2.sprites.json",
+   "clips": [
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    388,
+    252
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 201882,
+   "pivotPx": [
+    193.4,
+    181.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/estate.iso.32.p1.png",
+   "mask": "masks/animations/estate.iso.32.p1.materials.png",
+   "json": "animations/estate.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    194,
+    126
+   ],
+   "columns": 8,
+   "rows": 12,
+   "cells": 95,
+   "bytes": 278204,
+   "pivotPx": [
+    96.7,
+    90.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/estate.iso.32.p2.png",
+   "mask": "masks/animations/estate.iso.32.p2.materials.png",
+   "json": "animations/estate.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    194,
+    126
+   ],
+   "columns": 8,
+   "rows": 12,
+   "cells": 96,
+   "bytes": 265573,
+   "pivotPx": [
+    96.7,
+    90.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/estate.side.64.png",
+   "mask": "masks/animations/estate.side.64.materials.png",
+   "json": "animations/estate.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    390,
+    112
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 166009,
+   "pivotPx": [
+    195.2,
+    108.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/estate.side.32.png",
+   "mask": "masks/animations/estate.side.32.materials.png",
+   "json": "animations/estate.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    195,
+    56
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 104688,
+   "pivotPx": [
+    97.6,
+    54.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.wreck.top.64.png",
+   "mask": "masks/damaged/estate.wreck.top.64.materials.png",
+   "json": "damaged/estate.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    328,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 65188,
+   "pivotPx": [
+    163.4,
+    163.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.wreck.top.32.png",
+   "mask": "masks/damaged/estate.wreck.top.32.materials.png",
+   "json": "damaged/estate.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    164,
+    164
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 48838,
+   "pivotPx": [
+    81.7,
+    81.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.wreck.iso.64.png",
+   "mask": "masks/damaged/estate.wreck.iso.64.materials.png",
+   "json": "damaged/estate.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    328,
+    222
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 87696,
+   "pivotPx": [
+    163.4,
+    151.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.wreck.iso.32.png",
+   "mask": "masks/damaged/estate.wreck.iso.32.materials.png",
+   "json": "damaged/estate.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    164,
+    111
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 55470,
+   "pivotPx": [
+    81.7,
+    75.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/estate.wreck.side.64.png",
+   "mask": "masks/damaged/estate.wreck.side.64.materials.png",
+   "json": "damaged/estate.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    330,
+    108
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16057,
+   "pivotPx": [
+    165.2,
+    104.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/estate.wreck.side.32.png",
+   "mask": "masks/damaged/estate.wreck.side.32.materials.png",
+   "json": "damaged/estate.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    165,
+    54
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 10341,
+   "pivotPx": [
+    82.6,
+    52.2
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/estate.png",
+  "board": "previews/estate.board.png"
+ }
+}
