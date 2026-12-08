@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "stock-car.damaged.side.32.png",
+ "cell": {
+  "width": 177,
+  "height": 47
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49986,
+  "y": 0.9666
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-racing-vehicles-stock-car-side-endommage",
+  "model": "warlike-racing-stock-car",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "19514e19227fd284f466f225d04af33d101c7a7ed4666185147ebd19f7f58cdd",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49986,
+   "y": 0.9666
+  },
+  "pivotPx": [
+   88.47,
+   45.43
+  ],
+  "materials": {
+   "mask": "../masks/damaged/stock-car.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-racing-stock-car.damagedlight.side.32"
+ }
+}
