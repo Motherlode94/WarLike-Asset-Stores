@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "livestock-trailer.damaged.side.32.png",
+ "cell": {
+  "width": 324,
+  "height": 102
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50028,
+  "y": 0.98559
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-agricultural-vehicles-livestock-trailer-side-endommage",
+  "model": "warlike-farm-livestock-trailer",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "f22bc643de3326ecc07384aef99cb09a0ef237a450f8e3770ae30c21e00cc59d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50028,
+   "y": 0.98559
+  },
+  "pivotPx": [
+   162.09,
+   100.53
+  ],
+  "materials": {
+   "mask": "../masks/damaged/livestock-trailer.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-farm-livestock-trailer.damagedlight.side.32"
+ }
+}

@@ -1,0 +1,563 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "plough.side.32.png",
+ "cell": {
+  "width": 207,
+  "height": 49
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Drive_right",
+    "fps": 6.667,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reverse_right",
+    "fps": 4.762,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Drive_left",
+    "fps": 6.667,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reverse_left",
+    "fps": 4.762,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50056,
+  "y": 0.97306
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-agricultural-vehicles-plough-side",
+  "model": "warlike-farm-plough",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "5f371ee5ec5063720457d53cb85655a6bda6989589be9969d291910731b97f17",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50056,
+   "y": 0.97306
+  },
+  "pivotPx": [
+   103.62,
+   47.68
+  ],
+  "materials": {
+   "mask": "../masks/animations/plough.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-farm-plough.base.side.32"
+ },
+ "sockets": {
+  "hitch": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     }
+    ],
+    "Drive_right": [
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     }
+    ],
+    "Reverse_right": [
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     },
+     {
+      "x": 151.6,
+      "y": 31.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     }
+    ],
+    "Drive_left": [
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     }
+    ],
+    "Reverse_left": [
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     },
+     {
+      "x": 55.6,
+      "y": 31.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     }
+    ],
+    "Drive_right": [
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     }
+    ],
+    "Reverse_right": [
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     },
+     {
+      "x": 20.4,
+      "y": 15.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     }
+    ],
+    "Drive_left": [
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     }
+    ],
+    "Reverse_left": [
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     },
+     {
+      "x": 186.8,
+      "y": 15.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
