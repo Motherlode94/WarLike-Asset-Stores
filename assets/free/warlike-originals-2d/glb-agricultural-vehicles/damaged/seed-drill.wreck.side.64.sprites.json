@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "seed-drill.wreck.side.64.png",
+ "cell": {
+  "width": 304,
+  "height": 128
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50161,
+  "y": 0.97586
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-seed-drill.destroyed.side.64",
+  "model": "warlike-farm-seed-drill",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "1e557ca680708aa395ef70e94a9c04ef299f19edf6e980c15cb93e32fa793dc9",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50161,
+   "y": 0.97586
+  },
+  "pivotPx": [
+   152.49,
+   124.91
+  ],
+  "materials": {
+   "mask": "../masks/damaged/seed-drill.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

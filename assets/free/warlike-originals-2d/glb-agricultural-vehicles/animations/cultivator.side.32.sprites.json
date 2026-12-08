@@ -1,0 +1,717 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "cultivator.side.32.png",
+ "cell": {
+  "width": 98,
+  "height": 103
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Drive_right",
+    "fps": 6.667,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reverse_right",
+    "fps": 4.762,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      3,
+      2,
+      1,
+      0,
+      3,
+      2,
+      1,
+      0
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "WingsFold_right",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      0,
+      4,
+      5,
+      6,
+      7
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      8
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Drive_left",
+    "fps": 6.667,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      8,
+      9,
+      10,
+      11,
+      8,
+      9,
+      10,
+      11
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reverse_left",
+    "fps": 4.762,
+    "loop": true,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      11,
+      10,
+      9,
+      8,
+      11,
+      10,
+      9,
+      8
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "WingsFold_left",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 5,
+     "rows": 4,
+     "sequence": [
+      8,
+      12,
+      13,
+      14,
+      15
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49923,
+  "y": 0.98262
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-agricultural-vehicles-cultivator-side",
+  "model": "warlike-farm-cultivator",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "4686b4bc157c2cd87f391c68e86151f699e13b35c19a3206aeef73b54805b4a6",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49923,
+   "y": 0.98262
+  },
+  "pivotPx": [
+   48.93,
+   101.21
+  ],
+  "materials": {
+   "mask": "../masks/animations/cultivator.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-farm-cultivator.base.side.32"
+ },
+ "sockets": {
+  "hitch": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     }
+    ],
+    "Drive_right": [
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     }
+    ],
+    "Reverse_right": [
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     }
+    ],
+    "WingsFold_right": [
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     },
+     {
+      "x": 80.9,
+      "y": 85.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     }
+    ],
+    "Drive_left": [
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     }
+    ],
+    "Reverse_left": [
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     }
+    ],
+    "WingsFold_left": [
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     },
+     {
+      "x": 16.9,
+      "y": 85.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     }
+    ],
+    "Drive_right": [
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     }
+    ],
+    "Reverse_right": [
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     }
+    ],
+    "WingsFold_right": [
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 82.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     }
+    ],
+    "Drive_left": [
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     }
+    ],
+    "Reverse_left": [
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     }
+    ],
+    "WingsFold_left": [
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     },
+     {
+      "x": 93.7,
+      "y": 82.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
