@@ -1,0 +1,146 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "cargo-plane.side.16.png",
+ "cell": {
+  "width": 399,
+  "height": 142
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49971,
+  "y": 0.98965
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-cargo-plane.static.side.16",
+  "model": "warlike-aircraft-cargo-plane",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "28776d747e00e83cee37728064a014d811d66a2225f2469ebe649ccf36a6b157",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49971,
+   "y": 0.98965
+  },
+  "pivotPx": [
+   199.38,
+   140.53
+  ],
+  "materials": {
+   "mask": "../masks/side/cargo-plane.side.16.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "pilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 343.4,
+      "y": 82.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 55.4,
+      "y": 82.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 231.4,
+      "y": 114.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 167.4,
+      "y": 114.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 199.4,
+      "y": 114.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 199.4,
+      "y": 114.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "drop": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 103.4,
+      "y": 114.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 295.4,
+      "y": 114.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

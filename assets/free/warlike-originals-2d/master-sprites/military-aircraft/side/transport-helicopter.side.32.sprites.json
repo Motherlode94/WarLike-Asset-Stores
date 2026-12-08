@@ -1,0 +1,182 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "transport-helicopter.side.32.png",
+ "cell": {
+  "width": 620,
+  "height": 148
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49961,
+  "y": 0.98983
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-transport-helicopter.static.side.32",
+  "model": "warlike-aircraft-transport-helicopter",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "c5a7dd3988cee999eeb9b2bf5e881f434b980d374d1bea552d8aba41e275a9c6",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49961,
+   "y": 0.98983
+  },
+  "pivotPx": [
+   309.76,
+   146.5
+  ],
+  "materials": {
+   "mask": "../masks/side/transport-helicopter.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_rotor": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 338.6,
+      "y": 7.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 281.0,
+      "y": 7.3,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 437.8,
+      "y": 82.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 181.8,
+      "y": 82.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "copilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 437.8,
+      "y": 82.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 181.8,
+      "y": 82.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 329.0,
+      "y": 101.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 290.6,
+      "y": 101.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "hoist": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 380.2,
+      "y": 50.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 239.4,
+      "y": 50.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 245.8,
+      "y": 28.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 373.8,
+      "y": 28.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

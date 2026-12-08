@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "vtol-drone.side.32.png",
+ "cell": {
+  "width": 111,
+  "height": 42
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49806,
+  "y": 0.97619
+ },
+ "warlikeOriginals": {
+  "id": "warlike-drone-vtol-drone.static.side.32",
+  "model": "warlike-drone-vtol-drone",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "a49b0b52d73560a7d266e3cff49bd1fe5fce4ebe65ff8ca5c2318aba2ce89bb1",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49806,
+   "y": 0.97619
+  },
+  "pivotPx": [
+   55.28,
+   41.0
+  ],
+  "materials": {
+   "mask": "../masks/side/vtol-drone.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "camera": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 82.5,
+      "y": 29.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 28.1,
+      "y": 29.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "payload": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 55.3,
+      "y": 27.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 55.3,
+      "y": 27.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

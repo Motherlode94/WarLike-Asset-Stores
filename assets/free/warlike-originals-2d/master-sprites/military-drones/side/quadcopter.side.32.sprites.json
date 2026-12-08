@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "quadcopter.side.32.png",
+ "cell": {
+  "width": 37,
+  "height": 21
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50162,
+  "y": 0.93429
+ },
+ "warlikeOriginals": {
+  "id": "warlike-drone-quadcopter.static.side.32",
+  "model": "warlike-drone-quadcopter",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "18befc396445dceb9b1f19da6a9edfb4010680e505141b8a18d6c27e067f6620",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50162,
+   "y": 0.93429
+  },
+  "pivotPx": [
+   18.56,
+   19.62
+  ],
+  "materials": {
+   "mask": "../masks/side/quadcopter.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "camera": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 25.6,
+      "y": 14.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 11.5,
+      "y": 14.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "payload": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 18.6,
+      "y": 13.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 18.6,
+      "y": 13.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

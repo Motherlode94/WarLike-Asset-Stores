@@ -1,0 +1,444 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "transport-helicopter.top.64.p2.png",
+ "cell": {
+  "width": 1240,
+  "height": 1240
+ },
+ "spriteAnimation2d": {
+  "activeClip": "DoorsOpen_e",
+  "clips": [
+   {
+    "name": "DoorsOpen_e",
+    "fps": 3.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+     ]
+    }
+   },
+   {
+    "name": "GearUp_e",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      5,
+      6,
+      7,
+      8
+     ],
+     "durations": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50002,
+  "y": 0.50002
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-transport-helicopter.base.top.64",
+  "model": "warlike-aircraft-transport-helicopter",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "c5a7dd3988cee999eeb9b2bf5e881f434b980d374d1bea552d8aba41e275a9c6",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50002,
+   "y": 0.50002
+  },
+  "pivotPx": [
+   620.02,
+   620.02
+  ],
+  "materials": {
+   "mask": "../masks/animations/transport-helicopter.top.64.p2.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_rotor": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 677.6,
+      "y": 620.0,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 588.0,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "copilot": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     },
+     {
+      "x": 876.0,
+      "y": 652.0,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     },
+     {
+      "x": 658.4,
+      "y": 620.0,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "hoist": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     },
+     {
+      "x": 760.8,
+      "y": 498.4,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "DoorsOpen_e": [
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     },
+     {
+      "x": 492.0,
+      "y": 562.4,
+      "angle": 0.0
+     }
+    ]
+   }
+  }
+ }
+}

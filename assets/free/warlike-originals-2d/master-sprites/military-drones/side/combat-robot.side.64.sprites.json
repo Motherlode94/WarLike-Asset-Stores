@@ -1,0 +1,200 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "combat-robot.side.64.png",
+ "cell": {
+  "width": 184,
+  "height": 140
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50038,
+  "y": 0.97907
+ },
+ "warlikeOriginals": {
+  "id": "warlike-drone-combat-robot.static.side.64",
+  "model": "warlike-drone-combat-robot",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "58567ec622be357c6ea503a3c36795223c2c93c05b88d062eace18347817ec80",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50038,
+   "y": 0.97907
+  },
+  "pivotPx": [
+   92.07,
+   137.07
+  ],
+  "materials": {
+   "mask": "../masks/side/combat-robot.side.64.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_mount": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 85.7,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 98.5,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "mount_mast": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 47.3,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 136.9,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 152.2,
+      "y": 50.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 31.9,
+      "y": 50.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "gunner": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 50.5,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 133.7,
+      "y": 80.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 54.9,
+      "y": 31.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 129.2,
+      "y": 31.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 92.1,
+      "y": 80.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 92.1,
+      "y": 80.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 15.3,
+      "y": 94.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 168.9,
+      "y": 94.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

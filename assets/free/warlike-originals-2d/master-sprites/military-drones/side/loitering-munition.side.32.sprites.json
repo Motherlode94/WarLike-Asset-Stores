@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "loitering-munition.side.32.png",
+ "cell": {
+  "width": 68,
+  "height": 28
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50537,
+  "y": 0.95375
+ },
+ "warlikeOriginals": {
+  "id": "warlike-drone-loitering-munition.static.side.32",
+  "model": "warlike-drone-loitering-munition",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "ead1b9baaf1a366cc99a2371b4a311d5ab0720e33a47182a1184a7d7669ef8b3",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50537,
+   "y": 0.95375
+  },
+  "pivotPx": [
+   34.36,
+   26.7
+  ],
+  "materials": {
+   "mask": "../masks/side/loitering-munition.side.32.mask.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "camera": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 61.6,
+      "y": 13.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 7.2,
+      "y": 13.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.8,
+      "y": 13.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 60.0,
+      "y": 13.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
