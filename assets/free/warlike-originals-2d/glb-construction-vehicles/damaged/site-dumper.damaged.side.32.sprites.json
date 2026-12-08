@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "site-dumper.damaged.side.32.png",
+ "cell": {
+  "width": 150,
+  "height": 89
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50113,
+  "y": 0.97966
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-site-dumper-side-endommage",
+  "model": "warlike-construction-site-dumper",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "da55585dda0bad46c6ceae6f80233fb5a7adb7148bfc4447e326229c294376bd",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50113,
+   "y": 0.97966
+  },
+  "pivotPx": [
+   75.17,
+   87.19
+  ],
+  "materials": {
+   "mask": "../masks/damaged/site-dumper.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-site-dumper.damagedlight.side.32"
+ }
+}

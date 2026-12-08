@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "motor-grader.damaged.side.32.png",
+ "cell": {
+  "width": 357,
+  "height": 133
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50042,
+  "y": 0.98398
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-motor-grader-side-endommage",
+  "model": "warlike-construction-motor-grader",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "674d5690f4524d5572950157b6c64b6e28be2f7cc0281eb8a6da4e18c7d9292d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50042,
+   "y": 0.98398
+  },
+  "pivotPx": [
+   178.65,
+   130.87
+  ],
+  "materials": {
+   "mask": "../masks/damaged/motor-grader.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-motor-grader.damagedlight.side.32"
+ }
+}
