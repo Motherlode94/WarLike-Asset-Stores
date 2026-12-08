@@ -266,7 +266,7 @@ def catalogue(coll):
                   "sourceType": "png", "license": "CC0-1.0", "author": "WarLike Originals", "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
                   "model3dId": m["id"], "source": {"glb": m["glb"]["url"], "sha256": m["glb"]["sha256"], "metadata": f"assets/free/warlike/{coll}/metadata.json", "repo": "WarLike-Engine"},
                   "sizeMeters": m["size"], "pixelsPerMeter": ppm, "masterPixelsPerMeter": rec["pixelsPerMeter"]["master"],
-                  "sceneScale": round(32 / ppm, 3),  # scale to give the object in a 32 px/m scene (1 except for the largest ships)
+                  "sceneScale": round(32 / ppm, 3),  # temporary compatibility metadata only: never applied by the Store, and never on top of Engine's native pixelsPerMeter conversion (#665)
                   "manifest": rel(rp), "previews": {k: rel(os.path.join(base, v)) for k, v in rec["previews"].items()}}
         tags0 = ["vehicule", "militaire" if military else "civil", *ctags, key, m.get("role", ""), "glb-master", cid]
         for view, (persp, plabel, vlabel) in VIEW.items():
@@ -354,7 +354,7 @@ def catalogue(coll):
             "artDirection": "Rendu par le Sprite Baker de WarLike Engine depuis les GLB maîtres (caméra orthographique, éclairage standard, PBR conservé). "
                             "Aucun effet (fumée, poussière, lumière, sillage) cuit dans les sprites.",
             "note": "Une entrée par vue (profil, dessus, ISO) et par pièce montée ; épaves à part. Pages Engine à 32 px/m (≤ 1 MB) ; masters à "
-                    "64 px/m référencés. Recoloration par masque (R/G/B = Paint1/2/3, blanc = insigne). Manifestes techniques : <modèle>.sprites2d.json.",
+                    "64 px/m référencés. Recoloration par masque (R/G/B = Paint1/2/3, blanc = insigne). Manifestes techniques : <modèle>.sprites2d.json. « sceneScale » est une métadonnée de compatibilité temporaire : Engine convertit nativement la taille depuis warlikeOriginals.pixelsPerMeter (#665), elle ne doit jamais s'y ajouter.",
             "pixelsPerMeter": 32, "assetCount": len(entries), "animatedCount": sum(1 for e in entries if "sheet" in e),
             "models": [m["id"] for m in md["models"] if m["id"].split("-", 2)[2] in keys], "preview": rel(os.path.join(base, "preview.png")), "files": files + ["collection.json"]}
     info["files"] = sorted(set(info["files"]))

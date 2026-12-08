@@ -1,0 +1,139 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-mil-naval",
+ "collections": [
+  "glb-military-ships"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "488b60ed",
+  "note": "includes #664 (native JSON pivot); before #665 (pixelsPerMeter)"
+ },
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "certified": 5,
+ "models": {
+  "warlike-ship-patrol-boat": {
+   "entries": 16,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "134 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 28399 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-ship-assault-rib": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "80 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 29227 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-ship-landing-craft": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "86 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 88337 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-ship-corvette": {
+   "entries": 18,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "133 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 49803 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-ship-attack-submarine": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 41309 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}
