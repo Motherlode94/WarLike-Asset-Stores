@@ -1,0 +1,1356 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-military-hexa-breacher",
+ "name": "Brigade Hexa · Assaut · Effraction",
+ "kind": "military",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military/metadata.json",
+  "glb": "./assets/free/warlike/military/hexa-breacher.glb",
+  "sha256": "31b519aeebf028f53fb40f3b8211181df319813243a070fbe0197e80bdaba20d",
+  "destroyed": null,
+  "destroyedSha256": null,
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 2.366,
+  "height": 1.856,
+  "length": 0.485
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves the root; Hips moves inside the clip (crouch, jump, death) and comes back for looping clips",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military/metadata.json#palettes",
+  "names": [
+   "fluvia",
+   "hexa",
+   "coalition",
+   "boreal",
+   "jade",
+   "steppe",
+   "akatsu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "righthand",
+    "lefthand",
+    "back",
+    "head",
+    "righthip",
+    "lefthip",
+    "weapon",
+    "sling"
+   ],
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Sprint",
+    "Jump",
+    "Crouch",
+    "Sit",
+    "Attack",
+    "Aim",
+    "Carry",
+    "Interact",
+    "Death",
+    "Climb",
+    "Sling",
+    "Unsling"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 2.4,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Walk": {
+   "duration": 1.05,
+   "loop": true,
+   "fps": 7.619,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Run": {
+   "duration": 0.72,
+   "loop": true,
+   "fps": 11.111,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sprint": {
+   "duration": 0.56,
+   "loop": true,
+   "fps": 14.286,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Jump": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Crouch": {
+   "duration": 2.4,
+   "loop": true,
+   "fps": 3.333,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sit": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Attack": {
+   "duration": 0.9,
+   "loop": false,
+   "fps": 4.444,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Aim": {
+   "duration": 2,
+   "loop": true,
+   "fps": 4.0,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Carry": {
+   "duration": 2,
+   "loop": true,
+   "fps": 4.0,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Interact": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Death": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Climb": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sling": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Unsling": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/hexa-breacher.static.top.64.png",
+   "mask": "masks/top/hexa-breacher.static.top.64.materials.png",
+   "json": "top/hexa-breacher.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 27884,
+   "pivotPx": [
+    67.6,
+    67.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/hexa-breacher.static.top.32.png",
+   "mask": "masks/top/hexa-breacher.static.top.32.materials.png",
+   "json": "top/hexa-breacher.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 12364,
+   "pivotPx": [
+    33.8,
+    33.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/hexa-breacher.static.iso.64.png",
+   "mask": "masks/iso/hexa-breacher.static.iso.64.materials.png",
+   "json": "iso/hexa-breacher.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    136,
+    116
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 45805,
+   "pivotPx": [
+    68.4,
+    106.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/hexa-breacher.static.iso.32.png",
+   "mask": "masks/iso/hexa-breacher.static.iso.32.materials.png",
+   "json": "iso/hexa-breacher.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    68,
+    58
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21345,
+   "pivotPx": [
+    34.2,
+    53.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/hexa-breacher.static.side.64.png",
+   "mask": "masks/side/hexa-breacher.static.side.64.materials.png",
+   "json": "side/hexa-breacher.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    134,
+    124
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11242,
+   "pivotPx": [
+    67.5,
+    121.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/hexa-breacher.static.side.32.png",
+   "mask": "masks/side/hexa-breacher.static.side.32.materials.png",
+   "json": "side/hexa-breacher.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    67,
+    62
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 5731,
+   "pivotPx": [
+    33.8,
+    60.6
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hexa-breacher.top.64.png",
+   "mask": "masks/animations/hexa-breacher.top.64.materials.png",
+   "json": "animations/hexa-breacher.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se",
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw",
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw",
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    170,
+    170
+   ],
+   "columns": 24,
+   "rows": 24,
+   "cells": 573,
+   "bytes": 1892944,
+   "pivotPx": [
+    85.6,
+    85.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.top.32.p1.png",
+   "mask": "masks/animations/hexa-breacher.top.32.p1.materials.png",
+   "json": "animations/hexa-breacher.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se"
+   ],
+   "cell": [
+    85,
+    85
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 139,
+   "bytes": 223720,
+   "pivotPx": [
+    42.8,
+    42.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.top.32.p2.png",
+   "mask": "masks/animations/hexa-breacher.top.32.p2.materials.png",
+   "json": "animations/hexa-breacher.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw"
+   ],
+   "cell": [
+    85,
+    85
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 142,
+   "bytes": 227605,
+   "pivotPx": [
+    42.8,
+    42.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.top.32.p3.png",
+   "mask": "masks/animations/hexa-breacher.top.32.p3.materials.png",
+   "json": "animations/hexa-breacher.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw"
+   ],
+   "cell": [
+    85,
+    85
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 141,
+   "bytes": 226750,
+   "pivotPx": [
+    42.8,
+    42.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.top.32.p4.png",
+   "mask": "masks/animations/hexa-breacher.top.32.p4.materials.png",
+   "json": "animations/hexa-breacher.top.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    85,
+    85
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 143,
+   "bytes": 230379,
+   "pivotPx": [
+    42.8,
+    42.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hexa-breacher.iso.64.p1.png",
+   "mask": "masks/animations/hexa-breacher.iso.64.p1.materials.png",
+   "json": "animations/hexa-breacher.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se",
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw",
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw",
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne"
+   ],
+   "cell": [
+    170,
+    174
+   ],
+   "columns": 24,
+   "rows": 23,
+   "cells": 549,
+   "bytes": 2546239,
+   "pivotPx": [
+    84.4,
+    128.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hexa-breacher.iso.64.p2.png",
+   "mask": "masks/animations/hexa-breacher.iso.64.p2.materials.png",
+   "json": "animations/hexa-breacher.iso.64.p2.sprites.json",
+   "clips": [
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    170,
+    174
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 30,
+   "bytes": 156657,
+   "pivotPx": [
+    84.4,
+    128.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.iso.32.p1.png",
+   "mask": "masks/animations/hexa-breacher.iso.32.p1.materials.png",
+   "json": "animations/hexa-breacher.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se"
+   ],
+   "cell": [
+    85,
+    87
+   ],
+   "columns": 13,
+   "rows": 11,
+   "cells": 141,
+   "bytes": 340802,
+   "pivotPx": [
+    42.2,
+    64.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.iso.32.p2.png",
+   "mask": "masks/animations/hexa-breacher.iso.32.p2.materials.png",
+   "json": "animations/hexa-breacher.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw"
+   ],
+   "cell": [
+    85,
+    87
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 140,
+   "bytes": 315324,
+   "pivotPx": [
+    42.2,
+    64.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.iso.32.p3.png",
+   "mask": "masks/animations/hexa-breacher.iso.32.p3.materials.png",
+   "json": "animations/hexa-breacher.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw"
+   ],
+   "cell": [
+    85,
+    87
+   ],
+   "columns": 13,
+   "rows": 12,
+   "cells": 144,
+   "bytes": 337145,
+   "pivotPx": [
+    42.2,
+    64.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.iso.32.p4.png",
+   "mask": "masks/animations/hexa-breacher.iso.32.p4.materials.png",
+   "json": "animations/hexa-breacher.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    85,
+    87
+   ],
+   "columns": 13,
+   "rows": 11,
+   "cells": 143,
+   "bytes": 309182,
+   "pivotPx": [
+    42.2,
+    64.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hexa-breacher.side.64.png",
+   "mask": "masks/animations/hexa-breacher.side.64.materials.png",
+   "json": "animations/hexa-breacher.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Walk_right",
+    "Run_right",
+    "Sprint_right",
+    "Jump_right",
+    "Crouch_right",
+    "Sit_right",
+    "Attack_right",
+    "Aim_right",
+    "Carry_right",
+    "Interact_right",
+    "Death_right",
+    "Climb_right",
+    "Sling_right",
+    "Unsling_right",
+    "Idle_left",
+    "Walk_left",
+    "Run_left",
+    "Sprint_left",
+    "Jump_left",
+    "Crouch_left",
+    "Sit_left",
+    "Attack_left",
+    "Aim_left",
+    "Carry_left",
+    "Interact_left",
+    "Death_left",
+    "Climb_left",
+    "Sling_left",
+    "Unsling_left"
+   ],
+   "cell": [
+    170,
+    160
+   ],
+   "columns": 12,
+   "rows": 13,
+   "cells": 145,
+   "bytes": 749839,
+   "pivotPx": [
+    85.5,
+    147.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.side.32.p1.png",
+   "mask": "masks/animations/hexa-breacher.side.32.p1.materials.png",
+   "json": "animations/hexa-breacher.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Walk_right",
+    "Run_right",
+    "Sprint_right",
+    "Jump_right",
+    "Crouch_right",
+    "Sit_right",
+    "Attack_right",
+    "Aim_right",
+    "Carry_right",
+    "Interact_right",
+    "Death_right",
+    "Climb_right",
+    "Sling_right",
+    "Unsling_right"
+   ],
+   "cell": [
+    85,
+    80
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 71,
+   "bytes": 177137,
+   "pivotPx": [
+    42.8,
+    73.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hexa-breacher.side.32.p2.png",
+   "mask": "masks/animations/hexa-breacher.side.32.p2.materials.png",
+   "json": "animations/hexa-breacher.side.32.p2.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Walk_left",
+    "Run_left",
+    "Sprint_left",
+    "Jump_left",
+    "Crouch_left",
+    "Sit_left",
+    "Attack_left",
+    "Aim_left",
+    "Carry_left",
+    "Interact_left",
+    "Death_left",
+    "Climb_left",
+    "Sling_left",
+    "Unsling_left"
+   ],
+   "cell": [
+    85,
+    80
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 73,
+   "bytes": 186999,
+   "pivotPx": [
+    42.8,
+    73.6
+   ]
+  }
+ ],
+ "destroyed": [],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/hexa-breacher.png",
+  "board": "previews/hexa-breacher.board.png"
+ }
+}

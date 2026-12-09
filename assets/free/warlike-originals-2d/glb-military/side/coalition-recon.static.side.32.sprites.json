@@ -1,0 +1,218 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "coalition-recon.static.side.32.png",
+ "cell": {
+  "width": 68,
+  "height": 83
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50221,
+  "y": 0.98675
+ },
+ "warlikeOriginals": {
+  "id": "warlike-military-coalition-recon.static.side.32",
+  "model": "warlike-military-coalition-recon",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "5a40d42f7e4f9b417e344cc1083bcc7879f7af08b8da4b8ab6176f12bade3df2",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50221,
+   "y": 0.98675
+  },
+  "pivotPx": [
+   34.15,
+   81.9
+  ],
+  "materials": {
+   "mask": "../masks/side/coalition-recon.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "righthand": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 45.8,
+      "y": 42.9,
+      "angle": -65.2
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 22.5,
+      "y": 42.9,
+      "angle": -114.8
+     }
+    ]
+   }
+  },
+  "lefthand": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 51.8,
+      "y": 44.8,
+      "angle": -1.4
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 16.5,
+      "y": 44.8,
+      "angle": -178.6
+     }
+    ]
+   }
+  },
+  "back": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 29.6,
+      "y": 39.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 38.7,
+      "y": 39.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "head": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 33.9,
+      "y": 23.0,
+      "angle": -0.6
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 34.4,
+      "y": 23.0,
+      "angle": -179.4
+     }
+    ]
+   }
+  },
+  "righthip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 34.2,
+      "y": 51.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 34.2,
+      "y": 51.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "lefthip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 34.2,
+      "y": 51.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 34.2,
+      "y": 51.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "weapon": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 45.8,
+      "y": 42.9,
+      "angle": -65.2
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 22.5,
+      "y": 42.9,
+      "angle": -114.8
+     }
+    ]
+   }
+  },
+  "sling": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 28.5,
+      "y": 41.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 39.8,
+      "y": 41.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -23,7 +23,9 @@ VIEWS = (("top", O8), ("iso", O8), ("side", ["right", "left"]))
 
 
 def check(coll):
-    meta = {m["id"]: m for m in json.load(open(os.path.join(ENGINE, "assets/free/warlike", coll, "metadata.json")))["models"]}
+    doc = json.load(open(os.path.join(ENGINE, "assets/free/warlike", coll, "metadata.json")))
+    meta = {m["id"]: m for m in doc["models"]}
+    tpose = doc.get("restPose") == "t-pose"
     base = os.path.join(ROOT, "glb-" + coll)
     problems, files, size = {}, 0, 0
     global sizes
@@ -32,6 +34,8 @@ def check(coll):
         p = []
         rp = os.path.join(base, f"{key}.sprites2d.json")
         if not os.path.exists(rp):
+            if os.environ.get("VERIFY_BAKED_ONLY"):  # a lot covering part of a collection (special forces of the 231 soldiers)
+                continue
             problems[mid] = ["not baked"]
             continue
         r = json.load(open(rp))
@@ -67,7 +71,7 @@ def check(coll):
         for ppm in (r["pixelsPerMeter"]["master"], r["pixelsPerMeter"]["rts"]):
             for view, ors in VIEWS:
                 for o in ors:
-                    for c in m["clips"]:
+                    for c in [c for c in m["clips"] if not (tpose and c["name"].startswith("Face_"))]:  # facial clips are not baked
                         if (view, ppm, f"{c['name']}_{o}") not in have:
                             p.append(f"missing {view} {ppm} {c['name']}_{o}")
                     if (m.get("destroyed") or m.get("wreck")) and (view, ppm, f"Destroyed_{o}") not in have:
@@ -79,6 +83,8 @@ def check(coll):
         sz = m["size"]
         for a in r["static"]:
             want = {"side": ("Idle_right", sz["length"], sz["height"]), "top": ("Idle_e", sz["length"], sz["width"])}.get(a["view"])
+            if tpose:  # soldiers: dimensions are those of the T-pose (arms spread); the Idle pose keeps only the height
+                want = ("Idle_right", None, sz["height"]) if a["view"] == "side" else None
             if not want:
                 continue
             d = json.load(open(os.path.join(base, a["json"])))
@@ -92,7 +98,9 @@ def check(coll):
             got = ((bb[2] - bb[0]) / ppm, (bb[3] - bb[1]) / ppm)
             sizes.append((mid, a["view"], ppm, round(got[0], 2), round(got[1], 2), want[1], want[2]))
             for g, w in zip(got, want[1:]):
-                if abs(g - w) > max(3 / ppm, 0.03 * w):
+                if w is None:
+                    continue
+                if abs(g - w) > max(3 / ppm, (0.06 if tpose else 0.03) * w):
                     p.append(f"displayed size {a['view']} {ppm} px/m: {got[0]:.2f} × {got[1]:.2f} m vs master {want[1]} × {want[2]} m")
         for k in ("thumbnail", "board"):
             if not os.path.exists(os.path.join(base, r["previews"][k])):

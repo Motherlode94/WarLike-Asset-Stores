@@ -1,0 +1,1083 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-soldiers-sf",
+ "collections": [
+  "glb-military"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter): no manual compensation"
+ },
+ "sources": "art-3d-soldier-weapons b93dede2 (42 special forces of 231)",
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 42,
+ "models": {
+  "warlike-military-fluvia-commando": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5320 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-fluvia-sniper": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4657 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-fluvia-recon": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1847 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-fluvia-breacher": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 6101 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-fluvia-freefall": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5846 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-fluvia-jtac": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1701 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-commando": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5299 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-sniper": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4656 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-recon": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1833 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-breacher": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4985 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-freefall": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5995 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-hexa-jtac": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1680 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-commando": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 3471 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-sniper": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 3298 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-recon": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1450 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-breacher": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4143 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-freefall": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4105 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-coalition-jtac": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1308 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-commando": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 3084 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-sniper": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 3378 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-recon": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1353 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-breacher": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4111 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-freefall": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 3472 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-boreal-jtac": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1273 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-commando": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5113 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-sniper": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4660 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-recon": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1564 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-breacher": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5004 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-freefall": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5023 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-jade-jtac": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1741 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-commando": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5330 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-sniper": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4823 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-recon": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1528 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-breacher": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5170 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-freefall": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5039 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-steppe-jtac": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1695 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-commando": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5145 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-sniper": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 4654 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-recon": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1521 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-breacher": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5186 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-freefall": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "280 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5999 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-military-akatsu-jtac": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "save": true,
+    "export": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "266 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 1739 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}
