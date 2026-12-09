@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-seaplane.damaged.side.32.png",
+ "cell": {
+  "width": 313,
+  "height": 148
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49968,
+  "y": 0.99291
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-aircraft-aircraft-seaplane-side-endommage",
+  "model": "warlike-civil-aircraft-seaplane",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "210bf19144d352e6b599240f64102c4d4b49622089d8599d4dd4509d5a4aee71",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49968,
+   "y": 0.99291
+  },
+  "pivotPx": [
+   156.4,
+   146.95
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-seaplane.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-civil-aircraft-seaplane.damagedlight.side.32"
+ }
+}

@@ -1,0 +1,2112 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-civil-aircraft-seaplane",
+ "name": "Hydravion à flotteurs",
+ "kind": "civilian-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/civilian-aircraft/seaplane.glb",
+  "sha256": "671b5cfd46656de3d3a66a4ac084f580faa394373671754637e20290d8921f27",
+  "destroyed": "./assets/free/warlike/civilian-aircraft/damaged/seaplane.glb",
+  "destroyedSha256": "58afc2dd87f28bf5cf69c852419d770e4e0ee0e92b38aee9ad80ddf72e539428",
+  "damagedLight": "./assets/free/warlike/civilian-aircraft/damaged-light/seaplane.glb",
+  "damagedLightSha256": "210bf19144d352e6b599240f64102c4d4b49622089d8599d4dd4509d5a4aee71"
+ },
+ "sizeMeters": {
+  "width": 13.7,
+  "height": 4.535,
+  "length": 9.653
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies and taxis the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-aircraft/metadata.json#palettes",
+  "names": [
+   "livrée · blanc et bleu",
+   "livrée · blanc et rouge",
+   "livrée · blanc et vert",
+   "livrée · blanc et orange",
+   "livrée · jaune",
+   "livrée · rouge",
+   "livrée · bleu nuit",
+   "livrée · gris",
+   "livrée · turquoise",
+   "livrée · noir et or"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_nav_l",
+    "light_nav_r",
+    "light_beacon",
+    "float_l",
+    "float_r",
+    "waterline",
+    "door",
+    "pilot",
+    "copilot",
+    "passengers",
+    "cargo",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "RudderTurn",
+    "ElevatorTilt",
+    "AileronsRoll",
+    "FlapsDown",
+    "PropSpin",
+    "DoorOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ElevatorTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "AileronsRoll": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Aileron_L",
+    "Aileron_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "FlapsDown": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Flap_L",
+    "Flap_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Prop"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorOpen": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [
+    "Door"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/aircraft-seaplane.static.top.64.png",
+   "mask": "masks/top/aircraft-seaplane.static.top.64.materials.png",
+   "json": "top/aircraft-seaplane.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 535264,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/aircraft-seaplane.static.top.32.png",
+   "mask": "masks/top/aircraft-seaplane.static.top.32.materials.png",
+   "json": "top/aircraft-seaplane.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 338346,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/aircraft-seaplane.static.iso.64.png",
+   "mask": "masks/iso/aircraft-seaplane.static.iso.64.materials.png",
+   "json": "iso/aircraft-seaplane.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 425343,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/aircraft-seaplane.static.iso.32.png",
+   "mask": "masks/iso/aircraft-seaplane.static.iso.32.materials.png",
+   "json": "iso/aircraft-seaplane.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 292516,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/aircraft-seaplane.static.side.64.png",
+   "mask": "masks/side/aircraft-seaplane.static.side.64.materials.png",
+   "json": "side/aircraft-seaplane.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    626,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 44747,
+   "pivotPx": [
+    312.8,
+    293.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/aircraft-seaplane.static.side.32.png",
+   "mask": "masks/side/aircraft-seaplane.static.side.32.materials.png",
+   "json": "side/aircraft-seaplane.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    313,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 41765,
+   "pivotPx": [
+    156.4,
+    146.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p1.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p1.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 245429,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p2.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p2.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p2.sprites.json",
+   "clips": [
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 254412,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p3.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p3.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p3.sprites.json",
+   "clips": [
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 464455,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p4.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p4.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p4.sprites.json",
+   "clips": [
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 474053,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p5.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p5.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p5.sprites.json",
+   "clips": [
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 274616,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p6.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p6.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p6.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 288280,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p7.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p7.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p7.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 461571,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p8.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p8.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p8.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 470635,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p9.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p9.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p9.sprites.json",
+   "clips": [
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 246428,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p10.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p10.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p10.sprites.json",
+   "clips": [
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 255646,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p11.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p11.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p11.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 450696,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p12.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p12.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p12.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 459103,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p13.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p13.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p13.sprites.json",
+   "clips": [
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 274830,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p14.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p14.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p14.sprites.json",
+   "clips": [
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 289004,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p15.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p15.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p15.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 466121,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.top.64.p16.png",
+   "mask": "masks/animations/aircraft-seaplane.top.64.p16.materials.png",
+   "json": "animations/aircraft-seaplane.top.64.p16.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 476819,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p1.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p1.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 195282,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p2.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p2.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p2.sprites.json",
+   "clips": [
+    "PropSpin_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 329256,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p3.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p3.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p3.sprites.json",
+   "clips": [
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se",
+    "Idle_s"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 338090,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p4.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p4.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p4.sprites.json",
+   "clips": [
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 232744,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p5.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p5.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p5.sprites.json",
+   "clips": [
+    "DoorOpen_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 18,
+   "bytes": 265713,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p6.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p6.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p6.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 355782,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p7.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p7.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p7.sprites.json",
+   "clips": [
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 248685,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p8.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p8.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p8.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 291533,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p9.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p9.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p9.sprites.json",
+   "clips": [
+    "PropSpin_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 343205,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p10.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p10.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p10.sprites.json",
+   "clips": [
+    "DoorOpen_n",
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 266705,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.top.32.p11.png",
+   "mask": "masks/animations/aircraft-seaplane.top.32.p11.materials.png",
+   "json": "animations/aircraft-seaplane.top.32.p11.sprites.json",
+   "clips": [
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 302465,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p1.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p1.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 382531,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p2.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p2.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 576917,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p3.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p3.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 465848,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p4.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p4.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 567110,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p5.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p5.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 375366,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p6.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p6.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 614679,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p7.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p7.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 458148,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.iso.64.p8.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.64.p8.materials.png",
+   "json": "animations/aircraft-seaplane.iso.64.p8.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 611373,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p1.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p1.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e",
+    "Idle_se"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 296807,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p2.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p2.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p2.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 257284,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p3.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p3.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p3.sprites.json",
+   "clips": [
+    "PropSpin_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "RudderTurn_s"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 230711,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p4.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p4.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p4.sprites.json",
+   "clips": [
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 351828,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p5.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p5.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p5.sprites.json",
+   "clips": [
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 267748,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p6.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p6.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p6.sprites.json",
+   "clips": [
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 193635,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p7.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p7.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p7.sprites.json",
+   "clips": [
+    "PropSpin_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 283309,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p8.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p8.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p8.sprites.json",
+   "clips": [
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 252609,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p9.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p9.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p9.sprites.json",
+   "clips": [
+    "DoorOpen_nw",
+    "Idle_n",
+    "RudderTurn_n"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 203786,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p10.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p10.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p10.sprites.json",
+   "clips": [
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 313107,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p11.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p11.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p11.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 277994,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.iso.32.p12.png",
+   "mask": "masks/animations/aircraft-seaplane.iso.32.p12.materials.png",
+   "json": "animations/aircraft-seaplane.iso.32.p12.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 249739,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-seaplane.side.64.png",
+   "mask": "masks/animations/aircraft-seaplane.side.64.materials.png",
+   "json": "animations/aircraft-seaplane.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    626,
+    296
+   ],
+   "columns": 5,
+   "rows": 11,
+   "cells": 52,
+   "bytes": 441196,
+   "pivotPx": [
+    312.8,
+    293.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-seaplane.side.32.png",
+   "mask": "masks/animations/aircraft-seaplane.side.32.materials.png",
+   "json": "animations/aircraft-seaplane.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    313,
+    148
+   ],
+   "columns": 5,
+   "rows": 11,
+   "cells": 52,
+   "bytes": 333062,
+   "pivotPx": [
+    156.4,
+    146.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.wreck.top.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.top.64.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 499735,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.wreck.top.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.top.32.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 313450,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.wreck.iso.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.iso.64.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 400922,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.wreck.iso.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.iso.32.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 270354,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.wreck.side.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.side.64.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    626,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 43657,
+   "pivotPx": [
+    312.8,
+    293.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.wreck.side.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.wreck.side.32.materials.png",
+   "json": "damaged/aircraft-seaplane.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    313,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 37813,
+   "pivotPx": [
+    156.4,
+    146.9
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.damaged.top.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.top.64.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    882,
+    882
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 485006,
+   "pivotPx": [
+    441.2,
+    441.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.damaged.top.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.top.32.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    441,
+    441
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 327756,
+   "pivotPx": [
+    220.6,
+    220.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.damaged.iso.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.iso.64.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    910,
+    538
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 398329,
+   "pivotPx": [
+    455.2,
+    418.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.damaged.iso.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.iso.32.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    455,
+    269
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 292938,
+   "pivotPx": [
+    227.6,
+    209.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-seaplane.damaged.side.64.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.side.64.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    626,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 42517,
+   "pivotPx": [
+    312.8,
+    293.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-seaplane.damaged.side.32.png",
+   "mask": "masks/damaged/aircraft-seaplane.damaged.side.32.materials.png",
+   "json": "damaged/aircraft-seaplane.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    313,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 40186,
+   "pivotPx": [
+    156.4,
+    146.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/aircraft-seaplane.png",
+  "board": "previews/aircraft-seaplane.board.png"
+ }
+}
