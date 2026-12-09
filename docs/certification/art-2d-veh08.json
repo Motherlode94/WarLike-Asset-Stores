@@ -27,7 +27,7 @@
   "export",
   "dimensions"
  ],
- "certified": 14,
+ "certified": 15,
  "models": {
   "warlike-civil-aircraft-light-trainer": {
    "entries": 16,
@@ -287,17 +287,14 @@
     "animations": true,
     "pivots": true,
     "play": true,
-    "export": false,
     "save": true,
+    "export": true,
     "console": true,
     "top": true,
     "recolour": true,
     "iso": true
    },
-   "failures": [
-    "export: exportGamePackage: export did not finish within 5 min",
-    "export: exportGamePackage: export did not finish within 5 min"
-   ],
+   "failures": [],
    "notes": [
     "pages decode to 1877 MB: certified in 3 projects (one per view)",
     "14 multi-frame clips advance in Engine",
@@ -305,11 +302,13 @@
     "export: 1021 files, game started, 135233 sprite pixels drawn",
     "56 multi-frame clips advance in Engine",
     "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 2750 sprite pixels drawn",
     "61 multi-frame clips advance in Engine",
     "JSON pivots applied natively by Engine to every object",
-    "2 objects outside the visible canvas (not sampled)"
+    "2 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 8070 sprite pixels drawn"
    ],
-   "certified": false
+   "certified": true
   },
   "warlike-civil-aircraft-airliner": {
    "entries": 25,
