@@ -1,0 +1,408 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-veh02",
+ "collections": [
+  "glb-racing-vehicles"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter): no manual compensation"
+ },
+ "sources": "art-3d-veh02 a8ce8f21 (masters, damaged-light, wreck)",
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 15,
+ "models": {
+  "warlike-racing-gt-coupe": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 40234 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-supercar": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 31295 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-hypercar": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "140 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 39880 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-muscle-car": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 38317 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-rally-car": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 28292 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-touring-car": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 40044 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-drift-car": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 24303 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-stock-car": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 38069 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-hot-hatch": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 27523 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-classic-roadster": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 25324 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-endurance-prototype": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 35701 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-formula-racer": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 19250 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-racing-kart": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 23853 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-rallycross-buggy": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 22627 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-racing-trophy-truck": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 45388 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

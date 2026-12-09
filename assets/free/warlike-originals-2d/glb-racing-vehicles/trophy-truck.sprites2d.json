@@ -1,0 +1,1346 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-racing-trophy-truck",
+ "name": "Pick-up du désert",
+ "kind": "racing-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/racing-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/racing-vehicles/trophy-truck.glb",
+  "sha256": "2bdfab7a27c063704a4b29c04ef94b45d44b3d30d9dad0b1df5ba234d2859a6f",
+  "destroyed": "./assets/free/warlike/racing-vehicles/damaged/trophy-truck.glb",
+  "destroyedSha256": "5cb1e9ef05b25ca785685549ba97513855afcc7d5a655471cd2aa1de6194aa50",
+  "damagedLight": "./assets/free/warlike/racing-vehicles/damaged-light/trophy-truck.glb",
+  "damagedLightSha256": "4484e037ab676b06e786f3bac0b5599e2a4380078dedb97d6dc3c720673bf2ba"
+ },
+ "sizeMeters": {
+  "width": 2.508,
+  "height": 2.051,
+  "length": 5.464
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the car",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/racing-vehicles/metadata.json#palettes",
+  "names": [
+   "livrée · rouge",
+   "livrée · bleu",
+   "livrée · jaune",
+   "livrée · vert",
+   "livrée · blanc",
+   "livrée · noir",
+   "livrée · orange",
+   "livrée · violet",
+   "livrée · argent",
+   "livrée · ciel"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "camera_cockpit",
+    "light_l",
+    "light_r",
+    "exhaust",
+    "tow",
+    "camera_chase",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "HoodOpen",
+    "TrunkOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 0.6,
+   "loop": true,
+   "fps": 13.333,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_FL",
+    "Door_FR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "HoodOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Hood"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TrunkOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Trunk"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/trophy-truck.static.top.64.png",
+   "mask": "masks/top/trophy-truck.static.top.64.materials.png",
+   "json": "top/trophy-truck.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 308497,
+   "pivotPx": [
+    178.2,
+    178.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/trophy-truck.static.top.32.png",
+   "mask": "masks/top/trophy-truck.static.top.32.materials.png",
+   "json": "top/trophy-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 162651,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/trophy-truck.static.iso.64.png",
+   "mask": "masks/iso/trophy-truck.static.iso.64.materials.png",
+   "json": "iso/trophy-truck.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    356,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 260775,
+   "pivotPx": [
+    178.2,
+    160.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/trophy-truck.static.iso.32.png",
+   "mask": "masks/iso/trophy-truck.static.iso.32.materials.png",
+   "json": "iso/trophy-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    178,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 132514,
+   "pivotPx": [
+    89.1,
+    80.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/trophy-truck.static.side.64.png",
+   "mask": "masks/side/trophy-truck.static.side.64.materials.png",
+   "json": "side/trophy-truck.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    356,
+    138
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38255,
+   "pivotPx": [
+    178.0,
+    134.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/trophy-truck.static.side.32.png",
+   "mask": "masks/side/trophy-truck.static.side.32.materials.png",
+   "json": "side/trophy-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    178,
+    69
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 21927,
+   "pivotPx": [
+    89.0,
+    67.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/trophy-truck.top.64.p1.png",
+   "mask": "masks/animations/trophy-truck.top.64.p1.materials.png",
+   "json": "animations/trophy-truck.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 11,
+   "rows": 11,
+   "cells": 121,
+   "bytes": 1327711,
+   "pivotPx": [
+    178.2,
+    178.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/trophy-truck.top.64.p2.png",
+   "mask": "masks/animations/trophy-truck.top.64.p2.materials.png",
+   "json": "animations/trophy-truck.top.64.p2.sprites.json",
+   "clips": [
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 278730,
+   "pivotPx": [
+    178.2,
+    178.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.top.32.p1.png",
+   "mask": "masks/animations/trophy-truck.top.32.p1.materials.png",
+   "json": "animations/trophy-truck.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 35,
+   "bytes": 236648,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.top.32.p2.png",
+   "mask": "masks/animations/trophy-truck.top.32.p2.materials.png",
+   "json": "animations/trophy-truck.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 241180,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.top.32.p3.png",
+   "mask": "masks/animations/trophy-truck.top.32.p3.materials.png",
+   "json": "animations/trophy-truck.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 235484,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.top.32.p4.png",
+   "mask": "masks/animations/trophy-truck.top.32.p4.materials.png",
+   "json": "animations/trophy-truck.top.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 240578,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/trophy-truck.iso.64.p1.png",
+   "mask": "masks/animations/trophy-truck.iso.64.p1.materials.png",
+   "json": "animations/trophy-truck.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n"
+   ],
+   "cell": [
+    356,
+    288
+   ],
+   "columns": 11,
+   "rows": 14,
+   "cells": 154,
+   "bytes": 1287659,
+   "pivotPx": [
+    178.2,
+    210.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/trophy-truck.iso.64.p2.png",
+   "mask": "masks/animations/trophy-truck.iso.64.p2.materials.png",
+   "json": "animations/trophy-truck.iso.64.p2.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    356,
+    288
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 304487,
+   "pivotPx": [
+    178.2,
+    210.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.iso.32.p1.png",
+   "mask": "masks/animations/trophy-truck.iso.32.p1.materials.png",
+   "json": "animations/trophy-truck.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se"
+   ],
+   "cell": [
+    178,
+    144
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 263648,
+   "pivotPx": [
+    89.1,
+    105.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.iso.32.p2.png",
+   "mask": "masks/animations/trophy-truck.iso.32.p2.materials.png",
+   "json": "animations/trophy-truck.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    178,
+    144
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 41,
+   "bytes": 231495,
+   "pivotPx": [
+    89.1,
+    105.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.iso.32.p3.png",
+   "mask": "masks/animations/trophy-truck.iso.32.p3.materials.png",
+   "json": "animations/trophy-truck.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw"
+   ],
+   "cell": [
+    178,
+    144
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 252611,
+   "pivotPx": [
+    89.1,
+    105.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.iso.32.p4.png",
+   "mask": "masks/animations/trophy-truck.iso.32.p4.materials.png",
+   "json": "animations/trophy-truck.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    178,
+    144
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 41,
+   "bytes": 234103,
+   "pivotPx": [
+    89.1,
+    105.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/trophy-truck.side.64.png",
+   "mask": "masks/animations/trophy-truck.side.64.materials.png",
+   "json": "animations/trophy-truck.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    356,
+    180
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 352083,
+   "pivotPx": [
+    178.0,
+    176.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/trophy-truck.side.32.png",
+   "mask": "masks/animations/trophy-truck.side.32.materials.png",
+   "json": "animations/trophy-truck.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    178,
+    90
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 190865,
+   "pivotPx": [
+    89.0,
+    88.5
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.wreck.top.64.png",
+   "mask": "masks/damaged/trophy-truck.wreck.top.64.materials.png",
+   "json": "damaged/trophy-truck.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 208615,
+   "pivotPx": [
+    178.2,
+    178.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.wreck.top.32.png",
+   "mask": "masks/damaged/trophy-truck.wreck.top.32.materials.png",
+   "json": "damaged/trophy-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 119119,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.wreck.iso.64.png",
+   "mask": "masks/damaged/trophy-truck.wreck.iso.64.materials.png",
+   "json": "damaged/trophy-truck.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    356,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 210615,
+   "pivotPx": [
+    178.2,
+    160.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/trophy-truck.wreck.iso.32.materials.png",
+   "json": "damaged/trophy-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    178,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 110600,
+   "pivotPx": [
+    89.1,
+    80.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.wreck.side.64.png",
+   "mask": "masks/damaged/trophy-truck.wreck.side.64.materials.png",
+   "json": "damaged/trophy-truck.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    356,
+    138
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 30435,
+   "pivotPx": [
+    178.0,
+    134.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.wreck.side.32.png",
+   "mask": "masks/damaged/trophy-truck.wreck.side.32.materials.png",
+   "json": "damaged/trophy-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    178,
+    69
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18210,
+   "pivotPx": [
+    89.0,
+    67.5
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/trophy-truck.png",
+  "board": "previews/trophy-truck.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.damaged.top.64.png",
+   "mask": "masks/damaged/trophy-truck.damaged.top.64.materials.png",
+   "json": "damaged/trophy-truck.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 315996,
+   "pivotPx": [
+    178.2,
+    178.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.damaged.top.32.png",
+   "mask": "masks/damaged/trophy-truck.damaged.top.32.materials.png",
+   "json": "damaged/trophy-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 175016,
+   "pivotPx": [
+    89.1,
+    89.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.damaged.iso.64.png",
+   "mask": "masks/damaged/trophy-truck.damaged.iso.64.materials.png",
+   "json": "damaged/trophy-truck.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    356,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 269364,
+   "pivotPx": [
+    178.2,
+    160.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/trophy-truck.damaged.iso.32.materials.png",
+   "json": "damaged/trophy-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    178,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 142929,
+   "pivotPx": [
+    89.1,
+    80.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/trophy-truck.damaged.side.64.png",
+   "mask": "masks/damaged/trophy-truck.damaged.side.64.materials.png",
+   "json": "damaged/trophy-truck.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    356,
+    138
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 39367,
+   "pivotPx": [
+    178.0,
+    134.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/trophy-truck.damaged.side.32.png",
+   "mask": "masks/damaged/trophy-truck.damaged.side.32.materials.png",
+   "json": "damaged/trophy-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    178,
+    69
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23743,
+   "pivotPx": [
+    89.0,
+    67.5
+   ]
+  }
+ ]
+}
