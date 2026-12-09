@@ -1,0 +1,1082 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-ship-patrol-boat",
+ "name": "Patrouilleur",
+ "kind": "military-ships",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-ships/metadata.json",
+  "glb": "./assets/free/warlike/military-ships/patrol-boat.glb",
+  "sha256": "e6a9daf3808b1029da18ec7471977c4d7e344681222c756640ad050796b27418",
+  "destroyed": "./assets/free/warlike/military-ships/damaged/patrol-boat.glb",
+  "destroyedSha256": "fcf5c5775ddde5062d8ee1159326974fc954c9b2e1d9748675b7de8fac480db4",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/patrol-boat.glb",
+  "damagedLightSha256": "196c662fec1667f96c968087591fe5abc8ec80bbe1ad631e8cd080cd50247586"
+ },
+ "sizeMeters": {
+  "width": 4.822,
+  "height": 6.5,
+  "length": 16
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine sails, rolls and pitches the ship; wakes are separate effects",
+ "pixelsPerMeter": {
+  "master": 32,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages: the master itself here (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-ships/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "gunner",
+    "helm",
+    "waterline",
+    "wake",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "PropSpin",
+    "RudderTurn"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "mount": {
+   "root": "Mount",
+   "drawOrder": 1,
+   "sockets": [
+    "muzzle"
+   ],
+   "clips": [
+    "Idle",
+    "TurretSweep",
+    "GunElevate",
+    "Fire"
+   ],
+   "pivotNode": "Mount",
+   "pivotMeters": [
+    0,
+    2.28,
+    4.6
+   ],
+   "composite": "its pivot (the Mount node) goes on the base socket mount_mount; drawn above the base"
+  },
+  "searchlight": {
+   "root": "Searchlight",
+   "drawOrder": 1,
+   "sockets": [
+    "light"
+   ],
+   "clips": [
+    "Idle",
+    "SearchlightSweep"
+   ],
+   "pivotNode": "Searchlight",
+   "pivotMeters": [
+    0.9,
+    4.1,
+    1.6
+   ],
+   "composite": "its pivot (the Searchlight node) goes on the base socket mount_searchlight; drawn above the base"
+  },
+  "radar": {
+   "root": "Radar",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "RadarSpin"
+   ],
+   "pivotNode": "Radar",
+   "pivotMeters": [
+    0,
+    4.9,
+    -0.48
+   ],
+   "composite": "its pivot (the Radar node) goes on the base socket mount_radar; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "mount",
+    "radar",
+    "searchlight"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.5,
+   "loop": true,
+   "fps": 16.0,
+   "frames": 8,
+   "nodes": [
+    "Prop_L",
+    "Prop_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder_L",
+    "Rudder_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RadarSpin": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Radar"
+   ],
+   "layers": [
+    "radar"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "TurretSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Mount"
+   ],
+   "layers": [
+    "mount"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "GunElevate": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  },
+  "Fire": {
+   "duration": 0.8,
+   "loop": false,
+   "fps": 5.0,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  },
+  "SearchlightSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Searchlight"
+   ],
+   "layers": [
+    "searchlight"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/patrol-boat.static.top.32.png",
+   "mask": "masks/top/patrol-boat.static.top.32.materials.png",
+   "json": "top/patrol-boat.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    542,
+    542
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 148206,
+   "pivotPx": [
+    271.07,
+    271.07
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/patrol-boat.static.iso.32.png",
+   "mask": "masks/iso/patrol-boat.static.iso.32.materials.png",
+   "json": "iso/patrol-boat.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    542,
+    364
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 148172,
+   "pivotPx": [
+    271.07,
+    234.48
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/patrol-boat.static.side.32.png",
+   "mask": "masks/side/patrol-boat.static.side.32.materials.png",
+   "json": "side/patrol-boat.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    542,
+    214
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15612,
+   "pivotPx": [
+    270.88,
+    211.36
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.top.32.png",
+   "mask": "masks/animations/patrol-boat.top.32.materials.png",
+   "json": "animations/patrol-boat.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s",
+    "Idle_sw",
+    "PropSpin_sw",
+    "RudderTurn_sw",
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w",
+    "Idle_nw",
+    "PropSpin_nw",
+    "RudderTurn_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "Idle_ne",
+    "PropSpin_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    542,
+    542
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 41,
+   "bytes": 328489,
+   "pivotPx": [
+    271.07,
+    271.07
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.mount.top.32.png",
+   "mask": "masks/animations/patrol-boat.mount.top.32.materials.png",
+   "json": "animations/patrol-boat.mount.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    92,
+    92
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 58532,
+   "pivotPx": [
+    46.07,
+    46.07
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.searchlight.top.32.png",
+   "mask": "masks/animations/patrol-boat.searchlight.top.32.materials.png",
+   "json": "animations/patrol-boat.searchlight.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    28,
+    28
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 5483,
+   "pivotPx": [
+    14.07,
+    14.07
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.radar.top.32.png",
+   "mask": "masks/animations/patrol-boat.radar.top.32.materials.png",
+   "json": "animations/patrol-boat.radar.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    60,
+    60
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 1880,
+   "pivotPx": [
+    30.07,
+    30.07
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.iso.32.p1.png",
+   "mask": "masks/animations/patrol-boat.iso.32.p1.materials.png",
+   "json": "animations/patrol-boat.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s",
+    "Idle_sw",
+    "PropSpin_sw",
+    "RudderTurn_sw"
+   ],
+   "cell": [
+    542,
+    364
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 135415,
+   "pivotPx": [
+    271.07,
+    234.48
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.iso.32.p2.png",
+   "mask": "masks/animations/patrol-boat.iso.32.p2.materials.png",
+   "json": "animations/patrol-boat.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w",
+    "Idle_nw",
+    "PropSpin_nw",
+    "RudderTurn_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "Idle_ne",
+    "PropSpin_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    542,
+    364
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 256471,
+   "pivotPx": [
+    271.07,
+    234.48
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.mount.iso.32.png",
+   "mask": "masks/animations/patrol-boat.mount.iso.32.materials.png",
+   "json": "animations/patrol-boat.mount.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    92,
+    130
+   ],
+   "columns": 12,
+   "rows": 9,
+   "cells": 100,
+   "bytes": 68417,
+   "pivotPx": [
+    46.07,
+    65.48
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.searchlight.iso.32.png",
+   "mask": "masks/animations/patrol-boat.searchlight.iso.32.materials.png",
+   "json": "animations/patrol-boat.searchlight.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "SearchlightSweep_e",
+    "Idle_se",
+    "SearchlightSweep_se",
+    "Idle_s",
+    "SearchlightSweep_s",
+    "Idle_sw",
+    "SearchlightSweep_sw",
+    "Idle_w",
+    "SearchlightSweep_w",
+    "Idle_nw",
+    "SearchlightSweep_nw",
+    "Idle_n",
+    "SearchlightSweep_n",
+    "Idle_ne",
+    "SearchlightSweep_ne"
+   ],
+   "cell": [
+    28,
+    34
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 8400,
+   "pivotPx": [
+    14.07,
+    17.48
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.radar.iso.32.png",
+   "mask": "masks/animations/patrol-boat.radar.iso.32.materials.png",
+   "json": "animations/patrol-boat.radar.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    60,
+    54
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 9645,
+   "pivotPx": [
+    30.07,
+    27.48
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.side.32.png",
+   "mask": "masks/animations/patrol-boat.side.32.materials.png",
+   "json": "animations/patrol-boat.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "PropSpin_right",
+    "RudderTurn_right",
+    "Idle_left",
+    "PropSpin_left",
+    "RudderTurn_left"
+   ],
+   "cell": [
+    542,
+    214
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 68731,
+   "pivotPx": [
+    270.88,
+    211.36
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.mount.side.32.png",
+   "mask": "masks/animations/patrol-boat.mount.side.32.materials.png",
+   "json": "animations/patrol-boat.mount.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    92,
+    108
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 22799,
+   "pivotPx": [
+    45.88,
+    54.36
+   ]
+  },
+  {
+   "layer": "searchlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.searchlight.side.32.png",
+   "mask": "masks/animations/patrol-boat.searchlight.side.32.materials.png",
+   "json": "animations/patrol-boat.searchlight.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "SearchlightSweep_right",
+    "Idle_left",
+    "SearchlightSweep_left"
+   ],
+   "cell": [
+    28,
+    32
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 18,
+   "bytes": 6483,
+   "pivotPx": [
+    13.88,
+    16.36
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/patrol-boat.radar.side.32.png",
+   "mask": "masks/animations/patrol-boat.radar.side.32.materials.png",
+   "json": "animations/patrol-boat.radar.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RadarSpin_right",
+    "Idle_left",
+    "RadarSpin_left"
+   ],
+   "cell": [
+    60,
+    32
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 1462,
+   "pivotPx": [
+    29.88,
+    16.36
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.wreck.top.32.png",
+   "mask": "masks/damaged/patrol-boat.wreck.top.32.materials.png",
+   "json": "damaged/patrol-boat.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 143888,
+   "pivotPx": [
+    267.07,
+    267.07
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.wreck.iso.32.png",
+   "mask": "masks/damaged/patrol-boat.wreck.iso.32.materials.png",
+   "json": "damaged/patrol-boat.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    352
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 143529,
+   "pivotPx": [
+    267.07,
+    222.48
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.wreck.side.32.png",
+   "mask": "masks/damaged/patrol-boat.wreck.side.32.materials.png",
+   "json": "damaged/patrol-boat.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    534,
+    214
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15564,
+   "pivotPx": [
+    266.88,
+    211.36
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/patrol-boat.png",
+  "board": "previews/patrol-boat.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.top.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.top.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    542,
+    542
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146392,
+   "pivotPx": [
+    271.1,
+    271.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.iso.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.iso.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    542,
+    364
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 147222,
+   "pivotPx": [
+    271.1,
+    234.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/patrol-boat.damaged.side.32.png",
+   "mask": "masks/damaged/patrol-boat.damaged.side.32.materials.png",
+   "json": "damaged/patrol-boat.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    542,
+    214
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15312,
+   "pivotPx": [
+    270.9,
+    211.4
+   ]
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "corvette.static.side.16.png",
+ "cell": {
+  "width": 732,
+  "height": 224
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50098,
+  "y": 0.98554
+ },
+ "warlikeOriginals": {
+  "id": "warlike-ship-corvette.static.side.16",
+  "model": "warlike-ship-corvette",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "1f23b3feaea4e8c0e1e176037f78134a2f7011462ae445c4137fc5615bebd74f",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50098,
+   "y": 0.98554
+  },
+  "pivotPx": [
+   366.72,
+   220.76
+  ],
+  "materials": {
+   "mask": "../masks/side/corvette.static.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_turret": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 590.7,
+      "y": 143.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 142.7,
+      "y": 143.2,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "mount_radar": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 442.7,
+      "y": 38.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 290.7,
+      "y": 38.4,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "mount_ciws": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 174.7,
+      "y": 137.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 558.7,
+      "y": 137.6,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 662.7,
+      "y": 131.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 70.7,
+      "y": 131.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "ciws": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 197.1,
+      "y": 131.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 536.3,
+      "y": 131.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "helm": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 478.7,
+      "y": 140.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 254.7,
+      "y": 140.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "aircraft": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 91.5,
+      "y": 151.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 641.9,
+      "y": 151.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "waterline": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 366.7,
+      "y": 188.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 366.7,
+      "y": 188.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "wake": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.3,
+      "y": 188.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 725.1,
+      "y": 188.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 307.5,
+      "y": 72.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 425.9,
+      "y": 72.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "missile": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 249.9,
+      "y": 131.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 483.5,
+      "y": 131.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

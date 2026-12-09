@@ -1,0 +1,1127 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-ship-corvette",
+ "name": "Corvette",
+ "kind": "military-ships",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-ships/metadata.json",
+  "glb": "./assets/free/warlike/military-ships/corvette.glb",
+  "sha256": "1f23b3feaea4e8c0e1e176037f78134a2f7011462ae445c4137fc5615bebd74f",
+  "destroyed": "./assets/free/warlike/military-ships/damaged/corvette.glb",
+  "destroyedSha256": "739966b65585043448b50e8b73496941407d7879685619d21c865f471ffedf71",
+  "damagedLight": "./assets/free/warlike/military-ships/damaged-light/corvette.glb",
+  "damagedLightSha256": "abbdd6f52bbee3e5257b64f26ce8d4be5c3783423fa0dd00ecfc70276eaadbab"
+ },
+ "sizeMeters": {
+  "width": 8.05,
+  "height": 13.65,
+  "length": 44.7
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine sails, rolls and pitches the ship; wakes are separate effects",
+ "pixelsPerMeter": {
+  "master": 16,
+  "rts": 16,
+  "supersample": 2,
+  "note": "rts = the Engine pages: the master itself here (one set, no duplicate); 16 px/m because the model only fits the 2048 px capture frame at that scale: show it ×2 in a 32 px/m scene"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-ships/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "helm",
+    "aircraft",
+    "waterline",
+    "wake",
+    "exhaust",
+    "missile"
+   ],
+   "clips": [
+    "Idle",
+    "PropSpin",
+    "RudderTurn"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "turret": {
+   "root": "Turret",
+   "drawOrder": 1,
+   "sockets": [
+    "muzzle"
+   ],
+   "clips": [
+    "Idle",
+    "TurretSweep",
+    "GunElevate",
+    "Fire"
+   ],
+   "pivotNode": "Turret",
+   "pivotMeters": [
+    0,
+    4.85,
+    14
+   ],
+   "composite": "its pivot (the Turret node) goes on the base socket mount_turret; drawn above the base"
+  },
+  "radar": {
+   "root": "Radar",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "RadarSpin"
+   ],
+   "pivotNode": "Radar",
+   "pivotMeters": [
+    0,
+    11.4,
+    4.75
+   ],
+   "composite": "its pivot (the Radar node) goes on the base socket mount_radar; drawn above the base"
+  },
+  "ciws": {
+   "root": "Ciws",
+   "drawOrder": 1,
+   "sockets": [
+    "ciws"
+   ],
+   "clips": [
+    "Idle",
+    "CiwsSweep"
+   ],
+   "pivotNode": "Ciws",
+   "pivotMeters": [
+    0,
+    5.2,
+    -12
+   ],
+   "composite": "its pivot (the Ciws node) goes on the base socket mount_ciws; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "ciws",
+    "radar",
+    "turret"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.5,
+   "loop": true,
+   "fps": 16.0,
+   "frames": 8,
+   "nodes": [
+    "Prop_L",
+    "Prop_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder_L",
+    "Rudder_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RadarSpin": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Radar"
+   ],
+   "layers": [
+    "radar"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "TurretSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Turret"
+   ],
+   "layers": [
+    "turret"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "GunElevate": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "turret"
+   ]
+  },
+  "Fire": {
+   "duration": 0.8,
+   "loop": false,
+   "fps": 5.0,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "turret"
+   ]
+  },
+  "CiwsSweep": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Ciws"
+   ],
+   "layers": [
+    "ciws"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "top/corvette.static.top.16.png",
+   "mask": "masks/top/corvette.static.top.16.materials.png",
+   "json": "top/corvette.static.top.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    710,
+    710
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 238056,
+   "pivotPx": [
+    354.95,
+    354.95
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "iso/corvette.static.iso.16.png",
+   "mask": "masks/iso/corvette.static.iso.16.materials.png",
+   "json": "iso/corvette.static.iso.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 231722,
+   "pivotPx": [
+    366.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "side/corvette.static.side.16.png",
+   "mask": "masks/side/corvette.static.side.16.materials.png",
+   "json": "side/corvette.static.side.16.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    732,
+    224
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22894,
+   "pivotPx": [
+    366.72,
+    220.76
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.top.16.png",
+   "mask": "masks/animations/corvette.top.16.materials.png",
+   "json": "animations/corvette.top.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s",
+    "Idle_sw",
+    "PropSpin_sw",
+    "RudderTurn_sw",
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w",
+    "Idle_nw",
+    "PropSpin_nw",
+    "RudderTurn_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "Idle_ne",
+    "PropSpin_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    710,
+    710
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 233058,
+   "pivotPx": [
+    354.95,
+    354.95
+   ]
+  },
+  {
+   "layer": "turret",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.turret.top.16.png",
+   "mask": "masks/animations/corvette.turret.top.16.materials.png",
+   "json": "animations/corvette.turret.top.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    148,
+    148
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 76129,
+   "pivotPx": [
+    73.95,
+    73.95
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.radar.top.16.png",
+   "mask": "masks/animations/corvette.radar.top.16.materials.png",
+   "json": "animations/corvette.radar.top.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    64,
+    64
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 1361,
+   "pivotPx": [
+    31.95,
+    31.95
+   ]
+  },
+  {
+   "layer": "ciws",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.ciws.top.16.png",
+   "mask": "masks/animations/corvette.ciws.top.16.materials.png",
+   "json": "animations/corvette.ciws.top.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CiwsSweep_e",
+    "Idle_se",
+    "CiwsSweep_se",
+    "Idle_s",
+    "CiwsSweep_s",
+    "Idle_sw",
+    "CiwsSweep_sw",
+    "Idle_w",
+    "CiwsSweep_w",
+    "Idle_nw",
+    "CiwsSweep_nw",
+    "Idle_n",
+    "CiwsSweep_n",
+    "Idle_ne",
+    "CiwsSweep_ne"
+   ],
+   "cell": [
+    48,
+    48
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 4931,
+   "pivotPx": [
+    23.95,
+    23.95
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.iso.16.p1.png",
+   "mask": "masks/animations/corvette.iso.16.p1.materials.png",
+   "json": "animations/corvette.iso.16.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RudderTurn_e",
+    "Idle_se",
+    "PropSpin_se",
+    "RudderTurn_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RudderTurn_s",
+    "Idle_sw",
+    "PropSpin_sw"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 169228,
+   "pivotPx": [
+    366.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.iso.16.p2.png",
+   "mask": "masks/animations/corvette.iso.16.p2.materials.png",
+   "json": "animations/corvette.iso.16.p2.sprites.json",
+   "clips": [
+    "RudderTurn_sw",
+    "Idle_w",
+    "PropSpin_w",
+    "RudderTurn_w",
+    "Idle_nw",
+    "PropSpin_nw"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 210122,
+   "pivotPx": [
+    366.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.iso.16.p3.png",
+   "mask": "masks/animations/corvette.iso.16.p3.materials.png",
+   "json": "animations/corvette.iso.16.p3.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RudderTurn_n",
+    "Idle_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 252326,
+   "pivotPx": [
+    366.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.iso.16.p4.png",
+   "mask": "masks/animations/corvette.iso.16.p4.materials.png",
+   "json": "animations/corvette.iso.16.p4.sprites.json",
+   "clips": [
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 112238,
+   "pivotPx": [
+    366.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "turret",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.turret.iso.16.png",
+   "mask": "masks/animations/corvette.turret.iso.16.materials.png",
+   "json": "animations/corvette.turret.iso.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    148,
+    134
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 100,
+   "bytes": 71647,
+   "pivotPx": [
+    73.95,
+    66.64
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.radar.iso.16.png",
+   "mask": "masks/animations/corvette.radar.iso.16.materials.png",
+   "json": "animations/corvette.radar.iso.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RadarSpin_e",
+    "Idle_se",
+    "RadarSpin_se",
+    "Idle_s",
+    "RadarSpin_s",
+    "Idle_sw",
+    "RadarSpin_sw",
+    "Idle_w",
+    "RadarSpin_w",
+    "Idle_nw",
+    "RadarSpin_nw",
+    "Idle_n",
+    "RadarSpin_n",
+    "Idle_ne",
+    "RadarSpin_ne"
+   ],
+   "cell": [
+    64,
+    46
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 6770,
+   "pivotPx": [
+    31.95,
+    22.64
+   ]
+  },
+  {
+   "layer": "ciws",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.ciws.iso.16.png",
+   "mask": "masks/animations/corvette.ciws.iso.16.materials.png",
+   "json": "animations/corvette.ciws.iso.16.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CiwsSweep_e",
+    "Idle_se",
+    "CiwsSweep_se",
+    "Idle_s",
+    "CiwsSweep_s",
+    "Idle_sw",
+    "CiwsSweep_sw",
+    "Idle_w",
+    "CiwsSweep_w",
+    "Idle_nw",
+    "CiwsSweep_nw",
+    "Idle_n",
+    "CiwsSweep_n",
+    "Idle_ne",
+    "CiwsSweep_ne"
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 11842,
+   "pivotPx": [
+    23.95,
+    18.64
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.side.16.png",
+   "mask": "masks/animations/corvette.side.16.materials.png",
+   "json": "animations/corvette.side.16.sprites.json",
+   "clips": [
+    "Idle_right",
+    "PropSpin_right",
+    "RudderTurn_right",
+    "Idle_left",
+    "PropSpin_left",
+    "RudderTurn_left"
+   ],
+   "cell": [
+    732,
+    224
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 100079,
+   "pivotPx": [
+    366.72,
+    220.76
+   ]
+  },
+  {
+   "layer": "turret",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.turret.side.16.png",
+   "mask": "masks/animations/corvette.turret.side.16.materials.png",
+   "json": "animations/corvette.turret.side.16.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    148,
+    82
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 38,
+   "bytes": 21845,
+   "pivotPx": [
+    73.72,
+    40.76
+   ]
+  },
+  {
+   "layer": "radar",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.radar.side.16.png",
+   "mask": "masks/animations/corvette.radar.side.16.materials.png",
+   "json": "animations/corvette.radar.side.16.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RadarSpin_right",
+    "Idle_left",
+    "RadarSpin_left"
+   ],
+   "cell": [
+    64,
+    18
+   ],
+   "columns": 2,
+   "rows": 4,
+   "cells": 8,
+   "bytes": 970,
+   "pivotPx": [
+    31.72,
+    8.76
+   ]
+  },
+  {
+   "layer": "ciws",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "animations/corvette.ciws.side.16.png",
+   "mask": "masks/animations/corvette.ciws.side.16.materials.png",
+   "json": "animations/corvette.ciws.side.16.sprites.json",
+   "clips": [
+    "Idle_right",
+    "CiwsSweep_right",
+    "Idle_left",
+    "CiwsSweep_left"
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 5274,
+   "pivotPx": [
+    23.72,
+    18.76
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.wreck.top.16.png",
+   "mask": "masks/damaged/corvette.wreck.top.16.materials.png",
+   "json": "damaged/corvette.wreck.top.16.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    710,
+    710
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 232913,
+   "pivotPx": [
+    354.95,
+    354.95
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.wreck.iso.16.png",
+   "mask": "masks/damaged/corvette.wreck.iso.16.materials.png",
+   "json": "damaged/corvette.wreck.iso.16.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    710,
+    444
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 222873,
+   "pivotPx": [
+    354.95,
+    268.64
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.wreck.side.16.png",
+   "mask": "masks/damaged/corvette.wreck.side.16.materials.png",
+   "json": "damaged/corvette.wreck.side.16.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    710,
+    224
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22641,
+   "pivotPx": [
+    354.72,
+    220.76
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/corvette.png",
+  "board": "previews/corvette.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.top.16.png",
+   "mask": "masks/damaged/corvette.damaged.top.16.materials.png",
+   "json": "damaged/corvette.damaged.top.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    710,
+    710
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 241387,
+   "pivotPx": [
+    355.0,
+    355.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.iso.16.png",
+   "mask": "masks/damaged/corvette.damaged.iso.16.materials.png",
+   "json": "damaged/corvette.damaged.iso.16.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    732,
+    444
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 234785,
+   "pivotPx": [
+    367.0,
+    268.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 16,
+   "atlas": "damaged/corvette.damaged.side.16.png",
+   "mask": "masks/damaged/corvette.damaged.side.16.materials.png",
+   "json": "damaged/corvette.damaged.side.16.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    732,
+    224
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23459,
+   "pivotPx": [
+    366.7,
+    220.8
+   ]
+  }
+ ]
+}

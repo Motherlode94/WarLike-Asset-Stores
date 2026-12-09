@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "corvette.wreck.side.16.png",
+ "cell": {
+  "width": 710,
+  "height": 224
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49961,
+  "y": 0.98554
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-corvette-side-epave",
+  "model": "warlike-ship-corvette",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "739966b65585043448b50e8b73496941407d7879685619d21c865f471ffedf71",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49961,
+   "y": 0.98554
+  },
+  "pivotPx": [
+   354.72,
+   220.76
+  ],
+  "materials": {
+   "mask": "../masks/damaged/corvette.wreck.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-corvette.destroyed.side.16"
+ }
+}
