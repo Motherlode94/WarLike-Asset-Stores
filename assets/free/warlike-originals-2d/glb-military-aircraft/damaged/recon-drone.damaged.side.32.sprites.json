@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "recon-drone.damaged.side.32.png",
+ "cell": {
+  "width": 246,
+  "height": 83
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50061,
+  "y": 0.98699
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-recon-drone-side-endommage",
+  "model": "warlike-aircraft-recon-drone",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "dcf8eb351794d8fdce3d6c059fcdb026d96cd9bdeafbbf49c28bddfddbf7109c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50061,
+   "y": 0.98699
+  },
+  "pivotPx": [
+   123.15,
+   81.92
+  ],
+  "materials": {
+   "mask": "../masks/damaged/recon-drone.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-recon-drone.damagedlight.side.32"
+ }
+}

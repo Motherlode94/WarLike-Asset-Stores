@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "fpv-drone.damaged.side.32.png",
+ "cell": {
+  "width": 20,
+  "height": 15
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.4935,
+  "y": 0.95133
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-drones-fpv-drone-side-endommage",
+  "model": "warlike-drone-fpv-drone",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "a985301690ef690ca860410efb2f5ae92cf1404c71409456b82ac84b9c20347f",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.4935,
+   "y": 0.95133
+  },
+  "pivotPx": [
+   9.87,
+   14.27
+  ],
+  "materials": {
+   "mask": "../masks/damaged/fpv-drone.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-drone-fpv-drone.damagedlight.side.32"
+ }
+}

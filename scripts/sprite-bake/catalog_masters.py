@@ -45,8 +45,9 @@ COLLECTION = {
     "airport": ("Aéroport", ["aeroport", "civil"]),
     "racing-vehicles": ("Véhicules de course", ["course", "voiture", "racing"]),
     "weapons": ("Armes", ["arme", "weapon"]),
+    "military": ("Soldats", ["soldat", "infanterie"]),
 }
-CATEGORY = {"weapons": ("Weapons", "arme"), "military-structures": ("Buildings", "structure"), "airport": ("Buildings", "aeroport")}
+CATEGORY = {"military": ("Characters", "soldat"), "weapons": ("Weapons", "arme"), "military-structures": ("Buildings", "structure"), "airport": ("Buildings", "aeroport")}
 FAMILY = [("helicopter", "Hélicoptères"), ("jet", "Avions"), ("plane", "Avions"), ("robot", "Robots"), ("ugv", "Robots"), ("usv", "Drones"),
           ("drone", "Drones"), ("copter", "Drones"), ("fpv", "Drones"), ("loitering", "Drones"), ("vtol", "Drones"), ("submarine", "Sous-marins"),
           ("boat", "Bateaux"), ("machine-pistol", "Pistolets-mitrailleurs"), ("smg", "Pistolets-mitrailleurs"), ("pistol", "Armes de poing"), ("revolver", "Armes de poing"), ("rifle", "Fusils"), ("carbine", "Fusils"), ("shotgun", "Fusils à pompe"), ("machine-gun", "Mitrailleuses"), ("launcher", "Lance-roquettes et lance-grenades"), ("grenade", "Grenades"), ("knife", "Armes blanches"), ("bayonet", "Armes blanches"), ("machete", "Armes blanches"), ("kart", "Karts"), ("formula", "Monoplaces"), ("buggy", "Tout-terrain"), ("truck", "Tout-terrain"), ("rib", "Bateaux"), ("craft", "Bateaux"), ("corvette", "Navires"), ("car", "Voitures")]
@@ -228,6 +229,8 @@ def variant_safe(base, key, rec):
 
 
 def family_of(m, coll):
+    if coll == "military":  # soldiers: special forces apart, the others by faction
+        return "Forces spéciales" if m["id"].rsplit("-", 1)[-1] in ("commando", "sniper", "recon", "breacher", "freefall", "jtac") else "Infanterie"
     text = (m.get("role", "") + " " + m["id"]).lower()
     f = next((f for k, f in FAMILY if k in text), COLLECTION.get(coll, ("Véhicules",))[0])
     return "Voitures de course" if coll == "racing-vehicles" and f in ("Voitures", "Véhicules de course") else f
@@ -335,7 +338,7 @@ def catalogue(coll):
                 n = len(pages("atlases", "base"))
                 eid = f"free-wlo2d-{cid}-{key}-{view}" + (f"-p{i + 1}" if n > 1 else "")
                 nm = f"{rec['name']} · {vlabel}" + (f" ({i + 1}/{n})" if n > 1 else "")
-                a, d, grid, clips = entry(e, eid, nm, "vehicle", {})
+                a, d, grid, clips = entry(e, eid, nm, {"Vehicles": "vehicle", "Characters": "unit", "Weapons": "weapon", "Buildings": "building"}.get(category, "prop"), {})
                 sheet(a, d, grid, clips, e, nm)
                 a["static"] = [{"json": rel(os.path.join(base, s["json"])), "png": rel(os.path.join(base, s["atlas"]))} for s in pages("static", "static")]
                 a["master"] = [{"json": rel(os.path.join(base, s["json"])), "png": rel(os.path.join(base, s["atlas"]))}
