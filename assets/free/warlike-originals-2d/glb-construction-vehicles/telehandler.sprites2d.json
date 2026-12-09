@@ -1,0 +1,2131 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-telehandler",
+ "name": "Chariot télescopique",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/telehandler.glb",
+  "sha256": "3610422e5bf5d93a4664e4487c7306d7560c4f7e521ff17e953a627325fc3d80",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/telehandler.glb",
+  "destroyedSha256": "5bd750b4cb82b3b5278df038fbd805bb434d4c4bccf63fb56f79aa1fd2673692",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/telehandler.glb",
+  "damagedLightSha256": "d9fb10066bec3e7724268e80d84bc185ca053e35a979aa110c50a5ffa6395bc2"
+ },
+ "sizeMeters": {
+  "width": 2.4,
+  "height": 3.105,
+  "length": 8.016
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "cargo",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "BoomRaise",
+    "BoomExtend"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 2.2399999999999998,
+   "loop": true,
+   "fps": 3.571,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BoomRaise": {
+   "duration": 3,
+   "loop": false,
+   "fps": 1.333,
+   "frames": 5,
+   "nodes": [
+    "Boom",
+    "Forks"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BoomExtend": {
+   "duration": 2.5,
+   "loop": false,
+   "fps": 1.6,
+   "frames": 5,
+   "nodes": [
+    "BoomExt"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/telehandler.static.top.64.png",
+   "mask": "masks/top/telehandler.static.top.64.materials.png",
+   "json": "top/telehandler.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    748,
+    748
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 82987,
+   "pivotPx": [
+    373.9,
+    373.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/telehandler.static.top.32.png",
+   "mask": "masks/top/telehandler.static.top.32.materials.png",
+   "json": "top/telehandler.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    374,
+    374
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 73896,
+   "pivotPx": [
+    186.9,
+    186.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/telehandler.static.iso.64.png",
+   "mask": "masks/iso/telehandler.static.iso.64.materials.png",
+   "json": "iso/telehandler.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    748,
+    418
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 141381,
+   "pivotPx": [
+    373.9,
+    273.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/telehandler.static.iso.32.png",
+   "mask": "masks/iso/telehandler.static.iso.32.materials.png",
+   "json": "iso/telehandler.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    374,
+    209
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 103107,
+   "pivotPx": [
+    186.9,
+    136.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/telehandler.static.side.64.png",
+   "mask": "masks/side/telehandler.static.side.64.materials.png",
+   "json": "side/telehandler.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    748,
+    206
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 25300,
+   "pivotPx": [
+    373.5,
+    200.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/telehandler.static.side.32.png",
+   "mask": "masks/side/telehandler.static.side.32.materials.png",
+   "json": "side/telehandler.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    374,
+    103
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18571,
+   "pivotPx": [
+    186.8,
+    100.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p1.png",
+   "mask": "masks/animations/telehandler.top.64.p1.materials.png",
+   "json": "animations/telehandler.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 64220,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p2.png",
+   "mask": "masks/animations/telehandler.top.64.p2.materials.png",
+   "json": "animations/telehandler.top.64.p2.sprites.json",
+   "clips": [
+    "Steer_e",
+    "BoomRaise_e"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 74843,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p3.png",
+   "mask": "masks/animations/telehandler.top.64.p3.materials.png",
+   "json": "animations/telehandler.top.64.p3.sprites.json",
+   "clips": [
+    "BoomExtend_e",
+    "Idle_se"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 55858,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p4.png",
+   "mask": "masks/animations/telehandler.top.64.p4.materials.png",
+   "json": "animations/telehandler.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 91592,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p5.png",
+   "mask": "masks/animations/telehandler.top.64.p5.materials.png",
+   "json": "animations/telehandler.top.64.p5.sprites.json",
+   "clips": [
+    "Steer_se",
+    "BoomRaise_se"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 115583,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p6.png",
+   "mask": "masks/animations/telehandler.top.64.p6.materials.png",
+   "json": "animations/telehandler.top.64.p6.sprites.json",
+   "clips": [
+    "BoomExtend_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 69119,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p7.png",
+   "mask": "masks/animations/telehandler.top.64.p7.materials.png",
+   "json": "animations/telehandler.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 67796,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p8.png",
+   "mask": "masks/animations/telehandler.top.64.p8.materials.png",
+   "json": "animations/telehandler.top.64.p8.sprites.json",
+   "clips": [
+    "Steer_s",
+    "BoomRaise_s"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 78449,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p9.png",
+   "mask": "masks/animations/telehandler.top.64.p9.materials.png",
+   "json": "animations/telehandler.top.64.p9.sprites.json",
+   "clips": [
+    "BoomExtend_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 55658,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p10.png",
+   "mask": "masks/animations/telehandler.top.64.p10.materials.png",
+   "json": "animations/telehandler.top.64.p10.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 87601,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p11.png",
+   "mask": "masks/animations/telehandler.top.64.p11.materials.png",
+   "json": "animations/telehandler.top.64.p11.sprites.json",
+   "clips": [
+    "Steer_sw",
+    "BoomRaise_sw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 104968,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p12.png",
+   "mask": "masks/animations/telehandler.top.64.p12.materials.png",
+   "json": "animations/telehandler.top.64.p12.sprites.json",
+   "clips": [
+    "BoomExtend_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 66075,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p13.png",
+   "mask": "masks/animations/telehandler.top.64.p13.materials.png",
+   "json": "animations/telehandler.top.64.p13.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 64615,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p14.png",
+   "mask": "masks/animations/telehandler.top.64.p14.materials.png",
+   "json": "animations/telehandler.top.64.p14.sprites.json",
+   "clips": [
+    "Steer_w",
+    "BoomRaise_w"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 75217,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p15.png",
+   "mask": "masks/animations/telehandler.top.64.p15.materials.png",
+   "json": "animations/telehandler.top.64.p15.sprites.json",
+   "clips": [
+    "BoomExtend_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 56200,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p16.png",
+   "mask": "masks/animations/telehandler.top.64.p16.materials.png",
+   "json": "animations/telehandler.top.64.p16.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 92265,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p17.png",
+   "mask": "masks/animations/telehandler.top.64.p17.materials.png",
+   "json": "animations/telehandler.top.64.p17.sprites.json",
+   "clips": [
+    "Steer_nw",
+    "BoomRaise_nw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 116588,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p18.png",
+   "mask": "masks/animations/telehandler.top.64.p18.materials.png",
+   "json": "animations/telehandler.top.64.p18.sprites.json",
+   "clips": [
+    "BoomExtend_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 69347,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p19.png",
+   "mask": "masks/animations/telehandler.top.64.p19.materials.png",
+   "json": "animations/telehandler.top.64.p19.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 67631,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p20.png",
+   "mask": "masks/animations/telehandler.top.64.p20.materials.png",
+   "json": "animations/telehandler.top.64.p20.sprites.json",
+   "clips": [
+    "Steer_n",
+    "BoomRaise_n"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 78549,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p21.png",
+   "mask": "masks/animations/telehandler.top.64.p21.materials.png",
+   "json": "animations/telehandler.top.64.p21.sprites.json",
+   "clips": [
+    "BoomExtend_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 55810,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p22.png",
+   "mask": "masks/animations/telehandler.top.64.p22.materials.png",
+   "json": "animations/telehandler.top.64.p22.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 87710,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p23.png",
+   "mask": "masks/animations/telehandler.top.64.p23.materials.png",
+   "json": "animations/telehandler.top.64.p23.sprites.json",
+   "clips": [
+    "Steer_ne",
+    "BoomRaise_ne"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 105146,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.top.64.p24.png",
+   "mask": "masks/animations/telehandler.top.64.p24.materials.png",
+   "json": "animations/telehandler.top.64.p24.sprites.json",
+   "clips": [
+    "BoomExtend_ne"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 60735,
+   "pivotPx": [
+    539.9,
+    539.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.top.32.p1.png",
+   "mask": "masks/animations/telehandler.top.32.p1.materials.png",
+   "json": "animations/telehandler.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BoomRaise_e",
+    "BoomExtend_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BoomRaise_se",
+    "BoomExtend_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    540,
+    540
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 235619,
+   "pivotPx": [
+    269.9,
+    269.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.top.32.p2.png",
+   "mask": "masks/animations/telehandler.top.32.p2.materials.png",
+   "json": "animations/telehandler.top.32.p2.sprites.json",
+   "clips": [
+    "Steer_s",
+    "BoomRaise_s",
+    "BoomExtend_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "BoomRaise_sw",
+    "BoomExtend_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BoomRaise_w"
+   ],
+   "cell": [
+    540,
+    540
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 49,
+   "bytes": 233405,
+   "pivotPx": [
+    269.9,
+    269.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.top.32.p3.png",
+   "mask": "masks/animations/telehandler.top.32.p3.materials.png",
+   "json": "animations/telehandler.top.32.p3.sprites.json",
+   "clips": [
+    "BoomExtend_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "BoomRaise_nw",
+    "BoomExtend_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "BoomRaise_n",
+    "BoomExtend_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    540,
+    540
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 248042,
+   "pivotPx": [
+    269.9,
+    269.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.top.32.p4.png",
+   "mask": "masks/animations/telehandler.top.32.p4.materials.png",
+   "json": "animations/telehandler.top.32.p4.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "BoomRaise_ne",
+    "BoomExtend_ne"
+   ],
+   "cell": [
+    540,
+    540
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 123698,
+   "pivotPx": [
+    269.9,
+    269.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p1.png",
+   "mask": "masks/animations/telehandler.iso.64.p1.materials.png",
+   "json": "animations/telehandler.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 159175,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p2.png",
+   "mask": "masks/animations/telehandler.iso.64.p2.materials.png",
+   "json": "animations/telehandler.iso.64.p2.sprites.json",
+   "clips": [
+    "BoomRaise_e",
+    "BoomExtend_e",
+    "Idle_se"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 160525,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p3.png",
+   "mask": "masks/animations/telehandler.iso.64.p3.materials.png",
+   "json": "animations/telehandler.iso.64.p3.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 188101,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p4.png",
+   "mask": "masks/animations/telehandler.iso.64.p4.materials.png",
+   "json": "animations/telehandler.iso.64.p4.sprites.json",
+   "clips": [
+    "BoomRaise_se",
+    "BoomExtend_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 167296,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p5.png",
+   "mask": "masks/animations/telehandler.iso.64.p5.materials.png",
+   "json": "animations/telehandler.iso.64.p5.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 104475,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p6.png",
+   "mask": "masks/animations/telehandler.iso.64.p6.materials.png",
+   "json": "animations/telehandler.iso.64.p6.sprites.json",
+   "clips": [
+    "BoomRaise_s",
+    "BoomExtend_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 92288,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p7.png",
+   "mask": "masks/animations/telehandler.iso.64.p7.materials.png",
+   "json": "animations/telehandler.iso.64.p7.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 170282,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p8.png",
+   "mask": "masks/animations/telehandler.iso.64.p8.materials.png",
+   "json": "animations/telehandler.iso.64.p8.sprites.json",
+   "clips": [
+    "BoomRaise_sw",
+    "BoomExtend_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 155040,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p9.png",
+   "mask": "masks/animations/telehandler.iso.64.p9.materials.png",
+   "json": "animations/telehandler.iso.64.p9.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 152988,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p10.png",
+   "mask": "masks/animations/telehandler.iso.64.p10.materials.png",
+   "json": "animations/telehandler.iso.64.p10.sprites.json",
+   "clips": [
+    "BoomRaise_w",
+    "BoomExtend_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 157535,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p11.png",
+   "mask": "masks/animations/telehandler.iso.64.p11.materials.png",
+   "json": "animations/telehandler.iso.64.p11.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 179001,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p12.png",
+   "mask": "masks/animations/telehandler.iso.64.p12.materials.png",
+   "json": "animations/telehandler.iso.64.p12.sprites.json",
+   "clips": [
+    "BoomRaise_nw",
+    "BoomExtend_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 163522,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p13.png",
+   "mask": "masks/animations/telehandler.iso.64.p13.materials.png",
+   "json": "animations/telehandler.iso.64.p13.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 93745,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p14.png",
+   "mask": "masks/animations/telehandler.iso.64.p14.materials.png",
+   "json": "animations/telehandler.iso.64.p14.sprites.json",
+   "clips": [
+    "BoomRaise_n",
+    "BoomExtend_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 97933,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p15.png",
+   "mask": "masks/animations/telehandler.iso.64.p15.materials.png",
+   "json": "animations/telehandler.iso.64.p15.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 199298,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.iso.64.p16.png",
+   "mask": "masks/animations/telehandler.iso.64.p16.materials.png",
+   "json": "animations/telehandler.iso.64.p16.sprites.json",
+   "clips": [
+    "BoomRaise_ne",
+    "BoomExtend_ne"
+   ],
+   "cell": [
+    1080,
+    724
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 167747,
+   "pivotPx": [
+    539.9,
+    495.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.iso.32.p1.png",
+   "mask": "masks/animations/telehandler.iso.32.p1.materials.png",
+   "json": "animations/telehandler.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BoomRaise_e",
+    "BoomExtend_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BoomRaise_se"
+   ],
+   "cell": [
+    540,
+    362
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 36,
+   "bytes": 320285,
+   "pivotPx": [
+    269.9,
+    247.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.iso.32.p2.png",
+   "mask": "masks/animations/telehandler.iso.32.p2.materials.png",
+   "json": "animations/telehandler.iso.32.p2.sprites.json",
+   "clips": [
+    "BoomExtend_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "BoomRaise_s",
+    "BoomExtend_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "BoomRaise_sw"
+   ],
+   "cell": [
+    540,
+    362
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 41,
+   "bytes": 262286,
+   "pivotPx": [
+    269.9,
+    247.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.iso.32.p3.png",
+   "mask": "masks/animations/telehandler.iso.32.p3.materials.png",
+   "json": "animations/telehandler.iso.32.p3.sprites.json",
+   "clips": [
+    "BoomExtend_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BoomRaise_w",
+    "BoomExtend_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw"
+   ],
+   "cell": [
+    540,
+    362
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 37,
+   "bytes": 288220,
+   "pivotPx": [
+    269.9,
+    247.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.iso.32.p4.png",
+   "mask": "masks/animations/telehandler.iso.32.p4.materials.png",
+   "json": "animations/telehandler.iso.32.p4.sprites.json",
+   "clips": [
+    "BoomRaise_nw",
+    "BoomExtend_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "BoomRaise_n",
+    "BoomExtend_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    540,
+    362
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 41,
+   "bytes": 275505,
+   "pivotPx": [
+    269.9,
+    247.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.iso.32.p5.png",
+   "mask": "masks/animations/telehandler.iso.32.p5.materials.png",
+   "json": "animations/telehandler.iso.32.p5.sprites.json",
+   "clips": [
+    "BoomRaise_ne",
+    "BoomExtend_ne"
+   ],
+   "cell": [
+    540,
+    362
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 117111,
+   "pivotPx": [
+    269.9,
+    247.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.side.64.p1.png",
+   "mask": "masks/animations/telehandler.side.64.p1.materials.png",
+   "json": "animations/telehandler.side.64.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "BoomRaise_right",
+    "BoomExtend_right",
+    "Idle_left"
+   ],
+   "cell": [
+    1080,
+    490
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 21,
+   "bytes": 229238,
+   "pivotPx": [
+    539.5,
+    484.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/telehandler.side.64.p2.png",
+   "mask": "masks/animations/telehandler.side.64.p2.materials.png",
+   "json": "animations/telehandler.side.64.p2.sprites.json",
+   "clips": [
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "BoomRaise_left",
+    "BoomExtend_left"
+   ],
+   "cell": [
+    1080,
+    490
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 20,
+   "bytes": 223370,
+   "pivotPx": [
+    539.5,
+    484.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/telehandler.side.32.png",
+   "mask": "masks/animations/telehandler.side.32.materials.png",
+   "json": "animations/telehandler.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "BoomRaise_right",
+    "BoomExtend_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "BoomRaise_left",
+    "BoomExtend_left"
+   ],
+   "cell": [
+    540,
+    245
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 39,
+   "bytes": 248367,
+   "pivotPx": [
+    269.8,
+    242.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.wreck.top.64.png",
+   "mask": "masks/damaged/telehandler.wreck.top.64.materials.png",
+   "json": "damaged/telehandler.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    748,
+    748
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 61839,
+   "pivotPx": [
+    373.9,
+    373.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.wreck.top.32.png",
+   "mask": "masks/damaged/telehandler.wreck.top.32.materials.png",
+   "json": "damaged/telehandler.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    374,
+    374
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53564,
+   "pivotPx": [
+    186.9,
+    186.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.wreck.iso.64.png",
+   "mask": "masks/damaged/telehandler.wreck.iso.64.materials.png",
+   "json": "damaged/telehandler.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    748,
+    418
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 123750,
+   "pivotPx": [
+    373.9,
+    273.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.wreck.iso.32.png",
+   "mask": "masks/damaged/telehandler.wreck.iso.32.materials.png",
+   "json": "damaged/telehandler.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    374,
+    209
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 84950,
+   "pivotPx": [
+    186.9,
+    136.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.wreck.side.64.png",
+   "mask": "masks/damaged/telehandler.wreck.side.64.materials.png",
+   "json": "damaged/telehandler.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    748,
+    206
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 21659,
+   "pivotPx": [
+    373.5,
+    200.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.wreck.side.32.png",
+   "mask": "masks/damaged/telehandler.wreck.side.32.materials.png",
+   "json": "damaged/telehandler.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    374,
+    103
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15950,
+   "pivotPx": [
+    186.8,
+    100.4
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.damaged.top.64.png",
+   "mask": "masks/damaged/telehandler.damaged.top.64.materials.png",
+   "json": "damaged/telehandler.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    748,
+    748
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 80686,
+   "pivotPx": [
+    373.9,
+    373.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.damaged.top.32.png",
+   "mask": "masks/damaged/telehandler.damaged.top.32.materials.png",
+   "json": "damaged/telehandler.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    374,
+    374
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71869,
+   "pivotPx": [
+    186.9,
+    186.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.damaged.iso.64.png",
+   "mask": "masks/damaged/telehandler.damaged.iso.64.materials.png",
+   "json": "damaged/telehandler.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    748,
+    418
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 139078,
+   "pivotPx": [
+    373.9,
+    273.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.damaged.iso.32.png",
+   "mask": "masks/damaged/telehandler.damaged.iso.32.materials.png",
+   "json": "damaged/telehandler.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    374,
+    209
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 101445,
+   "pivotPx": [
+    186.9,
+    136.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/telehandler.damaged.side.64.png",
+   "mask": "masks/damaged/telehandler.damaged.side.64.materials.png",
+   "json": "damaged/telehandler.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    748,
+    206
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 24646,
+   "pivotPx": [
+    373.5,
+    200.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/telehandler.damaged.side.32.png",
+   "mask": "masks/damaged/telehandler.damaged.side.32.materials.png",
+   "json": "damaged/telehandler.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    374,
+    103
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 18260,
+   "pivotPx": [
+    186.8,
+    100.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/telehandler.png",
+  "board": "previews/telehandler.board.png"
+ }
+}

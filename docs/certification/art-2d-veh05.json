@@ -1,0 +1,435 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-veh05",
+ "collections": [
+  "glb-construction-vehicles"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter): no manual compensation"
+ },
+ "sources": "art-3d-veh05 42dfb9ca (GLBs identical to 42f00996)",
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 15,
+ "models": {
+  "warlike-construction-excavator": {
+   "entries": 46,
+   "checks": {
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true,
+    "top": true,
+    "recolour": true,
+    "iso": true
+   },
+   "failures": [],
+   "notes": [
+    "pages decode to 545 MB: certified in 3 projects (one per view)",
+    "8 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 41037 sprite pixels drawn",
+    "32 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "2 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 29362 sprite pixels drawn",
+    "34 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 39860 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-mini-excavator": {
+   "entries": 21,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "95 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 28673 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-bulldozer": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 51681 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-wheel-loader": {
+   "entries": 19,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "95 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 104165 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-backhoe-loader": {
+   "entries": 34,
+   "checks": {
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true,
+    "top": true,
+    "recolour": true,
+    "iso": true
+   },
+   "failures": [],
+   "notes": [
+    "pages decode to 465 MB: certified in 3 projects (one per view)",
+    "14 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 19916 sprite pixels drawn",
+    "56 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 43150 sprite pixels drawn",
+    "58 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 75147 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-skid-steer": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 23839 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-telehandler": {
+   "entries": 16,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "99 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 19433 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-dump-truck": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "100 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 87874 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-articulated-hauler": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "76 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 111331 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-cement-mixer": {
+   "entries": 21,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "114 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 90337 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-mobile-crane": {
+   "entries": 27,
+   "checks": {
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true,
+    "top": true,
+    "recolour": true,
+    "iso": true
+   },
+   "failures": [],
+   "notes": [
+    "pages decode to 1109 MB: certified in 3 projects (one per view)",
+    "16 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 29538 sprite pixels drawn",
+    "64 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 8580 sprite pixels drawn",
+    "75 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 25461 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-road-roller": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "66 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 31438 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-motor-grader": {
+   "entries": 19,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "95 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 95153 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-asphalt-paver": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 50421 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-construction-site-dumper": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 21715 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

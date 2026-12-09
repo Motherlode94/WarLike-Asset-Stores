@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "mobile-crane.wreck.side.32.png",
+ "cell": {
+  "width": 368,
+  "height": 130
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49932,
+  "y": 0.98023
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-mobile-crane-side-epave",
+  "model": "warlike-construction-mobile-crane",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "647a53c335b95d8d69b2a77386e47a9ebe489e0793fd61c24e24c37163d30a1b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49932,
+   "y": 0.98023
+  },
+  "pivotPx": [
+   183.75,
+   127.43
+  ],
+  "materials": {
+   "mask": "../masks/damaged/mobile-crane.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-mobile-crane.destroyed.side.32"
+ }
+}

@@ -1,0 +1,1583 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-motor-grader",
+ "name": "Niveleuse",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/motor-grader.glb",
+  "sha256": "456f5b8dd935bf1eddc91a4946523b0e8e6cfe237193bdc290b03dadb18670e5",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/motor-grader.glb",
+  "destroyedSha256": "450be60e375dd8226dd98ef48c2347b05d084b829009669123fe19d19f4212ed",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/motor-grader.glb",
+  "damagedLightSha256": "674d5690f4524d5572950157b6c64b6e28be2f7cc0281eb8a6da4e18c7d9292d"
+ },
+ "sizeMeters": {
+  "width": 3.7,
+  "height": 4.065,
+  "length": 9.47
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "BladeTurn",
+    "BladeRaise"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 2.2399999999999998,
+   "loop": true,
+   "fps": 3.571,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BladeTurn": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Circle"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BladeRaise": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Blade"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/motor-grader.static.top.64.png",
+   "mask": "masks/top/motor-grader.static.top.64.materials.png",
+   "json": "top/motor-grader.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    714,
+    714
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 148777,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/motor-grader.static.top.32.png",
+   "mask": "masks/top/motor-grader.static.top.32.materials.png",
+   "json": "top/motor-grader.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    357,
+    357
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 115984,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/motor-grader.static.iso.64.png",
+   "mask": "masks/iso/motor-grader.static.iso.64.materials.png",
+   "json": "iso/motor-grader.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    714,
+    446
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 228893,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/motor-grader.static.iso.32.png",
+   "mask": "masks/iso/motor-grader.static.iso.32.materials.png",
+   "json": "iso/motor-grader.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    357,
+    223
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 163570,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/motor-grader.static.side.64.png",
+   "mask": "masks/side/motor-grader.static.side.64.materials.png",
+   "json": "side/motor-grader.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    714,
+    266
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38418,
+   "pivotPx": [
+    357.3,
+    261.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/motor-grader.static.side.32.png",
+   "mask": "masks/side/motor-grader.static.side.32.materials.png",
+   "json": "side/motor-grader.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    357,
+    133
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 31185,
+   "pivotPx": [
+    178.7,
+    130.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p1.png",
+   "mask": "masks/animations/motor-grader.top.64.p1.materials.png",
+   "json": "animations/motor-grader.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BladeTurn_e",
+    "BladeRaise_e",
+    "Idle_se"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 204488,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p2.png",
+   "mask": "masks/animations/motor-grader.top.64.p2.materials.png",
+   "json": "animations/motor-grader.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BladeTurn_se",
+    "BladeRaise_se",
+    "Idle_s"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 281465,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p3.png",
+   "mask": "masks/animations/motor-grader.top.64.p3.materials.png",
+   "json": "animations/motor-grader.top.64.p3.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "BladeTurn_s",
+    "BladeRaise_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 218210,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p4.png",
+   "mask": "masks/animations/motor-grader.top.64.p4.materials.png",
+   "json": "animations/motor-grader.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "BladeTurn_sw",
+    "BladeRaise_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 290454,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p5.png",
+   "mask": "masks/animations/motor-grader.top.64.p5.materials.png",
+   "json": "animations/motor-grader.top.64.p5.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BladeTurn_w",
+    "BladeRaise_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 204634,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p6.png",
+   "mask": "masks/animations/motor-grader.top.64.p6.materials.png",
+   "json": "animations/motor-grader.top.64.p6.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "BladeTurn_nw",
+    "BladeRaise_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 280089,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p7.png",
+   "mask": "masks/animations/motor-grader.top.64.p7.materials.png",
+   "json": "animations/motor-grader.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "BladeTurn_n",
+    "BladeRaise_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 217332,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.top.64.p8.png",
+   "mask": "masks/animations/motor-grader.top.64.p8.materials.png",
+   "json": "animations/motor-grader.top.64.p8.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "BladeTurn_ne",
+    "BladeRaise_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 280751,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.top.32.p1.png",
+   "mask": "masks/animations/motor-grader.top.32.p1.materials.png",
+   "json": "animations/motor-grader.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BladeTurn_e",
+    "BladeRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BladeTurn_se",
+    "BladeRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 55,
+   "bytes": 326799,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.top.32.p2.png",
+   "mask": "masks/animations/motor-grader.top.32.p2.materials.png",
+   "json": "animations/motor-grader.top.32.p2.sprites.json",
+   "clips": [
+    "Steer_s",
+    "BladeTurn_s",
+    "BladeRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "BladeTurn_sw"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 37,
+   "bytes": 266994,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.top.32.p3.png",
+   "mask": "masks/animations/motor-grader.top.32.p3.materials.png",
+   "json": "animations/motor-grader.top.32.p3.sprites.json",
+   "clips": [
+    "BladeRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BladeTurn_w",
+    "BladeRaise_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 30,
+   "bytes": 182828,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.top.32.p4.png",
+   "mask": "masks/animations/motor-grader.top.32.p4.materials.png",
+   "json": "animations/motor-grader.top.32.p4.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "BladeTurn_nw",
+    "BladeRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 32,
+   "bytes": 219775,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.top.32.p5.png",
+   "mask": "masks/animations/motor-grader.top.32.p5.materials.png",
+   "json": "animations/motor-grader.top.32.p5.sprites.json",
+   "clips": [
+    "Steer_n",
+    "BladeTurn_n",
+    "BladeRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "BladeTurn_ne",
+    "BladeRaise_ne"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 41,
+   "bytes": 273953,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.iso.64.p1.png",
+   "mask": "masks/animations/motor-grader.iso.64.p1.materials.png",
+   "json": "animations/motor-grader.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BladeTurn_e",
+    "BladeRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BladeTurn_se"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 44,
+   "bytes": 693485,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.iso.64.p2.png",
+   "mask": "masks/animations/motor-grader.iso.64.p2.materials.png",
+   "json": "animations/motor-grader.iso.64.p2.sprites.json",
+   "clips": [
+    "BladeRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "BladeTurn_s",
+    "BladeRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 41,
+   "bytes": 493520,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.iso.64.p3.png",
+   "mask": "masks/animations/motor-grader.iso.64.p3.materials.png",
+   "json": "animations/motor-grader.iso.64.p3.sprites.json",
+   "clips": [
+    "BladeTurn_sw",
+    "BladeRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BladeTurn_w",
+    "BladeRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 45,
+   "bytes": 655614,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.iso.64.p4.png",
+   "mask": "masks/animations/motor-grader.iso.64.p4.materials.png",
+   "json": "animations/motor-grader.iso.64.p4.sprites.json",
+   "clips": [
+    "Steer_nw",
+    "BladeTurn_nw",
+    "BladeRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "BladeTurn_n",
+    "BladeRaise_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 42,
+   "bytes": 424677,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.iso.64.p5.png",
+   "mask": "masks/animations/motor-grader.iso.64.p5.materials.png",
+   "json": "animations/motor-grader.iso.64.p5.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "BladeTurn_ne",
+    "BladeRaise_ne"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 364571,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p1.png",
+   "mask": "masks/animations/motor-grader.iso.32.p1.materials.png",
+   "json": "animations/motor-grader.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "BladeTurn_e",
+    "BladeRaise_e"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 243991,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p2.png",
+   "mask": "masks/animations/motor-grader.iso.32.p2.materials.png",
+   "json": "animations/motor-grader.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "BladeTurn_se",
+    "BladeRaise_se"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 274961,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p3.png",
+   "mask": "masks/animations/motor-grader.iso.32.p3.materials.png",
+   "json": "animations/motor-grader.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "BladeTurn_s",
+    "BladeRaise_s"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 162701,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p4.png",
+   "mask": "masks/animations/motor-grader.iso.32.p4.materials.png",
+   "json": "animations/motor-grader.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "BladeTurn_sw",
+    "BladeRaise_sw"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 263977,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p5.png",
+   "mask": "masks/animations/motor-grader.iso.32.p5.materials.png",
+   "json": "animations/motor-grader.iso.32.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "BladeTurn_w",
+    "BladeRaise_w"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 237954,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p6.png",
+   "mask": "masks/animations/motor-grader.iso.32.p6.materials.png",
+   "json": "animations/motor-grader.iso.32.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "BladeTurn_nw",
+    "BladeRaise_nw"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 234566,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.iso.32.p7.png",
+   "mask": "masks/animations/motor-grader.iso.32.p7.materials.png",
+   "json": "animations/motor-grader.iso.32.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "BladeTurn_n",
+    "BladeRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "BladeTurn_ne",
+    "BladeRaise_ne"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 48,
+   "bytes": 324872,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motor-grader.side.64.png",
+   "mask": "masks/animations/motor-grader.side.64.materials.png",
+   "json": "animations/motor-grader.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "BladeTurn_right",
+    "BladeRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "BladeTurn_left",
+    "BladeRaise_left"
+   ],
+   "cell": [
+    718,
+    266
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 429183,
+   "pivotPx": [
+    359.3,
+    261.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motor-grader.side.32.png",
+   "mask": "masks/animations/motor-grader.side.32.materials.png",
+   "json": "animations/motor-grader.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "BladeTurn_right",
+    "BladeRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "BladeTurn_left",
+    "BladeRaise_left"
+   ],
+   "cell": [
+    359,
+    133
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 317865,
+   "pivotPx": [
+    179.7,
+    130.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.wreck.top.64.png",
+   "mask": "masks/damaged/motor-grader.wreck.top.64.materials.png",
+   "json": "damaged/motor-grader.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    714,
+    714
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 113907,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.wreck.top.32.png",
+   "mask": "masks/damaged/motor-grader.wreck.top.32.materials.png",
+   "json": "damaged/motor-grader.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    357,
+    357
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 81985,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.wreck.iso.64.png",
+   "mask": "masks/damaged/motor-grader.wreck.iso.64.materials.png",
+   "json": "damaged/motor-grader.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    714,
+    446
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 155022,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.wreck.iso.32.png",
+   "mask": "masks/damaged/motor-grader.wreck.iso.32.materials.png",
+   "json": "damaged/motor-grader.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    357,
+    223
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 110473,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.wreck.side.64.png",
+   "mask": "masks/damaged/motor-grader.wreck.side.64.materials.png",
+   "json": "damaged/motor-grader.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    714,
+    266
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28959,
+   "pivotPx": [
+    357.3,
+    261.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.wreck.side.32.png",
+   "mask": "masks/damaged/motor-grader.wreck.side.32.materials.png",
+   "json": "damaged/motor-grader.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    357,
+    133
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23943,
+   "pivotPx": [
+    178.7,
+    130.9
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.damaged.top.64.png",
+   "mask": "masks/damaged/motor-grader.damaged.top.64.materials.png",
+   "json": "damaged/motor-grader.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    714,
+    714
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146695,
+   "pivotPx": [
+    357.6,
+    357.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.damaged.top.32.png",
+   "mask": "masks/damaged/motor-grader.damaged.top.32.materials.png",
+   "json": "damaged/motor-grader.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    357,
+    357
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 114113,
+   "pivotPx": [
+    178.8,
+    178.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.damaged.iso.64.png",
+   "mask": "masks/damaged/motor-grader.damaged.iso.64.materials.png",
+   "json": "damaged/motor-grader.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    714,
+    446
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 227056,
+   "pivotPx": [
+    357.6,
+    278.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.damaged.iso.32.png",
+   "mask": "masks/damaged/motor-grader.damaged.iso.32.materials.png",
+   "json": "damaged/motor-grader.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    357,
+    223
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 161562,
+   "pivotPx": [
+    178.8,
+    139.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motor-grader.damaged.side.64.png",
+   "mask": "masks/damaged/motor-grader.damaged.side.64.materials.png",
+   "json": "damaged/motor-grader.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    714,
+    266
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38363,
+   "pivotPx": [
+    357.3,
+    261.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motor-grader.damaged.side.32.png",
+   "mask": "masks/damaged/motor-grader.damaged.side.32.materials.png",
+   "json": "damaged/motor-grader.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    357,
+    133
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 30911,
+   "pivotPx": [
+    178.7,
+    130.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/motor-grader.png",
+  "board": "previews/motor-grader.board.png"
+ }
+}
