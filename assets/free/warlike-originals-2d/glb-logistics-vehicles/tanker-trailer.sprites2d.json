@@ -1,0 +1,1063 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-logistics-tanker-trailer",
+ "name": "Semi-remorque citerne",
+ "kind": "logistics-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/logistics-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/logistics-vehicles/tanker-trailer.glb",
+  "sha256": "2d285b791b226a85dea2cc000a30a8af83dc214bfc9339a02087daa16daeedc9",
+  "destroyed": "./assets/free/warlike/logistics-vehicles/damaged/tanker-trailer.glb",
+  "destroyedSha256": "7764d68f5fc674f6dd998271adf2a885d4111d5873a9808ea55cd9f828579639",
+  "damagedLight": "./assets/free/warlike/logistics-vehicles/damaged-light/tanker-trailer.glb",
+  "damagedLightSha256": "8e43f0c2b25fecdda9f9f25c551c590bb172a403fbd0e11c74f90dd44f15974e"
+ },
+ "sizeMeters": {
+  "width": 2.584,
+  "height": 3.754,
+  "length": 12.31
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle and couples tractors and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/logistics-vehicles/metadata.json#palettes",
+  "names": [
+   "flotte · blanc",
+   "flotte · bleu",
+   "flotte · rouge",
+   "flotte · vert",
+   "flotte · jaune",
+   "flotte · orange",
+   "flotte · noir",
+   "flotte · gris",
+   "flotte · bordeaux",
+   "flotte · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "tow",
+    "cargo",
+    "kingpin"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "LandingGearUp"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "LandingGearUp": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "LandingGear"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/tanker-trailer.static.top.64.png",
+   "mask": "masks/top/tanker-trailer.static.top.64.materials.png",
+   "json": "top/tanker-trailer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 234896,
+   "pivotPx": [
+    397.5,
+    397.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/tanker-trailer.static.top.32.png",
+   "mask": "masks/top/tanker-trailer.static.top.32.materials.png",
+   "json": "top/tanker-trailer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    397,
+    397
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 157710,
+   "pivotPx": [
+    198.8,
+    198.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/tanker-trailer.static.iso.64.png",
+   "mask": "masks/iso/tanker-trailer.static.iso.64.materials.png",
+   "json": "iso/tanker-trailer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    794,
+    564
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 345028,
+   "pivotPx": [
+    397.5,
+    395.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/tanker-trailer.static.iso.32.png",
+   "mask": "masks/iso/tanker-trailer.static.iso.32.materials.png",
+   "json": "iso/tanker-trailer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    397,
+    282
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 225079,
+   "pivotPx": [
+    198.8,
+    197.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/tanker-trailer.static.side.64.png",
+   "mask": "masks/side/tanker-trailer.static.side.64.materials.png",
+   "json": "side/tanker-trailer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    794,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 41345,
+   "pivotPx": [
+    397.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/tanker-trailer.static.side.32.png",
+   "mask": "masks/side/tanker-trailer.static.side.32.materials.png",
+   "json": "side/tanker-trailer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    397,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 32392,
+   "pivotPx": [
+    198.6,
+    121.1
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tanker-trailer.top.64.png",
+   "mask": "masks/animations/tanker-trailer.top.64.materials.png",
+   "json": "animations/tanker-trailer.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "LandingGearUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "LandingGearUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "LandingGearUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "LandingGearUp_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "LandingGearUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "LandingGearUp_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "LandingGearUp_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "LandingGearUp_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 307567,
+   "pivotPx": [
+    397.5,
+    397.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tanker-trailer.top.32.png",
+   "mask": "masks/animations/tanker-trailer.top.32.materials.png",
+   "json": "animations/tanker-trailer.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "LandingGearUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "LandingGearUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "LandingGearUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "LandingGearUp_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "LandingGearUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "LandingGearUp_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "LandingGearUp_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "LandingGearUp_ne"
+   ],
+   "cell": [
+    397,
+    397
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 199174,
+   "pivotPx": [
+    198.8,
+    198.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tanker-trailer.iso.64.p1.png",
+   "mask": "masks/animations/tanker-trailer.iso.64.p1.materials.png",
+   "json": "animations/tanker-trailer.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "LandingGearUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "LandingGearUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "LandingGearUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "LandingGearUp_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w"
+   ],
+   "cell": [
+    794,
+    564
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 622993,
+   "pivotPx": [
+    397.5,
+    395.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tanker-trailer.iso.64.p2.png",
+   "mask": "masks/animations/tanker-trailer.iso.64.p2.materials.png",
+   "json": "animations/tanker-trailer.iso.64.p2.sprites.json",
+   "clips": [
+    "LandingGearUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "LandingGearUp_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "LandingGearUp_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "LandingGearUp_ne"
+   ],
+   "cell": [
+    794,
+    564
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 455051,
+   "pivotPx": [
+    397.5,
+    395.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tanker-trailer.iso.32.p1.png",
+   "mask": "masks/animations/tanker-trailer.iso.32.p1.materials.png",
+   "json": "animations/tanker-trailer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "LandingGearUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "LandingGearUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "LandingGearUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "LandingGearUp_sw"
+   ],
+   "cell": [
+    397,
+    282
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 30,
+   "bytes": 327835,
+   "pivotPx": [
+    198.8,
+    197.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tanker-trailer.iso.32.p2.png",
+   "mask": "masks/animations/tanker-trailer.iso.32.p2.materials.png",
+   "json": "animations/tanker-trailer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "LandingGearUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "LandingGearUp_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "LandingGearUp_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "LandingGearUp_ne"
+   ],
+   "cell": [
+    397,
+    282
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 28,
+   "bytes": 335278,
+   "pivotPx": [
+    198.8,
+    197.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tanker-trailer.side.64.png",
+   "mask": "masks/animations/tanker-trailer.side.64.materials.png",
+   "json": "animations/tanker-trailer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "LandingGearUp_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "LandingGearUp_left"
+   ],
+   "cell": [
+    794,
+    244
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 216497,
+   "pivotPx": [
+    397.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tanker-trailer.side.32.png",
+   "mask": "masks/animations/tanker-trailer.side.32.materials.png",
+   "json": "animations/tanker-trailer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "LandingGearUp_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "LandingGearUp_left"
+   ],
+   "cell": [
+    397,
+    122
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 155327,
+   "pivotPx": [
+    198.6,
+    121.1
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.wreck.top.64.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.top.64.materials.png",
+   "json": "damaged/tanker-trailer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146732,
+   "pivotPx": [
+    397.5,
+    397.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.wreck.top.32.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.top.32.materials.png",
+   "json": "damaged/tanker-trailer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    397,
+    397
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 94154,
+   "pivotPx": [
+    198.8,
+    198.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.wreck.iso.64.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.iso.64.materials.png",
+   "json": "damaged/tanker-trailer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    794,
+    564
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 267200,
+   "pivotPx": [
+    397.5,
+    395.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.wreck.iso.32.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.iso.32.materials.png",
+   "json": "damaged/tanker-trailer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    397,
+    282
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 168211,
+   "pivotPx": [
+    198.8,
+    197.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.wreck.side.64.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.side.64.materials.png",
+   "json": "damaged/tanker-trailer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    794,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 32534,
+   "pivotPx": [
+    397.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.wreck.side.32.png",
+   "mask": "masks/damaged/tanker-trailer.wreck.side.32.materials.png",
+   "json": "damaged/tanker-trailer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    397,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 24892,
+   "pivotPx": [
+    198.6,
+    121.1
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.damaged.top.64.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.top.64.materials.png",
+   "json": "damaged/tanker-trailer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 227929,
+   "pivotPx": [
+    397.5,
+    397.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.damaged.top.32.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.top.32.materials.png",
+   "json": "damaged/tanker-trailer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    397,
+    397
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 154448,
+   "pivotPx": [
+    198.8,
+    198.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.damaged.iso.64.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.iso.64.materials.png",
+   "json": "damaged/tanker-trailer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    794,
+    564
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 318206,
+   "pivotPx": [
+    397.5,
+    395.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.damaged.iso.32.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.iso.32.materials.png",
+   "json": "damaged/tanker-trailer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    397,
+    282
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 212839,
+   "pivotPx": [
+    198.8,
+    197.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tanker-trailer.damaged.side.64.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.side.64.materials.png",
+   "json": "damaged/tanker-trailer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    794,
+    244
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38989,
+   "pivotPx": [
+    397.2,
+    242.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tanker-trailer.damaged.side.32.png",
+   "mask": "masks/damaged/tanker-trailer.damaged.side.32.materials.png",
+   "json": "damaged/tanker-trailer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    397,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 31008,
+   "pivotPx": [
+    198.6,
+    121.1
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/tanker-trailer.png",
+  "board": "previews/tanker-trailer.board.png"
+ }
+}

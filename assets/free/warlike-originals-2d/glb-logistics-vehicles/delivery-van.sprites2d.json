@@ -1,0 +1,1237 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-logistics-delivery-van",
+ "name": "Fourgon de livraison",
+ "kind": "logistics-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/logistics-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/logistics-vehicles/delivery-van.glb",
+  "sha256": "31eefa0ac8786399b9cbb003713784abebae22dfe37363fe1914811421152478",
+  "destroyed": "./assets/free/warlike/logistics-vehicles/damaged/delivery-van.glb",
+  "destroyedSha256": "72e14d41a83de9e1c4ffcba46f7115a9314f9b09d51bbcef98902198c6ad5b40",
+  "damagedLight": "./assets/free/warlike/logistics-vehicles/damaged-light/delivery-van.glb",
+  "damagedLightSha256": "1d62067b779969576735f74baf2b7768407f1030e04ddc5eae0a2c4b531ee8a2"
+ },
+ "sizeMeters": {
+  "width": 2.53,
+  "height": 2.47,
+  "length": 5.881
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle and couples tractors and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/logistics-vehicles/metadata.json#palettes",
+  "names": [
+   "flotte · blanc",
+   "flotte · bleu",
+   "flotte · rouge",
+   "flotte · vert",
+   "flotte · jaune",
+   "flotte · orange",
+   "flotte · noir",
+   "flotte · gris",
+   "flotte · bordeaux",
+   "flotte · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "cargo",
+    "exhaust",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "SideDoorOpen",
+    "RearDoorsOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "SideDoorOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Door_Slide"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RearDoorsOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "RearDoor_L",
+    "RearDoor_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/delivery-van.static.top.64.png",
+   "mask": "masks/top/delivery-van.static.top.64.materials.png",
+   "json": "top/delivery-van.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 61502,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/delivery-van.static.top.32.png",
+   "mask": "masks/top/delivery-van.static.top.32.materials.png",
+   "json": "top/delivery-van.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    193,
+    193
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 52910,
+   "pivotPx": [
+    96.5,
+    96.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/delivery-van.static.iso.64.png",
+   "mask": "masks/iso/delivery-van.static.iso.64.materials.png",
+   "json": "iso/delivery-van.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    386,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 80973,
+   "pivotPx": [
+    193.1,
+    232.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/delivery-van.static.iso.32.png",
+   "mask": "masks/iso/delivery-van.static.iso.32.materials.png",
+   "json": "iso/delivery-van.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    193,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 65989,
+   "pivotPx": [
+    96.5,
+    116.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/delivery-van.static.side.64.png",
+   "mask": "masks/side/delivery-van.static.side.64.materials.png",
+   "json": "side/delivery-van.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    386,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 14390,
+   "pivotPx": [
+    192.9,
+    160.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/delivery-van.static.side.32.png",
+   "mask": "masks/side/delivery-van.static.side.32.materials.png",
+   "json": "side/delivery-van.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    193,
+    82
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 11314,
+   "pivotPx": [
+    96.5,
+    80.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/delivery-van.top.64.p1.png",
+   "mask": "masks/animations/delivery-van.top.64.p1.materials.png",
+   "json": "animations/delivery-van.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "SideDoorOpen_e",
+    "RearDoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "SideDoorOpen_se",
+    "RearDoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "SideDoorOpen_s",
+    "RearDoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "SideDoorOpen_sw",
+    "RearDoorsOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "SideDoorOpen_w",
+    "RearDoorsOpen_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 100,
+   "bytes": 307819,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/delivery-van.top.64.p2.png",
+   "mask": "masks/animations/delivery-van.top.64.p2.materials.png",
+   "json": "animations/delivery-van.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "SideDoorOpen_nw",
+    "RearDoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "SideDoorOpen_n",
+    "RearDoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "SideDoorOpen_ne",
+    "RearDoorsOpen_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 59,
+   "bytes": 226693,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/delivery-van.top.32.png",
+   "mask": "masks/animations/delivery-van.top.32.materials.png",
+   "json": "animations/delivery-van.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "SideDoorOpen_e",
+    "RearDoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "SideDoorOpen_se",
+    "RearDoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "SideDoorOpen_s",
+    "RearDoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "SideDoorOpen_sw",
+    "RearDoorsOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "SideDoorOpen_w",
+    "RearDoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "SideDoorOpen_nw",
+    "RearDoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "SideDoorOpen_n",
+    "RearDoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "SideDoorOpen_ne",
+    "RearDoorsOpen_ne"
+   ],
+   "cell": [
+    193,
+    193
+   ],
+   "columns": 13,
+   "rows": 13,
+   "cells": 158,
+   "bytes": 353949,
+   "pivotPx": [
+    96.5,
+    96.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/delivery-van.iso.64.p1.png",
+   "mask": "masks/animations/delivery-van.iso.64.p1.materials.png",
+   "json": "animations/delivery-van.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "SideDoorOpen_e",
+    "RearDoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "SideDoorOpen_se",
+    "RearDoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "SideDoorOpen_s",
+    "RearDoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "SideDoorOpen_sw",
+    "RearDoorsOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "SideDoorOpen_w",
+    "RearDoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "SideDoorOpen_nw",
+    "RearDoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "SideDoorOpen_n"
+   ],
+   "cell": [
+    386,
+    316
+   ],
+   "columns": 10,
+   "rows": 12,
+   "cells": 117,
+   "bytes": 457397,
+   "pivotPx": [
+    193.1,
+    232.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/delivery-van.iso.64.p2.png",
+   "mask": "masks/animations/delivery-van.iso.64.p2.materials.png",
+   "json": "animations/delivery-van.iso.64.p2.sprites.json",
+   "clips": [
+    "RearDoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "SideDoorOpen_ne",
+    "RearDoorsOpen_ne"
+   ],
+   "cell": [
+    386,
+    316
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 112532,
+   "pivotPx": [
+    193.1,
+    232.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/delivery-van.iso.32.p1.png",
+   "mask": "masks/animations/delivery-van.iso.32.p1.materials.png",
+   "json": "animations/delivery-van.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "SideDoorOpen_e",
+    "RearDoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "SideDoorOpen_se",
+    "RearDoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "SideDoorOpen_s",
+    "RearDoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "SideDoorOpen_sw",
+    "RearDoorsOpen_sw"
+   ],
+   "cell": [
+    193,
+    158
+   ],
+   "columns": 8,
+   "rows": 9,
+   "cells": 69,
+   "bytes": 227076,
+   "pivotPx": [
+    96.5,
+    116.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/delivery-van.iso.32.p2.png",
+   "mask": "masks/animations/delivery-van.iso.32.p2.materials.png",
+   "json": "animations/delivery-van.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "SideDoorOpen_w",
+    "RearDoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "SideDoorOpen_nw",
+    "RearDoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "SideDoorOpen_n",
+    "RearDoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "SideDoorOpen_ne",
+    "RearDoorsOpen_ne"
+   ],
+   "cell": [
+    193,
+    158
+   ],
+   "columns": 8,
+   "rows": 9,
+   "cells": 72,
+   "bytes": 189015,
+   "pivotPx": [
+    96.5,
+    116.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/delivery-van.side.64.png",
+   "mask": "masks/animations/delivery-van.side.64.materials.png",
+   "json": "animations/delivery-van.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "SideDoorOpen_right",
+    "RearDoorsOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "SideDoorOpen_left",
+    "RearDoorsOpen_left"
+   ],
+   "cell": [
+    386,
+    164
+   ],
+   "columns": 4,
+   "rows": 9,
+   "cells": 36,
+   "bytes": 117270,
+   "pivotPx": [
+    192.9,
+    160.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/delivery-van.side.32.png",
+   "mask": "masks/animations/delivery-van.side.32.materials.png",
+   "json": "animations/delivery-van.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "SideDoorOpen_right",
+    "RearDoorsOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "SideDoorOpen_left",
+    "RearDoorsOpen_left"
+   ],
+   "cell": [
+    193,
+    82
+   ],
+   "columns": 4,
+   "rows": 9,
+   "cells": 36,
+   "bytes": 83390,
+   "pivotPx": [
+    96.5,
+    80.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.wreck.top.64.png",
+   "mask": "masks/damaged/delivery-van.wreck.top.64.materials.png",
+   "json": "damaged/delivery-van.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44772,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.wreck.top.32.png",
+   "mask": "masks/damaged/delivery-van.wreck.top.32.materials.png",
+   "json": "damaged/delivery-van.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    193,
+    193
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35584,
+   "pivotPx": [
+    96.5,
+    96.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.wreck.iso.64.png",
+   "mask": "masks/damaged/delivery-van.wreck.iso.64.materials.png",
+   "json": "damaged/delivery-van.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    386,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 67094,
+   "pivotPx": [
+    193.1,
+    232.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.wreck.iso.32.png",
+   "mask": "masks/damaged/delivery-van.wreck.iso.32.materials.png",
+   "json": "damaged/delivery-van.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    193,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53628,
+   "pivotPx": [
+    96.5,
+    116.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.wreck.side.64.png",
+   "mask": "masks/damaged/delivery-van.wreck.side.64.materials.png",
+   "json": "damaged/delivery-van.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    386,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 11950,
+   "pivotPx": [
+    192.9,
+    160.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.wreck.side.32.png",
+   "mask": "masks/damaged/delivery-van.wreck.side.32.materials.png",
+   "json": "damaged/delivery-van.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    193,
+    82
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9281,
+   "pivotPx": [
+    96.5,
+    80.2
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.damaged.top.64.png",
+   "mask": "masks/damaged/delivery-van.damaged.top.64.materials.png",
+   "json": "damaged/delivery-van.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 59716,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.damaged.top.32.png",
+   "mask": "masks/damaged/delivery-van.damaged.top.32.materials.png",
+   "json": "damaged/delivery-van.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    193,
+    193
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 50963,
+   "pivotPx": [
+    96.5,
+    96.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.damaged.iso.64.png",
+   "mask": "masks/damaged/delivery-van.damaged.iso.64.materials.png",
+   "json": "damaged/delivery-van.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    386,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 83932,
+   "pivotPx": [
+    193.1,
+    232.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.damaged.iso.32.png",
+   "mask": "masks/damaged/delivery-van.damaged.iso.32.materials.png",
+   "json": "damaged/delivery-van.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    193,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71430,
+   "pivotPx": [
+    96.5,
+    116.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/delivery-van.damaged.side.64.png",
+   "mask": "masks/damaged/delivery-van.damaged.side.64.materials.png",
+   "json": "damaged/delivery-van.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    386,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15407,
+   "pivotPx": [
+    192.9,
+    160.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/delivery-van.damaged.side.32.png",
+   "mask": "masks/damaged/delivery-van.damaged.side.32.materials.png",
+   "json": "damaged/delivery-van.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    193,
+    82
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 14097,
+   "pivotPx": [
+    96.5,
+    80.2
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/delivery-van.png",
+  "board": "previews/delivery-van.board.png"
+ }
+}

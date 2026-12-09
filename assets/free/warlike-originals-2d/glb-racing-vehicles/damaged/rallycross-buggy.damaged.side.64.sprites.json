@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "rallycross-buggy.damaged.side.64.png",
+ "cell": {
+  "width": 276,
+  "height": 114
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50065,
+  "y": 0.97053
+ },
+ "warlikeOriginals": {
+  "id": "warlike-racing-rallycross-buggy.damagedlight.side.64",
+  "model": "warlike-racing-rallycross-buggy",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "69216cdd24a04cc0dcd41c0218f8680f9f511743e233484071cbcd5027c8c637",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50065,
+   "y": 0.97053
+  },
+  "pivotPx": [
+   138.18,
+   110.64
+  ],
+  "materials": {
+   "mask": "../masks/damaged/rallycross-buggy.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

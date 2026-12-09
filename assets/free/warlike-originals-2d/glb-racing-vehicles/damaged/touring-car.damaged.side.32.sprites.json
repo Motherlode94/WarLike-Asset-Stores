@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "touring-car.damaged.side.32.png",
+ "cell": {
+  "width": 167,
+  "height": 50
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50036,
+  "y": 0.9634
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-racing-vehicles-touring-car-side-endommage",
+  "model": "warlike-racing-touring-car",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "fc14123deb250f438cb24cdc5890f04c64d4b213d22feef16df8f48e95a14624",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50036,
+   "y": 0.9634
+  },
+  "pivotPx": [
+   83.56,
+   48.17
+  ],
+  "materials": {
+   "mask": "../masks/damaged/touring-car.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-racing-touring-car.damagedlight.side.32"
+ }
+}

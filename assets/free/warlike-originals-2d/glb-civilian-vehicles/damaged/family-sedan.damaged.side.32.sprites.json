@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "family-sedan.damaged.side.32.png",
+ "cell": {
+  "width": 163,
+  "height": 52
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49933,
+  "y": 0.975
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-vehicles-family-sedan-side-endommage",
+  "model": "warlike-car-family-sedan",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "897f078d00df320fbd8c39496012059f9af202da5d3e21429c930fb3628b99dc",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49933,
+   "y": 0.975
+  },
+  "pivotPx": [
+   81.39,
+   50.7
+  ],
+  "materials": {
+   "mask": "../masks/damaged/family-sedan.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-car-family-sedan.damagedlight.side.32"
+ }
+}

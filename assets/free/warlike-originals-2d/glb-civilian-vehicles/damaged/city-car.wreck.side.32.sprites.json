@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "city-car.wreck.side.32.png",
+ "cell": {
+  "width": 129,
+  "height": 53
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50147,
+  "y": 0.97726
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-vehicles-city-car-side-epave",
+  "model": "warlike-car-city-car",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "50cac898a6c01c28575337af8f8a2c774519bebf1265ef3387dee4a753366dd9",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50147,
+   "y": 0.97726
+  },
+  "pivotPx": [
+   64.69,
+   51.8
+  ],
+  "materials": {
+   "mask": "../masks/damaged/city-car.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-car-city-car.destroyed.side.32"
+ }
+}

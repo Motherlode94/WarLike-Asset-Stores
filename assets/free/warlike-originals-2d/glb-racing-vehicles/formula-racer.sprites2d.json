@@ -1,0 +1,1113 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-racing-formula-racer",
+ "name": "Monoplace",
+ "kind": "racing-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/racing-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/racing-vehicles/formula-racer.glb",
+  "sha256": "d077869abf6b34227bb31a805379b5d16878638b10209b9880a410170bec7697",
+  "destroyed": "./assets/free/warlike/racing-vehicles/damaged/formula-racer.glb",
+  "destroyedSha256": "da9ca3827487a7fba064beb7c1da46376a6b6cb3360acaa549f7ec45e64b19bb",
+  "damagedLight": "./assets/free/warlike/racing-vehicles/damaged-light/formula-racer.glb",
+  "damagedLightSha256": "48b1724e9bcaf752e0dfd2d05aed77c7f7720662b77a005638109f0c0a8d652a"
+ },
+ "sizeMeters": {
+  "width": 2.052,
+  "height": 1.095,
+  "length": 5.09
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the car",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/racing-vehicles/metadata.json#palettes",
+  "names": [
+   "livrée · rouge",
+   "livrée · bleu",
+   "livrée · jaune",
+   "livrée · vert",
+   "livrée · blanc",
+   "livrée · noir",
+   "livrée · orange",
+   "livrée · violet",
+   "livrée · argent",
+   "livrée · ciel"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "camera_cockpit",
+    "camera_chase",
+    "exhaust",
+    "light_l",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "WingOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 0.5,
+   "loop": true,
+   "fps": 16.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "WingOpen": {
+   "duration": 0.25,
+   "loop": false,
+   "fps": 16.0,
+   "frames": 5,
+   "nodes": [
+    "WingFlap"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/formula-racer.static.top.64.png",
+   "mask": "masks/top/formula-racer.static.top.64.materials.png",
+   "json": "top/formula-racer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    330,
+    330
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 271949,
+   "pivotPx": [
+    165.0,
+    165.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/formula-racer.static.top.32.png",
+   "mask": "masks/top/formula-racer.static.top.32.materials.png",
+   "json": "top/formula-racer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    165,
+    165
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 141756,
+   "pivotPx": [
+    82.5,
+    82.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/formula-racer.static.iso.64.png",
+   "mask": "masks/iso/formula-racer.static.iso.64.materials.png",
+   "json": "iso/formula-racer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    330,
+    228
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 223011,
+   "pivotPx": [
+    165.0,
+    142.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/formula-racer.static.iso.32.png",
+   "mask": "masks/iso/formula-racer.static.iso.32.materials.png",
+   "json": "iso/formula-racer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    165,
+    114
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108573,
+   "pivotPx": [
+    82.5,
+    71.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/formula-racer.static.side.64.png",
+   "mask": "masks/side/formula-racer.static.side.64.materials.png",
+   "json": "side/formula-racer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    332,
+    76
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28702,
+   "pivotPx": [
+    166.8,
+    73.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/formula-racer.static.side.32.png",
+   "mask": "masks/side/formula-racer.static.side.32.materials.png",
+   "json": "side/formula-racer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    166,
+    38
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16566,
+   "pivotPx": [
+    83.4,
+    36.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/formula-racer.top.64.png",
+   "mask": "masks/animations/formula-racer.top.64.materials.png",
+   "json": "animations/formula-racer.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WingOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WingOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WingOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WingOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WingOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WingOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WingOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WingOpen_ne"
+   ],
+   "cell": [
+    330,
+    330
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 966625,
+   "pivotPx": [
+    165.0,
+    165.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/formula-racer.top.32.p1.png",
+   "mask": "masks/animations/formula-racer.top.32.p1.materials.png",
+   "json": "animations/formula-racer.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WingOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WingOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WingOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WingOpen_sw"
+   ],
+   "cell": [
+    165,
+    165
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 230057,
+   "pivotPx": [
+    82.5,
+    82.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/formula-racer.top.32.p2.png",
+   "mask": "masks/animations/formula-racer.top.32.p2.materials.png",
+   "json": "animations/formula-racer.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WingOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WingOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WingOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WingOpen_ne"
+   ],
+   "cell": [
+    165,
+    165
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 229702,
+   "pivotPx": [
+    82.5,
+    82.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/formula-racer.iso.64.png",
+   "mask": "masks/animations/formula-racer.iso.64.materials.png",
+   "json": "animations/formula-racer.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WingOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WingOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WingOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WingOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WingOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WingOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WingOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WingOpen_ne"
+   ],
+   "cell": [
+    330,
+    228
+   ],
+   "columns": 10,
+   "rows": 13,
+   "cells": 128,
+   "bytes": 940392,
+   "pivotPx": [
+    165.0,
+    142.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/formula-racer.iso.32.p1.png",
+   "mask": "masks/animations/formula-racer.iso.32.p1.materials.png",
+   "json": "animations/formula-racer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "WingOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "WingOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "WingOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "WingOpen_sw"
+   ],
+   "cell": [
+    165,
+    114
+   ],
+   "columns": 7,
+   "rows": 10,
+   "cells": 64,
+   "bytes": 281219,
+   "pivotPx": [
+    82.5,
+    71.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/formula-racer.iso.32.p2.png",
+   "mask": "masks/animations/formula-racer.iso.32.p2.materials.png",
+   "json": "animations/formula-racer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "WingOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "WingOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "WingOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "WingOpen_ne"
+   ],
+   "cell": [
+    165,
+    114
+   ],
+   "columns": 7,
+   "rows": 10,
+   "cells": 64,
+   "bytes": 265724,
+   "pivotPx": [
+    82.5,
+    71.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/formula-racer.side.64.png",
+   "mask": "masks/animations/formula-racer.side.64.materials.png",
+   "json": "animations/formula-racer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "WingOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "WingOpen_left"
+   ],
+   "cell": [
+    332,
+    76
+   ],
+   "columns": 3,
+   "rows": 11,
+   "cells": 32,
+   "bytes": 238334,
+   "pivotPx": [
+    166.8,
+    73.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/formula-racer.side.32.png",
+   "mask": "masks/animations/formula-racer.side.32.materials.png",
+   "json": "animations/formula-racer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "WingOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "WingOpen_left"
+   ],
+   "cell": [
+    166,
+    38
+   ],
+   "columns": 3,
+   "rows": 11,
+   "cells": 32,
+   "bytes": 131524,
+   "pivotPx": [
+    83.4,
+    36.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.wreck.top.64.png",
+   "mask": "masks/damaged/formula-racer.wreck.top.64.materials.png",
+   "json": "damaged/formula-racer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    330,
+    330
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 206541,
+   "pivotPx": [
+    165.0,
+    165.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.wreck.top.32.png",
+   "mask": "masks/damaged/formula-racer.wreck.top.32.materials.png",
+   "json": "damaged/formula-racer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    165,
+    165
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 110030,
+   "pivotPx": [
+    82.5,
+    82.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.wreck.iso.64.png",
+   "mask": "masks/damaged/formula-racer.wreck.iso.64.materials.png",
+   "json": "damaged/formula-racer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    330,
+    228
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 179172,
+   "pivotPx": [
+    165.0,
+    142.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.wreck.iso.32.png",
+   "mask": "masks/damaged/formula-racer.wreck.iso.32.materials.png",
+   "json": "damaged/formula-racer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    165,
+    114
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 89207,
+   "pivotPx": [
+    82.5,
+    71.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.wreck.side.64.png",
+   "mask": "masks/damaged/formula-racer.wreck.side.64.materials.png",
+   "json": "damaged/formula-racer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    332,
+    72
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23215,
+   "pivotPx": [
+    166.8,
+    69.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.wreck.side.32.png",
+   "mask": "masks/damaged/formula-racer.wreck.side.32.materials.png",
+   "json": "damaged/formula-racer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    166,
+    36
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 13581,
+   "pivotPx": [
+    83.4,
+    34.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/formula-racer.png",
+  "board": "previews/formula-racer.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.damaged.top.64.png",
+   "mask": "masks/damaged/formula-racer.damaged.top.64.materials.png",
+   "json": "damaged/formula-racer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    330,
+    330
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 272606,
+   "pivotPx": [
+    165.0,
+    165.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.damaged.top.32.png",
+   "mask": "masks/damaged/formula-racer.damaged.top.32.materials.png",
+   "json": "damaged/formula-racer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    165,
+    165
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 142766,
+   "pivotPx": [
+    82.5,
+    82.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.damaged.iso.64.png",
+   "mask": "masks/damaged/formula-racer.damaged.iso.64.materials.png",
+   "json": "damaged/formula-racer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    330,
+    228
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 225060,
+   "pivotPx": [
+    165.0,
+    142.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.damaged.iso.32.png",
+   "mask": "masks/damaged/formula-racer.damaged.iso.32.materials.png",
+   "json": "damaged/formula-racer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    165,
+    114
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108319,
+   "pivotPx": [
+    82.5,
+    71.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/formula-racer.damaged.side.64.png",
+   "mask": "masks/damaged/formula-racer.damaged.side.64.materials.png",
+   "json": "damaged/formula-racer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    332,
+    76
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 29179,
+   "pivotPx": [
+    166.8,
+    73.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/formula-racer.damaged.side.32.png",
+   "mask": "masks/damaged/formula-racer.damaged.side.32.materials.png",
+   "json": "damaged/formula-racer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    166,
+    38
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16748,
+   "pivotPx": [
+    83.4,
+    36.9
+   ]
+  }
+ ]
+}

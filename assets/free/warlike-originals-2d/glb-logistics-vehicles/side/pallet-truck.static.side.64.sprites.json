@@ -1,0 +1,164 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "pallet-truck.static.side.64.png",
+ "cell": {
+  "width": 168,
+  "height": 92
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.5019,
+  "y": 0.9713
+ },
+ "warlikeOriginals": {
+  "id": "warlike-logistics-pallet-truck.static.side.64",
+  "model": "warlike-logistics-pallet-truck",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "7aa895a3ad15c0d6d5c3f34bda9e4f31b59bbcbbda57d97dff29dd07d1316f9f",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.5019,
+   "y": 0.9713
+  },
+  "pivotPx": [
+   84.32,
+   89.36
+  ],
+  "materials": {
+   "mask": "../masks/side/pallet-truck.static.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 17.1,
+      "y": 71.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 151.5,
+      "y": 71.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 113.1,
+      "y": 81.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 55.5,
+      "y": 81.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "hand_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 19.0,
+      "y": 6.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 149.6,
+      "y": 6.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "hand_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 19.0,
+      "y": 6.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 149.6,
+      "y": 6.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 75.4,
+      "y": 57.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 93.3,
+      "y": 57.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
