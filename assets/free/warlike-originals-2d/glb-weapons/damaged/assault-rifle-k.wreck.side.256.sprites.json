@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "assault-rifle-k.wreck.side.256.png",
+ "cell": {
+  "width": 326,
+  "height": 58
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49819,
+  "y": 0.64862
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-assault-rifle-k-side-epave",
+  "model": "warlike-weapon-assault-rifle-k",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "0991db6b3d78035fb2fb99d35707c2488517c1f6bbaa1f8d22a3c7efcb3ebe21",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49819,
+   "y": 0.64862
+  },
+  "pivotPx": [
+   162.41,
+   37.62
+  ],
+  "materials": {
+   "mask": "../masks/damaged/assault-rifle-k.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-assault-rifle-k.destroyed.side.256"
+ }
+}

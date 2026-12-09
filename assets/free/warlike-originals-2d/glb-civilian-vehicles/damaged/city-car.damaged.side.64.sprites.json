@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "city-car.damaged.side.64.png",
+ "cell": {
+  "width": 258,
+  "height": 106
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50147,
+  "y": 0.97726
+ },
+ "warlikeOriginals": {
+  "id": "warlike-car-city-car.damagedlight.side.64",
+  "model": "warlike-car-city-car",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "c18bc292bf50bc6490d46abaec43630e55e3a1e7023aff2e30c291806861eebc",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50147,
+   "y": 0.97726
+  },
+  "pivotPx": [
+   129.38,
+   103.59
+  ],
+  "materials": {
+   "mask": "../masks/damaged/city-car.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

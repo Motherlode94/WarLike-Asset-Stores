@@ -1,0 +1,290 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ladder-truck.static.side.32.png",
+ "cell": {
+  "width": 370,
+  "height": 122
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49949,
+  "y": 0.97303
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-ladder-truck.static.side.32",
+  "model": "warlike-emergency-ladder-truck",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "296aa57fe2dec9290a0272f0d4b2f6e433ae61523312bb85b0a6d37e4495fdcd",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49949,
+   "y": 0.97303
+  },
+  "pivotPx": [
+   184.81,
+   118.71
+  ],
+  "materials": {
+   "mask": "../masks/side/ladder-truck.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 357.6,
+      "y": 78.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 12.0,
+      "y": 78.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 357.6,
+      "y": 78.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 12.0,
+      "y": 78.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 325.3,
+      "y": 69.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 44.3,
+      "y": 69.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 325.3,
+      "y": 69.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 44.3,
+      "y": 69.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 323.7,
+      "y": 42.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 45.9,
+      "y": 42.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 15.2,
+      "y": 97.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 354.4,
+      "y": 97.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 322.4,
+      "y": 17.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 47.2,
+      "y": 17.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 322.4,
+      "y": 17.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 47.2,
+      "y": 17.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "siren": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 326.9,
+      "y": 21.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 42.7,
+      "y": 21.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "basket": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 352.8,
+      "y": 35.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 16.8,
+      "y": 35.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 82.4,
+      "y": 94.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 287.2,
+      "y": 94.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 151.0,
+      "y": 75.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 218.6,
+      "y": 75.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

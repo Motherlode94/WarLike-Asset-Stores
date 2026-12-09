@@ -1,0 +1,164 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "pistol-compact.static.side.256.png",
+ "cell": {
+  "width": 66,
+  "height": 48
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50985,
+  "y": 0.50542
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-pistol-compact.static.side.256",
+  "model": "warlike-weapon-pistol-compact",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "ec9e75b7d716c870ddd7011ff0356b56c5f731bdc24ba675c1d8b988684f7914",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50985,
+   "y": 0.50542
+  },
+  "pivotPx": [
+   33.65,
+   24.26
+  ],
+  "materials": {
+   "mask": "../masks/side/pistol-compact.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 63.6,
+      "y": 9.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.7,
+      "y": 9.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "eject": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 41.3,
+      "y": 6.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 26.0,
+      "y": 6.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "magazine": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 26.0,
+      "y": 39.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 41.3,
+      "y": 39.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 33.7,
+      "y": 24.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 33.7,
+      "y": 24.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "optic": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 33.7,
+      "y": 3.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 33.7,
+      "y": 3.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

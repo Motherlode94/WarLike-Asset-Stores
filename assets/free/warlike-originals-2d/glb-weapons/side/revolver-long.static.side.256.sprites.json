@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "revolver-long.static.side.256.png",
+ "cell": {
+  "width": 148,
+  "height": 48
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50209,
+  "y": 0.57708
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-revolver-long.static.side.256",
+  "model": "warlike-weapon-revolver-long",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "2cfdcacdb504e1f2ce0b1c7c47ca06754b04a02cb8882830ec6ff155a3cf5bc0",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50209,
+   "y": 0.57708
+  },
+  "pivotPx": [
+   74.31,
+   27.7
+  ],
+  "materials": {
+   "mask": "../masks/side/revolver-long.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 145.5,
+      "y": 11.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.1,
+      "y": 11.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 74.3,
+      "y": 27.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 74.3,
+      "y": 27.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

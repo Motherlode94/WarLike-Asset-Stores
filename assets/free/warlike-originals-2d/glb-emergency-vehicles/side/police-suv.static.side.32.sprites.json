@@ -1,0 +1,272 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "police-suv.static.side.32.png",
+ "cell": {
+  "width": 173,
+  "height": 79
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50127,
+  "y": 0.98361
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-police-suv.static.side.32",
+  "model": "warlike-emergency-police-suv",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "4d252ab6e897cfd76177a791c720e21af5ca884094f7647534a824b514d36cf0",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50127,
+   "y": 0.98361
+  },
+  "pivotPx": [
+   86.72,
+   77.71
+  ],
+  "materials": {
+   "mask": "../masks/side/police-suv.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 89.1,
+      "y": 59.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 84.3,
+      "y": 59.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 89.1,
+      "y": 59.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 84.3,
+      "y": 59.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 58.7,
+      "y": 59.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 114.7,
+      "y": 59.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 7.7,
+      "y": 66.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 165.8,
+      "y": 66.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 29.4,
+      "y": 55.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 144.0,
+      "y": 55.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 7.0,
+      "y": 65.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 166.4,
+      "y": 65.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 164.8,
+      "y": 50.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 8.6,
+      "y": 50.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 164.8,
+      "y": 50.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 8.6,
+      "y": 50.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 70.7,
+      "y": 15.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 102.7,
+      "y": 15.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "beacon_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 70.7,
+      "y": 15.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 102.7,
+      "y": 15.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "siren": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 75.2,
+      "y": 19.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 98.2,
+      "y": 19.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

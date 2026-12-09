@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "patrol-boat.damaged.side.32.png",
+ "cell": {
+  "width": 542,
+  "height": 214
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49978,
+  "y": 0.98766
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-patrol-boat-side-endommage",
+  "model": "warlike-ship-patrol-boat",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "196c662fec1667f96c968087591fe5abc8ec80bbe1ad631e8cd080cd50247586",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49978,
+   "y": 0.98766
+  },
+  "pivotPx": [
+   270.88,
+   211.36
+  ],
+  "materials": {
+   "mask": "../masks/damaged/patrol-boat.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-patrol-boat.damagedlight.side.32"
+ }
+}

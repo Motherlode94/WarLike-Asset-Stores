@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "formula-racer.wreck.side.64.png",
+ "cell": {
+  "width": 332,
+  "height": 72
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50244,
+  "y": 0.96889
+ },
+ "warlikeOriginals": {
+  "id": "warlike-racing-formula-racer.destroyed.side.64",
+  "model": "warlike-racing-formula-racer",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "da9ca3827487a7fba064beb7c1da46376a6b6cb3360acaa549f7ec45e64b19bb",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50244,
+   "y": 0.96889
+  },
+  "pivotPx": [
+   166.81,
+   69.76
+  ],
+  "materials": {
+   "mask": "../masks/damaged/formula-racer.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

@@ -1,0 +1,293 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "grenade-flash.side.256.png",
+ "cell": {
+  "width": 64,
+  "height": 46
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "PullPin_right",
+    "fps": 13.333,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "LeverRelease_right",
+    "fps": 16.0,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      6
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "PullPin_left",
+    "fps": 13.333,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "LeverRelease_left",
+    "fps": 16.0,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      6,
+      11,
+      12,
+      13,
+      14
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50625,
+  "y": 0.65109
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-grenade-flash-side",
+  "model": "warlike-weapon-grenade-flash",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "6bc67fdc2e6afa64836c6ca88be41ecffedf39c01315cc8a1ae2b86e6757ca77",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50625,
+   "y": 0.65109
+  },
+  "pivotPx": [
+   32.4,
+   29.95
+  ],
+  "materials": {
+   "mask": "../masks/animations/grenade-flash.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-grenade-flash.base.side.256"
+ },
+ "sockets": {
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     }
+    ],
+    "PullPin_right": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     }
+    ],
+    "LeverRelease_right": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     }
+    ],
+    "PullPin_left": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     }
+    ],
+    "LeverRelease_left": [
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     },
+     {
+      "x": 32.4,
+      "y": 29.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

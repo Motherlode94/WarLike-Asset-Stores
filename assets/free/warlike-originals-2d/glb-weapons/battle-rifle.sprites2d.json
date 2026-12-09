@@ -1,0 +1,504 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-battle-rifle",
+ "name": "Fusil de combat",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/battle-rifle.glb",
+  "sha256": "44657a46406d8b1adef814e65416dc8d9bc6928b0963f4e0cc28b217b28a3fcb",
+  "destroyed": "./assets/free/warlike/weapons/damaged/battle-rifle.glb",
+  "destroyedSha256": "f6b490fd2004708efc7d7b73d92e3132264290c1bbd623d2ed4eb6ec56009baa",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.063,
+  "height": 0.282,
+  "length": 1.158
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "stock",
+    "support",
+    "muzzle",
+    "magazine",
+    "eject",
+    "optic",
+    "grip"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Reload"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.1,
+   "loop": false,
+   "fps": 40.0,
+   "frames": 5,
+   "nodes": [
+    "Bolt",
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reload": {
+   "duration": 1.8,
+   "loop": false,
+   "fps": 2.222,
+   "frames": 5,
+   "nodes": [
+    "Magazine"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/battle-rifle.static.top.256.png",
+   "mask": "masks/top/battle-rifle.static.top.256.materials.png",
+   "json": "top/battle-rifle.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 29452,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/battle-rifle.static.iso.256.png",
+   "mask": "masks/iso/battle-rifle.static.iso.256.materials.png",
+   "json": "iso/battle-rifle.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    386,
+    206
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36588,
+   "pivotPx": [
+    193.1,
+    119.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/battle-rifle.static.side.256.png",
+   "mask": "masks/side/battle-rifle.static.side.256.materials.png",
+   "json": "side/battle-rifle.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    386,
+    76
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6734,
+   "pivotPx": [
+    192.8,
+    47.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/battle-rifle.top.256.png",
+   "mask": "masks/animations/battle-rifle.top.256.materials.png",
+   "json": "animations/battle-rifle.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 32,
+   "bytes": 64594,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/battle-rifle.iso.256.png",
+   "mask": "masks/animations/battle-rifle.iso.256.materials.png",
+   "json": "animations/battle-rifle.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    386,
+    206
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 46,
+   "bytes": 97719,
+   "pivotPx": [
+    193.1,
+    119.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/battle-rifle.side.256.png",
+   "mask": "masks/animations/battle-rifle.side.256.materials.png",
+   "json": "animations/battle-rifle.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Reload_right",
+    "Idle_left",
+    "Fire_left",
+    "Reload_left"
+   ],
+   "cell": [
+    386,
+    120
+   ],
+   "columns": 2,
+   "rows": 6,
+   "cells": 12,
+   "bytes": 25215,
+   "pivotPx": [
+    192.8,
+    47.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/battle-rifle.wreck.top.256.png",
+   "mask": "masks/damaged/battle-rifle.wreck.top.256.materials.png",
+   "json": "damaged/battle-rifle.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    386,
+    386
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 28501,
+   "pivotPx": [
+    193.1,
+    193.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/battle-rifle.wreck.iso.256.png",
+   "mask": "masks/damaged/battle-rifle.wreck.iso.256.materials.png",
+   "json": "damaged/battle-rifle.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    386,
+    206
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35418,
+   "pivotPx": [
+    193.1,
+    119.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/battle-rifle.wreck.side.256.png",
+   "mask": "masks/damaged/battle-rifle.wreck.side.256.materials.png",
+   "json": "damaged/battle-rifle.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    386,
+    76
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6584,
+   "pivotPx": [
+    192.8,
+    47.2
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/battle-rifle.png",
+  "board": "previews/battle-rifle.board.png"
+ }
+}

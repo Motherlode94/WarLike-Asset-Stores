@@ -1,0 +1,470 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "grenade-launcher.static.top.256.png",
+ "cell": {
+  "width": 242,
+  "height": 242
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_e",
+  "clips": [
+   {
+    "name": "Idle_e",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_se",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_s",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      3
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_w",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      4
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_nw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_n",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      6
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_ne",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      7
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50174,
+  "y": 0.50174
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-grenade-launcher.static.top.256",
+  "model": "warlike-weapon-grenade-launcher",
+  "layer": "static",
+  "view": "top",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "30ae0a8d9ab042776734f0564b46337187a4ad9a22170d2209f67593573b71a6",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50174,
+   "y": 0.50174
+  },
+  "pivotPx": [
+   121.42,
+   121.42
+  ],
+  "materials": {
+   "mask": "../masks/top/grenade-launcher.static.top.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "stock": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 31.3,
+      "y": 121.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 57.7,
+      "y": 57.7,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 121.4,
+      "y": 31.3,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 185.1,
+      "y": 57.7,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 211.5,
+      "y": 121.4,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 185.1,
+      "y": 185.1,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 121.4,
+      "y": 211.5,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 57.7,
+      "y": 185.1,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "optic": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 167.5,
+      "y": 121.4,
+      "angle": -0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 154.0,
+      "y": 154.0,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 121.4,
+      "y": 167.5,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 88.8,
+      "y": 154.0,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 75.3,
+      "y": 121.4,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 88.8,
+      "y": 88.8,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 121.4,
+      "y": 75.3,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 154.0,
+      "y": 88.8,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 240.5,
+      "y": 121.4,
+      "angle": -0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 205.6,
+      "y": 205.6,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 121.4,
+      "y": 240.5,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 37.2,
+      "y": 205.6,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 2.4,
+      "y": 121.4,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 37.2,
+      "y": 37.2,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 121.4,
+      "y": 2.4,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 205.6,
+      "y": 37.2,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 121.4,
+      "y": 121.4,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "support": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 208.5,
+      "y": 121.4,
+      "angle": -0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 183.0,
+      "y": 183.0,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 121.4,
+      "y": 208.5,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 59.9,
+      "y": 183.0,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 34.4,
+      "y": 121.4,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 59.9,
+      "y": 59.9,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 121.4,
+      "y": 34.4,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 183.0,
+      "y": 59.9,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

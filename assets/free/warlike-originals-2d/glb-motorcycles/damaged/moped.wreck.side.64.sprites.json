@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "moped.wreck.side.64.png",
+ "cell": {
+  "width": 124,
+  "height": 78
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50105,
+  "y": 0.95628
+ },
+ "warlikeOriginals": {
+  "id": "warlike-moto-moped.destroyed.side.64",
+  "model": "warlike-moto-moped",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "503222d014ce344f8b985726f938c5775b032cab7fe6bab9d7bb07ff51041361",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50105,
+   "y": 0.95628
+  },
+  "pivotPx": [
+   62.13,
+   74.59
+  ],
+  "materials": {
+   "mask": "../masks/damaged/moped.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

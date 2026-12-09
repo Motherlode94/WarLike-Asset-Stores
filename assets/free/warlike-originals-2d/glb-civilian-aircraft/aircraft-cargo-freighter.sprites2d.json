@@ -1,0 +1,1040 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-civil-aircraft-cargo-freighter",
+ "name": "Avion cargo de desserte",
+ "kind": "civilian-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/civilian-aircraft/cargo-freighter.glb",
+  "sha256": "b0f68bf76daf9091fc8aa8044d379512603e5b4180fe8d402120163d34e293ab",
+  "destroyed": "./assets/free/warlike/civilian-aircraft/damaged/cargo-freighter.glb",
+  "destroyedSha256": "ec9e6c0af2807b12ce2b2d864fc40f6cc87a9f71f06f7a4baad98cafaa164858",
+  "damagedLight": "./assets/free/warlike/civilian-aircraft/damaged-light/cargo-freighter.glb",
+  "damagedLightSha256": "7c22b5b8f0f839d9ae6b8e39957190b8c3d46c622528d033a9ad6ea4e7b30d4d"
+ },
+ "sizeMeters": {
+  "width": 20.5,
+  "height": 4.942,
+  "length": 17.221
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies and taxis the aircraft",
+ "pixelsPerMeter": {
+  "master": 32,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-aircraft/metadata.json#palettes",
+  "names": [
+   "livrée · blanc et bleu",
+   "livrée · blanc et rouge",
+   "livrée · blanc et vert",
+   "livrée · blanc et orange",
+   "livrée · jaune",
+   "livrée · rouge",
+   "livrée · bleu nuit",
+   "livrée · gris",
+   "livrée · turquoise",
+   "livrée · noir et or"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_nav_l",
+    "light_nav_r",
+    "light_beacon",
+    "exhaust_1",
+    "exhaust_2",
+    "door",
+    "ramp",
+    "pilot",
+    "copilot",
+    "cargo",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "ElevatorTilt",
+    "AileronsRoll",
+    "FlapsDown",
+    "PropSpin",
+    "DoorOpen",
+    "RudderTurn",
+    "RampOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ElevatorTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "AileronsRoll": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Aileron_L",
+    "Aileron_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "FlapsDown": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Flap_L",
+    "Flap_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Prop_1",
+    "Prop_2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorOpen": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [
+    "Door"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder_L",
+    "Rudder_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RampOpen": {
+   "duration": 2.5,
+   "loop": false,
+   "fps": 1.6,
+   "frames": 5,
+   "nodes": [
+    "Ramp"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/aircraft-cargo-freighter.static.top.32.png",
+   "mask": "masks/top/aircraft-cargo-freighter.static.top.32.materials.png",
+   "json": "top/aircraft-cargo-freighter.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 135005,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/aircraft-cargo-freighter.static.iso.32.png",
+   "mask": "masks/iso/aircraft-cargo-freighter.static.iso.32.materials.png",
+   "json": "iso/aircraft-cargo-freighter.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 139073,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/aircraft-cargo-freighter.static.side.32.png",
+   "mask": "masks/side/aircraft-cargo-freighter.static.side.32.materials.png",
+   "json": "side/aircraft-cargo-freighter.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    556,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15730,
+   "pivotPx": [
+    277.6,
+    160.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p1.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p1.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e",
+    "RudderTurn_e",
+    "RampOpen_e",
+    "Idle_se",
+    "ElevatorTilt_se"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 33,
+   "bytes": 213369,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p2.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p2.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p2.sprites.json",
+   "clips": [
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se",
+    "RudderTurn_se",
+    "RampOpen_se",
+    "Idle_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 35,
+   "bytes": 298781,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p3.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p3.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p3.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s",
+    "RudderTurn_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 256681,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p4.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p4.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p4.sprites.json",
+   "clips": [
+    "PropSpin_sw",
+    "DoorOpen_sw",
+    "RudderTurn_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 35,
+   "bytes": 238843,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p5.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p5.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p5.sprites.json",
+   "clips": [
+    "DoorOpen_w",
+    "RudderTurn_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 35,
+   "bytes": 279727,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p6.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p6.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p6.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 33,
+   "bytes": 218996,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p7.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p7.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p7.sprites.json",
+   "clips": [
+    "RudderTurn_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 292077,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.top.32.p8.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.top.32.p8.materials.png",
+   "json": "animations/aircraft-cargo-freighter.top.32.p8.sprites.json",
+   "clips": [
+    "RampOpen_ne"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 65842,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p1.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p1.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e",
+    "RudderTurn_e",
+    "RampOpen_e",
+    "Idle_se"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 26,
+   "bytes": 172999,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p2.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p2.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p2.sprites.json",
+   "clips": [
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se",
+    "RudderTurn_se",
+    "RampOpen_se",
+    "Idle_s",
+    "ElevatorTilt_s"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 276969,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p3.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p3.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p3.sprites.json",
+   "clips": [
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s",
+    "RudderTurn_s",
+    "RampOpen_s",
+    "Idle_sw",
+    "ElevatorTilt_sw"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 31,
+   "bytes": 197989,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p4.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p4.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p4.sprites.json",
+   "clips": [
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw",
+    "RudderTurn_sw",
+    "RampOpen_sw",
+    "Idle_w",
+    "ElevatorTilt_w"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 227120,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p5.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p5.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p5.sprites.json",
+   "clips": [
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w",
+    "RudderTurn_w",
+    "RampOpen_w",
+    "Idle_nw",
+    "ElevatorTilt_nw"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 30,
+   "bytes": 154021,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p6.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p6.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p6.sprites.json",
+   "clips": [
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw",
+    "RudderTurn_nw",
+    "RampOpen_nw",
+    "Idle_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 31,
+   "bytes": 248886,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.iso.32.p7.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.iso.32.p7.materials.png",
+   "json": "animations/aircraft-cargo-freighter.iso.32.p7.sprites.json",
+   "clips": [
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n",
+    "RudderTurn_n",
+    "RampOpen_n",
+    "Idle_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne",
+    "RudderTurn_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 43,
+   "bytes": 320329,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-cargo-freighter.side.32.png",
+   "mask": "masks/animations/aircraft-cargo-freighter.side.32.materials.png",
+   "json": "animations/aircraft-cargo-freighter.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "DoorOpen_right",
+    "RudderTurn_right",
+    "RampOpen_right",
+    "Idle_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left",
+    "DoorOpen_left",
+    "RudderTurn_left",
+    "RampOpen_left"
+   ],
+   "cell": [
+    556,
+    180
+   ],
+   "columns": 4,
+   "rows": 12,
+   "cells": 48,
+   "bytes": 161521,
+   "pivotPx": [
+    277.6,
+    176.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.wreck.top.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.wreck.top.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 118480,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.wreck.iso.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.wreck.iso.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 139996,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.wreck.side.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.wreck.side.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    556,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15539,
+   "pivotPx": [
+    277.6,
+    160.9
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.damaged.top.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.damaged.top.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    660,
+    660
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 137632,
+   "pivotPx": [
+    329.9,
+    329.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.damaged.iso.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.damaged.iso.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    660,
+    390
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 145331,
+   "pivotPx": [
+    329.9,
+    281.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-cargo-freighter.damaged.side.32.png",
+   "mask": "masks/damaged/aircraft-cargo-freighter.damaged.side.32.materials.png",
+   "json": "damaged/aircraft-cargo-freighter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    556,
+    164
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 16734,
+   "pivotPx": [
+    277.6,
+    160.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/aircraft-cargo-freighter.png",
+  "board": "previews/aircraft-cargo-freighter.board.png"
+ }
+}

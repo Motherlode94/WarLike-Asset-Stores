@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "marksman-rifle.wreck.side.256.png",
+ "cell": {
+  "width": 436,
+  "height": 98
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49839,
+  "y": 0.47235
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-marksman-rifle-side-epave",
+  "model": "warlike-weapon-marksman-rifle",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "36f9c327a07b4106ab8d571ce19c136b618c0a68890b6c2fdc9765da0f2b67a4",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49839,
+   "y": 0.47235
+  },
+  "pivotPx": [
+   217.3,
+   46.29
+  ],
+  "materials": {
+   "mask": "../masks/damaged/marksman-rifle.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-marksman-rifle.destroyed.side.256"
+ }
+}

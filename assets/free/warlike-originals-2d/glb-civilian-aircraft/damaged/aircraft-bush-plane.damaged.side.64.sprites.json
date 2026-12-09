@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-bush-plane.damaged.side.64.png",
+ "cell": {
+  "width": 612,
+  "height": 260
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49956,
+  "y": 0.987
+ },
+ "warlikeOriginals": {
+  "id": "warlike-civil-aircraft-bush-plane.damagedlight.side.64",
+  "model": "warlike-civil-aircraft-bush-plane",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "3ef244ce7cde085fe70b2ef412875d24c312af482b72a35ad003e536265baaab",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49956,
+   "y": 0.987
+  },
+  "pivotPx": [
+   305.73,
+   256.62
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-bush-plane.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

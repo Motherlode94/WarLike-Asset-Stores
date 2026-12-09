@@ -1,0 +1,722 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-rocket-launcher",
+ "name": "Lance-roquettes",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/rocket-launcher.glb",
+  "sha256": "d1ecb3419e37df7100f865f7516f164c7bbd118badc34572e84a4b9dcd7301e0",
+  "destroyed": "./assets/free/warlike/weapons/damaged/rocket-launcher.glb",
+  "destroyedSha256": "24ea762329a159047e7317cba213fd470429d041fca04d11d89b5af5289dd688",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.122,
+  "height": 0.262,
+  "length": 1.56
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "muzzle",
+    "backblast",
+    "grip",
+    "support",
+    "shoulder"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "SightFold"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.4,
+   "loop": false,
+   "fps": 10.0,
+   "frames": 5,
+   "nodes": [
+    "Trigger",
+    "Rocket"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "SightFold": {
+   "duration": 0.4,
+   "loop": false,
+   "fps": 10.0,
+   "frames": 5,
+   "nodes": [
+    "Sight"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/rocket-launcher.static.top.256.png",
+   "mask": "masks/top/rocket-launcher.static.top.256.materials.png",
+   "json": "top/rocket-launcher.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    466,
+    466
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 60472,
+   "pivotPx": [
+    232.6,
+    232.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/rocket-launcher.static.iso.256.png",
+   "mask": "masks/iso/rocket-launcher.static.iso.256.materials.png",
+   "json": "iso/rocket-launcher.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    466,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 57639,
+   "pivotPx": [
+    232.6,
+    141.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/rocket-launcher.static.side.256.png",
+   "mask": "masks/side/rocket-launcher.static.side.256.materials.png",
+   "json": "side/rocket-launcher.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    468,
+    72
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9340,
+   "pivotPx": [
+    234.1,
+    53.0
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p1.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p1.materials.png",
+   "json": "animations/rocket-launcher.top.256.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "SightFold_e"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 61382,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p2.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p2.materials.png",
+   "json": "animations/rocket-launcher.top.256.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "Fire_se",
+    "SightFold_se"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 94761,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p3.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p3.materials.png",
+   "json": "animations/rocket-launcher.top.256.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Fire_s",
+    "SightFold_s"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 68759,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p4.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p4.materials.png",
+   "json": "animations/rocket-launcher.top.256.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Fire_sw",
+    "SightFold_sw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 87189,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p5.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p5.materials.png",
+   "json": "animations/rocket-launcher.top.256.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Fire_w",
+    "SightFold_w"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 61209,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p6.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p6.materials.png",
+   "json": "animations/rocket-launcher.top.256.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Fire_nw",
+    "SightFold_nw"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 94004,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p7.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p7.materials.png",
+   "json": "animations/rocket-launcher.top.256.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Fire_n",
+    "SightFold_n"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 68573,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.top.256.p8.png",
+   "mask": "masks/animations/rocket-launcher.top.256.p8.materials.png",
+   "json": "animations/rocket-launcher.top.256.p8.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Fire_ne",
+    "SightFold_ne"
+   ],
+   "cell": [
+    1080,
+    1080
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 87424,
+   "pivotPx": [
+    540.6,
+    540.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.iso.256.p1.png",
+   "mask": "masks/animations/rocket-launcher.iso.256.p1.materials.png",
+   "json": "animations/rocket-launcher.iso.256.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "SightFold_e",
+    "Idle_se",
+    "Fire_se",
+    "SightFold_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1080,
+    546
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 19,
+   "bytes": 126716,
+   "pivotPx": [
+    540.6,
+    295.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.iso.256.p2.png",
+   "mask": "masks/animations/rocket-launcher.iso.256.p2.materials.png",
+   "json": "animations/rocket-launcher.iso.256.p2.sprites.json",
+   "clips": [
+    "Fire_s",
+    "SightFold_s",
+    "Idle_sw",
+    "Fire_sw",
+    "SightFold_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1080,
+    546
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 19,
+   "bytes": 122471,
+   "pivotPx": [
+    540.6,
+    295.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.iso.256.p3.png",
+   "mask": "masks/animations/rocket-launcher.iso.256.p3.materials.png",
+   "json": "animations/rocket-launcher.iso.256.p3.sprites.json",
+   "clips": [
+    "Fire_w",
+    "SightFold_w",
+    "Idle_nw",
+    "Fire_nw",
+    "SightFold_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    1080,
+    546
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 19,
+   "bytes": 129995,
+   "pivotPx": [
+    540.6,
+    295.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.iso.256.p4.png",
+   "mask": "masks/animations/rocket-launcher.iso.256.p4.materials.png",
+   "json": "animations/rocket-launcher.iso.256.p4.sprites.json",
+   "clips": [
+    "Fire_n",
+    "SightFold_n",
+    "Idle_ne",
+    "Fire_ne",
+    "SightFold_ne"
+   ],
+   "cell": [
+    1080,
+    546
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 112419,
+   "pivotPx": [
+    540.6,
+    295.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/rocket-launcher.side.256.png",
+   "mask": "masks/animations/rocket-launcher.side.256.materials.png",
+   "json": "animations/rocket-launcher.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "SightFold_right",
+    "Idle_left",
+    "Fire_left",
+    "SightFold_left"
+   ],
+   "cell": [
+    1080,
+    72
+   ],
+   "columns": 2,
+   "rows": 9,
+   "cells": 18,
+   "bytes": 65859,
+   "pivotPx": [
+    540.1,
+    53.0
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/rocket-launcher.wreck.top.256.png",
+   "mask": "masks/damaged/rocket-launcher.wreck.top.256.materials.png",
+   "json": "damaged/rocket-launcher.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    344,
+    344
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 32849,
+   "pivotPx": [
+    172.6,
+    172.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/rocket-launcher.wreck.iso.256.png",
+   "mask": "masks/damaged/rocket-launcher.wreck.iso.256.materials.png",
+   "json": "damaged/rocket-launcher.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    344,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 40129,
+   "pivotPx": [
+    172.6,
+    123.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/rocket-launcher.wreck.side.256.png",
+   "mask": "masks/damaged/rocket-launcher.wreck.side.256.materials.png",
+   "json": "damaged/rocket-launcher.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    344,
+    72
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6329,
+   "pivotPx": [
+    172.1,
+    53.0
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/rocket-launcher.png",
+  "board": "previews/rocket-launcher.board.png"
+ }
+}

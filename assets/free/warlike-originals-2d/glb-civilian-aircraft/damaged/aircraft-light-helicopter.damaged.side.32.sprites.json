@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-light-helicopter.damaged.side.32.png",
+ "cell": {
+  "width": 380,
+  "height": 101
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.4998,
+  "y": 0.9896
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-aircraft-aircraft-light-helicopter-side-endommage",
+  "model": "warlike-civil-aircraft-light-helicopter",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "bc10e833c10ca26045f2cb9dfaf1e29e11fa66d073af5a66e2aad46af8355ba6",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.4998,
+   "y": 0.9896
+  },
+  "pivotPx": [
+   189.93,
+   99.95
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-light-helicopter.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-civil-aircraft-light-helicopter.damagedlight.side.32"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "row-crop-tractor.wreck.side.32.png",
+ "cell": {
+  "width": 163,
+  "height": 120
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50107,
+  "y": 0.9815
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-agricultural-vehicles-row-crop-tractor-side-epave",
+  "model": "warlike-farm-row-crop-tractor",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "695234e47e860f2c3c827a7754bdd90e517a1df2d0d11b8ea79352dc8769f436",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50107,
+   "y": 0.9815
+  },
+  "pivotPx": [
+   81.68,
+   117.78
+  ],
+  "materials": {
+   "mask": "../masks/damaged/row-crop-tractor.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-farm-row-crop-tractor.destroyed.side.32"
+ }
+}

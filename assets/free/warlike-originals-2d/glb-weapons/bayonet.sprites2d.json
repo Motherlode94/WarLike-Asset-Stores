@@ -1,0 +1,436 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-bayonet",
+ "name": "Baïonnette",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/bayonet.glb",
+  "sha256": "a4672ee1f959934a6c62edc182a5626b21563c6bc56fa14555c144081376146d",
+  "destroyed": "./assets/free/warlike/weapons/damaged/bayonet.glb",
+  "destroyedSha256": "60cf95cdaf0e45e47b191a987956f070625b46f63b20cb523c5c69f83156f7df",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.03,
+  "height": 0.056,
+  "length": 0.334
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "grip",
+    "tip"
+   ],
+   "clips": [
+    "Idle"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/bayonet.static.top.256.png",
+   "mask": "masks/top/bayonet.static.top.256.materials.png",
+   "json": "top/bayonet.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    142,
+    142
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7541,
+   "pivotPx": [
+    71.2,
+    71.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/bayonet.static.iso.256.png",
+   "mask": "masks/iso/bayonet.static.iso.256.materials.png",
+   "json": "iso/bayonet.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    142,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7498,
+   "pivotPx": [
+    71.2,
+    37.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/bayonet.static.side.256.png",
+   "mask": "masks/side/bayonet.static.side.256.materials.png",
+   "json": "side/bayonet.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    142,
+    20
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 1228,
+   "pivotPx": [
+    71.1,
+    10.0
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/bayonet.top.256.png",
+   "mask": "masks/animations/bayonet.top.256.materials.png",
+   "json": "animations/bayonet.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    142,
+    142
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7541,
+   "pivotPx": [
+    71.2,
+    71.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/bayonet.iso.256.png",
+   "mask": "masks/animations/bayonet.iso.256.materials.png",
+   "json": "animations/bayonet.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    142,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7498,
+   "pivotPx": [
+    71.2,
+    37.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/bayonet.side.256.png",
+   "mask": "masks/animations/bayonet.side.256.materials.png",
+   "json": "animations/bayonet.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    142,
+    20
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 1228,
+   "pivotPx": [
+    71.1,
+    10.0
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/bayonet.wreck.top.256.png",
+   "mask": "masks/damaged/bayonet.wreck.top.256.materials.png",
+   "json": "damaged/bayonet.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    142,
+    142
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 6472,
+   "pivotPx": [
+    71.2,
+    71.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/bayonet.wreck.iso.256.png",
+   "mask": "masks/damaged/bayonet.wreck.iso.256.materials.png",
+   "json": "damaged/bayonet.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    142,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7032,
+   "pivotPx": [
+    71.2,
+    37.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/bayonet.wreck.side.256.png",
+   "mask": "masks/damaged/bayonet.wreck.side.256.materials.png",
+   "json": "damaged/bayonet.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    142,
+    20
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 1211,
+   "pivotPx": [
+    71.1,
+    10.0
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/bayonet.png",
+  "board": "previews/bayonet.board.png"
+ }
+}

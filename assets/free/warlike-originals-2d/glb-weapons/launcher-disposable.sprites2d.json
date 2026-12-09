@@ -1,0 +1,501 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-launcher-disposable",
+ "name": "Lance-roquettes jetable",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/launcher-disposable.glb",
+  "sha256": "fa8f8aa3e840336071e427f0da7def19df5eefca8dd5c72074e2bd50758f3c89",
+  "destroyed": "./assets/free/warlike/weapons/damaged/launcher-disposable.glb",
+  "destroyedSha256": "30162b819fa33ad11d36f4c1892645a52efb5416f16825d3498c26e41ab75e2a",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.111,
+  "height": 0.262,
+  "length": 0.84
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "muzzle",
+    "backblast",
+    "grip",
+    "support",
+    "shoulder"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "SightFold"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.4,
+   "loop": false,
+   "fps": 10.0,
+   "frames": 5,
+   "nodes": [
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "SightFold": {
+   "duration": 0.4,
+   "loop": false,
+   "fps": 10.0,
+   "frames": 5,
+   "nodes": [
+    "Sight"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/launcher-disposable.static.top.256.png",
+   "mask": "masks/top/launcher-disposable.static.top.256.materials.png",
+   "json": "top/launcher-disposable.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    236,
+    236
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20517,
+   "pivotPx": [
+    117.9,
+    117.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/launcher-disposable.static.iso.256.png",
+   "mask": "masks/iso/launcher-disposable.static.iso.256.materials.png",
+   "json": "iso/launcher-disposable.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    236,
+    144
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 33378,
+   "pivotPx": [
+    117.9,
+    94.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/launcher-disposable.static.side.256.png",
+   "mask": "masks/side/launcher-disposable.static.side.256.materials.png",
+   "json": "side/launcher-disposable.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    236,
+    72
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 4543,
+   "pivotPx": [
+    117.8,
+    51.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/launcher-disposable.top.256.png",
+   "mask": "masks/animations/launcher-disposable.top.256.materials.png",
+   "json": "animations/launcher-disposable.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "SightFold_e",
+    "Idle_se",
+    "Fire_se",
+    "SightFold_se",
+    "Idle_s",
+    "Fire_s",
+    "SightFold_s",
+    "Idle_sw",
+    "Fire_sw",
+    "SightFold_sw",
+    "Idle_w",
+    "Fire_w",
+    "SightFold_w",
+    "Idle_nw",
+    "Fire_nw",
+    "SightFold_nw",
+    "Idle_n",
+    "Fire_n",
+    "SightFold_n",
+    "Idle_ne",
+    "Fire_ne",
+    "SightFold_ne"
+   ],
+   "cell": [
+    236,
+    236
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 53374,
+   "pivotPx": [
+    117.9,
+    117.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/launcher-disposable.iso.256.png",
+   "mask": "masks/animations/launcher-disposable.iso.256.materials.png",
+   "json": "animations/launcher-disposable.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "SightFold_e",
+    "Idle_se",
+    "Fire_se",
+    "SightFold_se",
+    "Idle_s",
+    "Fire_s",
+    "SightFold_s",
+    "Idle_sw",
+    "Fire_sw",
+    "SightFold_sw",
+    "Idle_w",
+    "Fire_w",
+    "SightFold_w",
+    "Idle_nw",
+    "Fire_nw",
+    "SightFold_nw",
+    "Idle_n",
+    "Fire_n",
+    "SightFold_n",
+    "Idle_ne",
+    "Fire_ne",
+    "SightFold_ne"
+   ],
+   "cell": [
+    236,
+    144
+   ],
+   "columns": 6,
+   "rows": 10,
+   "cells": 58,
+   "bytes": 98007,
+   "pivotPx": [
+    117.9,
+    94.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/launcher-disposable.side.256.png",
+   "mask": "masks/animations/launcher-disposable.side.256.materials.png",
+   "json": "animations/launcher-disposable.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "SightFold_right",
+    "Idle_left",
+    "Fire_left",
+    "SightFold_left"
+   ],
+   "cell": [
+    236,
+    72
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 19729,
+   "pivotPx": [
+    117.8,
+    51.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/launcher-disposable.wreck.top.256.png",
+   "mask": "masks/damaged/launcher-disposable.wreck.top.256.materials.png",
+   "json": "damaged/launcher-disposable.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    236,
+    236
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 19872,
+   "pivotPx": [
+    117.9,
+    117.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/launcher-disposable.wreck.iso.256.png",
+   "mask": "masks/damaged/launcher-disposable.wreck.iso.256.materials.png",
+   "json": "damaged/launcher-disposable.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    236,
+    144
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 32244,
+   "pivotPx": [
+    117.9,
+    94.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/launcher-disposable.wreck.side.256.png",
+   "mask": "masks/damaged/launcher-disposable.wreck.side.256.materials.png",
+   "json": "damaged/launcher-disposable.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    236,
+    62
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 4284,
+   "pivotPx": [
+    117.8,
+    41.9
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/launcher-disposable.png",
+  "board": "previews/launcher-disposable.board.png"
+ }
+}

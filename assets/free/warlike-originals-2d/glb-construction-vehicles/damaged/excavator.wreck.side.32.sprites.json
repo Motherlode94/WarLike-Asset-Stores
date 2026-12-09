@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "excavator.wreck.side.32.png",
+ "cell": {
+  "width": 454,
+  "height": 143
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50094,
+  "y": 0.99329
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-excavator-side-epave",
+  "model": "warlike-construction-excavator",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "aa05571940b843aa6c4564355105f37150f8bee3cb2e975bc599d194e02cd824",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50094,
+   "y": 0.99329
+  },
+  "pivotPx": [
+   227.43,
+   142.04
+  ],
+  "materials": {
+   "mask": "../masks/damaged/excavator.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-excavator.destroyed.side.32"
+ }
+}

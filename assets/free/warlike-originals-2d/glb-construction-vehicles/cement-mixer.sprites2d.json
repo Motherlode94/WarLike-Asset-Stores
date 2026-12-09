@@ -1,0 +1,1702 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-cement-mixer",
+ "name": "Camion toupie",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/cement-mixer.glb",
+  "sha256": "bafa222cf1331c580840a11fe566084090ef6ac37c531e17d06f60b8fdbd5c74",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/cement-mixer.glb",
+  "destroyedSha256": "e236c6b3cedddbf5929951d03db3ec5878d1577b37309db86f9e58d9ed7692d2",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/cement-mixer.glb",
+  "damagedLightSha256": "e79c3119aec036bec96798f2913ab37321e1ff50916533809653bbd5ecbedc91"
+ },
+ "sizeMeters": {
+  "width": 3.015,
+  "height": 4.102,
+  "length": 10.075
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "exhaust",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "DrumSpin",
+    "ChuteSwing"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DrumSpin": {
+   "duration": 5,
+   "loop": true,
+   "fps": 3.2,
+   "frames": 16,
+   "nodes": [
+    "Drum"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ChuteSwing": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "Chute"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/cement-mixer.static.top.64.png",
+   "mask": "masks/top/cement-mixer.static.top.64.materials.png",
+   "json": "top/cement-mixer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 277996,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/cement-mixer.static.top.32.png",
+   "mask": "masks/top/cement-mixer.static.top.32.materials.png",
+   "json": "top/cement-mixer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 183910,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/cement-mixer.static.iso.64.png",
+   "mask": "masks/iso/cement-mixer.static.iso.64.materials.png",
+   "json": "iso/cement-mixer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    722,
+    452
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 357650,
+   "pivotPx": [
+    360.4,
+    344.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/cement-mixer.static.iso.32.png",
+   "mask": "masks/iso/cement-mixer.static.iso.32.materials.png",
+   "json": "iso/cement-mixer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    361,
+    226
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 236148,
+   "pivotPx": [
+    180.2,
+    172.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/cement-mixer.static.side.64.png",
+   "mask": "masks/side/cement-mixer.static.side.64.materials.png",
+   "json": "side/cement-mixer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    722,
+    280
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 75176,
+   "pivotPx": [
+    360.1,
+    276.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/cement-mixer.static.side.32.png",
+   "mask": "masks/side/cement-mixer.static.side.32.materials.png",
+   "json": "side/cement-mixer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    361,
+    140
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 58016,
+   "pivotPx": [
+    180.1,
+    138.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p1.png",
+   "mask": "masks/animations/cement-mixer.top.64.p1.materials.png",
+   "json": "animations/cement-mixer.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "DrumSpin_e",
+    "ChuteSwing_e",
+    "Idle_se"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 265357,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p2.png",
+   "mask": "masks/animations/cement-mixer.top.64.p2.materials.png",
+   "json": "animations/cement-mixer.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "DrumSpin_se",
+    "ChuteSwing_se",
+    "Idle_s"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 381820,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p3.png",
+   "mask": "masks/animations/cement-mixer.top.64.p3.materials.png",
+   "json": "animations/cement-mixer.top.64.p3.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "DrumSpin_s",
+    "ChuteSwing_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 274034,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p4.png",
+   "mask": "masks/animations/cement-mixer.top.64.p4.materials.png",
+   "json": "animations/cement-mixer.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "DrumSpin_sw",
+    "ChuteSwing_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 360072,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p5.png",
+   "mask": "masks/animations/cement-mixer.top.64.p5.materials.png",
+   "json": "animations/cement-mixer.top.64.p5.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "DrumSpin_w",
+    "ChuteSwing_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 267501,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p6.png",
+   "mask": "masks/animations/cement-mixer.top.64.p6.materials.png",
+   "json": "animations/cement-mixer.top.64.p6.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "DrumSpin_nw",
+    "ChuteSwing_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 385214,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p7.png",
+   "mask": "masks/animations/cement-mixer.top.64.p7.materials.png",
+   "json": "animations/cement-mixer.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "DrumSpin_n",
+    "ChuteSwing_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 275129,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.top.64.p8.png",
+   "mask": "masks/animations/cement-mixer.top.64.p8.materials.png",
+   "json": "animations/cement-mixer.top.64.p8.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "DrumSpin_ne",
+    "ChuteSwing_ne"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 336423,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.top.32.p1.png",
+   "mask": "masks/animations/cement-mixer.top.32.p1.materials.png",
+   "json": "animations/cement-mixer.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "DrumSpin_e",
+    "ChuteSwing_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "DrumSpin_se",
+    "ChuteSwing_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 56,
+   "bytes": 349071,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.top.32.p2.png",
+   "mask": "masks/animations/cement-mixer.top.32.p2.materials.png",
+   "json": "animations/cement-mixer.top.32.p2.sprites.json",
+   "clips": [
+    "DrumSpin_s",
+    "ChuteSwing_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "DrumSpin_sw",
+    "ChuteSwing_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 37,
+   "bytes": 295879,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.top.32.p3.png",
+   "mask": "masks/animations/cement-mixer.top.32.p3.materials.png",
+   "json": "animations/cement-mixer.top.32.p3.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "DrumSpin_w",
+    "ChuteSwing_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 30,
+   "bytes": 199434,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.top.32.p4.png",
+   "mask": "masks/animations/cement-mixer.top.32.p4.materials.png",
+   "json": "animations/cement-mixer.top.32.p4.sprites.json",
+   "clips": [
+    "DoorsOpen_nw",
+    "DrumSpin_nw",
+    "ChuteSwing_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 28,
+   "bytes": 214165,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.top.32.p5.png",
+   "mask": "masks/animations/cement-mixer.top.32.p5.materials.png",
+   "json": "animations/cement-mixer.top.32.p5.sprites.json",
+   "clips": [
+    "DrumSpin_n",
+    "ChuteSwing_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "DrumSpin_ne",
+    "ChuteSwing_ne"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 266859,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p1.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p1.materials.png",
+   "json": "animations/cement-mixer.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "DrumSpin_e",
+    "ChuteSwing_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 36,
+   "bytes": 670980,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p2.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p2.materials.png",
+   "json": "animations/cement-mixer.iso.64.p2.sprites.json",
+   "clips": [
+    "DrumSpin_se",
+    "ChuteSwing_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "DrumSpin_s",
+    "ChuteSwing_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 39,
+   "bytes": 523677,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p3.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p3.materials.png",
+   "json": "animations/cement-mixer.iso.64.p3.sprites.json",
+   "clips": [
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "DrumSpin_sw",
+    "ChuteSwing_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 589134,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p4.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p4.materials.png",
+   "json": "animations/cement-mixer.iso.64.p4.sprites.json",
+   "clips": [
+    "DrumSpin_w",
+    "ChuteSwing_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "DrumSpin_nw",
+    "ChuteSwing_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 38,
+   "bytes": 742673,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p5.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p5.materials.png",
+   "json": "animations/cement-mixer.iso.64.p5.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "DrumSpin_n",
+    "ChuteSwing_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 461884,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.iso.64.p6.png",
+   "mask": "masks/animations/cement-mixer.iso.64.p6.materials.png",
+   "json": "animations/cement-mixer.iso.64.p6.sprites.json",
+   "clips": [
+    "DrumSpin_ne",
+    "ChuteSwing_ne"
+   ],
+   "cell": [
+    722,
+    464
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 303277,
+   "pivotPx": [
+    360.4,
+    356.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p1.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p1.materials.png",
+   "json": "animations/cement-mixer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "DrumSpin_e",
+    "ChuteSwing_e"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 23,
+   "bytes": 280521,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p2.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p2.materials.png",
+   "json": "animations/cement-mixer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "DrumSpin_se",
+    "ChuteSwing_se"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 23,
+   "bytes": 282880,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p3.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p3.materials.png",
+   "json": "animations/cement-mixer.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "DrumSpin_s",
+    "ChuteSwing_s"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 23,
+   "bytes": 162401,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p4.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p4.materials.png",
+   "json": "animations/cement-mixer.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "DrumSpin_sw",
+    "ChuteSwing_sw"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 266294,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p5.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p5.materials.png",
+   "json": "animations/cement-mixer.iso.32.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "DrumSpin_w",
+    "ChuteSwing_w"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 23,
+   "bytes": 283812,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p6.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p6.materials.png",
+   "json": "animations/cement-mixer.iso.32.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "DrumSpin_nw",
+    "ChuteSwing_nw"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 297262,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p7.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p7.materials.png",
+   "json": "animations/cement-mixer.iso.32.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "DrumSpin_n",
+    "ChuteSwing_n"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 167327,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.iso.32.p8.png",
+   "mask": "masks/animations/cement-mixer.iso.32.p8.materials.png",
+   "json": "animations/cement-mixer.iso.32.p8.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "DrumSpin_ne",
+    "ChuteSwing_ne"
+   ],
+   "cell": [
+    361,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 23,
+   "bytes": 303738,
+   "pivotPx": [
+    180.2,
+    178.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/cement-mixer.side.64.png",
+   "mask": "masks/animations/cement-mixer.side.64.materials.png",
+   "json": "animations/cement-mixer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "DrumSpin_right",
+    "ChuteSwing_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "DrumSpin_left",
+    "ChuteSwing_left"
+   ],
+   "cell": [
+    724,
+    280
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 737969,
+   "pivotPx": [
+    362.1,
+    276.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.side.32.p1.png",
+   "mask": "masks/animations/cement-mixer.side.32.p1.materials.png",
+   "json": "animations/cement-mixer.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "DrumSpin_right",
+    "ChuteSwing_right"
+   ],
+   "cell": [
+    362,
+    140
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 245939,
+   "pivotPx": [
+    181.1,
+    138.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cement-mixer.side.32.p2.png",
+   "mask": "masks/animations/cement-mixer.side.32.p2.materials.png",
+   "json": "animations/cement-mixer.side.32.p2.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "DrumSpin_left",
+    "ChuteSwing_left"
+   ],
+   "cell": [
+    362,
+    140
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 261481,
+   "pivotPx": [
+    181.1,
+    138.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.wreck.top.64.png",
+   "mask": "masks/damaged/cement-mixer.wreck.top.64.materials.png",
+   "json": "damaged/cement-mixer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 212112,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.wreck.top.32.png",
+   "mask": "masks/damaged/cement-mixer.wreck.top.32.materials.png",
+   "json": "damaged/cement-mixer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 144776,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.wreck.iso.64.png",
+   "mask": "masks/damaged/cement-mixer.wreck.iso.64.materials.png",
+   "json": "damaged/cement-mixer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    722,
+    452
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 291078,
+   "pivotPx": [
+    360.4,
+    344.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.wreck.iso.32.png",
+   "mask": "masks/damaged/cement-mixer.wreck.iso.32.materials.png",
+   "json": "damaged/cement-mixer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    361,
+    226
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 195555,
+   "pivotPx": [
+    180.2,
+    172.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.wreck.side.64.png",
+   "mask": "masks/damaged/cement-mixer.wreck.side.64.materials.png",
+   "json": "damaged/cement-mixer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    722,
+    280
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 59890,
+   "pivotPx": [
+    360.1,
+    276.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.wreck.side.32.png",
+   "mask": "masks/damaged/cement-mixer.wreck.side.32.materials.png",
+   "json": "damaged/cement-mixer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    361,
+    140
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 48946,
+   "pivotPx": [
+    180.1,
+    138.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.damaged.top.64.png",
+   "mask": "masks/damaged/cement-mixer.damaged.top.64.materials.png",
+   "json": "damaged/cement-mixer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    722,
+    722
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 273229,
+   "pivotPx": [
+    360.4,
+    360.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.damaged.top.32.png",
+   "mask": "masks/damaged/cement-mixer.damaged.top.32.materials.png",
+   "json": "damaged/cement-mixer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    361,
+    361
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 181540,
+   "pivotPx": [
+    180.2,
+    180.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.damaged.iso.64.png",
+   "mask": "masks/damaged/cement-mixer.damaged.iso.64.materials.png",
+   "json": "damaged/cement-mixer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    722,
+    452
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 357947,
+   "pivotPx": [
+    360.4,
+    344.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.damaged.iso.32.png",
+   "mask": "masks/damaged/cement-mixer.damaged.iso.32.materials.png",
+   "json": "damaged/cement-mixer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    361,
+    226
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 234216,
+   "pivotPx": [
+    180.2,
+    172.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/cement-mixer.damaged.side.64.png",
+   "mask": "masks/damaged/cement-mixer.damaged.side.64.materials.png",
+   "json": "damaged/cement-mixer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    722,
+    280
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 75730,
+   "pivotPx": [
+    360.1,
+    276.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cement-mixer.damaged.side.32.png",
+   "mask": "masks/damaged/cement-mixer.damaged.side.32.materials.png",
+   "json": "damaged/cement-mixer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    361,
+    140
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 58596,
+   "pivotPx": [
+    180.1,
+    138.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/cement-mixer.png",
+  "board": "previews/cement-mixer.board.png"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "adventure-bike.wreck.side.32.png",
+ "cell": {
+  "width": 76,
+  "height": 55
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50132,
+  "y": 0.968
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-motorcycles-adventure-bike-side-epave",
+  "model": "warlike-moto-adventure-bike",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "d539509fd192cd6ec9987d6267d6ece53f161102513b0cd7f475cce8288853f6",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50132,
+   "y": 0.968
+  },
+  "pivotPx": [
+   38.1,
+   53.24
+  ],
+  "materials": {
+   "mask": "../masks/damaged/adventure-bike.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-moto-adventure-bike.destroyed.side.32"
+ }
+}

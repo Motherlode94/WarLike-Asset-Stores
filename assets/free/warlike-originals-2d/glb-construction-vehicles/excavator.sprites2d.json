@@ -1,0 +1,2920 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-excavator",
+ "name": "Pelle sur chenilles",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/excavator.glb",
+  "sha256": "4af260d03a7e6d39ddce52a267c01a08893385e815862b7eafe32d1a300c059c",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/excavator.glb",
+  "destroyedSha256": "aa05571940b843aa6c4564355105f37150f8bee3cb2e975bc599d194e02cd824",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/excavator.glb",
+  "damagedLightSha256": "f283fb7922220ad4e2a6e447bc197967910878c83a02acb1eed4b03eea9ed8ff"
+ },
+ "sizeMeters": {
+  "width": 3.034,
+  "height": 4.679,
+  "length": 9.666
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "tool",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Slew",
+    "Dig"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Wheel_L6",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Wheel_R6",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.9599999999999997,
+   "loop": true,
+   "fps": 4.082,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Wheel_L6",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Wheel_R6",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Slew": {
+   "duration": 8,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 16,
+   "nodes": [
+    "Upper"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Dig": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Boom",
+    "Stick",
+    "Bucket"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/excavator.static.top.64.png",
+   "mask": "masks/top/excavator.static.top.64.materials.png",
+   "json": "top/excavator.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    908,
+    908
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 140749,
+   "pivotPx": [
+    453.2,
+    453.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/excavator.static.top.32.png",
+   "mask": "masks/top/excavator.static.top.32.materials.png",
+   "json": "top/excavator.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    454,
+    454
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 110679,
+   "pivotPx": [
+    226.6,
+    226.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/excavator.static.iso.64.png",
+   "mask": "masks/iso/excavator.static.iso.64.materials.png",
+   "json": "iso/excavator.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    908,
+    604
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 271300,
+   "pivotPx": [
+    453.2,
+    423.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/excavator.static.iso.32.png",
+   "mask": "masks/iso/excavator.static.iso.32.materials.png",
+   "json": "iso/excavator.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    454,
+    302
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 181359,
+   "pivotPx": [
+    226.6,
+    211.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/excavator.static.side.64.png",
+   "mask": "masks/side/excavator.static.side.64.materials.png",
+   "json": "side/excavator.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    908,
+    304
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 57288,
+   "pivotPx": [
+    454.9,
+    302.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/excavator.static.side.32.png",
+   "mask": "masks/side/excavator.static.side.32.materials.png",
+   "json": "side/excavator.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    454,
+    152
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 43076,
+   "pivotPx": [
+    227.4,
+    151.0
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p1.png",
+   "mask": "masks/animations/excavator.top.64.p1.materials.png",
+   "json": "animations/excavator.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 7,
+   "bytes": 70877,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p2.png",
+   "mask": "masks/animations/excavator.top.64.p2.materials.png",
+   "json": "animations/excavator.top.64.p2.sprites.json",
+   "clips": [
+    "Slew_e"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 326605,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p3.png",
+   "mask": "masks/animations/excavator.top.64.p3.materials.png",
+   "json": "animations/excavator.top.64.p3.sprites.json",
+   "clips": [
+    "Dig_e"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 165029,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p4.png",
+   "mask": "masks/animations/excavator.top.64.p4.materials.png",
+   "json": "animations/excavator.top.64.p4.sprites.json",
+   "clips": [
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 78945,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p5.png",
+   "mask": "masks/animations/excavator.top.64.p5.materials.png",
+   "json": "animations/excavator.top.64.p5.sprites.json",
+   "clips": [
+    "Slew_se"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 270292,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p6.png",
+   "mask": "masks/animations/excavator.top.64.p6.materials.png",
+   "json": "animations/excavator.top.64.p6.sprites.json",
+   "clips": [
+    "Dig_se"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 306198,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p7.png",
+   "mask": "masks/animations/excavator.top.64.p7.materials.png",
+   "json": "animations/excavator.top.64.p7.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 76328,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p8.png",
+   "mask": "masks/animations/excavator.top.64.p8.materials.png",
+   "json": "animations/excavator.top.64.p8.sprites.json",
+   "clips": [
+    "Slew_s"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 332576,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p9.png",
+   "mask": "masks/animations/excavator.top.64.p9.materials.png",
+   "json": "animations/excavator.top.64.p9.sprites.json",
+   "clips": [
+    "Dig_s"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 173459,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p10.png",
+   "mask": "masks/animations/excavator.top.64.p10.materials.png",
+   "json": "animations/excavator.top.64.p10.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 106030,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p11.png",
+   "mask": "masks/animations/excavator.top.64.p11.materials.png",
+   "json": "animations/excavator.top.64.p11.sprites.json",
+   "clips": [
+    "Slew_sw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 267133,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p12.png",
+   "mask": "masks/animations/excavator.top.64.p12.materials.png",
+   "json": "animations/excavator.top.64.p12.sprites.json",
+   "clips": [
+    "Dig_sw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 264494,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p13.png",
+   "mask": "masks/animations/excavator.top.64.p13.materials.png",
+   "json": "animations/excavator.top.64.p13.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 73560,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p14.png",
+   "mask": "masks/animations/excavator.top.64.p14.materials.png",
+   "json": "animations/excavator.top.64.p14.sprites.json",
+   "clips": [
+    "Slew_w"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 324223,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p15.png",
+   "mask": "masks/animations/excavator.top.64.p15.materials.png",
+   "json": "animations/excavator.top.64.p15.sprites.json",
+   "clips": [
+    "Dig_w"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 167149,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p16.png",
+   "mask": "masks/animations/excavator.top.64.p16.materials.png",
+   "json": "animations/excavator.top.64.p16.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 75967,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p17.png",
+   "mask": "masks/animations/excavator.top.64.p17.materials.png",
+   "json": "animations/excavator.top.64.p17.sprites.json",
+   "clips": [
+    "Slew_nw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 268521,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p18.png",
+   "mask": "masks/animations/excavator.top.64.p18.materials.png",
+   "json": "animations/excavator.top.64.p18.sprites.json",
+   "clips": [
+    "Dig_nw"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 294780,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p19.png",
+   "mask": "masks/animations/excavator.top.64.p19.materials.png",
+   "json": "animations/excavator.top.64.p19.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 7,
+   "bytes": 74638,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p20.png",
+   "mask": "masks/animations/excavator.top.64.p20.materials.png",
+   "json": "animations/excavator.top.64.p20.sprites.json",
+   "clips": [
+    "Slew_n"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 333359,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p21.png",
+   "mask": "masks/animations/excavator.top.64.p21.materials.png",
+   "json": "animations/excavator.top.64.p21.sprites.json",
+   "clips": [
+    "Dig_n"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 173735,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p22.png",
+   "mask": "masks/animations/excavator.top.64.p22.materials.png",
+   "json": "animations/excavator.top.64.p22.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 7,
+   "bytes": 103058,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p23.png",
+   "mask": "masks/animations/excavator.top.64.p23.materials.png",
+   "json": "animations/excavator.top.64.p23.sprites.json",
+   "clips": [
+    "Slew_ne"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 268751,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.top.64.p24.png",
+   "mask": "masks/animations/excavator.top.64.p24.materials.png",
+   "json": "animations/excavator.top.64.p24.sprites.json",
+   "clips": [
+    "Dig_ne"
+   ],
+   "cell": [
+    1026,
+    1026
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 263855,
+   "pivotPx": [
+    513.2,
+    513.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p1.png",
+   "mask": "masks/animations/excavator.top.32.p1.materials.png",
+   "json": "animations/excavator.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Slew_e"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 237891,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p2.png",
+   "mask": "masks/animations/excavator.top.32.p2.materials.png",
+   "json": "animations/excavator.top.32.p2.sprites.json",
+   "clips": [
+    "Dig_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Slew_se"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 30,
+   "bytes": 328640,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p3.png",
+   "mask": "masks/animations/excavator.top.32.p3.materials.png",
+   "json": "animations/excavator.top.32.p3.sprites.json",
+   "clips": [
+    "Dig_se",
+    "Idle_s",
+    "Drive_s"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 202000,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p4.png",
+   "mask": "masks/animations/excavator.top.32.p4.materials.png",
+   "json": "animations/excavator.top.32.p4.sprites.json",
+   "clips": [
+    "Reverse_s",
+    "Slew_s"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 239242,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p5.png",
+   "mask": "masks/animations/excavator.top.32.p5.materials.png",
+   "json": "animations/excavator.top.32.p5.sprites.json",
+   "clips": [
+    "Dig_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 123989,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p6.png",
+   "mask": "masks/animations/excavator.top.32.p6.materials.png",
+   "json": "animations/excavator.top.32.p6.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 7,
+   "bytes": 65322,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p7.png",
+   "mask": "masks/animations/excavator.top.32.p7.materials.png",
+   "json": "animations/excavator.top.32.p7.sprites.json",
+   "clips": [
+    "Slew_sw",
+    "Dig_sw"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 352220,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p8.png",
+   "mask": "masks/animations/excavator.top.32.p8.materials.png",
+   "json": "animations/excavator.top.32.p8.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Slew_w"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 234603,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p9.png",
+   "mask": "masks/animations/excavator.top.32.p9.materials.png",
+   "json": "animations/excavator.top.32.p9.sprites.json",
+   "clips": [
+    "Dig_w",
+    "Idle_nw",
+    "Drive_nw"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 148480,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p10.png",
+   "mask": "masks/animations/excavator.top.32.p10.materials.png",
+   "json": "animations/excavator.top.32.p10.sprites.json",
+   "clips": [
+    "Reverse_nw",
+    "Slew_nw"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 238989,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p11.png",
+   "mask": "masks/animations/excavator.top.32.p11.materials.png",
+   "json": "animations/excavator.top.32.p11.sprites.json",
+   "clips": [
+    "Dig_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 174627,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p12.png",
+   "mask": "masks/animations/excavator.top.32.p12.materials.png",
+   "json": "animations/excavator.top.32.p12.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Slew_n",
+    "Dig_n"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 30,
+   "bytes": 326781,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p13.png",
+   "mask": "masks/animations/excavator.top.32.p13.materials.png",
+   "json": "animations/excavator.top.32.p13.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Slew_ne"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 238929,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.top.32.p14.png",
+   "mask": "masks/animations/excavator.top.32.p14.materials.png",
+   "json": "animations/excavator.top.32.p14.sprites.json",
+   "clips": [
+    "Dig_ne"
+   ],
+   "cell": [
+    513,
+    513
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 159025,
+   "pivotPx": [
+    256.6,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p1.png",
+   "mask": "masks/animations/excavator.iso.64.p1.materials.png",
+   "json": "animations/excavator.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 180724,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p2.png",
+   "mask": "masks/animations/excavator.iso.64.p2.materials.png",
+   "json": "animations/excavator.iso.64.p2.sprites.json",
+   "clips": [
+    "Slew_e"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 367969,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p3.png",
+   "mask": "masks/animations/excavator.iso.64.p3.materials.png",
+   "json": "animations/excavator.iso.64.p3.sprites.json",
+   "clips": [
+    "Dig_e"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 442128,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p4.png",
+   "mask": "masks/animations/excavator.iso.64.p4.materials.png",
+   "json": "animations/excavator.iso.64.p4.sprites.json",
+   "clips": [
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 196853,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p5.png",
+   "mask": "masks/animations/excavator.iso.64.p5.materials.png",
+   "json": "animations/excavator.iso.64.p5.sprites.json",
+   "clips": [
+    "Slew_se"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 336363,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p6.png",
+   "mask": "masks/animations/excavator.iso.64.p6.materials.png",
+   "json": "animations/excavator.iso.64.p6.sprites.json",
+   "clips": [
+    "Dig_se"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 455438,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p7.png",
+   "mask": "masks/animations/excavator.iso.64.p7.materials.png",
+   "json": "animations/excavator.iso.64.p7.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 62816,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p8.png",
+   "mask": "masks/animations/excavator.iso.64.p8.materials.png",
+   "json": "animations/excavator.iso.64.p8.sprites.json",
+   "clips": [
+    "Slew_s"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 291295,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p9.png",
+   "mask": "masks/animations/excavator.iso.64.p9.materials.png",
+   "json": "animations/excavator.iso.64.p9.sprites.json",
+   "clips": [
+    "Dig_s"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 142014,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p10.png",
+   "mask": "masks/animations/excavator.iso.64.p10.materials.png",
+   "json": "animations/excavator.iso.64.p10.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 183346,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p11.png",
+   "mask": "masks/animations/excavator.iso.64.p11.materials.png",
+   "json": "animations/excavator.iso.64.p11.sprites.json",
+   "clips": [
+    "Slew_sw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 319217,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p12.png",
+   "mask": "masks/animations/excavator.iso.64.p12.materials.png",
+   "json": "animations/excavator.iso.64.p12.sprites.json",
+   "clips": [
+    "Dig_sw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 431972,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p13.png",
+   "mask": "masks/animations/excavator.iso.64.p13.materials.png",
+   "json": "animations/excavator.iso.64.p13.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 172268,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p14.png",
+   "mask": "masks/animations/excavator.iso.64.p14.materials.png",
+   "json": "animations/excavator.iso.64.p14.sprites.json",
+   "clips": [
+    "Slew_w"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 346484,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p15.png",
+   "mask": "masks/animations/excavator.iso.64.p15.materials.png",
+   "json": "animations/excavator.iso.64.p15.sprites.json",
+   "clips": [
+    "Dig_w"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 445631,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p16.png",
+   "mask": "masks/animations/excavator.iso.64.p16.materials.png",
+   "json": "animations/excavator.iso.64.p16.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 181654,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p17.png",
+   "mask": "masks/animations/excavator.iso.64.p17.materials.png",
+   "json": "animations/excavator.iso.64.p17.sprites.json",
+   "clips": [
+    "Slew_nw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 320983,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p18.png",
+   "mask": "masks/animations/excavator.iso.64.p18.materials.png",
+   "json": "animations/excavator.iso.64.p18.sprites.json",
+   "clips": [
+    "Dig_nw"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 443002,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p19.png",
+   "mask": "masks/animations/excavator.iso.64.p19.materials.png",
+   "json": "animations/excavator.iso.64.p19.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Slew_n"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 317199,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p20.png",
+   "mask": "masks/animations/excavator.iso.64.p20.materials.png",
+   "json": "animations/excavator.iso.64.p20.sprites.json",
+   "clips": [
+    "Dig_n"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 133873,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p21.png",
+   "mask": "masks/animations/excavator.iso.64.p21.materials.png",
+   "json": "animations/excavator.iso.64.p21.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 193442,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p22.png",
+   "mask": "masks/animations/excavator.iso.64.p22.materials.png",
+   "json": "animations/excavator.iso.64.p22.sprites.json",
+   "clips": [
+    "Slew_ne"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 342374,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.iso.64.p23.png",
+   "mask": "masks/animations/excavator.iso.64.p23.materials.png",
+   "json": "animations/excavator.iso.64.p23.sprites.json",
+   "clips": [
+    "Dig_ne"
+   ],
+   "cell": [
+    1026,
+    684
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 451938,
+   "pivotPx": [
+    513.2,
+    457.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p1.png",
+   "mask": "masks/animations/excavator.iso.32.p1.materials.png",
+   "json": "animations/excavator.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 111646,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p2.png",
+   "mask": "masks/animations/excavator.iso.32.p2.materials.png",
+   "json": "animations/excavator.iso.32.p2.sprites.json",
+   "clips": [
+    "Slew_e"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 254715,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p3.png",
+   "mask": "masks/animations/excavator.iso.32.p3.materials.png",
+   "json": "animations/excavator.iso.32.p3.sprites.json",
+   "clips": [
+    "Dig_e",
+    "Idle_se"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 306243,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p4.png",
+   "mask": "masks/animations/excavator.iso.32.p4.materials.png",
+   "json": "animations/excavator.iso.32.p4.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Slew_se"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 294479,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p5.png",
+   "mask": "masks/animations/excavator.iso.32.p5.materials.png",
+   "json": "animations/excavator.iso.32.p5.sprites.json",
+   "clips": [
+    "Dig_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 292251,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p6.png",
+   "mask": "masks/animations/excavator.iso.32.p6.materials.png",
+   "json": "animations/excavator.iso.32.p6.sprites.json",
+   "clips": [
+    "Slew_s",
+    "Dig_s"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 312733,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p7.png",
+   "mask": "masks/animations/excavator.iso.32.p7.materials.png",
+   "json": "animations/excavator.iso.32.p7.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 109920,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p8.png",
+   "mask": "masks/animations/excavator.iso.32.p8.materials.png",
+   "json": "animations/excavator.iso.32.p8.sprites.json",
+   "clips": [
+    "Slew_sw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 233377,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p9.png",
+   "mask": "masks/animations/excavator.iso.32.p9.materials.png",
+   "json": "animations/excavator.iso.32.p9.sprites.json",
+   "clips": [
+    "Dig_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 286783,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p10.png",
+   "mask": "masks/animations/excavator.iso.32.p10.materials.png",
+   "json": "animations/excavator.iso.32.p10.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Slew_w"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 301819,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p11.png",
+   "mask": "masks/animations/excavator.iso.32.p11.materials.png",
+   "json": "animations/excavator.iso.32.p11.sprites.json",
+   "clips": [
+    "Dig_w",
+    "Idle_nw",
+    "Drive_nw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 349806,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p12.png",
+   "mask": "masks/animations/excavator.iso.32.p12.materials.png",
+   "json": "animations/excavator.iso.32.p12.sprites.json",
+   "clips": [
+    "Reverse_nw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 105500,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p13.png",
+   "mask": "masks/animations/excavator.iso.32.p13.materials.png",
+   "json": "animations/excavator.iso.32.p13.sprites.json",
+   "clips": [
+    "Slew_nw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 240785,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p14.png",
+   "mask": "masks/animations/excavator.iso.32.p14.materials.png",
+   "json": "animations/excavator.iso.32.p14.sprites.json",
+   "clips": [
+    "Dig_nw"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 258404,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p15.png",
+   "mask": "masks/animations/excavator.iso.32.p15.materials.png",
+   "json": "animations/excavator.iso.32.p15.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Slew_n",
+    "Dig_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 26,
+   "bytes": 347275,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p16.png",
+   "mask": "masks/animations/excavator.iso.32.p16.materials.png",
+   "json": "animations/excavator.iso.32.p16.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 118438,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p17.png",
+   "mask": "masks/animations/excavator.iso.32.p17.materials.png",
+   "json": "animations/excavator.iso.32.p17.sprites.json",
+   "clips": [
+    "Slew_ne"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 260001,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.iso.32.p18.png",
+   "mask": "masks/animations/excavator.iso.32.p18.materials.png",
+   "json": "animations/excavator.iso.32.p18.sprites.json",
+   "clips": [
+    "Dig_ne"
+   ],
+   "cell": [
+    513,
+    342
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 277326,
+   "pivotPx": [
+    256.6,
+    228.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.side.64.p1.png",
+   "mask": "masks/animations/excavator.side.64.p1.materials.png",
+   "json": "animations/excavator.side.64.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Slew_right",
+    "Dig_right",
+    "Idle_left"
+   ],
+   "cell": [
+    1026,
+    356
+   ],
+   "columns": 3,
+   "rows": 10,
+   "cells": 29,
+   "bytes": 662658,
+   "pivotPx": [
+    512.9,
+    354.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/excavator.side.64.p2.png",
+   "mask": "masks/animations/excavator.side.64.p2.materials.png",
+   "json": "animations/excavator.side.64.p2.sprites.json",
+   "clips": [
+    "Drive_left",
+    "Reverse_left",
+    "Slew_left",
+    "Dig_left"
+   ],
+   "cell": [
+    1026,
+    356
+   ],
+   "columns": 3,
+   "rows": 10,
+   "cells": 30,
+   "bytes": 656148,
+   "pivotPx": [
+    512.9,
+    354.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p1.png",
+   "mask": "masks/animations/excavator.side.32.p1.materials.png",
+   "json": "animations/excavator.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 80657,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p2.png",
+   "mask": "masks/animations/excavator.side.32.p2.materials.png",
+   "json": "animations/excavator.side.32.p2.sprites.json",
+   "clips": [
+    "Reverse_right"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 80669,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p3.png",
+   "mask": "masks/animations/excavator.side.32.p3.materials.png",
+   "json": "animations/excavator.side.32.p3.sprites.json",
+   "clips": [
+    "Slew_right"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 5,
+   "cells": 9,
+   "bytes": 182986,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p4.png",
+   "mask": "masks/animations/excavator.side.32.p4.materials.png",
+   "json": "animations/excavator.side.32.p4.sprites.json",
+   "clips": [
+    "Dig_right"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 259037,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p5.png",
+   "mask": "masks/animations/excavator.side.32.p5.materials.png",
+   "json": "animations/excavator.side.32.p5.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Drive_left"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 79028,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p6.png",
+   "mask": "masks/animations/excavator.side.32.p6.materials.png",
+   "json": "animations/excavator.side.32.p6.sprites.json",
+   "clips": [
+    "Reverse_left"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 79095,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p7.png",
+   "mask": "masks/animations/excavator.side.32.p7.materials.png",
+   "json": "animations/excavator.side.32.p7.sprites.json",
+   "clips": [
+    "Slew_left"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 2,
+   "rows": 5,
+   "cells": 9,
+   "bytes": 179417,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/excavator.side.32.p8.png",
+   "mask": "masks/animations/excavator.side.32.p8.materials.png",
+   "json": "animations/excavator.side.32.p8.sprites.json",
+   "clips": [
+    "Dig_left"
+   ],
+   "cell": [
+    513,
+    178
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 261770,
+   "pivotPx": [
+    256.4,
+    177.0
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.wreck.top.64.png",
+   "mask": "masks/damaged/excavator.wreck.top.64.materials.png",
+   "json": "damaged/excavator.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    908,
+    908
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 107222,
+   "pivotPx": [
+    453.2,
+    453.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.wreck.top.32.png",
+   "mask": "masks/damaged/excavator.wreck.top.32.materials.png",
+   "json": "damaged/excavator.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    454,
+    454
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 80210,
+   "pivotPx": [
+    226.6,
+    226.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.wreck.iso.64.png",
+   "mask": "masks/damaged/excavator.wreck.iso.64.materials.png",
+   "json": "damaged/excavator.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    908,
+    604
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 213662,
+   "pivotPx": [
+    453.2,
+    423.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.wreck.iso.32.png",
+   "mask": "masks/damaged/excavator.wreck.iso.32.materials.png",
+   "json": "damaged/excavator.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    454,
+    302
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 135720,
+   "pivotPx": [
+    226.6,
+    211.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.wreck.side.64.png",
+   "mask": "masks/damaged/excavator.wreck.side.64.materials.png",
+   "json": "damaged/excavator.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    908,
+    286
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 41104,
+   "pivotPx": [
+    454.9,
+    284.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.wreck.side.32.png",
+   "mask": "masks/damaged/excavator.wreck.side.32.materials.png",
+   "json": "damaged/excavator.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    454,
+    143
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28817,
+   "pivotPx": [
+    227.4,
+    142.0
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.damaged.top.64.png",
+   "mask": "masks/damaged/excavator.damaged.top.64.materials.png",
+   "json": "damaged/excavator.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    908,
+    908
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 137644,
+   "pivotPx": [
+    453.2,
+    453.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.damaged.top.32.png",
+   "mask": "masks/damaged/excavator.damaged.top.32.materials.png",
+   "json": "damaged/excavator.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    454,
+    454
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 109632,
+   "pivotPx": [
+    226.6,
+    226.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.damaged.iso.64.png",
+   "mask": "masks/damaged/excavator.damaged.iso.64.materials.png",
+   "json": "damaged/excavator.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    908,
+    604
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 266573,
+   "pivotPx": [
+    453.2,
+    423.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.damaged.iso.32.png",
+   "mask": "masks/damaged/excavator.damaged.iso.32.materials.png",
+   "json": "damaged/excavator.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    454,
+    302
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 175959,
+   "pivotPx": [
+    226.6,
+    211.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/excavator.damaged.side.64.png",
+   "mask": "masks/damaged/excavator.damaged.side.64.materials.png",
+   "json": "damaged/excavator.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    908,
+    304
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 56360,
+   "pivotPx": [
+    454.9,
+    302.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/excavator.damaged.side.32.png",
+   "mask": "masks/damaged/excavator.damaged.side.32.materials.png",
+   "json": "damaged/excavator.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    454,
+    152
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 41209,
+   "pivotPx": [
+    227.4,
+    151.0
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/excavator.png",
+  "board": "previews/excavator.board.png"
+ }
+}

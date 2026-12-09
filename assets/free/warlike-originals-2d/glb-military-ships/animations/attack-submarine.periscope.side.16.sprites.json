@@ -1,0 +1,193 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "attack-submarine.periscope.side.16.png",
+ "cell": {
+  "width": 14,
+  "height": 86
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "PeriscopeRaise_right",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 8,
+     "rows": 2,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "PeriscopeRaise_left",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 8,
+     "rows": 2,
+     "sequence": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.52,
+  "y": 0.50547
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-attack-submarine-periscope-side",
+  "model": "warlike-ship-attack-submarine",
+  "layer": "periscope",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "6250dc9cc5aa2d060e26571479d6cff71b01d9dbf2f2031321893274eb640534",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.52,
+   "y": 0.50547
+  },
+  "pivotPx": [
+   7.28,
+   43.47
+  ],
+  "materials": {
+   "mask": "../masks/animations/attack-submarine.periscope.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-attack-submarine.periscope.side.16"
+ },
+ "sockets": {
+  "periscope": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 10.5,
+      "y": 33.1,
+      "angle": 0.0
+     }
+    ],
+    "PeriscopeRaise_right": [
+     {
+      "x": 10.5,
+      "y": 33.1,
+      "angle": 0.0
+     },
+     {
+      "x": 10.5,
+      "y": 25.9,
+      "angle": 0.0
+     },
+     {
+      "x": 10.5,
+      "y": 18.7,
+      "angle": 0.0
+     },
+     {
+      "x": 10.5,
+      "y": 11.5,
+      "angle": 0.0
+     },
+     {
+      "x": 10.5,
+      "y": 4.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 4.1,
+      "y": 33.1,
+      "angle": 180.0
+     }
+    ],
+    "PeriscopeRaise_left": [
+     {
+      "x": 4.1,
+      "y": 33.1,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 25.9,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 18.7,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 11.5,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 4.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "carbine-m-suppressed.wreck.side.256.png",
+ "cell": {
+  "width": 314,
+  "height": 66
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49943,
+  "y": 0.435
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-carbine-m-suppressed-side-epave",
+  "model": "warlike-weapon-carbine-m-suppressed",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "1b52c8ab338dd14e304813979c925ee73140d46838715454fff62894f574b2ce",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49943,
+   "y": 0.435
+  },
+  "pivotPx": [
+   156.82,
+   28.71
+  ],
+  "materials": {
+   "mask": "../masks/damaged/carbine-m-suppressed.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-carbine-m-suppressed.destroyed.side.256"
+ }
+}

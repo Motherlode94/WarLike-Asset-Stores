@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "cargo-hexacopter.damaged.side.64.png",
+ "cell": {
+  "width": 172,
+  "height": 94
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49907,
+  "y": 0.97436
+ },
+ "warlikeOriginals": {
+  "id": "warlike-drone-cargo-hexacopter.damagedlight.side.64",
+  "model": "warlike-drone-cargo-hexacopter",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "0b52f3cc3de0996798353894155a004fd42e64734e8b16bd5abe0e9ecfac04e1",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49907,
+   "y": 0.97436
+  },
+  "pivotPx": [
+   85.84,
+   91.59
+  ],
+  "materials": {
+   "mask": "../masks/damaged/cargo-hexacopter.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

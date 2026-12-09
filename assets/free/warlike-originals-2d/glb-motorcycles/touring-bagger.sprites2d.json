@@ -1,0 +1,1067 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-moto-touring-bagger",
+ "name": "Routière",
+ "kind": "motorcycles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/motorcycles/metadata.json",
+  "glb": "./assets/free/warlike/motorcycles/touring-bagger.glb",
+  "sha256": "9b6b71595adde6e306291971719eb9d59de6567007f6d3b1842a938128f8fc16",
+  "destroyed": "./assets/free/warlike/motorcycles/damaged/touring-bagger.glb",
+  "destroyedSha256": "9e77e55bb06bdd16a40d04fd8b05afd3ed5c4c8deeeef78af10ac8d2d112f0c1",
+  "damagedLight": "./assets/free/warlike/motorcycles/damaged-light/touring-bagger.glb",
+  "damagedLightSha256": "c2d7df00cbec5ce1553d9ea3157d8d4efd70d629b0334a094965e008611b88d9"
+ },
+ "sizeMeters": {
+  "width": 0.84,
+  "height": 1.493,
+  "length": 2.379
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine rides, leans and moves the motorcycle",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/motorcycles/metadata.json#palettes",
+  "names": [
+   "couleur · rouge",
+   "couleur · noir",
+   "couleur · bleu",
+   "couleur · vert",
+   "couleur · jaune",
+   "couleur · orange",
+   "couleur · blanc",
+   "couleur · argent",
+   "couleur · bordeaux",
+   "couleur · sable"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "hand_r",
+    "hand_l",
+    "light",
+    "exhaust",
+    "foot_r",
+    "foot_l",
+    "rider",
+    "pillion",
+    "camera_chase",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "KickstandDown"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 0.6,
+   "loop": true,
+   "fps": 13.333,
+   "frames": 8,
+   "nodes": [
+    "Wheel_F",
+    "Wheel_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_F",
+    "Wheel_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "KickstandDown": {
+   "duration": 0.3,
+   "loop": false,
+   "fps": 13.333,
+   "frames": 5,
+   "nodes": [
+    "Kickstand"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/touring-bagger.static.top.64.png",
+   "mask": "masks/top/touring-bagger.static.top.64.materials.png",
+   "json": "top/touring-bagger.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    160,
+    160
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71902,
+   "pivotPx": [
+    79.9,
+    79.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/touring-bagger.static.top.32.png",
+   "mask": "masks/top/touring-bagger.static.top.32.materials.png",
+   "json": "top/touring-bagger.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    80,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36597,
+   "pivotPx": [
+    39.9,
+    39.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/touring-bagger.static.iso.64.png",
+   "mask": "masks/iso/touring-bagger.static.iso.64.materials.png",
+   "json": "iso/touring-bagger.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    160,
+    134
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 95287,
+   "pivotPx": [
+    79.9,
+    102.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/touring-bagger.static.iso.32.png",
+   "mask": "masks/iso/touring-bagger.static.iso.32.materials.png",
+   "json": "iso/touring-bagger.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    80,
+    67
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44761,
+   "pivotPx": [
+    39.9,
+    51.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/touring-bagger.static.side.64.png",
+   "mask": "masks/side/touring-bagger.static.side.64.materials.png",
+   "json": "side/touring-bagger.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    158,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 24585,
+   "pivotPx": [
+    79.7,
+    97.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/touring-bagger.static.side.32.png",
+   "mask": "masks/side/touring-bagger.static.side.32.materials.png",
+   "json": "side/touring-bagger.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    79,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13592,
+   "pivotPx": [
+    39.9,
+    48.6
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/touring-bagger.top.64.png",
+   "mask": "masks/animations/touring-bagger.top.64.materials.png",
+   "json": "animations/touring-bagger.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    160,
+    160
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 49,
+   "bytes": 201649,
+   "pivotPx": [
+    79.9,
+    79.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/touring-bagger.top.32.png",
+   "mask": "masks/animations/touring-bagger.top.32.materials.png",
+   "json": "animations/touring-bagger.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    80,
+    80
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 112839,
+   "pivotPx": [
+    39.9,
+    39.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/touring-bagger.iso.64.png",
+   "mask": "masks/animations/touring-bagger.iso.64.materials.png",
+   "json": "animations/touring-bagger.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    160,
+    134
+   ],
+   "columns": 10,
+   "rows": 12,
+   "cells": 112,
+   "bytes": 437030,
+   "pivotPx": [
+    79.9,
+    102.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/touring-bagger.iso.32.png",
+   "mask": "masks/animations/touring-bagger.iso.32.materials.png",
+   "json": "animations/touring-bagger.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    80,
+    67
+   ],
+   "columns": 10,
+   "rows": 12,
+   "cells": 112,
+   "bytes": 229182,
+   "pivotPx": [
+    39.9,
+    51.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/touring-bagger.side.64.png",
+   "mask": "masks/animations/touring-bagger.side.64.materials.png",
+   "json": "animations/touring-bagger.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "KickstandDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "KickstandDown_left"
+   ],
+   "cell": [
+    158,
+    106
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 169843,
+   "pivotPx": [
+    79.7,
+    97.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/touring-bagger.side.32.png",
+   "mask": "masks/animations/touring-bagger.side.32.materials.png",
+   "json": "animations/touring-bagger.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "KickstandDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "KickstandDown_left"
+   ],
+   "cell": [
+    79,
+    53
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 103008,
+   "pivotPx": [
+    39.9,
+    48.6
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.wreck.top.64.png",
+   "mask": "masks/damaged/touring-bagger.wreck.top.64.materials.png",
+   "json": "damaged/touring-bagger.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    160,
+    160
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 52247,
+   "pivotPx": [
+    79.9,
+    79.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.wreck.top.32.png",
+   "mask": "masks/damaged/touring-bagger.wreck.top.32.materials.png",
+   "json": "damaged/touring-bagger.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    80,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 28466,
+   "pivotPx": [
+    39.9,
+    39.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.wreck.iso.64.png",
+   "mask": "masks/damaged/touring-bagger.wreck.iso.64.materials.png",
+   "json": "damaged/touring-bagger.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    160,
+    134
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 75403,
+   "pivotPx": [
+    79.9,
+    102.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.wreck.iso.32.png",
+   "mask": "masks/damaged/touring-bagger.wreck.iso.32.materials.png",
+   "json": "damaged/touring-bagger.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    80,
+    67
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36870,
+   "pivotPx": [
+    39.9,
+    51.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.wreck.side.64.png",
+   "mask": "masks/damaged/touring-bagger.wreck.side.64.materials.png",
+   "json": "damaged/touring-bagger.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    158,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 20343,
+   "pivotPx": [
+    79.7,
+    97.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.wreck.side.32.png",
+   "mask": "masks/damaged/touring-bagger.wreck.side.32.materials.png",
+   "json": "damaged/touring-bagger.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    79,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11956,
+   "pivotPx": [
+    39.9,
+    48.6
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.damaged.top.64.png",
+   "mask": "masks/damaged/touring-bagger.damaged.top.64.materials.png",
+   "json": "damaged/touring-bagger.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    160,
+    160
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 72246,
+   "pivotPx": [
+    79.9,
+    79.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.damaged.top.32.png",
+   "mask": "masks/damaged/touring-bagger.damaged.top.32.materials.png",
+   "json": "damaged/touring-bagger.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    80,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36973,
+   "pivotPx": [
+    39.9,
+    39.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.damaged.iso.64.png",
+   "mask": "masks/damaged/touring-bagger.damaged.iso.64.materials.png",
+   "json": "damaged/touring-bagger.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    160,
+    134
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 94861,
+   "pivotPx": [
+    79.9,
+    102.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.damaged.iso.32.png",
+   "mask": "masks/damaged/touring-bagger.damaged.iso.32.materials.png",
+   "json": "damaged/touring-bagger.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    80,
+    67
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 44547,
+   "pivotPx": [
+    39.9,
+    51.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/touring-bagger.damaged.side.64.png",
+   "mask": "masks/damaged/touring-bagger.damaged.side.64.materials.png",
+   "json": "damaged/touring-bagger.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    158,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 24470,
+   "pivotPx": [
+    79.7,
+    97.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/touring-bagger.damaged.side.32.png",
+   "mask": "masks/damaged/touring-bagger.damaged.side.32.materials.png",
+   "json": "damaged/touring-bagger.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    79,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13542,
+   "pivotPx": [
+    39.9,
+    48.6
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/touring-bagger.png",
+  "board": "previews/touring-bagger.board.png"
+ }
+}

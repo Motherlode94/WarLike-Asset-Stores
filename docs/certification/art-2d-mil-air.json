@@ -1,0 +1,374 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-mil-air",
+ "collections": [
+  "glb-military-aircraft",
+  "glb-military-drones"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter, 64 units/m): no manual compensation"
+ },
+ "sources": {
+  "masters": "Engine branches airport / improve-air-naval",
+  "damagedLight": "art-3d-damaged-light b79925ab"
+ },
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 13,
+ "models": {
+  "warlike-aircraft-transport-helicopter": {
+   "entries": 20,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "75 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "3 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 37047 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-attack-helicopter": {
+   "entries": 18,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "58 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 35640 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-fighter-jet": {
+   "entries": 23,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "58 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "3 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 45995 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-cargo-plane": {
+   "entries": 38,
+   "checks": {
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true,
+    "top": true,
+    "recolour": true,
+    "iso": true
+   },
+   "failures": [],
+   "notes": [
+    "pages decode to 986 MB: certified in 3 projects (one per view)",
+    "10 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 148177 sprite pixels drawn",
+    "40 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "1 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 18189 sprite pixels drawn",
+    "42 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "2 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 36217 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-aircraft-recon-drone": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "40 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 48217 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-quadcopter": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "52 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 13496 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-fpv-drone": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "52 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 5820 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-cargo-hexacopter": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 17446 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-loitering-munition": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "26 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 16442 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-vtol-drone": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "78 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 15904 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-combat-robot": {
+   "entries": 15,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "124 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 28530 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-mule-robot": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "70 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 33657 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-drone-sea-drone": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "44 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 15473 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

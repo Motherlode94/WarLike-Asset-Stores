@@ -1,0 +1,2026 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-farm-combine-harvester",
+ "name": "Moissonneuse-batteuse",
+ "kind": "agricultural-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/agricultural-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/agricultural-vehicles/combine-harvester.glb",
+  "sha256": "b9f668d6cf3cfda8afe223a9291b7c86d42620189413d68fc6760efb1136d40f",
+  "destroyed": "./assets/free/warlike/agricultural-vehicles/damaged/combine-harvester.glb",
+  "destroyedSha256": "4aac5dea1389f5ff2902aab5f198a8b455fd016b050579b66c914bfdbbe3ab8a",
+  "damagedLight": "./assets/free/warlike/agricultural-vehicles/damaged-light/combine-harvester.glb",
+  "damagedLightSha256": "5f085aa726463d76ba3c0fa3929d6f028505e47a7889da9ae9cc49cd4b0a7af5"
+ },
+ "sizeMeters": {
+  "width": 6.48,
+  "height": 4.305,
+  "length": 10.212
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine and couples tractors, implements and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/agricultural-vehicles/metadata.json#palettes",
+  "names": [
+   "ferme · vert",
+   "ferme · rouge",
+   "ferme · bleu",
+   "ferme · orange",
+   "ferme · jaune",
+   "ferme · gris",
+   "ferme · blanc",
+   "ferme · bordeaux",
+   "ferme · turquoise",
+   "ferme · noir"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "cargo",
+    "unload",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "HeaderRaise",
+    "ReelSpin",
+    "AugerSwing"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 2.2,
+   "loop": true,
+   "fps": 3.636,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 3.08,
+   "loop": true,
+   "fps": 2.597,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "HeaderRaise": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "Header"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ReelSpin": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Reel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "AugerSwing": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Auger"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/combine-harvester.static.top.64.png",
+   "mask": "masks/top/combine-harvester.static.top.64.materials.png",
+   "json": "top/combine-harvester.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    832,
+    832
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 203928,
+   "pivotPx": [
+    416.6,
+    416.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/combine-harvester.static.top.32.png",
+   "mask": "masks/top/combine-harvester.static.top.32.materials.png",
+   "json": "top/combine-harvester.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    416,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 153100,
+   "pivotPx": [
+    208.3,
+    208.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/combine-harvester.static.iso.64.png",
+   "mask": "masks/iso/combine-harvester.static.iso.64.materials.png",
+   "json": "iso/combine-harvester.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    760,
+    556
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 293334,
+   "pivotPx": [
+    380.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/combine-harvester.static.iso.32.png",
+   "mask": "masks/iso/combine-harvester.static.iso.32.materials.png",
+   "json": "iso/combine-harvester.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    380,
+    278
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 211771,
+   "pivotPx": [
+    190.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/combine-harvester.static.side.64.png",
+   "mask": "masks/side/combine-harvester.static.side.64.materials.png",
+   "json": "side/combine-harvester.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    760,
+    282
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 44457,
+   "pivotPx": [
+    380.3,
+    276.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/combine-harvester.static.side.32.png",
+   "mask": "masks/side/combine-harvester.static.side.32.materials.png",
+   "json": "side/combine-harvester.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    380,
+    141
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 36133,
+   "pivotPx": [
+    190.1,
+    138.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p1.png",
+   "mask": "masks/animations/combine-harvester.top.64.p1.materials.png",
+   "json": "animations/combine-harvester.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "HeaderRaise_e"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 140786,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p2.png",
+   "mask": "masks/animations/combine-harvester.top.64.p2.materials.png",
+   "json": "animations/combine-harvester.top.64.p2.sprites.json",
+   "clips": [
+    "ReelSpin_e",
+    "AugerSwing_e",
+    "Idle_se"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 176761,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p3.png",
+   "mask": "masks/animations/combine-harvester.top.64.p3.materials.png",
+   "json": "animations/combine-harvester.top.64.p3.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "HeaderRaise_se"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 284602,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p4.png",
+   "mask": "masks/animations/combine-harvester.top.64.p4.materials.png",
+   "json": "animations/combine-harvester.top.64.p4.sprites.json",
+   "clips": [
+    "ReelSpin_se",
+    "AugerSwing_se",
+    "Idle_s"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 264635,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p5.png",
+   "mask": "masks/animations/combine-harvester.top.64.p5.materials.png",
+   "json": "animations/combine-harvester.top.64.p5.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "HeaderRaise_s"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 137146,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p6.png",
+   "mask": "masks/animations/combine-harvester.top.64.p6.materials.png",
+   "json": "animations/combine-harvester.top.64.p6.sprites.json",
+   "clips": [
+    "ReelSpin_s",
+    "AugerSwing_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 11,
+   "bytes": 177618,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p7.png",
+   "mask": "masks/animations/combine-harvester.top.64.p7.materials.png",
+   "json": "animations/combine-harvester.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "HeaderRaise_sw"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 269418,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p8.png",
+   "mask": "masks/animations/combine-harvester.top.64.p8.materials.png",
+   "json": "animations/combine-harvester.top.64.p8.sprites.json",
+   "clips": [
+    "ReelSpin_sw",
+    "AugerSwing_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 11,
+   "bytes": 256672,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p9.png",
+   "mask": "masks/animations/combine-harvester.top.64.p9.materials.png",
+   "json": "animations/combine-harvester.top.64.p9.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "HeaderRaise_w"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 139984,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p10.png",
+   "mask": "masks/animations/combine-harvester.top.64.p10.materials.png",
+   "json": "animations/combine-harvester.top.64.p10.sprites.json",
+   "clips": [
+    "ReelSpin_w",
+    "AugerSwing_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 11,
+   "bytes": 175053,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p11.png",
+   "mask": "masks/animations/combine-harvester.top.64.p11.materials.png",
+   "json": "animations/combine-harvester.top.64.p11.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "HeaderRaise_nw"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 280383,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p12.png",
+   "mask": "masks/animations/combine-harvester.top.64.p12.materials.png",
+   "json": "animations/combine-harvester.top.64.p12.sprites.json",
+   "clips": [
+    "ReelSpin_nw",
+    "AugerSwing_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 265186,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p13.png",
+   "mask": "masks/animations/combine-harvester.top.64.p13.materials.png",
+   "json": "animations/combine-harvester.top.64.p13.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "HeaderRaise_n"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 137818,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p14.png",
+   "mask": "masks/animations/combine-harvester.top.64.p14.materials.png",
+   "json": "animations/combine-harvester.top.64.p14.sprites.json",
+   "clips": [
+    "ReelSpin_n",
+    "AugerSwing_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 173950,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p15.png",
+   "mask": "masks/animations/combine-harvester.top.64.p15.materials.png",
+   "json": "animations/combine-harvester.top.64.p15.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "HeaderRaise_ne"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 262791,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.top.64.p16.png",
+   "mask": "masks/animations/combine-harvester.top.64.p16.materials.png",
+   "json": "animations/combine-harvester.top.64.p16.sprites.json",
+   "clips": [
+    "ReelSpin_ne",
+    "AugerSwing_ne"
+   ],
+   "cell": [
+    858,
+    858
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 11,
+   "bytes": 249674,
+   "pivotPx": [
+    428.6,
+    428.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p1.png",
+   "mask": "masks/animations/combine-harvester.top.32.p1.materials.png",
+   "json": "animations/combine-harvester.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "HeaderRaise_e",
+    "ReelSpin_e",
+    "AugerSwing_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 273368,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p2.png",
+   "mask": "masks/animations/combine-harvester.top.32.p2.materials.png",
+   "json": "animations/combine-harvester.top.32.p2.sprites.json",
+   "clips": [
+    "HeaderRaise_se",
+    "ReelSpin_se",
+    "AugerSwing_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "HeaderRaise_s",
+    "ReelSpin_s",
+    "AugerSwing_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 357459,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p3.png",
+   "mask": "masks/animations/combine-harvester.top.32.p3.materials.png",
+   "json": "animations/combine-harvester.top.32.p3.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "HeaderRaise_sw",
+    "ReelSpin_sw",
+    "AugerSwing_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 291891,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p4.png",
+   "mask": "masks/animations/combine-harvester.top.32.p4.materials.png",
+   "json": "animations/combine-harvester.top.32.p4.sprites.json",
+   "clips": [
+    "HeaderRaise_w",
+    "ReelSpin_w",
+    "AugerSwing_w",
+    "Idle_nw",
+    "Drive_nw"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 22,
+   "bytes": 206682,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p5.png",
+   "mask": "masks/animations/combine-harvester.top.32.p5.materials.png",
+   "json": "animations/combine-harvester.top.32.p5.sprites.json",
+   "clips": [
+    "Reverse_nw",
+    "Steer_nw",
+    "HeaderRaise_nw",
+    "ReelSpin_nw",
+    "AugerSwing_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 27,
+   "bytes": 298049,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p6.png",
+   "mask": "masks/animations/combine-harvester.top.32.p6.materials.png",
+   "json": "animations/combine-harvester.top.32.p6.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "HeaderRaise_n",
+    "ReelSpin_n",
+    "AugerSwing_n"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 160062,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.top.32.p7.png",
+   "mask": "masks/animations/combine-harvester.top.32.p7.materials.png",
+   "json": "animations/combine-harvester.top.32.p7.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "HeaderRaise_ne",
+    "ReelSpin_ne",
+    "AugerSwing_ne"
+   ],
+   "cell": [
+    429,
+    429
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 26,
+   "bytes": 271641,
+   "pivotPx": [
+    214.3,
+    214.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p1.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p1.materials.png",
+   "json": "animations/combine-harvester.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "HeaderRaise_e",
+    "ReelSpin_e",
+    "AugerSwing_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 677195,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p2.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p2.materials.png",
+   "json": "animations/combine-harvester.iso.64.p2.sprites.json",
+   "clips": [
+    "Steer_se",
+    "HeaderRaise_se",
+    "ReelSpin_se",
+    "AugerSwing_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "HeaderRaise_s"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 35,
+   "bytes": 584123,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p3.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p3.materials.png",
+   "json": "animations/combine-harvester.iso.64.p3.sprites.json",
+   "clips": [
+    "ReelSpin_s",
+    "AugerSwing_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "HeaderRaise_sw",
+    "ReelSpin_sw"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 605759,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p4.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p4.materials.png",
+   "json": "animations/combine-harvester.iso.64.p4.sprites.json",
+   "clips": [
+    "AugerSwing_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "HeaderRaise_w",
+    "ReelSpin_w",
+    "AugerSwing_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 31,
+   "bytes": 598133,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p5.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p5.materials.png",
+   "json": "animations/combine-harvester.iso.64.p5.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "HeaderRaise_nw",
+    "ReelSpin_nw",
+    "AugerSwing_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 580639,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p6.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p6.materials.png",
+   "json": "animations/combine-harvester.iso.64.p6.sprites.json",
+   "clips": [
+    "Steer_n",
+    "HeaderRaise_n",
+    "ReelSpin_n",
+    "AugerSwing_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "HeaderRaise_ne"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 34,
+   "bytes": 493974,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.iso.64.p7.png",
+   "mask": "masks/animations/combine-harvester.iso.64.p7.materials.png",
+   "json": "animations/combine-harvester.iso.64.p7.sprites.json",
+   "clips": [
+    "ReelSpin_ne",
+    "AugerSwing_ne"
+   ],
+   "cell": [
+    798,
+    556
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 11,
+   "bytes": 271062,
+   "pivotPx": [
+    398.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p1.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p1.materials.png",
+   "json": "animations/combine-harvester.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 175170,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p2.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p2.materials.png",
+   "json": "animations/combine-harvester.iso.32.p2.sprites.json",
+   "clips": [
+    "HeaderRaise_e",
+    "ReelSpin_e",
+    "AugerSwing_e",
+    "Idle_se",
+    "Drive_se"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 23,
+   "bytes": 322216,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p3.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p3.materials.png",
+   "json": "animations/combine-harvester.iso.32.p3.sprites.json",
+   "clips": [
+    "Reverse_se",
+    "Steer_se"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 201447,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p4.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p4.materials.png",
+   "json": "animations/combine-harvester.iso.32.p4.sprites.json",
+   "clips": [
+    "HeaderRaise_se",
+    "ReelSpin_se",
+    "AugerSwing_se"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 293318,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p5.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p5.materials.png",
+   "json": "animations/combine-harvester.iso.32.p5.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "HeaderRaise_s"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 96195,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p6.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p6.materials.png",
+   "json": "animations/combine-harvester.iso.32.p6.sprites.json",
+   "clips": [
+    "ReelSpin_s",
+    "AugerSwing_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 217871,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p7.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p7.materials.png",
+   "json": "animations/combine-harvester.iso.32.p7.sprites.json",
+   "clips": [
+    "Steer_sw",
+    "HeaderRaise_sw",
+    "ReelSpin_sw",
+    "AugerSwing_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 351717,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p8.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p8.materials.png",
+   "json": "animations/combine-harvester.iso.32.p8.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "HeaderRaise_w",
+    "ReelSpin_w"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 304657,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p9.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p9.materials.png",
+   "json": "animations/combine-harvester.iso.32.p9.sprites.json",
+   "clips": [
+    "AugerSwing_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 253363,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p10.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p10.materials.png",
+   "json": "animations/combine-harvester.iso.32.p10.sprites.json",
+   "clips": [
+    "HeaderRaise_nw",
+    "ReelSpin_nw",
+    "AugerSwing_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "HeaderRaise_n"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 30,
+   "bytes": 278520,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p11.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p11.materials.png",
+   "json": "animations/combine-harvester.iso.32.p11.sprites.json",
+   "clips": [
+    "ReelSpin_n",
+    "AugerSwing_n",
+    "Idle_ne",
+    "Drive_ne"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 194746,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.iso.32.p12.png",
+   "mask": "masks/animations/combine-harvester.iso.32.p12.materials.png",
+   "json": "animations/combine-harvester.iso.32.p12.sprites.json",
+   "clips": [
+    "Reverse_ne",
+    "Steer_ne",
+    "HeaderRaise_ne",
+    "ReelSpin_ne",
+    "AugerSwing_ne"
+   ],
+   "cell": [
+    399,
+    278
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 26,
+   "bytes": 336554,
+   "pivotPx": [
+    199.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combine-harvester.side.64.png",
+   "mask": "masks/animations/combine-harvester.side.64.materials.png",
+   "json": "animations/combine-harvester.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "HeaderRaise_right",
+    "ReelSpin_right",
+    "AugerSwing_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "HeaderRaise_left",
+    "ReelSpin_left",
+    "AugerSwing_left"
+   ],
+   "cell": [
+    796,
+    282
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 46,
+   "bytes": 521929,
+   "pivotPx": [
+    398.3,
+    276.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.side.32.p1.png",
+   "mask": "masks/animations/combine-harvester.side.32.p1.materials.png",
+   "json": "animations/combine-harvester.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "HeaderRaise_right",
+    "ReelSpin_right",
+    "AugerSwing_right"
+   ],
+   "cell": [
+    398,
+    141
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 23,
+   "bytes": 223752,
+   "pivotPx": [
+    199.1,
+    138.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combine-harvester.side.32.p2.png",
+   "mask": "masks/animations/combine-harvester.side.32.p2.materials.png",
+   "json": "animations/combine-harvester.side.32.p2.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "HeaderRaise_left",
+    "ReelSpin_left",
+    "AugerSwing_left"
+   ],
+   "cell": [
+    398,
+    141
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 23,
+   "bytes": 232586,
+   "pivotPx": [
+    199.1,
+    138.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.wreck.top.64.png",
+   "mask": "masks/damaged/combine-harvester.wreck.top.64.materials.png",
+   "json": "damaged/combine-harvester.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    832,
+    832
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 134127,
+   "pivotPx": [
+    416.6,
+    416.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.wreck.top.32.png",
+   "mask": "masks/damaged/combine-harvester.wreck.top.32.materials.png",
+   "json": "damaged/combine-harvester.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    416,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 104487,
+   "pivotPx": [
+    208.3,
+    208.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.wreck.iso.64.png",
+   "mask": "masks/damaged/combine-harvester.wreck.iso.64.materials.png",
+   "json": "damaged/combine-harvester.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    760,
+    556
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 225144,
+   "pivotPx": [
+    380.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.wreck.iso.32.png",
+   "mask": "masks/damaged/combine-harvester.wreck.iso.32.materials.png",
+   "json": "damaged/combine-harvester.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    380,
+    278
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 163703,
+   "pivotPx": [
+    190.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.wreck.side.64.png",
+   "mask": "masks/damaged/combine-harvester.wreck.side.64.materials.png",
+   "json": "damaged/combine-harvester.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    760,
+    282
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 35546,
+   "pivotPx": [
+    380.3,
+    276.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.wreck.side.32.png",
+   "mask": "masks/damaged/combine-harvester.wreck.side.32.materials.png",
+   "json": "damaged/combine-harvester.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    380,
+    141
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 26912,
+   "pivotPx": [
+    190.1,
+    138.4
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.damaged.top.64.png",
+   "mask": "masks/damaged/combine-harvester.damaged.top.64.materials.png",
+   "json": "damaged/combine-harvester.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    832,
+    832
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 189004,
+   "pivotPx": [
+    416.6,
+    416.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.damaged.top.32.png",
+   "mask": "masks/damaged/combine-harvester.damaged.top.32.materials.png",
+   "json": "damaged/combine-harvester.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    416,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 141994,
+   "pivotPx": [
+    208.3,
+    208.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.damaged.iso.64.png",
+   "mask": "masks/damaged/combine-harvester.damaged.iso.64.materials.png",
+   "json": "damaged/combine-harvester.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    760,
+    556
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 250740,
+   "pivotPx": [
+    380.6,
+    343.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.damaged.iso.32.png",
+   "mask": "masks/damaged/combine-harvester.damaged.iso.32.materials.png",
+   "json": "damaged/combine-harvester.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    380,
+    278
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 191921,
+   "pivotPx": [
+    190.3,
+    171.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combine-harvester.damaged.side.64.png",
+   "mask": "masks/damaged/combine-harvester.damaged.side.64.materials.png",
+   "json": "damaged/combine-harvester.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    760,
+    282
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38949,
+   "pivotPx": [
+    380.3,
+    276.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combine-harvester.damaged.side.32.png",
+   "mask": "masks/damaged/combine-harvester.damaged.side.32.materials.png",
+   "json": "damaged/combine-harvester.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    380,
+    141
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 30859,
+   "pivotPx": [
+    190.1,
+    138.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/combine-harvester.png",
+  "board": "previews/combine-harvester.board.png"
+ }
+}

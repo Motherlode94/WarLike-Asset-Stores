@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "mini-excavator.damaged.side.64.png",
+ "cell": {
+  "width": 456,
+  "height": 158
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50116,
+  "y": 0.97924
+ },
+ "warlikeOriginals": {
+  "id": "warlike-construction-mini-excavator.damagedlight.side.64",
+  "model": "warlike-construction-mini-excavator",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "30222703a2c21bf44ff5afc5c6e752ceb6e412d2f24c2b679e67fa3b7524d011",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50116,
+   "y": 0.97924
+  },
+  "pivotPx": [
+   228.53,
+   154.72
+  ],
+  "materials": {
+   "mask": "../masks/damaged/mini-excavator.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

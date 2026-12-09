@@ -1,0 +1,797 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "launcher-disposable.side.256.png",
+ "cell": {
+  "width": 236,
+  "height": 72
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Fire_right",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "SightFold_right",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      0,
+      4,
+      5,
+      6,
+      7
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      8
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Fire_left",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      8,
+      9,
+      10,
+      11,
+      8
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "SightFold_left",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 6,
+     "sequence": [
+      8,
+      12,
+      13,
+      14,
+      15
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49894,
+  "y": 0.72125
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-launcher-disposable-side",
+  "model": "warlike-weapon-launcher-disposable",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "fa8f8aa3e840336071e427f0da7def19df5eefca8dd5c72074e2bd50758f3c89",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49894,
+   "y": 0.72125
+  },
+  "pivotPx": [
+   117.75,
+   51.93
+  ],
+  "materials": {
+   "mask": "../masks/animations/launcher-disposable.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-launcher-disposable.base.side.256"
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "SightFold_right": [
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 218.9,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ],
+    "SightFold_left": [
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 16.6,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "backblast": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "SightFold_right": [
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     },
+     {
+      "x": 2.6,
+      "y": 26.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ],
+    "SightFold_left": [
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     },
+     {
+      "x": 233.0,
+      "y": 26.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     }
+    ],
+    "SightFold_right": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     }
+    ],
+    "SightFold_left": [
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     },
+     {
+      "x": 117.8,
+      "y": 51.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "support": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     }
+    ],
+    "SightFold_right": [
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     },
+     {
+      "x": 194.6,
+      "y": 49.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     }
+    ],
+    "SightFold_left": [
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     },
+     {
+      "x": 40.9,
+      "y": 49.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "shoulder": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     }
+    ],
+    "SightFold_right": [
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     },
+     {
+      "x": 66.6,
+      "y": 37.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     }
+    ],
+    "SightFold_left": [
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     },
+     {
+      "x": 169.0,
+      "y": 37.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

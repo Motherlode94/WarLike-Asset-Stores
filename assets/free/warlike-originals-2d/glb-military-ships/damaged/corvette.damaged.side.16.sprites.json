@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "corvette.damaged.side.16.png",
+ "cell": {
+  "width": 732,
+  "height": 224
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50098,
+  "y": 0.98554
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-corvette-side-endommage",
+  "model": "warlike-ship-corvette",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "abbdd6f52bbee3e5257b64f26ce8d4be5c3783423fa0dd00ecfc70276eaadbab",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50098,
+   "y": 0.98554
+  },
+  "pivotPx": [
+   366.72,
+   220.76
+  ],
+  "materials": {
+   "mask": "../masks/damaged/corvette.damaged.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-corvette.damagedlight.side.16"
+ }
+}

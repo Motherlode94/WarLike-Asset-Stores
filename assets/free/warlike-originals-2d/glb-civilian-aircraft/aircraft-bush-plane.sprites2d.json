@@ -1,0 +1,1955 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-civil-aircraft-bush-plane",
+ "name": "Avion de brousse",
+ "kind": "civilian-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/civilian-aircraft/bush-plane.glb",
+  "sha256": "c836dcab1ea50f637d8411200bdd40b8b45b3b9a6212bb7fc7cbe291ab6f287b",
+  "destroyed": "./assets/free/warlike/civilian-aircraft/damaged/bush-plane.glb",
+  "destroyedSha256": "febdda768370dc5318627588510ca8f7bc0140b91508bf05a5112c7232f01405",
+  "damagedLight": "./assets/free/warlike/civilian-aircraft/damaged-light/bush-plane.glb",
+  "damagedLightSha256": "3ef244ce7cde085fe70b2ef412875d24c312af482b72a35ad003e536265baaab"
+ },
+ "sizeMeters": {
+  "width": 13.3,
+  "height": 3.96,
+  "length": 9.519
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies and taxis the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-aircraft/metadata.json#palettes",
+  "names": [
+   "livrée · blanc et bleu",
+   "livrée · blanc et rouge",
+   "livrée · blanc et vert",
+   "livrée · blanc et orange",
+   "livrée · jaune",
+   "livrée · rouge",
+   "livrée · bleu nuit",
+   "livrée · gris",
+   "livrée · turquoise",
+   "livrée · noir et or"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_nav_l",
+    "light_nav_r",
+    "light_beacon",
+    "door",
+    "pilot",
+    "copilot",
+    "passengers",
+    "cargo",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "RudderTurn",
+    "ElevatorTilt",
+    "AileronsRoll",
+    "FlapsDown",
+    "PropSpin",
+    "DoorOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ElevatorTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "AileronsRoll": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Aileron_L",
+    "Aileron_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "FlapsDown": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Flap_L",
+    "Flap_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Prop"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorOpen": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [
+    "Door"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/aircraft-bush-plane.static.top.64.png",
+   "mask": "masks/top/aircraft-bush-plane.static.top.64.materials.png",
+   "json": "top/aircraft-bush-plane.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 277214,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/aircraft-bush-plane.static.top.32.png",
+   "mask": "masks/top/aircraft-bush-plane.static.top.32.materials.png",
+   "json": "top/aircraft-bush-plane.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 188994,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/aircraft-bush-plane.static.iso.64.png",
+   "mask": "masks/iso/aircraft-bush-plane.static.iso.64.materials.png",
+   "json": "iso/aircraft-bush-plane.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 320365,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/aircraft-bush-plane.static.iso.32.png",
+   "mask": "masks/iso/aircraft-bush-plane.static.iso.32.materials.png",
+   "json": "iso/aircraft-bush-plane.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 242134,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/aircraft-bush-plane.static.side.64.png",
+   "mask": "masks/side/aircraft-bush-plane.static.side.64.materials.png",
+   "json": "side/aircraft-bush-plane.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    612,
+    260
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 52986,
+   "pivotPx": [
+    305.7,
+    256.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/aircraft-bush-plane.static.side.32.png",
+   "mask": "masks/side/aircraft-bush-plane.static.side.32.materials.png",
+   "json": "side/aircraft-bush-plane.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    306,
+    130
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 40104,
+   "pivotPx": [
+    152.9,
+    128.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p1.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p1.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 170051,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p2.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p2.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p2.sprites.json",
+   "clips": [
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 175457,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p3.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p3.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p3.sprites.json",
+   "clips": [
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 287858,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p4.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p4.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p4.sprites.json",
+   "clips": [
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 294115,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p5.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p5.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p5.sprites.json",
+   "clips": [
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 170274,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p6.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p6.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p6.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 178703,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p7.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p7.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p7.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 271148,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p8.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p8.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p8.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 274947,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p9.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p9.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p9.sprites.json",
+   "clips": [
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 170598,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p10.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p10.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p10.sprites.json",
+   "clips": [
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 175583,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p11.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p11.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p11.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 277629,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p12.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p12.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p12.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 281894,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p13.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p13.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p13.sprites.json",
+   "clips": [
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 168760,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p14.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p14.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p14.sprites.json",
+   "clips": [
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 178569,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p15.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p15.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p15.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 272864,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.top.64.p16.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.64.p16.materials.png",
+   "json": "animations/aircraft-bush-plane.top.64.p16.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 278206,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p1.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p1.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e",
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 37,
+   "bytes": 251518,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p2.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p2.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p2.sprites.json",
+   "clips": [
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 325401,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p3.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p3.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p3.sprites.json",
+   "clips": [
+    "DoorOpen_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 342019,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p4.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p4.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p4.sprites.json",
+   "clips": [
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w",
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 41,
+   "bytes": 312758,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p5.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p5.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p5.sprites.json",
+   "clips": [
+    "PropSpin_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 223750,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.top.32.p6.png",
+   "mask": "masks/animations/aircraft-bush-plane.top.32.p6.materials.png",
+   "json": "animations/aircraft-bush-plane.top.32.p6.sprites.json",
+   "clips": [
+    "DoorOpen_n",
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 33,
+   "bytes": 320760,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p1.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p1.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 283344,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p2.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p2.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "DoorOpen_se",
+    "Idle_s"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 472852,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p3.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p3.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p3.sprites.json",
+   "clips": [
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 337368,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p4.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p4.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 443778,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p5.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p5.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "DoorOpen_w"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 281471,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p6.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p6.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 522012,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p7.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p7.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 349461,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.iso.64.p8.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.64.p8.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.64.p8.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 573397,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p1.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p1.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "DoorOpen_e",
+    "Idle_se"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 229919,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p2.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p2.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p2.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 219449,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p3.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p3.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p3.sprites.json",
+   "clips": [
+    "PropSpin_se",
+    "DoorOpen_se",
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 216876,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p4.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p4.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p4.sprites.json",
+   "clips": [
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "DoorOpen_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 276142,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p5.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p5.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p5.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "DoorOpen_sw",
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 40,
+   "bytes": 346515,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p6.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p6.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p6.sprites.json",
+   "clips": [
+    "DoorOpen_w",
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 18,
+   "bytes": 258293,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p7.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p7.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p7.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "DoorOpen_nw",
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 317876,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p8.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p8.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p8.sprites.json",
+   "clips": [
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "DoorOpen_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 232458,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p9.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p9.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p9.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 260877,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.iso.32.p10.png",
+   "mask": "masks/animations/aircraft-bush-plane.iso.32.p10.materials.png",
+   "json": "animations/aircraft-bush-plane.iso.32.p10.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne",
+    "DoorOpen_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 236309,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-bush-plane.side.64.png",
+   "mask": "masks/animations/aircraft-bush-plane.side.64.materials.png",
+   "json": "animations/aircraft-bush-plane.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    612,
+    260
+   ],
+   "columns": 5,
+   "rows": 11,
+   "cells": 53,
+   "bytes": 469079,
+   "pivotPx": [
+    305.7,
+    256.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-bush-plane.side.32.png",
+   "mask": "masks/animations/aircraft-bush-plane.side.32.materials.png",
+   "json": "animations/aircraft-bush-plane.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "DoorOpen_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left",
+    "DoorOpen_left"
+   ],
+   "cell": [
+    306,
+    130
+   ],
+   "columns": 5,
+   "rows": 11,
+   "cells": 53,
+   "bytes": 303236,
+   "pivotPx": [
+    152.9,
+    128.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.wreck.top.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.top.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 241839,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.wreck.top.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.top.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 175544,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.wreck.iso.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.iso.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 271993,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.wreck.iso.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.iso.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 208622,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.wreck.side.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.side.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    612,
+    260
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 44464,
+   "pivotPx": [
+    305.7,
+    256.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.wreck.side.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.wreck.side.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    306,
+    130
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 34391,
+   "pivotPx": [
+    152.9,
+    128.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.damaged.top.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.top.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    856,
+    856
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 245863,
+   "pivotPx": [
+    428.1,
+    428.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.damaged.top.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.top.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    428,
+    428
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 180441,
+   "pivotPx": [
+    214.1,
+    214.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.damaged.iso.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.iso.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    884,
+    528
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 294696,
+   "pivotPx": [
+    442.1,
+    396.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.damaged.iso.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.iso.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    442,
+    264
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 236596,
+   "pivotPx": [
+    221.1,
+    198.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-bush-plane.damaged.side.64.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.side.64.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    612,
+    260
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 50434,
+   "pivotPx": [
+    305.7,
+    256.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-bush-plane.damaged.side.32.png",
+   "mask": "masks/damaged/aircraft-bush-plane.damaged.side.32.materials.png",
+   "json": "damaged/aircraft-bush-plane.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    306,
+    130
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 38764,
+   "pivotPx": [
+    152.9,
+    128.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/aircraft-bush-plane.png",
+  "board": "previews/aircraft-bush-plane.board.png"
+ }
+}

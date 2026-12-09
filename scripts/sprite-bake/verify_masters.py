@@ -71,7 +71,7 @@ def check(coll):
         for ppm in (r["pixelsPerMeter"]["master"], r["pixelsPerMeter"]["rts"]):
             for view, ors in VIEWS:
                 for o in ors:
-                    for c in [c for c in m["clips"] if not c["name"].startswith("Face_")]:  # facial clips are not baked
+                    for c in [c for c in m["clips"] if not (tpose and c["name"].startswith("Face_"))]:  # facial clips are not baked
                         if (view, ppm, f"{c['name']}_{o}") not in have:
                             p.append(f"missing {view} {ppm} {c['name']}_{o}")
                     if (m.get("destroyed") or m.get("wreck")) and (view, ppm, f"Destroyed_{o}") not in have:
@@ -84,7 +84,7 @@ def check(coll):
         for a in r["static"]:
             want = {"side": ("Idle_right", sz["length"], sz["height"]), "top": ("Idle_e", sz["length"], sz["width"])}.get(a["view"])
             if tpose:  # soldiers: dimensions are those of the T-pose (arms spread); the Idle pose keeps only the height
-                want = ("Idle_right", None, sz["height"])  # with antennas, packs… if a["view"] == "side" else None
+                want = ("Idle_right", None, sz["height"]) if a["view"] == "side" else None
             if not want:
                 continue
             d = json.load(open(os.path.join(base, a["json"])))

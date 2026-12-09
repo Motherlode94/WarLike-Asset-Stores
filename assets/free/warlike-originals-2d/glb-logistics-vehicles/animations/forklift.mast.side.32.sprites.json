@@ -1,0 +1,293 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "forklift.mast.side.32.png",
+ "cell": {
+  "width": 86,
+  "height": 192
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "ForksRaise_right",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "MastTilt_right",
+    "fps": 2.667,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      0,
+      5,
+      6,
+      7,
+      8
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      9
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "ForksRaise_left",
+    "fps": 1.333,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "MastTilt_left",
+    "fps": 2.667,
+    "loop": false,
+    "grid": {
+     "columns": 7,
+     "rows": 3,
+     "sequence": [
+      9,
+      14,
+      15,
+      16,
+      17
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50221,
+  "y": 0.5
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-logistics-vehicles-forklift-mast-side",
+  "model": "warlike-logistics-forklift",
+  "layer": "mast",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "2bf6c0913393727c089d6e5d63007ed0fee23d713bd65369d308deac9e3f7219",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50221,
+   "y": 0.5
+  },
+  "pivotPx": [
+   43.19,
+   96.0
+  ],
+  "materials": {
+   "mask": "../masks/animations/forklift.mast.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-logistics-forklift.mast.side.32"
+ },
+ "sockets": {
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 67.2,
+      "y": 99.2,
+      "angle": 0.0
+     }
+    ],
+    "ForksRaise_right": [
+     {
+      "x": 67.2,
+      "y": 99.2,
+      "angle": 0.0
+     },
+     {
+      "x": 67.2,
+      "y": 85.6,
+      "angle": 0.0
+     },
+     {
+      "x": 67.2,
+      "y": 72.0,
+      "angle": 0.0
+     },
+     {
+      "x": 67.2,
+      "y": 58.4,
+      "angle": 0.0
+     },
+     {
+      "x": 67.2,
+      "y": 44.8,
+      "angle": 0.0
+     }
+    ],
+    "MastTilt_right": [
+     {
+      "x": 67.2,
+      "y": 99.2,
+      "angle": 0.0
+     },
+     {
+      "x": 67.4,
+      "y": 97.5,
+      "angle": -4.0
+     },
+     {
+      "x": 67.4,
+      "y": 95.8,
+      "angle": -8.0
+     },
+     {
+      "x": 67.3,
+      "y": 98.6,
+      "angle": -1.5
+     },
+     {
+      "x": 66.8,
+      "y": 101.3,
+      "angle": 5.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 19.2,
+      "y": 99.2,
+      "angle": 180.0
+     }
+    ],
+    "ForksRaise_left": [
+     {
+      "x": 19.2,
+      "y": 99.2,
+      "angle": 180.0
+     },
+     {
+      "x": 19.2,
+      "y": 85.6,
+      "angle": 180.0
+     },
+     {
+      "x": 19.2,
+      "y": 72.0,
+      "angle": 180.0
+     },
+     {
+      "x": 19.2,
+      "y": 58.4,
+      "angle": 180.0
+     },
+     {
+      "x": 19.2,
+      "y": 44.8,
+      "angle": 180.0
+     }
+    ],
+    "MastTilt_left": [
+     {
+      "x": 19.2,
+      "y": 99.2,
+      "angle": 180.0
+     },
+     {
+      "x": 19.0,
+      "y": 97.5,
+      "angle": -176.0
+     },
+     {
+      "x": 19.0,
+      "y": 95.8,
+      "angle": -172.0
+     },
+     {
+      "x": 19.1,
+      "y": 98.6,
+      "angle": -178.5
+     },
+     {
+      "x": 19.6,
+      "y": 101.3,
+      "angle": 175.0
+     }
+    ]
+   }
+  }
+ }
+}
