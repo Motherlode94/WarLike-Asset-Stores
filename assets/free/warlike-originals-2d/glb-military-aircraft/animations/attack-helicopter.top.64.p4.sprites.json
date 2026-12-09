@@ -1,0 +1,465 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "attack-helicopter.top.64.p4.png",
+ "cell": {
+  "width": 1100,
+  "height": 1100
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_sw",
+  "clips": [
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "TailRotorSpin_sw",
+    "fps": 28.571,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49937,
+  "y": 0.49937
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-attack-helicopter.base.top.64",
+  "model": "warlike-aircraft-attack-helicopter",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "733a204ce12cee0940f2f4207938285c99c5485745857e047a99587751659212",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49937,
+   "y": 0.49937
+  },
+  "pivotPx": [
+   549.31,
+   549.31
+  ],
+  "materials": {
+   "mask": "../masks/animations/attack-helicopter.top.64.p4.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_rotor": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     },
+     {
+      "x": 522.2,
+      "y": 576.5,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "missile_l": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     },
+     {
+      "x": 576.5,
+      "y": 748.4,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "missile_r": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     },
+     {
+      "x": 350.2,
+      "y": 522.2,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     },
+     {
+      "x": 257.4,
+      "y": 841.2,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     },
+     {
+      "x": 445.2,
+      "y": 653.4,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "gunner": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     },
+     {
+      "x": 381.9,
+      "y": 716.8,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_sw": [
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     }
+    ],
+    "TailRotorSpin_sw": [
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     },
+     {
+      "x": 680.5,
+      "y": 508.6,
+      "angle": 135.0
+     }
+    ]
+   }
+  }
+ }
+}

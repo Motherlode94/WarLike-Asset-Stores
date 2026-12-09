@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "drift-car.damaged.side.64.png",
+ "cell": {
+  "width": 324,
+  "height": 90
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49951,
+  "y": 0.96056
+ },
+ "warlikeOriginals": {
+  "id": "warlike-racing-drift-car.damagedlight.side.64",
+  "model": "warlike-racing-drift-car",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "b7e2de721ddf63ddccc0345774a6bfa164346cb4c296e4bb093d66017913b7f4",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49951,
+   "y": 0.96056
+  },
+  "pivotPx": [
+   161.84,
+   86.45
+  ],
+  "materials": {
+   "mask": "../masks/damaged/drift-car.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

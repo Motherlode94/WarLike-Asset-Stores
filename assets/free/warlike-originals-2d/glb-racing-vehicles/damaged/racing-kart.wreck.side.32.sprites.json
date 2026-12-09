@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "racing-kart.wreck.side.32.png",
+ "cell": {
+  "width": 68,
+  "height": 23
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.495,
+  "y": 0.92
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-racing-vehicles-racing-kart-side-epave",
+  "model": "warlike-racing-racing-kart",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "ac9098c223a665a53ef74ca16b5579fd9157c1ec0566df5ba3aa4c11c702097a",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.495,
+   "y": 0.92
+  },
+  "pivotPx": [
+   33.66,
+   21.16
+  ],
+  "materials": {
+   "mask": "../masks/damaged/racing-kart.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-racing-racing-kart.destroyed.side.32"
+ }
+}

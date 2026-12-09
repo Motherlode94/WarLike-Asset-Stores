@@ -1,0 +1,347 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "combat-robot.mast.side.32.png",
+ "cell": {
+  "width": 11,
+  "height": 56
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "MastScan_right",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      6,
+      7,
+      8,
+      7,
+      6,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      9
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "MastScan_left",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 10,
+     "rows": 2,
+     "sequence": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      12,
+      11,
+      10,
+      9,
+      14,
+      15,
+      16,
+      17,
+      16,
+      15,
+      14
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50318,
+  "y": 0.50062
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-drones-combat-robot-mast-side",
+  "model": "warlike-drone-combat-robot",
+  "layer": "mast",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "58567ec622be357c6ea503a3c36795223c2c93c05b88d062eace18347817ec80",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50318,
+   "y": 0.50062
+  },
+  "pivotPx": [
+   5.53,
+   28.03
+  ],
+  "materials": {
+   "mask": "../masks/animations/combat-robot.mast.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-drone-combat-robot.mast.side.32"
+ },
+ "sockets": {
+  "camera": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 9.4,
+      "y": 3.7,
+      "angle": 0.0
+     }
+    ],
+    "MastScan_right": [
+     {
+      "x": 9.4,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 9.1,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 8.3,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 6.9,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 5.5,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 6.9,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 8.3,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 9.1,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 9.4,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 9.1,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 8.3,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 6.9,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 5.5,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 6.9,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 8.3,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 9.1,
+      "y": 3.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 1.7,
+      "y": 3.7,
+      "angle": 180.0
+     }
+    ],
+    "MastScan_left": [
+     {
+      "x": 1.7,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.0,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.8,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 5.5,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.8,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.0,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 1.7,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.0,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.8,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 4.1,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 5.5,
+      "y": 3.7,
+      "angle": 0.0
+     },
+     {
+      "x": 4.1,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.8,
+      "y": 3.7,
+      "angle": 180.0
+     },
+     {
+      "x": 2.0,
+      "y": 3.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

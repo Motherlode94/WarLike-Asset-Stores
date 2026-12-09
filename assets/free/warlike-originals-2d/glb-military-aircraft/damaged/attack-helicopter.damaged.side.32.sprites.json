@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "attack-helicopter.damaged.side.32.png",
+ "cell": {
+  "width": 550,
+  "height": 146
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50079,
+  "y": 0.99103
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-attack-helicopter-side-endommage",
+  "model": "warlike-aircraft-attack-helicopter",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3f1aa05efbad6ae8aca5bfdeef9271c49d278db4997fac9089053a23b56a496c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50079,
+   "y": 0.99103
+  },
+  "pivotPx": [
+   275.43,
+   144.69
+  ],
+  "materials": {
+   "mask": "../masks/damaged/attack-helicopter.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-attack-helicopter.damagedlight.side.32"
+ }
+}
