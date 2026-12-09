@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "family-suv.damaged.side.32.png",
+ "cell": {
+  "width": 162,
+  "height": 60
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50228,
+  "y": 0.97875
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-vehicles-family-suv-side-endommage",
+  "model": "warlike-car-family-suv",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "b9f4ae732a49cbf9d69e7d44d16a50c3a49959bfca3070b8134cf7afc49de6db",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50228,
+   "y": 0.97875
+  },
+  "pivotPx": [
+   81.37,
+   58.72
+  ],
+  "materials": {
+   "mask": "../masks/damaged/family-suv.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-car-family-suv.damagedlight.side.32"
+ }
+}
