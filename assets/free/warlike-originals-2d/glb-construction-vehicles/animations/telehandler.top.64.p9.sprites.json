@@ -1,0 +1,354 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "telehandler.top.64.p9.png",
+ "cell": {
+  "width": 1080,
+  "height": 1080
+ },
+ "spriteAnimation2d": {
+  "activeClip": "BoomExtend_s",
+  "clips": [
+   {
+    "name": "BoomExtend_s",
+    "fps": 1.6,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 2,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49988,
+  "y": 0.49988
+ },
+ "warlikeOriginals": {
+  "id": "warlike-construction-telehandler.base.top.64",
+  "model": "warlike-construction-telehandler",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "3610422e5bf5d93a4664e4487c7306d7560c4f7e521ff17e953a627325fc3d80",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49988,
+   "y": 0.49988
+  },
+  "pivotPx": [
+   539.87,
+   539.87
+  ],
+  "materials": {
+   "mask": "../masks/animations/telehandler.top.64.p9.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "exhaust": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 482.3,
+      "y": 463.1,
+      "angle": 90.0
+     },
+     {
+      "x": 482.3,
+      "y": 463.1,
+      "angle": 90.0
+     },
+     {
+      "x": 482.3,
+      "y": 463.1,
+      "angle": 90.0
+     },
+     {
+      "x": 482.3,
+      "y": 463.1,
+      "angle": 90.0
+     },
+     {
+      "x": 482.3,
+      "y": 463.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 553.4,
+      "y": 444.8,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 578.3,
+      "y": 601.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 601.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 601.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 601.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 601.3,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 523.6,
+      "y": 610.5,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 501.5,
+      "y": 591.1,
+      "angle": 90.0
+     },
+     {
+      "x": 501.5,
+      "y": 591.1,
+      "angle": 90.0
+     },
+     {
+      "x": 501.5,
+      "y": 591.1,
+      "angle": 90.0
+     },
+     {
+      "x": 501.5,
+      "y": 591.1,
+      "angle": 90.0
+     },
+     {
+      "x": 501.5,
+      "y": 591.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 476.5,
+      "y": 548.9,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "driver": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 578.3,
+      "y": 539.9,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 539.9,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 539.9,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 539.9,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 539.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 567.0,
+      "y": 567.0,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 578.3,
+      "y": 546.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 546.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 546.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 546.3,
+      "angle": 90.0
+     },
+     {
+      "x": 578.3,
+      "y": 546.3,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 562.5,
+      "y": 571.5,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 523.9,
+      "y": 872.7,
+      "angle": 90.0
+     },
+     {
+      "x": 523.9,
+      "y": 914.3,
+      "angle": 90.0
+     },
+     {
+      "x": 523.9,
+      "y": 955.9,
+      "angle": 90.0
+     },
+     {
+      "x": 523.9,
+      "y": 997.5,
+      "angle": 90.0
+     },
+     {
+      "x": 523.9,
+      "y": 1039.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 293.2,
+      "y": 763.9,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "BoomExtend_s": [
+     {
+      "x": 539.9,
+      "y": 395.9,
+      "angle": 90.0
+     },
+     {
+      "x": 539.9,
+      "y": 395.9,
+      "angle": 90.0
+     },
+     {
+      "x": 539.9,
+      "y": 395.9,
+      "angle": 90.0
+     },
+     {
+      "x": 539.9,
+      "y": 395.9,
+      "angle": 90.0
+     },
+     {
+      "x": 539.9,
+      "y": 395.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 641.7,
+      "y": 438.0,
+      "angle": 135.0
+     }
+    ]
+   }
+  }
+ }
+}

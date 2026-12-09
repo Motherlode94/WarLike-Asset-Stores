@@ -1,0 +1,964 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-drone-fpv-drone",
+ "name": "Drone FPV d'attaque",
+ "kind": "military-drones",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-drones/metadata.json",
+  "glb": "./assets/free/warlike/military-drones/fpv-drone.glb",
+  "sha256": "b222fc71a062d8f8c6e4315a0af212360e5ebd4e9bd1e12838954baf33ce34ac",
+  "destroyed": "./assets/free/warlike/military-drones/damaged/fpv-drone.glb",
+  "destroyedSha256": "664eba3c77327da96b73dddca30ccb7d007c94cf2ee6772fd5e2528886f80f0b",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/fpv-drone.glb",
+  "damagedLightSha256": "a985301690ef690ca860410efb2f5ae92cf1404c71409456b82ac84b9c20347f"
+ },
+ "sizeMeters": {
+  "width": 0.55,
+  "height": 0.406,
+  "length": 0.55
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies, drives or sails the drone",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-drones/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "camera",
+    "payload"
+   ],
+   "clips": [
+    "Idle",
+    "RotorSpin",
+    "PayloadDrop"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RotorSpin": {
+   "duration": 0.15,
+   "loop": true,
+   "fps": 53.333,
+   "frames": 8,
+   "nodes": [
+    "Rotor_1",
+    "Rotor_2",
+    "Rotor_3",
+    "Rotor_4"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PayloadDrop": {
+   "duration": 0.6,
+   "loop": false,
+   "fps": 6.667,
+   "frames": 5,
+   "nodes": [
+    "Warhead"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/fpv-drone.static.top.64.png",
+   "mask": "masks/top/fpv-drone.static.top.64.materials.png",
+   "json": "top/fpv-drone.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    50,
+    50
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 8599,
+   "pivotPx": [
+    25.8,
+    25.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/fpv-drone.static.top.32.png",
+   "mask": "masks/top/fpv-drone.static.top.32.materials.png",
+   "json": "top/fpv-drone.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    25,
+    25
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7214,
+   "pivotPx": [
+    12.9,
+    12.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/fpv-drone.static.iso.64.png",
+   "mask": "masks/iso/fpv-drone.static.iso.64.materials.png",
+   "json": "iso/fpv-drone.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 9617,
+   "pivotPx": [
+    23.8,
+    30.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/fpv-drone.static.iso.32.png",
+   "mask": "masks/iso/fpv-drone.static.iso.32.materials.png",
+   "json": "iso/fpv-drone.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    24,
+    19
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 5837,
+   "pivotPx": [
+    11.9,
+    15.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/fpv-drone.static.side.64.png",
+   "mask": "masks/side/fpv-drone.static.side.64.materials.png",
+   "json": "side/fpv-drone.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    40,
+    30
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1514,
+   "pivotPx": [
+    19.7,
+    28.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/fpv-drone.static.side.32.png",
+   "mask": "masks/side/fpv-drone.static.side.32.materials.png",
+   "json": "side/fpv-drone.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    20,
+    15
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1113,
+   "pivotPx": [
+    9.9,
+    14.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fpv-drone.top.64.png",
+   "mask": "masks/animations/fpv-drone.top.64.materials.png",
+   "json": "animations/fpv-drone.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadDrop_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadDrop_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadDrop_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadDrop_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadDrop_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadDrop_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadDrop_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadDrop_ne"
+   ],
+   "cell": [
+    50,
+    50
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 57,
+   "bytes": 25469,
+   "pivotPx": [
+    25.8,
+    25.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fpv-drone.top.32.png",
+   "mask": "masks/animations/fpv-drone.top.32.materials.png",
+   "json": "animations/fpv-drone.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadDrop_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadDrop_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadDrop_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadDrop_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadDrop_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadDrop_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadDrop_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadDrop_ne"
+   ],
+   "cell": [
+    25,
+    25
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 18727,
+   "pivotPx": [
+    12.9,
+    12.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fpv-drone.iso.64.png",
+   "mask": "masks/animations/fpv-drone.iso.64.materials.png",
+   "json": "animations/fpv-drone.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadDrop_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadDrop_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadDrop_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadDrop_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadDrop_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadDrop_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadDrop_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadDrop_ne"
+   ],
+   "cell": [
+    48,
+    44
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 33794,
+   "pivotPx": [
+    23.8,
+    30.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fpv-drone.iso.32.png",
+   "mask": "masks/animations/fpv-drone.iso.32.materials.png",
+   "json": "animations/fpv-drone.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "PayloadDrop_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "PayloadDrop_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "PayloadDrop_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "PayloadDrop_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "PayloadDrop_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "PayloadDrop_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "PayloadDrop_n",
+    "Idle_ne",
+    "RotorSpin_ne",
+    "PayloadDrop_ne"
+   ],
+   "cell": [
+    24,
+    22
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 61,
+   "bytes": 27677,
+   "pivotPx": [
+    11.9,
+    15.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fpv-drone.side.64.png",
+   "mask": "masks/animations/fpv-drone.side.64.materials.png",
+   "json": "animations/fpv-drone.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PayloadDrop_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PayloadDrop_left"
+   ],
+   "cell": [
+    40,
+    36
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 5196,
+   "pivotPx": [
+    19.7,
+    28.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fpv-drone.side.32.png",
+   "mask": "masks/animations/fpv-drone.side.32.materials.png",
+   "json": "animations/fpv-drone.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "PayloadDrop_right",
+    "Idle_left",
+    "RotorSpin_left",
+    "PayloadDrop_left"
+   ],
+   "cell": [
+    20,
+    18
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 4228,
+   "pivotPx": [
+    9.9,
+    14.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.wreck.top.64.png",
+   "mask": "masks/damaged/fpv-drone.wreck.top.64.materials.png",
+   "json": "damaged/fpv-drone.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    50,
+    50
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7150,
+   "pivotPx": [
+    25.8,
+    25.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.wreck.top.32.png",
+   "mask": "masks/damaged/fpv-drone.wreck.top.32.materials.png",
+   "json": "damaged/fpv-drone.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    25,
+    25
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 6415,
+   "pivotPx": [
+    12.9,
+    12.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.wreck.iso.64.png",
+   "mask": "masks/damaged/fpv-drone.wreck.iso.64.materials.png",
+   "json": "damaged/fpv-drone.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 8150,
+   "pivotPx": [
+    23.8,
+    30.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.wreck.iso.32.png",
+   "mask": "masks/damaged/fpv-drone.wreck.iso.32.materials.png",
+   "json": "damaged/fpv-drone.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    24,
+    19
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 5312,
+   "pivotPx": [
+    11.9,
+    15.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.wreck.side.64.png",
+   "mask": "masks/damaged/fpv-drone.wreck.side.64.materials.png",
+   "json": "damaged/fpv-drone.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    40,
+    30
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1071,
+   "pivotPx": [
+    19.7,
+    28.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.wreck.side.32.png",
+   "mask": "masks/damaged/fpv-drone.wreck.side.32.materials.png",
+   "json": "damaged/fpv-drone.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    20,
+    15
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 884,
+   "pivotPx": [
+    9.9,
+    14.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/fpv-drone.png",
+  "board": "previews/fpv-drone.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.damaged.top.64.png",
+   "mask": "masks/damaged/fpv-drone.damaged.top.64.materials.png",
+   "json": "damaged/fpv-drone.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    50,
+    50
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 7202,
+   "pivotPx": [
+    25.8,
+    25.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.damaged.top.32.png",
+   "mask": "masks/damaged/fpv-drone.damaged.top.32.materials.png",
+   "json": "damaged/fpv-drone.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    25,
+    25
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 5990,
+   "pivotPx": [
+    12.9,
+    12.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.damaged.iso.64.png",
+   "mask": "masks/damaged/fpv-drone.damaged.iso.64.materials.png",
+   "json": "damaged/fpv-drone.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    48,
+    38
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 8151,
+   "pivotPx": [
+    23.8,
+    30.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.damaged.iso.32.png",
+   "mask": "masks/damaged/fpv-drone.damaged.iso.32.materials.png",
+   "json": "damaged/fpv-drone.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    24,
+    19
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 5009,
+   "pivotPx": [
+    11.9,
+    15.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fpv-drone.damaged.side.64.png",
+   "mask": "masks/damaged/fpv-drone.damaged.side.64.materials.png",
+   "json": "damaged/fpv-drone.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    40,
+    30
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 1075,
+   "pivotPx": [
+    19.7,
+    28.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fpv-drone.damaged.side.32.png",
+   "mask": "masks/damaged/fpv-drone.damaged.side.32.materials.png",
+   "json": "damaged/fpv-drone.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    20,
+    15
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 856,
+   "pivotPx": [
+    9.9,
+    14.3
+   ]
+  }
+ ]
+}

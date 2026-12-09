@@ -1,0 +1,1157 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-bulldozer",
+ "name": "Bouteur",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/bulldozer.glb",
+  "sha256": "6392e29d48c0b5e72067c0837403e61366740192609be2b2999be940064376b6",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/bulldozer.glb",
+  "destroyedSha256": "aec9c38dc3aefb36e6544a0c94a3c0d0206f46ab28d6dddc640179254679e7ea",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/bulldozer.glb",
+  "damagedLightSha256": "405d293bde089c34b8e5494c8aa10b6e3dcd54aaa41cafc6d7495881be62f915"
+ },
+ "sizeMeters": {
+  "width": 3.4,
+  "height": 3.19,
+  "length": 6.06
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "BladeRaise",
+    "RipperLower"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Wheel_L6",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Wheel_R6",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.9599999999999997,
+   "loop": true,
+   "fps": 4.082,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Wheel_L6",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Wheel_R6",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "BladeRaise": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Blade"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RipperLower": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Ripper"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/bulldozer.static.top.64.png",
+   "mask": "masks/top/bulldozer.static.top.64.materials.png",
+   "json": "top/bulldozer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    432,
+    432
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 89924,
+   "pivotPx": [
+    216.6,
+    216.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/bulldozer.static.top.32.png",
+   "mask": "masks/top/bulldozer.static.top.32.materials.png",
+   "json": "top/bulldozer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    216,
+    216
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 81499,
+   "pivotPx": [
+    108.3,
+    108.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/bulldozer.static.iso.64.png",
+   "mask": "masks/iso/bulldozer.static.iso.64.materials.png",
+   "json": "iso/bulldozer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    394,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 154195,
+   "pivotPx": [
+    196.6,
+    237.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/bulldozer.static.iso.32.png",
+   "mask": "masks/iso/bulldozer.static.iso.32.materials.png",
+   "json": "iso/bulldozer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    197,
+    174
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 111513,
+   "pivotPx": [
+    98.3,
+    118.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/bulldozer.static.side.64.png",
+   "mask": "masks/side/bulldozer.static.side.64.materials.png",
+   "json": "side/bulldozer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    394,
+    210
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 32024,
+   "pivotPx": [
+    196.4,
+    206.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/bulldozer.static.side.32.png",
+   "mask": "masks/side/bulldozer.static.side.32.materials.png",
+   "json": "side/bulldozer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    197,
+    105
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 23121,
+   "pivotPx": [
+    98.2,
+    103.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/bulldozer.top.64.p1.png",
+   "mask": "masks/animations/bulldozer.top.64.p1.materials.png",
+   "json": "animations/bulldozer.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BladeRaise_e",
+    "RipperLower_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BladeRaise_se",
+    "RipperLower_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BladeRaise_s",
+    "RipperLower_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BladeRaise_sw",
+    "RipperLower_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BladeRaise_w",
+    "RipperLower_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    432,
+    432
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 78,
+   "bytes": 367614,
+   "pivotPx": [
+    216.6,
+    216.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/bulldozer.top.64.p2.png",
+   "mask": "masks/animations/bulldozer.top.64.p2.materials.png",
+   "json": "animations/bulldozer.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "BladeRaise_nw",
+    "RipperLower_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BladeRaise_n",
+    "RipperLower_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BladeRaise_ne",
+    "RipperLower_ne"
+   ],
+   "cell": [
+    432,
+    432
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 245530,
+   "pivotPx": [
+    216.6,
+    216.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/bulldozer.top.32.p1.png",
+   "mask": "masks/animations/bulldozer.top.32.p1.materials.png",
+   "json": "animations/bulldozer.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BladeRaise_e",
+    "RipperLower_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BladeRaise_se",
+    "RipperLower_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BladeRaise_s",
+    "RipperLower_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BladeRaise_sw",
+    "RipperLower_sw"
+   ],
+   "cell": [
+    216,
+    216
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 61,
+   "bytes": 204840,
+   "pivotPx": [
+    108.3,
+    108.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/bulldozer.top.32.p2.png",
+   "mask": "masks/animations/bulldozer.top.32.p2.materials.png",
+   "json": "animations/bulldozer.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BladeRaise_w",
+    "RipperLower_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "BladeRaise_nw",
+    "RipperLower_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BladeRaise_n",
+    "RipperLower_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BladeRaise_ne",
+    "RipperLower_ne"
+   ],
+   "cell": [
+    216,
+    216
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 60,
+   "bytes": 203644,
+   "pivotPx": [
+    108.3,
+    108.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/bulldozer.iso.64.png",
+   "mask": "masks/animations/bulldozer.iso.64.materials.png",
+   "json": "animations/bulldozer.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BladeRaise_e",
+    "RipperLower_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BladeRaise_se",
+    "RipperLower_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BladeRaise_s",
+    "RipperLower_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BladeRaise_sw",
+    "RipperLower_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BladeRaise_w",
+    "RipperLower_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "BladeRaise_nw",
+    "RipperLower_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BladeRaise_n",
+    "RipperLower_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BladeRaise_ne",
+    "RipperLower_ne"
+   ],
+   "cell": [
+    394,
+    348
+   ],
+   "columns": 10,
+   "rows": 11,
+   "cells": 101,
+   "bytes": 789632,
+   "pivotPx": [
+    196.6,
+    237.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/bulldozer.iso.32.p1.png",
+   "mask": "masks/animations/bulldozer.iso.32.p1.materials.png",
+   "json": "animations/bulldozer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "BladeRaise_e",
+    "RipperLower_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "BladeRaise_se",
+    "RipperLower_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "BladeRaise_s",
+    "RipperLower_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "BladeRaise_sw",
+    "RipperLower_sw"
+   ],
+   "cell": [
+    197,
+    174
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 251044,
+   "pivotPx": [
+    98.3,
+    118.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/bulldozer.iso.32.p2.png",
+   "mask": "masks/animations/bulldozer.iso.32.p2.materials.png",
+   "json": "animations/bulldozer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "BladeRaise_w",
+    "RipperLower_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "BladeRaise_nw",
+    "RipperLower_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "BladeRaise_n",
+    "RipperLower_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "BladeRaise_ne",
+    "RipperLower_ne"
+   ],
+   "cell": [
+    197,
+    174
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 57,
+   "bytes": 299276,
+   "pivotPx": [
+    98.3,
+    118.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/bulldozer.side.64.png",
+   "mask": "masks/animations/bulldozer.side.64.materials.png",
+   "json": "animations/bulldozer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "BladeRaise_right",
+    "RipperLower_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "BladeRaise_left",
+    "RipperLower_left"
+   ],
+   "cell": [
+    394,
+    216
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 193562,
+   "pivotPx": [
+    196.4,
+    206.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/bulldozer.side.32.png",
+   "mask": "masks/animations/bulldozer.side.32.materials.png",
+   "json": "animations/bulldozer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "BladeRaise_right",
+    "RipperLower_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "BladeRaise_left",
+    "RipperLower_left"
+   ],
+   "cell": [
+    197,
+    108
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 122816,
+   "pivotPx": [
+    98.2,
+    103.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.wreck.top.64.png",
+   "mask": "masks/damaged/bulldozer.wreck.top.64.materials.png",
+   "json": "damaged/bulldozer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    476,
+    476
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 58769,
+   "pivotPx": [
+    238.6,
+    238.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.wreck.top.32.png",
+   "mask": "masks/damaged/bulldozer.wreck.top.32.materials.png",
+   "json": "damaged/bulldozer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    238,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 45732,
+   "pivotPx": [
+    119.3,
+    119.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.wreck.iso.64.png",
+   "mask": "masks/damaged/bulldozer.wreck.iso.64.materials.png",
+   "json": "damaged/bulldozer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    418,
+    360
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 126849,
+   "pivotPx": [
+    208.6,
+    237.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.wreck.iso.32.png",
+   "mask": "masks/damaged/bulldozer.wreck.iso.32.materials.png",
+   "json": "damaged/bulldozer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    209,
+    180
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78389,
+   "pivotPx": [
+    104.3,
+    118.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.wreck.side.64.png",
+   "mask": "masks/damaged/bulldozer.wreck.side.64.materials.png",
+   "json": "damaged/bulldozer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    416,
+    210
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 26100,
+   "pivotPx": [
+    208.4,
+    206.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.wreck.side.32.png",
+   "mask": "masks/damaged/bulldozer.wreck.side.32.materials.png",
+   "json": "damaged/bulldozer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    208,
+    105
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15311,
+   "pivotPx": [
+    104.2,
+    103.4
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.damaged.top.64.png",
+   "mask": "masks/damaged/bulldozer.damaged.top.64.materials.png",
+   "json": "damaged/bulldozer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    432,
+    432
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 79195,
+   "pivotPx": [
+    216.6,
+    216.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.damaged.top.32.png",
+   "mask": "masks/damaged/bulldozer.damaged.top.32.materials.png",
+   "json": "damaged/bulldozer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    216,
+    216
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 70132,
+   "pivotPx": [
+    108.3,
+    108.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.damaged.iso.64.png",
+   "mask": "masks/damaged/bulldozer.damaged.iso.64.materials.png",
+   "json": "damaged/bulldozer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    392,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 148077,
+   "pivotPx": [
+    196.6,
+    237.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.damaged.iso.32.png",
+   "mask": "masks/damaged/bulldozer.damaged.iso.32.materials.png",
+   "json": "damaged/bulldozer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    196,
+    174
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 105043,
+   "pivotPx": [
+    98.3,
+    118.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/bulldozer.damaged.side.64.png",
+   "mask": "masks/damaged/bulldozer.damaged.side.64.materials.png",
+   "json": "damaged/bulldozer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    392,
+    210
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 30242,
+   "pivotPx": [
+    196.4,
+    206.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/bulldozer.damaged.side.32.png",
+   "mask": "masks/damaged/bulldozer.damaged.side.32.materials.png",
+   "json": "damaged/bulldozer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    196,
+    105
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 20990,
+   "pivotPx": [
+    98.2,
+    103.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/bulldozer.png",
+  "board": "previews/bulldozer.board.png"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "farm-tractor.damaged.side.32.png",
+ "cell": {
+  "width": 150,
+  "height": 107
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49857,
+  "y": 0.97883
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-agricultural-vehicles-farm-tractor-side-endommage",
+  "model": "warlike-farm-farm-tractor",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "aa70edba85df951f4609e6c4e590ac1c3c9e6326d093222aad6eb91da3d04b1e",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49857,
+   "y": 0.97883
+  },
+  "pivotPx": [
+   74.78,
+   104.74
+  ],
+  "materials": {
+   "mask": "../masks/damaged/farm-tractor.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-farm-farm-tractor.damagedlight.side.32"
+ }
+}

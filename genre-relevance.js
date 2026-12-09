@@ -15,8 +15,20 @@ const extraFamilies={
  strategy:['rts','tactical','fourx'],arcade:['arcade','platformer'],racing:['racing'],
  scifi:['scifi','fourx'],farm:['farm','construction'],detective:['detective','adventure']
 };
+// Legacy originals without genre tags: explicit asset ids, never the entire pack.
+const starterGenres=Object.freeze({
+ 'warlike-originals-tactical-checkpoint':['tactical','strategy'],
+ 'warlike-originals-guard-tower':['tactical','strategy'],
+ 'warlike-originals-industrial-warehouse':['simulation','farm'],
+ 'warlike-originals-armored-supply-crate':['tactical','survival'],
+ 'warlike-originals-scifi-command-console':['scifi'],
+ 'warlike-originals-mars-habitat':['scifi','survival'],
+ 'warlike-originals-concrete-road-block':['tactical','simulation'],
+ 'warlike-originals-farm-tractor':['farm','simulation']
+});
 export function recommendedGenres(asset){
  const genres=new Set(Object.keys(families).filter(id=>packs[id].has(asset.pack)||(Array.isArray(asset.genres)&&asset.genres.some(g=>families[id].includes(g)))));
  for(const [id,keywords] of Object.entries(extraFamilies))if(Array.isArray(asset.genres)&&asset.genres.some(g=>keywords.includes(g)))genres.add(id);
+ if(!asset.genres?.length&&Object.hasOwn(starterGenres,asset.id))for(const id of starterGenres[asset.id])genres.add(id);
  return [...genres];
 }

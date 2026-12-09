@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "classic-roadster.damaged.side.64.png",
+ "cell": {
+  "width": 270,
+  "height": 82
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49722,
+  "y": 0.97366
+ },
+ "warlikeOriginals": {
+  "id": "warlike-racing-classic-roadster.damagedlight.side.64",
+  "model": "warlike-racing-classic-roadster",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "053a5ac2a3db9a8b68b144c3c6eec547adcf51a5fa8e387b464f54841f0fc7b8",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49722,
+   "y": 0.97366
+  },
+  "pivotPx": [
+   134.25,
+   79.84
+  ],
+  "materials": {
+   "mask": "../masks/damaged/classic-roadster.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

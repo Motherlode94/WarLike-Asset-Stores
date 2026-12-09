@@ -1,0 +1,1155 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-asphalt-paver",
+ "name": "Finisseur",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/asphalt-paver.glb",
+  "sha256": "5b0aba6331641d267c951145ccaed1b61715670b5039290ff7dd4968184964dc",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/asphalt-paver.glb",
+  "destroyedSha256": "dd6b6bc61959d93bfb06c50e92ca9f29bc4e529bcc5d150767e91db10c1a0793",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/asphalt-paver.glb",
+  "damagedLightSha256": "72c6d24780a23a9ed2cb683dc11f916cabd0cdfc4f28f5a17494fecc0e2fdf08"
+ },
+ "sizeMeters": {
+  "width": 4.02,
+  "height": 3.44,
+  "length": 5.75
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "cargo",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "HopperFold",
+    "ScreedRaise"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 4.199999999999999,
+   "loop": true,
+   "fps": 1.905,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Wheel_L5",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Wheel_R5",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "HopperFold": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "Hopper_L",
+    "Hopper_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ScreedRaise": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Screed"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/asphalt-paver.static.top.64.png",
+   "mask": "masks/top/asphalt-paver.static.top.64.materials.png",
+   "json": "top/asphalt-paver.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    460,
+    460
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 92835,
+   "pivotPx": [
+    230.0,
+    230.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/asphalt-paver.static.top.32.png",
+   "mask": "masks/top/asphalt-paver.static.top.32.materials.png",
+   "json": "top/asphalt-paver.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    230,
+    230
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 77103,
+   "pivotPx": [
+    115.0,
+    115.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/asphalt-paver.static.iso.64.png",
+   "mask": "masks/iso/asphalt-paver.static.iso.64.materials.png",
+   "json": "iso/asphalt-paver.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    408,
+    340
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 135621,
+   "pivotPx": [
+    204.0,
+    238.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/asphalt-paver.static.iso.32.png",
+   "mask": "masks/iso/asphalt-paver.static.iso.32.materials.png",
+   "json": "iso/asphalt-paver.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    204,
+    170
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 104783,
+   "pivotPx": [
+    102.0,
+    119.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/asphalt-paver.static.side.64.png",
+   "mask": "masks/side/asphalt-paver.static.side.64.materials.png",
+   "json": "side/asphalt-paver.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    388,
+    226
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 25638,
+   "pivotPx": [
+    193.9,
+    222.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/asphalt-paver.static.side.32.png",
+   "mask": "masks/side/asphalt-paver.static.side.32.materials.png",
+   "json": "side/asphalt-paver.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    194,
+    113
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 16393,
+   "pivotPx": [
+    96.9,
+    111.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/asphalt-paver.top.64.p1.png",
+   "mask": "masks/animations/asphalt-paver.top.64.p1.materials.png",
+   "json": "animations/asphalt-paver.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "HopperFold_e",
+    "ScreedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "HopperFold_se",
+    "ScreedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "HopperFold_s",
+    "ScreedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "HopperFold_sw",
+    "ScreedRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "HopperFold_w",
+    "ScreedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "HopperFold_nw",
+    "ScreedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    460,
+    460
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 62,
+   "bytes": 420803,
+   "pivotPx": [
+    230.0,
+    230.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/asphalt-paver.top.64.p2.png",
+   "mask": "masks/animations/asphalt-paver.top.64.p2.materials.png",
+   "json": "animations/asphalt-paver.top.64.p2.sprites.json",
+   "clips": [
+    "HopperFold_n",
+    "ScreedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "HopperFold_ne",
+    "ScreedRaise_ne"
+   ],
+   "cell": [
+    460,
+    460
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 19,
+   "bytes": 138797,
+   "pivotPx": [
+    230.0,
+    230.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/asphalt-paver.top.32.p1.png",
+   "mask": "masks/animations/asphalt-paver.top.32.p1.materials.png",
+   "json": "animations/asphalt-paver.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "HopperFold_e",
+    "ScreedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "HopperFold_se",
+    "ScreedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "HopperFold_s",
+    "ScreedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "HopperFold_sw",
+    "ScreedRaise_sw"
+   ],
+   "cell": [
+    230,
+    230
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 200098,
+   "pivotPx": [
+    115.0,
+    115.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/asphalt-paver.top.32.p2.png",
+   "mask": "masks/animations/asphalt-paver.top.32.p2.materials.png",
+   "json": "animations/asphalt-paver.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "HopperFold_w",
+    "ScreedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "HopperFold_nw",
+    "ScreedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "HopperFold_n",
+    "ScreedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "HopperFold_ne",
+    "ScreedRaise_ne"
+   ],
+   "cell": [
+    230,
+    230
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 197404,
+   "pivotPx": [
+    115.0,
+    115.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/asphalt-paver.iso.64.png",
+   "mask": "masks/animations/asphalt-paver.iso.64.materials.png",
+   "json": "animations/asphalt-paver.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "HopperFold_e",
+    "ScreedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "HopperFold_se",
+    "ScreedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "HopperFold_s",
+    "ScreedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "HopperFold_sw",
+    "ScreedRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "HopperFold_w",
+    "ScreedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "HopperFold_nw",
+    "ScreedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "HopperFold_n",
+    "ScreedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "HopperFold_ne",
+    "ScreedRaise_ne"
+   ],
+   "cell": [
+    408,
+    340
+   ],
+   "columns": 10,
+   "rows": 12,
+   "cells": 119,
+   "bytes": 805729,
+   "pivotPx": [
+    204.0,
+    238.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/asphalt-paver.iso.32.p1.png",
+   "mask": "masks/animations/asphalt-paver.iso.32.p1.materials.png",
+   "json": "animations/asphalt-paver.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "HopperFold_e",
+    "ScreedRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "HopperFold_se",
+    "ScreedRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "HopperFold_s",
+    "ScreedRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "HopperFold_sw",
+    "ScreedRaise_sw"
+   ],
+   "cell": [
+    204,
+    170
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 63,
+   "bytes": 249285,
+   "pivotPx": [
+    102.0,
+    119.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/asphalt-paver.iso.32.p2.png",
+   "mask": "masks/animations/asphalt-paver.iso.32.p2.materials.png",
+   "json": "animations/asphalt-paver.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "HopperFold_w",
+    "ScreedRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "HopperFold_nw",
+    "ScreedRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "HopperFold_n",
+    "ScreedRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "HopperFold_ne",
+    "ScreedRaise_ne"
+   ],
+   "cell": [
+    204,
+    170
+   ],
+   "columns": 7,
+   "rows": 8,
+   "cells": 55,
+   "bytes": 319598,
+   "pivotPx": [
+    102.0,
+    119.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/asphalt-paver.side.64.png",
+   "mask": "masks/animations/asphalt-paver.side.64.materials.png",
+   "json": "animations/asphalt-paver.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "HopperFold_right",
+    "ScreedRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "HopperFold_left",
+    "ScreedRaise_left"
+   ],
+   "cell": [
+    388,
+    226
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 139881,
+   "pivotPx": [
+    193.9,
+    222.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/asphalt-paver.side.32.png",
+   "mask": "masks/animations/asphalt-paver.side.32.materials.png",
+   "json": "animations/asphalt-paver.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "HopperFold_right",
+    "ScreedRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "HopperFold_left",
+    "ScreedRaise_left"
+   ],
+   "cell": [
+    194,
+    113
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 87321,
+   "pivotPx": [
+    96.9,
+    111.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.wreck.top.64.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.top.64.materials.png",
+   "json": "damaged/asphalt-paver.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    424,
+    426
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41974,
+   "pivotPx": [
+    212.0,
+    212.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.wreck.top.32.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.top.32.materials.png",
+   "json": "damaged/asphalt-paver.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    212,
+    213
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 34186,
+   "pivotPx": [
+    106.0,
+    106.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.wreck.iso.64.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.iso.64.materials.png",
+   "json": "damaged/asphalt-paver.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    388,
+    350
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 89902,
+   "pivotPx": [
+    194.0,
+    238.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.wreck.iso.32.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.iso.32.materials.png",
+   "json": "damaged/asphalt-paver.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    194,
+    175
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 63743,
+   "pivotPx": [
+    97.0,
+    119.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.wreck.side.64.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.side.64.materials.png",
+   "json": "damaged/asphalt-paver.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    388,
+    226
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 17763,
+   "pivotPx": [
+    193.9,
+    222.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.wreck.side.32.png",
+   "mask": "masks/damaged/asphalt-paver.wreck.side.32.materials.png",
+   "json": "damaged/asphalt-paver.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    194,
+    113
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11581,
+   "pivotPx": [
+    96.9,
+    111.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.damaged.top.64.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.top.64.materials.png",
+   "json": "damaged/asphalt-paver.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    460,
+    460
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 82412,
+   "pivotPx": [
+    230.0,
+    230.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.damaged.top.32.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.top.32.materials.png",
+   "json": "damaged/asphalt-paver.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    230,
+    230
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 67371,
+   "pivotPx": [
+    115.0,
+    115.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.damaged.iso.64.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.iso.64.materials.png",
+   "json": "damaged/asphalt-paver.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    408,
+    340
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 129335,
+   "pivotPx": [
+    204.0,
+    238.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.damaged.iso.32.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.iso.32.materials.png",
+   "json": "damaged/asphalt-paver.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    204,
+    170
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 98032,
+   "pivotPx": [
+    102.0,
+    119.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/asphalt-paver.damaged.side.64.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.side.64.materials.png",
+   "json": "damaged/asphalt-paver.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    388,
+    226
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 23898,
+   "pivotPx": [
+    193.9,
+    222.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/asphalt-paver.damaged.side.32.png",
+   "mask": "masks/damaged/asphalt-paver.damaged.side.32.materials.png",
+   "json": "damaged/asphalt-paver.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    194,
+    113
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15700,
+   "pivotPx": [
+    96.9,
+    111.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/asphalt-paver.png",
+  "board": "previews/asphalt-paver.board.png"
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "attack-helicopter.rotor.side.32.png",
+ "cell": {
+  "width": 420,
+  "height": 14
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 6,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_right",
+    "fps": 17.778,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 6,
+     "sequence": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 6,
+     "sequence": [
+      3
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_left",
+    "fps": 17.778,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 6,
+     "sequence": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      5,
+      3,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49985,
+  "y": 0.51357
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-attack-helicopter-rotor-side",
+  "model": "warlike-aircraft-attack-helicopter",
+  "layer": "rotor",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "733a204ce12cee0940f2f4207938285c99c5485745857e047a99587751659212",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49985,
+   "y": 0.51357
+  },
+  "pivotPx": [
+   209.93,
+   7.19
+  ],
+  "materials": {
+   "mask": "../masks/animations/attack-helicopter.rotor.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-attack-helicopter.rotor.side.32"
+ }
+}
