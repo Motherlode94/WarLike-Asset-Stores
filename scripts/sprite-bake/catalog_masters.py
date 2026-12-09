@@ -268,7 +268,10 @@ def catalogue(coll):
         keys.append(key)
         ppm = rec["pixelsPerMeter"]["rts"]
         mats = {x["name"]: x["color"] for x in m.get("materials", [])}
-        slots = [{"channel": ch, "id": sid, "label": lab, "default": mats[n]} for ch, n, sid, lab in SLOTS if n in mats]
+        rec_names = [r for r in (md.get("recolourable") or []) if isinstance(r, str)]
+        slot_def = SLOTS if not rec_names or rec_names[:3] == ["Paint1", "Paint2", "Paint3"] else \
+            [(ch, n, n.lower(), f"Camouflage {i + 1}") for i, (ch, n) in enumerate(zip("rgb", rec_names[:3]))]
+        slots = [{"channel": ch, "id": sid, "label": lab, "default": mats[n]} for ch, n, sid, lab in slot_def if n in mats]
         category, noun = CATEGORY.get(coll, ("Vehicles", "vehicule"))
         common = {"category": category, "pack": pack, "packName": pack_name, "game": game, "family": family_of(m, coll), "genres": genres,
                   "sourceType": "png", "license": "CC0-1.0", "author": "WarLike Originals", "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "ladder-truck.damaged.side.32.png",
+ "cell": {
+  "width": 370,
+  "height": 122
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49949,
+  "y": 0.97303
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-emergency-vehicles-ladder-truck-side-endommage",
+  "model": "warlike-emergency-ladder-truck",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "a90273639b0a83cf5424fd9d24cb3a22e50772cf5c9839f1b5e7a67550a70ab3",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49949,
+   "y": 0.97303
+  },
+  "pivotPx": [
+   184.81,
+   118.71
+  ],
+  "materials": {
+   "mask": "../masks/damaged/ladder-truck.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-emergency-ladder-truck.damagedlight.side.32"
+ }
+}

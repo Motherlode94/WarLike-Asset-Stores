@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "police-motorcycle.damaged.side.64.png",
+ "cell": {
+  "width": 160,
+  "height": 136
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50056,
+  "y": 0.98581
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-police-motorcycle.damagedlight.side.64",
+  "model": "warlike-emergency-police-motorcycle",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "d458a8d04a2e77f5f52f88642026ed59a68a1d5be66aed0f5c40ba0e2f1482a2",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50056,
+   "y": 0.98581
+  },
+  "pivotPx": [
+   80.09,
+   134.07
+  ],
+  "materials": {
+   "mask": "../masks/damaged/police-motorcycle.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

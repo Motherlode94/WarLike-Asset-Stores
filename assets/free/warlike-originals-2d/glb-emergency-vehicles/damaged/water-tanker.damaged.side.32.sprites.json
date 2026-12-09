@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "water-tanker.damaged.side.32.png",
+ "cell": {
+  "width": 289,
+  "height": 118
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49874,
+  "y": 0.98631
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-emergency-vehicles-water-tanker-side-endommage",
+  "model": "warlike-emergency-water-tanker",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "ecd822429ba6c21189c95f6276ee093ef045902799be1b395043223c5d7ef149",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49874,
+   "y": 0.98631
+  },
+  "pivotPx": [
+   144.13,
+   116.38
+  ],
+  "materials": {
+   "mask": "../masks/damaged/water-tanker.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-emergency-water-tanker.damagedlight.side.32"
+ }
+}

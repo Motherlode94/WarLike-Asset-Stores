@@ -116,7 +116,7 @@ for(const model of models){
    const saved={x:cam.x,y:cam.y,zoom:cam.zoom};
    for(const o of state.entities.filter(o=>o.spriteAnimation2d)){
     // an object too small at the overview zoom (a part of a ship at 16 px/m) is framed alone before sampling
-    if(Math.max(o.w,o.h)*saved.zoom*dpr<60){cam.zoom=Math.min(8,320/Math.max(o.w,o.h));cam.x=20-o.x*cam.zoom;cam.y=20-o.y*cam.zoom;notify();await frame()}
+    if(Math.max(o.w,o.h)*saved.zoom*dpr<60||Math.min(o.w,o.h)*saved.zoom*dpr<6){cam.zoom=Math.min(8,320/Math.max(o.w,o.h));cam.x=20-o.x*cam.zoom;cam.y=20-o.y*cam.zoom;notify();await frame()}
     else if(cam.zoom!==saved.zoom){Object.assign(cam,saved);notify();await frame()}
     const x=Math.max(0,Math.floor((o.x*cam.zoom+cam.x)*dpr)),y=Math.max(0,Math.floor((o.y*cam.zoom+cam.y)*dpr)),w=Math.max(1,Math.ceil(o.w*cam.zoom*dpr)),h=Math.max(1,Math.ceil(o.h*cam.zoom*dpr));
     if(x+w>cv.width||y+h>cv.height){drawn.push({name:o.name,colours:-1});continue}

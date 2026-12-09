@@ -1,0 +1,1510 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-emergency-riot-truck",
+ "name": "Camion anti-émeute",
+ "kind": "emergency-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/emergency-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/emergency-vehicles/riot-truck.glb",
+  "sha256": "7bd132dc481ecef2cfb2c5bb5c9163dc5c3cf4c840aafabfa17f2545e2f4684b",
+  "destroyed": "./assets/free/warlike/emergency-vehicles/damaged/riot-truck.glb",
+  "destroyedSha256": "b8fcd689ff5dc219d568d72bc1a385bd472ae27939500bf5f6175e7a8b5a1573",
+  "damagedLight": "./assets/free/warlike/emergency-vehicles/damaged-light/riot-truck.glb",
+  "damagedLightSha256": "61fef3731856ce6d4033856afbd3e4572b504ce717e94073c0cfa32365ad23d2"
+ },
+ "sizeMeters": {
+  "width": 3.015,
+  "height": 4.003,
+  "length": 7.979
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle, lights its beacons and sounds its siren",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/emergency-vehicles/metadata.json#palettes",
+  "names": [
+   "service · noir et blanc",
+   "service · bleu",
+   "service · blanc et bleu",
+   "service · rouge",
+   "service · jaune citron",
+   "service · blanc et orange",
+   "service · blanc et rouge",
+   "service · vert",
+   "service · jaune",
+   "service · gris"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "beacon_l",
+    "beacon_r",
+    "siren",
+    "nozzle",
+    "exhaust",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "RearDoorsOpen",
+    "MonitorSweep",
+    "BeaconSpin"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RearDoorsOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "RearDoor_L",
+    "RearDoor_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "MonitorSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Monitor"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BeaconSpin": {
+   "duration": 0.9,
+   "loop": true,
+   "fps": 8.889,
+   "frames": 8,
+   "nodes": [
+    "Beacon"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/riot-truck.static.top.64.png",
+   "mask": "masks/top/riot-truck.static.top.64.materials.png",
+   "json": "top/riot-truck.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 115301,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/riot-truck.static.top.32.png",
+   "mask": "masks/top/riot-truck.static.top.32.materials.png",
+   "json": "top/riot-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 96734,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/riot-truck.static.iso.64.png",
+   "mask": "masks/iso/riot-truck.static.iso.64.materials.png",
+   "json": "iso/riot-truck.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 165373,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/riot-truck.static.iso.32.png",
+   "mask": "masks/iso/riot-truck.static.iso.32.materials.png",
+   "json": "iso/riot-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 117942,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/riot-truck.static.side.64.png",
+   "mask": "masks/side/riot-truck.static.side.64.materials.png",
+   "json": "side/riot-truck.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    534,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28450,
+   "pivotPx": [
+    267.4,
+    258.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/riot-truck.static.side.32.png",
+   "mask": "masks/side/riot-truck.static.side.32.materials.png",
+   "json": "side/riot-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    267,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 21052,
+   "pivotPx": [
+    133.7,
+    129.1
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.top.64.p1.png",
+   "mask": "masks/animations/riot-truck.top.64.p1.materials.png",
+   "json": "animations/riot-truck.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 43,
+   "bytes": 294663,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.top.64.p2.png",
+   "mask": "masks/animations/riot-truck.top.64.p2.materials.png",
+   "json": "animations/riot-truck.top.64.p2.sprites.json",
+   "clips": [
+    "MonitorSweep_se",
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 47,
+   "bytes": 326813,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.top.64.p3.png",
+   "mask": "masks/animations/riot-truck.top.64.p3.materials.png",
+   "json": "animations/riot-truck.top.64.p3.sprites.json",
+   "clips": [
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 323058,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.top.64.p4.png",
+   "mask": "masks/animations/riot-truck.top.64.p4.materials.png",
+   "json": "animations/riot-truck.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 43,
+   "bytes": 297767,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.top.64.p5.png",
+   "mask": "masks/animations/riot-truck.top.64.p5.materials.png",
+   "json": "animations/riot-truck.top.64.p5.sprites.json",
+   "clips": [
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 39,
+   "bytes": 286847,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.top.32.p1.png",
+   "mask": "masks/animations/riot-truck.top.32.p1.materials.png",
+   "json": "animations/riot-truck.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 54,
+   "bytes": 202576,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.top.32.p2.png",
+   "mask": "masks/animations/riot-truck.top.32.p2.materials.png",
+   "json": "animations/riot-truck.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 54,
+   "bytes": 208058,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.top.32.p3.png",
+   "mask": "masks/animations/riot-truck.top.32.p3.materials.png",
+   "json": "animations/riot-truck.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 54,
+   "bytes": 202113,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.top.32.p4.png",
+   "mask": "masks/animations/riot-truck.top.32.p4.materials.png",
+   "json": "animations/riot-truck.top.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 54,
+   "bytes": 207869,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.iso.64.p1.png",
+   "mask": "masks/animations/riot-truck.iso.64.p1.materials.png",
+   "json": "animations/riot-truck.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 7,
+   "rows": 9,
+   "cells": 60,
+   "bytes": 508814,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.iso.64.p2.png",
+   "mask": "masks/animations/riot-truck.iso.64.p2.materials.png",
+   "json": "animations/riot-truck.iso.64.p2.sprites.json",
+   "clips": [
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 7,
+   "rows": 9,
+   "cells": 58,
+   "bytes": 430539,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.iso.64.p3.png",
+   "mask": "masks/animations/riot-truck.iso.64.p3.materials.png",
+   "json": "animations/riot-truck.iso.64.p3.sprites.json",
+   "clips": [
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "MonitorSweep_n"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 7,
+   "rows": 9,
+   "cells": 63,
+   "bytes": 435847,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.iso.64.p4.png",
+   "mask": "masks/animations/riot-truck.iso.64.p4.materials.png",
+   "json": "animations/riot-truck.iso.64.p4.sprites.json",
+   "clips": [
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 31,
+   "bytes": 316205,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.iso.32.p1.png",
+   "mask": "masks/animations/riot-truck.iso.32.p1.materials.png",
+   "json": "animations/riot-truck.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 7,
+   "rows": 8,
+   "cells": 52,
+   "bytes": 281802,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.iso.32.p2.png",
+   "mask": "masks/animations/riot-truck.iso.32.p2.materials.png",
+   "json": "animations/riot-truck.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 49,
+   "bytes": 203803,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.iso.32.p3.png",
+   "mask": "masks/animations/riot-truck.iso.32.p3.materials.png",
+   "json": "animations/riot-truck.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 7,
+   "rows": 8,
+   "cells": 55,
+   "bytes": 249786,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.iso.32.p4.png",
+   "mask": "masks/animations/riot-truck.iso.32.p4.materials.png",
+   "json": "animations/riot-truck.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 7,
+   "rows": 8,
+   "cells": 54,
+   "bytes": 240431,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/riot-truck.side.64.png",
+   "mask": "masks/animations/riot-truck.side.64.materials.png",
+   "json": "animations/riot-truck.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "RearDoorsOpen_right",
+    "MonitorSweep_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "RearDoorsOpen_left",
+    "MonitorSweep_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    534,
+    262
+   ],
+   "columns": 6,
+   "rows": 9,
+   "cells": 54,
+   "bytes": 310486,
+   "pivotPx": [
+    267.4,
+    258.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/riot-truck.side.32.png",
+   "mask": "masks/animations/riot-truck.side.32.materials.png",
+   "json": "animations/riot-truck.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "RearDoorsOpen_right",
+    "MonitorSweep_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "RearDoorsOpen_left",
+    "MonitorSweep_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    267,
+    131
+   ],
+   "columns": 6,
+   "rows": 9,
+   "cells": 54,
+   "bytes": 199612,
+   "pivotPx": [
+    133.7,
+    129.1
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.wreck.top.64.png",
+   "mask": "masks/damaged/riot-truck.wreck.top.64.materials.png",
+   "json": "damaged/riot-truck.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 86302,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.wreck.top.32.png",
+   "mask": "masks/damaged/riot-truck.wreck.top.32.materials.png",
+   "json": "damaged/riot-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 73302,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.wreck.iso.64.png",
+   "mask": "masks/damaged/riot-truck.wreck.iso.64.materials.png",
+   "json": "damaged/riot-truck.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 135100,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/riot-truck.wreck.iso.32.materials.png",
+   "json": "damaged/riot-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 99825,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.wreck.side.64.png",
+   "mask": "masks/damaged/riot-truck.wreck.side.64.materials.png",
+   "json": "damaged/riot-truck.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    534,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 25054,
+   "pivotPx": [
+    267.4,
+    258.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.wreck.side.32.png",
+   "mask": "masks/damaged/riot-truck.wreck.side.32.materials.png",
+   "json": "damaged/riot-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    267,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 20570,
+   "pivotPx": [
+    133.7,
+    129.1
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.damaged.top.64.png",
+   "mask": "masks/damaged/riot-truck.damaged.top.64.materials.png",
+   "json": "damaged/riot-truck.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108800,
+   "pivotPx": [
+    267.7,
+    267.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.damaged.top.32.png",
+   "mask": "masks/damaged/riot-truck.damaged.top.32.materials.png",
+   "json": "damaged/riot-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    267,
+    267
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 93307,
+   "pivotPx": [
+    133.8,
+    133.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.damaged.iso.64.png",
+   "mask": "masks/damaged/riot-truck.damaged.iso.64.materials.png",
+   "json": "damaged/riot-truck.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    434
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 166424,
+   "pivotPx": [
+    267.7,
+    330.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/riot-truck.damaged.iso.32.materials.png",
+   "json": "damaged/riot-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    267,
+    217
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 119539,
+   "pivotPx": [
+    133.8,
+    165.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/riot-truck.damaged.side.64.png",
+   "mask": "masks/damaged/riot-truck.damaged.side.64.materials.png",
+   "json": "damaged/riot-truck.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    534,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 29245,
+   "pivotPx": [
+    267.4,
+    258.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/riot-truck.damaged.side.32.png",
+   "mask": "masks/damaged/riot-truck.damaged.side.32.materials.png",
+   "json": "damaged/riot-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    267,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 21987,
+   "pivotPx": [
+    133.7,
+    129.1
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/riot-truck.png",
+  "board": "previews/riot-truck.board.png"
+ }
+}
