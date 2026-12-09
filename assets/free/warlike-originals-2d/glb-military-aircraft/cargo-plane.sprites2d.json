@@ -1,0 +1,1349 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-aircraft-cargo-plane",
+ "name": "Avion de transport",
+ "kind": "military-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/military-aircraft/cargo-plane.glb",
+  "sha256": "28776d747e00e83cee37728064a014d811d66a2225f2469ebe649ccf36a6b157",
+  "destroyed": "./assets/free/warlike/military-aircraft/damaged/cargo-plane.glb",
+  "destroyedSha256": "0f993820a25b066eff4faff5ddba273c4d8e7fa25c7a26234ff068fce9f554ef",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/cargo-plane.glb",
+  "damagedLightSha256": "2e6694da03bd474b6d53412495c7b77bffcdd76709097fd8492a80bf0d05a2c5"
+ },
+ "sizeMeters": {
+  "width": 26.9,
+  "height": 8.67,
+  "length": 23.9
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies the aircraft",
+ "pixelsPerMeter": {
+  "master": 32,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the master itself here (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-aircraft/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "pilot",
+    "cargo",
+    "passengers",
+    "drop"
+   ],
+   "clips": [
+    "Idle",
+    "PropSpin",
+    "RampOpen",
+    "FlapsDown",
+    "RudderTurn",
+    "GearUp"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Prop_1",
+    "Prop_2",
+    "Prop_3",
+    "Prop_4"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RampOpen": {
+   "duration": 2.5,
+   "loop": false,
+   "fps": 1.6,
+   "frames": 5,
+   "nodes": [
+    "Ramp"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "FlapsDown": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Flap_L",
+    "Flap_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "GearUp": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Gear_N"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/cargo-plane.static.top.32.p1.png",
+   "mask": "masks/top/cargo-plane.static.top.32.p1.materials.png",
+   "json": "top/cargo-plane.static.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 188248,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/cargo-plane.static.top.32.p2.png",
+   "mask": "masks/top/cargo-plane.static.top.32.p2.materials.png",
+   "json": "top/cargo-plane.static.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 188560,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/cargo-plane.static.iso.32.png",
+   "mask": "masks/iso/cargo-plane.static.iso.32.materials.png",
+   "json": "iso/cargo-plane.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    866,
+    582
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 335280,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/cargo-plane.static.side.32.png",
+   "mask": "masks/side/cargo-plane.static.side.32.materials.png",
+   "json": "side/cargo-plane.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 51396,
+   "pivotPx": [
+    398.77,
+    281.06
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p1.png",
+   "mask": "masks/animations/cargo-plane.top.32.p1.materials.png",
+   "json": "animations/cargo-plane.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RampOpen_e",
+    "FlapsDown_e",
+    "GearUp_n"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 238135,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p2.png",
+   "mask": "masks/animations/cargo-plane.top.32.p2.materials.png",
+   "json": "animations/cargo-plane.top.32.p2.sprites.json",
+   "clips": [
+    "GearUp_nw",
+    "Idle_n",
+    "PropSpin_n",
+    "RampOpen_n",
+    "FlapsDown_n"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 277499,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p3.png",
+   "mask": "masks/animations/cargo-plane.top.32.p3.materials.png",
+   "json": "animations/cargo-plane.top.32.p3.sprites.json",
+   "clips": [
+    "RudderTurn_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 149006,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p4.png",
+   "mask": "masks/animations/cargo-plane.top.32.p4.materials.png",
+   "json": "animations/cargo-plane.top.32.p4.sprites.json",
+   "clips": [
+    "PropSpin_ne",
+    "RampOpen_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 257638,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p5.png",
+   "mask": "masks/animations/cargo-plane.top.32.p5.materials.png",
+   "json": "animations/cargo-plane.top.32.p5.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "RudderTurn_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 271104,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p6.png",
+   "mask": "masks/animations/cargo-plane.top.32.p6.materials.png",
+   "json": "animations/cargo-plane.top.32.p6.sprites.json",
+   "clips": [
+    "GearUp_ne",
+    "RudderTurn_e",
+    "GearUp_e"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 195642,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p7.png",
+   "mask": "masks/animations/cargo-plane.top.32.p7.materials.png",
+   "json": "animations/cargo-plane.top.32.p7.sprites.json",
+   "clips": [
+    "Idle_se",
+    "PropSpin_se"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 177717,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p8.png",
+   "mask": "masks/animations/cargo-plane.top.32.p8.materials.png",
+   "json": "animations/cargo-plane.top.32.p8.sprites.json",
+   "clips": [
+    "RampOpen_se",
+    "FlapsDown_se"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 279387,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p9.png",
+   "mask": "masks/animations/cargo-plane.top.32.p9.materials.png",
+   "json": "animations/cargo-plane.top.32.p9.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "GearUp_se",
+    "Idle_s",
+    "PropSpin_s",
+    "RampOpen_s"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 322194,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p10.png",
+   "mask": "masks/animations/cargo-plane.top.32.p10.materials.png",
+   "json": "animations/cargo-plane.top.32.p10.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "RudderTurn_s",
+    "GearUp_s",
+    "Idle_sw",
+    "PropSpin_sw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 15,
+   "bytes": 322367,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p11.png",
+   "mask": "masks/animations/cargo-plane.top.32.p11.materials.png",
+   "json": "animations/cargo-plane.top.32.p11.sprites.json",
+   "clips": [
+    "RampOpen_sw",
+    "FlapsDown_sw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 266654,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p12.png",
+   "mask": "masks/animations/cargo-plane.top.32.p12.materials.png",
+   "json": "animations/cargo-plane.top.32.p12.sprites.json",
+   "clips": [
+    "RudderTurn_sw",
+    "GearUp_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 7,
+   "bytes": 203377,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p13.png",
+   "mask": "masks/animations/cargo-plane.top.32.p13.materials.png",
+   "json": "animations/cargo-plane.top.32.p13.sprites.json",
+   "clips": [
+    "PropSpin_w",
+    "RampOpen_w",
+    "FlapsDown_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 207142,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p14.png",
+   "mask": "masks/animations/cargo-plane.top.32.p14.materials.png",
+   "json": "animations/cargo-plane.top.32.p14.sprites.json",
+   "clips": [
+    "GearUp_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 3,
+   "bytes": 105460,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p15.png",
+   "mask": "masks/animations/cargo-plane.top.32.p15.materials.png",
+   "json": "animations/cargo-plane.top.32.p15.sprites.json",
+   "clips": [
+    "PropSpin_nw",
+    "RampOpen_nw",
+    "FlapsDown_nw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 304211,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.top.32.p16.png",
+   "mask": "masks/animations/cargo-plane.top.32.p16.materials.png",
+   "json": "animations/cargo-plane.top.32.p16.sprites.json",
+   "clips": [
+    "RudderTurn_nw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 5,
+   "bytes": 167075,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p1.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p1.materials.png",
+   "json": "animations/cargo-plane.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "PropSpin_e",
+    "RampOpen_e"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 165982,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p2.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p2.materials.png",
+   "json": "animations/cargo-plane.iso.32.p2.sprites.json",
+   "clips": [
+    "FlapsDown_e",
+    "RudderTurn_e",
+    "GearUp_e",
+    "Idle_se"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 298458,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p3.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p3.materials.png",
+   "json": "animations/cargo-plane.iso.32.p3.sprites.json",
+   "clips": [
+    "PropSpin_se"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 215169,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p4.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p4.materials.png",
+   "json": "animations/cargo-plane.iso.32.p4.sprites.json",
+   "clips": [
+    "RampOpen_se",
+    "FlapsDown_se"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 219617,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p5.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p5.materials.png",
+   "json": "animations/cargo-plane.iso.32.p5.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "GearUp_se",
+    "Idle_s"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 254851,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p6.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p6.materials.png",
+   "json": "animations/cargo-plane.iso.32.p6.sprites.json",
+   "clips": [
+    "PropSpin_s",
+    "RampOpen_s",
+    "FlapsDown_s",
+    "RudderTurn_s",
+    "GearUp_s",
+    "Idle_sw",
+    "PropSpin_sw"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 346616,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p7.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p7.materials.png",
+   "json": "animations/cargo-plane.iso.32.p7.sprites.json",
+   "clips": [
+    "RampOpen_sw",
+    "FlapsDown_sw",
+    "RudderTurn_sw"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 328227,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p8.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p8.materials.png",
+   "json": "animations/cargo-plane.iso.32.p8.sprites.json",
+   "clips": [
+    "GearUp_sw",
+    "Idle_w",
+    "PropSpin_w"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 11,
+   "bytes": 260907,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p9.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p9.materials.png",
+   "json": "animations/cargo-plane.iso.32.p9.sprites.json",
+   "clips": [
+    "RampOpen_w",
+    "FlapsDown_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 237307,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p10.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p10.materials.png",
+   "json": "animations/cargo-plane.iso.32.p10.sprites.json",
+   "clips": [
+    "GearUp_w",
+    "Idle_nw",
+    "PropSpin_nw",
+    "RampOpen_nw"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 252875,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p11.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p11.materials.png",
+   "json": "animations/cargo-plane.iso.32.p11.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "RudderTurn_nw",
+    "GearUp_nw",
+    "Idle_n",
+    "PropSpin_n"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 11,
+   "bytes": 210221,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p12.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p12.materials.png",
+   "json": "animations/cargo-plane.iso.32.p12.sprites.json",
+   "clips": [
+    "RampOpen_n",
+    "FlapsDown_n",
+    "RudderTurn_n",
+    "GearUp_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 197966,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.iso.32.p13.png",
+   "mask": "masks/animations/cargo-plane.iso.32.p13.materials.png",
+   "json": "animations/cargo-plane.iso.32.p13.sprites.json",
+   "clips": [
+    "PropSpin_ne",
+    "RampOpen_ne",
+    "FlapsDown_ne",
+    "RudderTurn_ne",
+    "GearUp_ne"
+   ],
+   "cell": [
+    866,
+    586
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 253089,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.side.32.p1.png",
+   "mask": "masks/animations/cargo-plane.side.32.p1.materials.png",
+   "json": "animations/cargo-plane.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "PropSpin_right",
+    "RampOpen_right",
+    "FlapsDown_right",
+    "RudderTurn_right",
+    "GearUp_right"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 20,
+   "bytes": 269938,
+   "pivotPx": [
+    398.77,
+    281.06
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/cargo-plane.side.32.p2.png",
+   "mask": "masks/animations/cargo-plane.side.32.p2.materials.png",
+   "json": "animations/cargo-plane.side.32.p2.sprites.json",
+   "clips": [
+    "Idle_left",
+    "PropSpin_left",
+    "RampOpen_left",
+    "FlapsDown_left",
+    "RudderTurn_left",
+    "GearUp_left"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 3,
+   "rows": 7,
+   "cells": 20,
+   "bytes": 239850,
+   "pivotPx": [
+    398.77,
+    281.06
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.wreck.top.32.png",
+   "mask": "masks/damaged/cargo-plane.wreck.top.32.materials.png",
+   "json": "damaged/cargo-plane.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 351002,
+   "pivotPx": [
+    433.14,
+    433.14
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.wreck.iso.32.png",
+   "mask": "masks/damaged/cargo-plane.wreck.iso.32.materials.png",
+   "json": "damaged/cargo-plane.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    866,
+    582
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 306794,
+   "pivotPx": [
+    433.14,
+    439.59
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.wreck.side.32.png",
+   "mask": "masks/damaged/cargo-plane.wreck.side.32.materials.png",
+   "json": "damaged/cargo-plane.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 44242,
+   "pivotPx": [
+    398.77,
+    281.06
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/cargo-plane.png",
+  "board": "previews/cargo-plane.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.top.32.p1.png",
+   "mask": "masks/damaged/cargo-plane.damaged.top.32.p1.materials.png",
+   "json": "damaged/cargo-plane.damaged.top.32.p1.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 172602,
+   "pivotPx": [
+    433.1,
+    433.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.top.32.p2.png",
+   "mask": "masks/damaged/cargo-plane.damaged.top.32.p2.materials.png",
+   "json": "damaged/cargo-plane.damaged.top.32.p2.sprites.json",
+   "clips": [
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    866,
+    866
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 172677,
+   "pivotPx": [
+    433.1,
+    433.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.iso.32.png",
+   "mask": "masks/damaged/cargo-plane.damaged.iso.32.materials.png",
+   "json": "damaged/cargo-plane.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    866,
+    582
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 318306,
+   "pivotPx": [
+    433.1,
+    439.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/cargo-plane.damaged.side.32.png",
+   "mask": "masks/damaged/cargo-plane.damaged.side.32.materials.png",
+   "json": "damaged/cargo-plane.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    798,
+    284
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 48249,
+   "pivotPx": [
+    398.8,
+    281.1
+   ]
+  }
+ ]
+}

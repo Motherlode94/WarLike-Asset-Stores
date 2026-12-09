@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "telehandler.damaged.side.32.png",
+ "cell": {
+  "width": 374,
+  "height": 103
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49936,
+  "y": 0.97481
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-telehandler-side-endommage",
+  "model": "warlike-construction-telehandler",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "d9fb10066bec3e7724268e80d84bc185ca053e35a979aa110c50a5ffa6395bc2",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49936,
+   "y": 0.97481
+  },
+  "pivotPx": [
+   186.76,
+   100.4
+  ],
+  "materials": {
+   "mask": "../masks/damaged/telehandler.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-telehandler.damagedlight.side.32"
+ }
+}

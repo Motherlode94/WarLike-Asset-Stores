@@ -1,0 +1,218 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "gt-coupe.static.side.32.png",
+ "cell": {
+  "width": 167,
+  "height": 47
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50108,
+  "y": 0.96787
+ },
+ "warlikeOriginals": {
+  "id": "warlike-racing-gt-coupe.static.side.32",
+  "model": "warlike-racing-gt-coupe",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "4f96f8b2496869ed68d5455051ed9127f997a6d05d9b51ba843adac288e7ef70",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50108,
+   "y": 0.96787
+  },
+  "pivotPx": [
+   83.68,
+   45.49
+  ],
+  "materials": {
+   "mask": "../masks/side/gt-coupe.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "driver": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 69.3,
+      "y": 35.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 98.1,
+      "y": 35.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 67.7,
+      "y": 10.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 99.7,
+      "y": 10.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 157.9,
+      "y": 27.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 9.4,
+      "y": 27.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 157.9,
+      "y": 27.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 9.4,
+      "y": 27.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 74.1,
+      "y": 39.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 93.3,
+      "y": 39.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 8.2,
+      "y": 38.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 159.2,
+      "y": 38.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_chase": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -92.3,
+      "y": -23.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 259.7,
+      "y": -23.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 26.1,
+      "y": 16.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 141.3,
+      "y": 16.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

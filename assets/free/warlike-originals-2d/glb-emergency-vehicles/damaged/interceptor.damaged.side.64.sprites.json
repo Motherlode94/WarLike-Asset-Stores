@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "interceptor.damaged.side.64.png",
+ "cell": {
+  "width": 306,
+  "height": 134
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50088,
+  "y": 0.97739
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-interceptor.damagedlight.side.64",
+  "model": "warlike-emergency-interceptor",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "2f545212bce8b862232ef57ccd810234df55ff70c86fe0599051226417f3d2a7",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50088,
+   "y": 0.97739
+  },
+  "pivotPx": [
+   153.27,
+   130.97
+  ],
+  "materials": {
+   "mask": "../masks/damaged/interceptor.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

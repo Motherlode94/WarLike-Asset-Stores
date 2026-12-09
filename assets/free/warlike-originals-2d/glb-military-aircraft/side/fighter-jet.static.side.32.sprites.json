@@ -1,0 +1,164 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "fighter-jet.static.side.32.png",
+ "cell": {
+  "width": 534,
+  "height": 156
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50075,
+  "y": 0.99128
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-fighter-jet.static.side.32",
+  "model": "warlike-aircraft-fighter-jet",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "765fdb51f31c933241aacc6ef7a11d257e3e7a9cae183d6ac5c1ff76dd6034da",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50075,
+   "y": 0.99128
+  },
+  "pivotPx": [
+   267.4,
+   154.64
+  ],
+  "materials": {
+   "mask": "../masks/side/fighter-jet.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "missile_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 254.6,
+      "y": 103.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 280.2,
+      "y": 103.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "missile_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 254.6,
+      "y": 103.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 280.2,
+      "y": 103.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 385.8,
+      "y": 84.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 149.0,
+      "y": 84.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 24.2,
+      "y": 90.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 510.6,
+      "y": 90.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 446.6,
+      "y": 84.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 88.2,
+      "y": 84.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

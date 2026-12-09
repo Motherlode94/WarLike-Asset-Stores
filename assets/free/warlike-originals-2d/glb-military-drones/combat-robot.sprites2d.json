@@ -1,0 +1,1558 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-drone-combat-robot",
+ "name": "Robot de combat chenillé",
+ "kind": "military-drones",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-drones/metadata.json",
+  "glb": "./assets/free/warlike/military-drones/combat-robot.glb",
+  "sha256": "58567ec622be357c6ea503a3c36795223c2c93c05b88d062eace18347817ec80",
+  "destroyed": "./assets/free/warlike/military-drones/damaged/combat-robot.glb",
+  "destroyedSha256": "dc11ed70c029c6fceb8863fced44793edbe2958708c2aee38986dbca01fe388b",
+  "damagedLight": "./assets/free/warlike/military-drones/damaged-light/combat-robot.glb",
+  "damagedLightSha256": "24878339212389953021b75c76a6be554a4dfbb809ffda6c30c412cd26e19efb"
+ },
+ "sizeMeters": {
+  "width": 1.634,
+  "height": 2.091,
+  "length": 2.72
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies, drives or sails the drone",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-drones/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "gunner",
+    "driver",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "mount": {
+   "root": "Mount",
+   "drawOrder": 1,
+   "sockets": [
+    "muzzle"
+   ],
+   "clips": [
+    "Idle",
+    "TurretSweep",
+    "GunElevate",
+    "Fire"
+   ],
+   "pivotNode": "Mount",
+   "pivotMeters": [
+    0,
+    0.89,
+    -0.1
+   ],
+   "composite": "its pivot (the Mount node) goes on the base socket mount_mount; drawn above the base"
+  },
+  "mast": {
+   "root": "Mast",
+   "drawOrder": 1,
+   "sockets": [
+    "camera"
+   ],
+   "clips": [
+    "Idle",
+    "MastScan"
+   ],
+   "pivotNode": "Mast",
+   "pivotMeters": [
+    0.28,
+    0.89,
+    -0.7
+   ],
+   "composite": "its pivot (the Mast node) goes on the base socket mount_mast; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "mast",
+    "mount"
+   ]
+  },
+  "Drive": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_L3",
+    "Wheel_L4",
+    "Sprocket_L",
+    "Idler_L",
+    "Wheel_R1",
+    "Wheel_R2",
+    "Wheel_R3",
+    "Wheel_R4",
+    "Sprocket_R",
+    "Idler_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "TurretSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Mount"
+   ],
+   "layers": [
+    "mount"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "GunElevate": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  },
+  "Fire": {
+   "duration": 0.8,
+   "loop": false,
+   "fps": 5.0,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "mount"
+   ]
+  },
+  "MastScan": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Mast"
+   ],
+   "layers": [
+    "mast"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/combat-robot.static.top.64.png",
+   "mask": "masks/top/combat-robot.static.top.64.materials.png",
+   "json": "top/combat-robot.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    202,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41032,
+   "pivotPx": [
+    100.2,
+    100.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/combat-robot.static.top.32.png",
+   "mask": "masks/top/combat-robot.static.top.32.materials.png",
+   "json": "top/combat-robot.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    101,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41667,
+   "pivotPx": [
+    50.1,
+    50.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/combat-robot.static.iso.64.png",
+   "mask": "masks/iso/combat-robot.static.iso.64.materials.png",
+   "json": "iso/combat-robot.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    184,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 77555,
+   "pivotPx": [
+    92.2,
+    155.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/combat-robot.static.iso.32.png",
+   "mask": "masks/iso/combat-robot.static.iso.32.materials.png",
+   "json": "iso/combat-robot.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    92,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 55660,
+   "pivotPx": [
+    46.1,
+    77.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/combat-robot.static.side.64.png",
+   "mask": "masks/side/combat-robot.static.side.64.materials.png",
+   "json": "side/combat-robot.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    184,
+    140
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15840,
+   "pivotPx": [
+    92.1,
+    137.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/combat-robot.static.side.32.png",
+   "mask": "masks/side/combat-robot.static.side.32.materials.png",
+   "json": "side/combat-robot.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    92,
+    70
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11022,
+   "pivotPx": [
+    46.0,
+    68.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.top.64.png",
+   "mask": "masks/animations/combat-robot.top.64.materials.png",
+   "json": "animations/combat-robot.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    204,
+    204
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 62,
+   "bytes": 105155,
+   "pivotPx": [
+    102.2,
+    102.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.top.32.png",
+   "mask": "masks/animations/combat-robot.top.32.materials.png",
+   "json": "animations/combat-robot.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    102,
+    102
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 62,
+   "bytes": 91532,
+   "pivotPx": [
+    51.1,
+    51.1
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mount.top.64.png",
+   "mask": "masks/animations/combat-robot.mount.top.64.materials.png",
+   "json": "animations/combat-robot.mount.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 110446,
+   "pivotPx": [
+    68.2,
+    68.2
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mount.top.32.png",
+   "mask": "masks/animations/combat-robot.mount.top.32.materials.png",
+   "json": "animations/combat-robot.mount.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 96,
+   "bytes": 82304,
+   "pivotPx": [
+    34.1,
+    34.1
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mast.top.64.png",
+   "mask": "masks/animations/combat-robot.mast.top.64.materials.png",
+   "json": "animations/combat-robot.mast.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "MastScan_e",
+    "Idle_se",
+    "MastScan_se",
+    "Idle_s",
+    "MastScan_s",
+    "Idle_sw",
+    "MastScan_sw",
+    "Idle_w",
+    "MastScan_w",
+    "Idle_nw",
+    "MastScan_nw",
+    "Idle_n",
+    "MastScan_n",
+    "Idle_ne",
+    "MastScan_ne"
+   ],
+   "cell": [
+    22,
+    22
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 3688,
+   "pivotPx": [
+    11.2,
+    11.2
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mast.top.32.png",
+   "mask": "masks/animations/combat-robot.mast.top.32.materials.png",
+   "json": "animations/combat-robot.mast.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "MastScan_e",
+    "Idle_se",
+    "MastScan_se",
+    "Idle_s",
+    "MastScan_s",
+    "Idle_sw",
+    "MastScan_sw",
+    "Idle_w",
+    "MastScan_w",
+    "Idle_nw",
+    "MastScan_nw",
+    "Idle_n",
+    "MastScan_n",
+    "Idle_ne",
+    "MastScan_ne"
+   ],
+   "cell": [
+    11,
+    11
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 2897,
+   "pivotPx": [
+    5.6,
+    5.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.iso.64.png",
+   "mask": "masks/animations/combat-robot.iso.64.materials.png",
+   "json": "animations/combat-robot.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    184,
+    202
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 58,
+   "bytes": 159507,
+   "pivotPx": [
+    92.2,
+    155.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.iso.32.png",
+   "mask": "masks/animations/combat-robot.iso.32.materials.png",
+   "json": "animations/combat-robot.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    92,
+    101
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 58,
+   "bytes": 104665,
+   "pivotPx": [
+    46.1,
+    77.7
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mount.iso.64.png",
+   "mask": "masks/animations/combat-robot.mount.iso.64.materials.png",
+   "json": "animations/combat-robot.mount.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    136,
+    168
+   ],
+   "columns": 12,
+   "rows": 9,
+   "cells": 100,
+   "bytes": 137074,
+   "pivotPx": [
+    68.2,
+    84.4
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mount.iso.32.png",
+   "mask": "masks/animations/combat-robot.mount.iso.32.materials.png",
+   "json": "animations/combat-robot.mount.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TurretSweep_e",
+    "GunElevate_e",
+    "Fire_e",
+    "Idle_se",
+    "TurretSweep_se",
+    "GunElevate_se",
+    "Fire_se",
+    "Idle_s",
+    "TurretSweep_s",
+    "GunElevate_s",
+    "Fire_s",
+    "Idle_sw",
+    "TurretSweep_sw",
+    "GunElevate_sw",
+    "Fire_sw",
+    "Idle_w",
+    "TurretSweep_w",
+    "GunElevate_w",
+    "Fire_w",
+    "Idle_nw",
+    "TurretSweep_nw",
+    "GunElevate_nw",
+    "Fire_nw",
+    "Idle_n",
+    "TurretSweep_n",
+    "GunElevate_n",
+    "Fire_n",
+    "Idle_ne",
+    "TurretSweep_ne",
+    "GunElevate_ne",
+    "Fire_ne"
+   ],
+   "cell": [
+    68,
+    84
+   ],
+   "columns": 12,
+   "rows": 9,
+   "cells": 100,
+   "bytes": 95757,
+   "pivotPx": [
+    34.1,
+    42.2
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mast.iso.64.png",
+   "mask": "masks/animations/combat-robot.mast.iso.64.materials.png",
+   "json": "animations/combat-robot.mast.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "MastScan_e",
+    "Idle_se",
+    "MastScan_se",
+    "Idle_s",
+    "MastScan_s",
+    "Idle_sw",
+    "MastScan_sw",
+    "Idle_w",
+    "MastScan_w",
+    "Idle_nw",
+    "MastScan_nw",
+    "Idle_n",
+    "MastScan_n",
+    "Idle_ne",
+    "MastScan_ne"
+   ],
+   "cell": [
+    22,
+    104
+   ],
+   "columns": 10,
+   "rows": 2,
+   "cells": 20,
+   "bytes": 7498,
+   "pivotPx": [
+    11.2,
+    52.4
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mast.iso.32.png",
+   "mask": "masks/animations/combat-robot.mast.iso.32.materials.png",
+   "json": "animations/combat-robot.mast.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "MastScan_e",
+    "Idle_se",
+    "MastScan_se",
+    "Idle_s",
+    "MastScan_s",
+    "Idle_sw",
+    "MastScan_sw",
+    "Idle_w",
+    "MastScan_w",
+    "Idle_nw",
+    "MastScan_nw",
+    "Idle_n",
+    "MastScan_n",
+    "Idle_ne",
+    "MastScan_ne"
+   ],
+   "cell": [
+    11,
+    52
+   ],
+   "columns": 10,
+   "rows": 2,
+   "cells": 20,
+   "bytes": 5657,
+   "pivotPx": [
+    5.6,
+    26.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.side.64.png",
+   "mask": "masks/animations/combat-robot.side.64.materials.png",
+   "json": "animations/combat-robot.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left"
+   ],
+   "cell": [
+    184,
+    140
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 40016,
+   "pivotPx": [
+    92.1,
+    137.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.side.32.png",
+   "mask": "masks/animations/combat-robot.side.32.materials.png",
+   "json": "animations/combat-robot.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left"
+   ],
+   "cell": [
+    92,
+    70
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 24570,
+   "pivotPx": [
+    46.0,
+    68.5
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mount.side.64.png",
+   "mask": "masks/animations/combat-robot.mount.side.64.materials.png",
+   "json": "animations/combat-robot.mount.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    134,
+    132
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 38073,
+   "pivotPx": [
+    67.1,
+    66.1
+   ]
+  },
+  {
+   "layer": "mount",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mount.side.32.png",
+   "mask": "masks/animations/combat-robot.mount.side.32.materials.png",
+   "json": "animations/combat-robot.mount.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TurretSweep_right",
+    "GunElevate_right",
+    "Fire_right",
+    "Idle_left",
+    "TurretSweep_left",
+    "GunElevate_left",
+    "Fire_left"
+   ],
+   "cell": [
+    67,
+    66
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 38,
+   "bytes": 32688,
+   "pivotPx": [
+    33.5,
+    33.0
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/combat-robot.mast.side.64.png",
+   "mask": "masks/animations/combat-robot.mast.side.64.materials.png",
+   "json": "animations/combat-robot.mast.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "MastScan_right",
+    "Idle_left",
+    "MastScan_left"
+   ],
+   "cell": [
+    22,
+    112
+   ],
+   "columns": 10,
+   "rows": 2,
+   "cells": 18,
+   "bytes": 5581,
+   "pivotPx": [
+    11.1,
+    56.1
+   ]
+  },
+  {
+   "layer": "mast",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/combat-robot.mast.side.32.png",
+   "mask": "masks/animations/combat-robot.mast.side.32.materials.png",
+   "json": "animations/combat-robot.mast.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "MastScan_right",
+    "Idle_left",
+    "MastScan_left"
+   ],
+   "cell": [
+    11,
+    56
+   ],
+   "columns": 10,
+   "rows": 2,
+   "cells": 18,
+   "bytes": 4410,
+   "pivotPx": [
+    5.5,
+    28.0
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.wreck.top.64.png",
+   "mask": "masks/damaged/combat-robot.wreck.top.64.materials.png",
+   "json": "damaged/combat-robot.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 38724,
+   "pivotPx": [
+    156.2,
+    156.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.wreck.top.32.png",
+   "mask": "masks/damaged/combat-robot.wreck.top.32.materials.png",
+   "json": "damaged/combat-robot.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    156,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 29881,
+   "pivotPx": [
+    78.1,
+    78.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.wreck.iso.64.png",
+   "mask": "masks/damaged/combat-robot.wreck.iso.64.materials.png",
+   "json": "damaged/combat-robot.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    280,
+    208
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69619,
+   "pivotPx": [
+    140.2,
+    135.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.wreck.iso.32.png",
+   "mask": "masks/damaged/combat-robot.wreck.iso.32.materials.png",
+   "json": "damaged/combat-robot.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    140,
+    104
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 45832,
+   "pivotPx": [
+    70.1,
+    67.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.wreck.side.64.png",
+   "mask": "masks/damaged/combat-robot.wreck.side.64.materials.png",
+   "json": "damaged/combat-robot.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    280,
+    120
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15139,
+   "pivotPx": [
+    140.1,
+    117.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.wreck.side.32.png",
+   "mask": "masks/damaged/combat-robot.wreck.side.32.materials.png",
+   "json": "damaged/combat-robot.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    140,
+    60
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9838,
+   "pivotPx": [
+    70.0,
+    58.5
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/combat-robot.png",
+  "board": "previews/combat-robot.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.top.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.top.64.materials.png",
+   "json": "damaged/combat-robot.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    202,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 41025,
+   "pivotPx": [
+    100.2,
+    100.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.top.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.top.32.materials.png",
+   "json": "damaged/combat-robot.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    101,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 39131,
+   "pivotPx": [
+    50.1,
+    50.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.iso.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.iso.64.materials.png",
+   "json": "damaged/combat-robot.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    184,
+    202
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 76997,
+   "pivotPx": [
+    92.2,
+    155.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.iso.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.iso.32.materials.png",
+   "json": "damaged/combat-robot.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    92,
+    101
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53448,
+   "pivotPx": [
+    46.1,
+    77.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/combat-robot.damaged.side.64.png",
+   "mask": "masks/damaged/combat-robot.damaged.side.64.materials.png",
+   "json": "damaged/combat-robot.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    184,
+    140
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15371,
+   "pivotPx": [
+    92.1,
+    137.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/combat-robot.damaged.side.32.png",
+   "mask": "masks/damaged/combat-robot.damaged.side.32.materials.png",
+   "json": "damaged/combat-robot.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    92,
+    70
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 10416,
+   "pivotPx": [
+    46.0,
+    68.5
+   ]
+  }
+ ]
+}

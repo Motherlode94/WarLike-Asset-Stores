@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "terminal-tractor.wreck.side.32.png",
+ "cell": {
+  "width": 175,
+  "height": 105
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.501,
+  "y": 0.98667
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-logistics-vehicles-terminal-tractor-side-epave",
+  "model": "warlike-logistics-terminal-tractor",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "136acbbc7c58c4bbaf5c05bbe4e1483d688a6f9b1680a44d86bcbad4d021f5de",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.501,
+   "y": 0.98667
+  },
+  "pivotPx": [
+   87.68,
+   103.6
+  ],
+  "materials": {
+   "mask": "../masks/damaged/terminal-tractor.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-logistics-terminal-tractor.destroyed.side.32"
+ }
+}

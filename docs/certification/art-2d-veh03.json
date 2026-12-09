@@ -1,0 +1,408 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-veh03",
+ "collections": [
+  "glb-motorcycles"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter): no manual compensation"
+ },
+ "sources": "art-3d-veh03 c1bc6da9 (masters, damaged-light, wreck)",
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 15,
+ "models": {
+  "warlike-moto-moped": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 22873 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-scooter": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 22865 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-maxi-scooter": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 21354 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-commuter": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 22509 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-naked-roadster": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 23268 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-cafe-racer": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 20995 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-sport-bike": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 27640 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-superbike": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 26255 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-cruiser": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 20235 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-chopper": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 16677 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-touring-bagger": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 25379 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-adventure-bike": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 26705 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-motocross": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 23303 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-sidecar": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 21993 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-moto-trike": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 20519 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

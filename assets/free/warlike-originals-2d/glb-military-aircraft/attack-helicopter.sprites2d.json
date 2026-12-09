@@ -1,0 +1,1618 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-aircraft-attack-helicopter",
+ "name": "Hélicoptère d'attaque",
+ "kind": "military-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/military-aircraft/attack-helicopter.glb",
+  "sha256": "733a204ce12cee0940f2f4207938285c99c5485745857e047a99587751659212",
+  "destroyed": "./assets/free/warlike/military-aircraft/damaged/attack-helicopter.glb",
+  "destroyedSha256": "70aa35f7281e709cd7f3c69119ad4c120e25dc57cd5cf36c7f5c52ad04ed8930",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/attack-helicopter.glb",
+  "damagedLightSha256": "3f1aa05efbad6ae8aca5bfdeef9271c49d278db4997fac9089053a23b56a496c"
+ },
+ "sizeMeters": {
+  "width": 13,
+  "height": 4.473,
+  "length": 15.65
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-aircraft/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "missile_l",
+    "missile_r",
+    "muzzle",
+    "pilot",
+    "gunner",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "TailRotorSpin",
+    "GunSweep"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "rotor": {
+   "root": "Rotor",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "RotorSpin"
+   ],
+   "pivotNode": "Rotor",
+   "pivotMeters": [
+    0,
+    3.85,
+    0.6
+   ],
+   "composite": "its pivot (the Rotor node) goes on the base socket mount_rotor; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "rotor"
+   ]
+  },
+  "RotorSpin": {
+   "duration": 0.45,
+   "loop": true,
+   "fps": 17.778,
+   "frames": 8,
+   "nodes": [
+    "Rotor"
+   ],
+   "layers": [
+    "rotor"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "TailRotorSpin": {
+   "duration": 0.28,
+   "loop": true,
+   "fps": 28.571,
+   "frames": 8,
+   "nodes": [
+    "TailRotor"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "GunSweep": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Gun"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/attack-helicopter.static.top.64.png",
+   "mask": "masks/top/attack-helicopter.static.top.64.materials.png",
+   "json": "top/attack-helicopter.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 485802,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/attack-helicopter.static.iso.64.png",
+   "mask": "masks/iso/attack-helicopter.static.iso.64.materials.png",
+   "json": "iso/attack-helicopter.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 433882,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/attack-helicopter.static.side.64.png",
+   "mask": "masks/side/attack-helicopter.static.side.64.materials.png",
+   "json": "side/attack-helicopter.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    1100,
+    292
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 66912,
+   "pivotPx": [
+    550.9,
+    289.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/attack-helicopter.static.top.32.png",
+   "mask": "masks/top/attack-helicopter.static.top.32.materials.png",
+   "json": "top/attack-helicopter.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 307444,
+   "pivotPx": [
+    274.7,
+    274.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/attack-helicopter.static.iso.32.png",
+   "mask": "masks/iso/attack-helicopter.static.iso.32.materials.png",
+   "json": "iso/attack-helicopter.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 285903,
+   "pivotPx": [
+    274.7,
+    252.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/attack-helicopter.static.side.32.png",
+   "mask": "masks/side/attack-helicopter.static.side.32.materials.png",
+   "json": "side/attack-helicopter.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    550,
+    146
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 55021,
+   "pivotPx": [
+    275.4,
+    144.7
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p1.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p1.materials.png",
+   "json": "animations/attack-helicopter.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "GunSweep_e",
+    "Idle_se"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 261278,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p2.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p2.materials.png",
+   "json": "animations/attack-helicopter.top.64.p2.sprites.json",
+   "clips": [
+    "TailRotorSpin_se",
+    "GunSweep_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 367597,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p3.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p3.materials.png",
+   "json": "animations/attack-helicopter.top.64.p3.sprites.json",
+   "clips": [
+    "TailRotorSpin_s",
+    "GunSweep_s"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 214077,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p4.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p4.materials.png",
+   "json": "animations/attack-helicopter.top.64.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "TailRotorSpin_sw"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 197811,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p5.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p5.materials.png",
+   "json": "animations/attack-helicopter.top.64.p5.sprites.json",
+   "clips": [
+    "GunSweep_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 232897,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p6.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p6.materials.png",
+   "json": "animations/attack-helicopter.top.64.p6.sprites.json",
+   "clips": [
+    "TailRotorSpin_w",
+    "GunSweep_w"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 178251,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p7.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p7.materials.png",
+   "json": "animations/attack-helicopter.top.64.p7.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "TailRotorSpin_nw",
+    "GunSweep_nw"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 319750,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p8.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p8.materials.png",
+   "json": "animations/attack-helicopter.top.64.p8.sprites.json",
+   "clips": [
+    "Idle_n",
+    "TailRotorSpin_n"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 139962,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p9.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p9.materials.png",
+   "json": "animations/attack-helicopter.top.64.p9.sprites.json",
+   "clips": [
+    "GunSweep_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 212204,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.top.64.p10.png",
+   "mask": "masks/animations/attack-helicopter.top.64.p10.materials.png",
+   "json": "animations/attack-helicopter.top.64.p10.sprites.json",
+   "clips": [
+    "TailRotorSpin_ne",
+    "GunSweep_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 297918,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.rotor.top.64.png",
+   "mask": "masks/animations/attack-helicopter.rotor.top.64.materials.png",
+   "json": "animations/attack-helicopter.rotor.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    840,
+    840
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 66624,
+   "pivotPx": [
+    420.3,
+    420.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.iso.64.p1.png",
+   "mask": "masks/animations/attack-helicopter.iso.64.p1.materials.png",
+   "json": "animations/attack-helicopter.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "GunSweep_e",
+    "Idle_se",
+    "TailRotorSpin_se",
+    "GunSweep_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 483570,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.iso.64.p2.png",
+   "mask": "masks/animations/attack-helicopter.iso.64.p2.materials.png",
+   "json": "animations/attack-helicopter.iso.64.p2.sprites.json",
+   "clips": [
+    "TailRotorSpin_s",
+    "GunSweep_s",
+    "Idle_sw",
+    "TailRotorSpin_sw"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 456418,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.iso.64.p3.png",
+   "mask": "masks/animations/attack-helicopter.iso.64.p3.materials.png",
+   "json": "animations/attack-helicopter.iso.64.p3.sprites.json",
+   "clips": [
+    "GunSweep_sw",
+    "Idle_w",
+    "TailRotorSpin_w",
+    "GunSweep_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 15,
+   "bytes": 433015,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.iso.64.p4.png",
+   "mask": "masks/animations/attack-helicopter.iso.64.p4.materials.png",
+   "json": "animations/attack-helicopter.iso.64.p4.sprites.json",
+   "clips": [
+    "TailRotorSpin_nw",
+    "GunSweep_nw",
+    "Idle_n",
+    "TailRotorSpin_n"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 16,
+   "bytes": 393884,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.iso.64.p5.png",
+   "mask": "masks/animations/attack-helicopter.iso.64.p5.materials.png",
+   "json": "animations/attack-helicopter.iso.64.p5.sprites.json",
+   "clips": [
+    "GunSweep_n",
+    "Idle_ne",
+    "TailRotorSpin_ne",
+    "GunSweep_ne"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 363261,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.rotor.iso.64.png",
+   "mask": "masks/animations/attack-helicopter.rotor.iso.64.materials.png",
+   "json": "animations/attack-helicopter.rotor.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    840,
+    432
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 189300,
+   "pivotPx": [
+    420.3,
+    216.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.side.64.png",
+   "mask": "masks/animations/attack-helicopter.side.64.materials.png",
+   "json": "animations/attack-helicopter.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TailRotorSpin_right",
+    "GunSweep_right",
+    "Idle_left",
+    "TailRotorSpin_left",
+    "GunSweep_left"
+   ],
+   "cell": [
+    1100,
+    292
+   ],
+   "columns": 2,
+   "rows": 8,
+   "cells": 15,
+   "bytes": 354966,
+   "pivotPx": [
+    550.9,
+    289.4
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/attack-helicopter.rotor.side.64.png",
+   "mask": "masks/animations/attack-helicopter.rotor.side.64.materials.png",
+   "json": "animations/attack-helicopter.rotor.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "Idle_left",
+    "RotorSpin_left"
+   ],
+   "cell": [
+    840,
+    28
+   ],
+   "columns": 1,
+   "rows": 6,
+   "cells": 6,
+   "bytes": 4769,
+   "pivotPx": [
+    419.9,
+    14.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.top.32.p1.png",
+   "mask": "masks/animations/attack-helicopter.top.32.p1.materials.png",
+   "json": "animations/attack-helicopter.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "GunSweep_e",
+    "Idle_se",
+    "TailRotorSpin_se",
+    "GunSweep_se",
+    "Idle_s",
+    "TailRotorSpin_s"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 322866,
+   "pivotPx": [
+    274.65,
+    274.65
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.top.32.p2.png",
+   "mask": "masks/animations/attack-helicopter.top.32.p2.materials.png",
+   "json": "animations/attack-helicopter.top.32.p2.sprites.json",
+   "clips": [
+    "GunSweep_s",
+    "Idle_sw",
+    "TailRotorSpin_sw",
+    "GunSweep_sw"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 242297,
+   "pivotPx": [
+    274.65,
+    274.65
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.top.32.p3.png",
+   "mask": "masks/animations/attack-helicopter.top.32.p3.materials.png",
+   "json": "animations/attack-helicopter.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "TailRotorSpin_w",
+    "GunSweep_w",
+    "Idle_nw",
+    "TailRotorSpin_nw"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 218039,
+   "pivotPx": [
+    274.65,
+    274.65
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.top.32.p4.png",
+   "mask": "masks/animations/attack-helicopter.top.32.p4.materials.png",
+   "json": "animations/attack-helicopter.top.32.p4.sprites.json",
+   "clips": [
+    "GunSweep_nw",
+    "Idle_n",
+    "TailRotorSpin_n",
+    "GunSweep_n",
+    "Idle_ne",
+    "TailRotorSpin_ne",
+    "GunSweep_ne"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 22,
+   "bytes": 311600,
+   "pivotPx": [
+    274.65,
+    274.65
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.rotor.top.32.png",
+   "mask": "masks/animations/attack-helicopter.rotor.top.32.materials.png",
+   "json": "animations/attack-helicopter.rotor.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    420,
+    420
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 32624,
+   "pivotPx": [
+    210.2,
+    210.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.iso.32.p1.png",
+   "mask": "masks/animations/attack-helicopter.iso.32.p1.materials.png",
+   "json": "animations/attack-helicopter.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "GunSweep_e",
+    "Idle_se",
+    "TailRotorSpin_se",
+    "GunSweep_se"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 219373,
+   "pivotPx": [
+    274.65,
+    252.74
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.iso.32.p2.png",
+   "mask": "masks/animations/attack-helicopter.iso.32.p2.materials.png",
+   "json": "animations/attack-helicopter.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "TailRotorSpin_s",
+    "GunSweep_s",
+    "Idle_sw",
+    "TailRotorSpin_sw",
+    "GunSweep_sw"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 239053,
+   "pivotPx": [
+    274.65,
+    252.74
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.iso.32.p3.png",
+   "mask": "masks/animations/attack-helicopter.iso.32.p3.materials.png",
+   "json": "animations/attack-helicopter.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "TailRotorSpin_w",
+    "GunSweep_w",
+    "Idle_nw",
+    "TailRotorSpin_nw",
+    "GunSweep_nw"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 179299,
+   "pivotPx": [
+    274.65,
+    252.74
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.iso.32.p4.png",
+   "mask": "masks/animations/attack-helicopter.iso.32.p4.materials.png",
+   "json": "animations/attack-helicopter.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "TailRotorSpin_n",
+    "GunSweep_n",
+    "Idle_ne",
+    "TailRotorSpin_ne",
+    "GunSweep_ne"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 19,
+   "bytes": 218594,
+   "pivotPx": [
+    274.65,
+    252.74
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.rotor.iso.32.png",
+   "mask": "masks/animations/attack-helicopter.rotor.iso.32.materials.png",
+   "json": "animations/attack-helicopter.rotor.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    420,
+    216
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 160956,
+   "pivotPx": [
+    210.2,
+    108.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.side.32.png",
+   "mask": "masks/animations/attack-helicopter.side.32.materials.png",
+   "json": "animations/attack-helicopter.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TailRotorSpin_right",
+    "GunSweep_right",
+    "Idle_left",
+    "TailRotorSpin_left",
+    "GunSweep_left"
+   ],
+   "cell": [
+    550,
+    146
+   ],
+   "columns": 2,
+   "rows": 8,
+   "cells": 15,
+   "bytes": 272475,
+   "pivotPx": [
+    275.4,
+    144.7
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/attack-helicopter.rotor.side.32.png",
+   "mask": "masks/animations/attack-helicopter.rotor.side.32.materials.png",
+   "json": "animations/attack-helicopter.rotor.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "Idle_left",
+    "RotorSpin_left"
+   ],
+   "cell": [
+    420,
+    14
+   ],
+   "columns": 1,
+   "rows": 6,
+   "cells": 6,
+   "bytes": 2794,
+   "pivotPx": [
+    209.9,
+    7.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.wreck.top.64.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.top.64.materials.png",
+   "json": "damaged/attack-helicopter.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 412669,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.wreck.iso.64.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.iso.64.materials.png",
+   "json": "damaged/attack-helicopter.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 369548,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.wreck.side.64.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.side.64.materials.png",
+   "json": "damaged/attack-helicopter.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    1100,
+    292
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 57586,
+   "pivotPx": [
+    550.9,
+    289.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.wreck.top.32.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.top.32.materials.png",
+   "json": "damaged/attack-helicopter.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 259683,
+   "pivotPx": [
+    274.7,
+    274.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.wreck.iso.32.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.iso.32.materials.png",
+   "json": "damaged/attack-helicopter.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 239576,
+   "pivotPx": [
+    274.7,
+    252.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.wreck.side.32.png",
+   "mask": "masks/damaged/attack-helicopter.wreck.side.32.materials.png",
+   "json": "damaged/attack-helicopter.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    550,
+    146
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 48448,
+   "pivotPx": [
+    275.4,
+    144.7
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/attack-helicopter.png",
+  "board": "previews/attack-helicopter.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.top.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.top.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1100,
+    1100
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 505512,
+   "pivotPx": [
+    549.3,
+    549.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.top.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.top.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    550,
+    550
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 301010,
+   "pivotPx": [
+    274.7,
+    274.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.iso.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.iso.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1100,
+    656
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 422355,
+   "pivotPx": [
+    549.3,
+    505.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.iso.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.iso.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    550,
+    328
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 266186,
+   "pivotPx": [
+    274.7,
+    252.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/attack-helicopter.damaged.side.64.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.side.64.materials.png",
+   "json": "damaged/attack-helicopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1100,
+    292
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 65812,
+   "pivotPx": [
+    550.9,
+    289.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/attack-helicopter.damaged.side.32.png",
+   "mask": "masks/damaged/attack-helicopter.damaged.side.32.materials.png",
+   "json": "damaged/attack-helicopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    550,
+    146
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 52866,
+   "pivotPx": [
+    275.4,
+    144.7
+   ]
+  }
+ ]
+}

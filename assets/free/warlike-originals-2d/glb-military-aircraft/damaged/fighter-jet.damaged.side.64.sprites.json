@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "fighter-jet.damaged.side.64.png",
+ "cell": {
+  "width": 1068,
+  "height": 312
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50075,
+  "y": 0.99128
+ },
+ "warlikeOriginals": {
+  "id": "warlike-aircraft-fighter-jet.damagedlight.side.64",
+  "model": "warlike-aircraft-fighter-jet",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "a735c7cb56b4940c46d338bc59447c4daa3a69f1a1ed72cea2d71d90c6a43109",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50075,
+   "y": 0.99128
+  },
+  "pivotPx": [
+   534.8,
+   309.28
+  ],
+  "materials": {
+   "mask": "../masks/damaged/fighter-jet.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}
