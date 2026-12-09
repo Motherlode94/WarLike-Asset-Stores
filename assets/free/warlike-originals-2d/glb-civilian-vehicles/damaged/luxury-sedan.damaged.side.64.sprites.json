@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "luxury-sedan.damaged.side.64.png",
+ "cell": {
+  "width": 356,
+  "height": 106
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49983,
+  "y": 0.96717
+ },
+ "warlikeOriginals": {
+  "id": "warlike-car-luxury-sedan.damagedlight.side.64",
+  "model": "warlike-car-luxury-sedan",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "6fbf0676b16222e173ccc7d5728ab6f67030652905bd3a24b448065d6d04b3cb",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49983,
+   "y": 0.96717
+  },
+  "pivotPx": [
+   177.94,
+   102.52
+  ],
+  "materials": {
+   "mask": "../masks/damaged/luxury-sedan.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

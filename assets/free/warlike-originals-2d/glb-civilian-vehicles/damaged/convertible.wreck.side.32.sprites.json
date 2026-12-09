@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "convertible.wreck.side.32.png",
+ "cell": {
+  "width": 147,
+  "height": 45
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50231,
+  "y": 0.96944
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-vehicles-convertible-side-epave",
+  "model": "warlike-car-convertible",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "90efb679bdf4e67a63aae666f99fd303edf6e71c2e761ca31fc03ca1f5c47a85",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50231,
+   "y": 0.96944
+  },
+  "pivotPx": [
+   73.84,
+   43.62
+  ],
+  "materials": {
+   "mask": "../masks/damaged/convertible.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-car-convertible.destroyed.side.32"
+ }
+}

@@ -1,0 +1,569 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "cargo-plane.iso.32.p2.png",
+ "cell": {
+  "width": 866,
+  "height": 586
+ },
+ "spriteAnimation2d": {
+  "activeClip": "FlapsDown_e",
+  "clips": [
+   {
+    "name": "FlapsDown_e",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "RudderTurn_e",
+    "fps": 2.0,
+    "loop": true,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0,
+      5,
+      6,
+      5,
+      0,
+      7,
+      8,
+      7
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "GearUp_e",
+    "fps": 2.0,
+    "loop": false,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      0,
+      9,
+      10,
+      11,
+      12
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_se",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 4,
+     "rows": 4,
+     "sequence": [
+      13
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50016,
+  "y": 0.75015
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-cargo-plane-iso-p6",
+  "model": "warlike-aircraft-cargo-plane",
+  "layer": "base",
+  "view": "iso",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "28776d747e00e83cee37728064a014d811d66a2225f2469ebe649ccf36a6b157",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50016,
+   "y": 0.75015
+  },
+  "pivotPx": [
+   433.14,
+   439.59
+  ],
+  "materials": {
+   "mask": "../masks/animations/cargo-plane.iso.32.p2.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-cargo-plane.base.iso.32"
+ },
+ "sockets": {
+  "pilot": {
+   "clips": {
+    "FlapsDown_e": [
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     }
+    ],
+    "RudderTurn_e": [
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     },
+     {
+      "x": 721.1,
+      "y": 330.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 579.1,
+      "y": 464.3,
+      "angle": 45.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "FlapsDown_e": [
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "RudderTurn_e": [
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 497.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 461.8,
+      "y": 423.9,
+      "angle": 45.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "FlapsDown_e": [
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "RudderTurn_e": [
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 433.1,
+      "y": 395.2,
+      "angle": 45.0
+     }
+    ]
+   }
+  },
+  "drop": {
+   "clips": {
+    "FlapsDown_e": [
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "RudderTurn_e": [
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "GearUp_e": [
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     },
+     {
+      "x": 241.1,
+      "y": 395.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 347.3,
+      "y": 309.4,
+      "angle": 45.0
+     }
+    ]
+   }
+  }
+ }
+}

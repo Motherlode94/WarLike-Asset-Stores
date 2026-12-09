@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "livestock-trailer.wreck.side.64.png",
+ "cell": {
+  "width": 648,
+  "height": 204
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50028,
+  "y": 0.98559
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-livestock-trailer.destroyed.side.64",
+  "model": "warlike-farm-livestock-trailer",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "a3d851cba535555836c4bdbd1a809819826ad835ee78a825421d1fc8f8ad404b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50028,
+   "y": 0.98559
+  },
+  "pivotPx": [
+   324.18,
+   201.06
+  ],
+  "materials": {
+   "mask": "../masks/damaged/livestock-trailer.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}
