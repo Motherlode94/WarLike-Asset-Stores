@@ -1,0 +1,272 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-cargo-freighter.static.side.32.png",
+ "cell": {
+  "width": 556,
+  "height": 164
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49928,
+  "y": 0.98079
+ },
+ "warlikeOriginals": {
+  "id": "warlike-civil-aircraft-cargo-freighter.static.side.32",
+  "model": "warlike-civil-aircraft-cargo-freighter",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "b0f68bf76daf9091fc8aa8044d379512603e5b4180fe8d402120163d34e293ab",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49928,
+   "y": 0.98079
+  },
+  "pivotPx": [
+   277.6,
+   160.85
+  ],
+  "materials": {
+   "mask": "../masks/side/aircraft-cargo-freighter.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_nav_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 320.2,
+      "y": 54.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 235.0,
+      "y": 54.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_nav_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 320.2,
+      "y": 54.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 235.0,
+      "y": 54.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_beacon": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 39.2,
+      "y": 53.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 516.0,
+      "y": 53.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust_1": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 333.9,
+      "y": 68.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 221.3,
+      "y": 68.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust_2": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 333.9,
+      "y": 68.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 221.3,
+      "y": 68.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "door": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 437.6,
+      "y": 124.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 117.6,
+      "y": 124.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "ramp": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 117.6,
+      "y": 127.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 437.6,
+      "y": 127.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 479.2,
+      "y": 93.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 76.0,
+      "y": 93.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "copilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 479.2,
+      "y": 93.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 76.0,
+      "y": 93.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 277.6,
+      "y": 124.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 277.6,
+      "y": 124.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 482.4,
+      "y": 79.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 72.8,
+      "y": 79.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

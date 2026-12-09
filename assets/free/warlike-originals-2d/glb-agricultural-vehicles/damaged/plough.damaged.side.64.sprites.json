@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "plough.damaged.side.64.png",
+ "cell": {
+  "width": 414,
+  "height": 98
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50056,
+  "y": 0.97306
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-plough.damagedlight.side.64",
+  "model": "warlike-farm-plough",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "7b17e918e07188ddd672516ad870a826b397993d2095ee83d96c5eaf49dc48de",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50056,
+   "y": 0.97306
+  },
+  "pivotPx": [
+   207.23,
+   95.36
+  ],
+  "materials": {
+   "mask": "../masks/damaged/plough.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

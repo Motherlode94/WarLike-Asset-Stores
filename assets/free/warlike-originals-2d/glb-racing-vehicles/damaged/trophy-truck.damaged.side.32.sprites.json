@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "trophy-truck.damaged.side.32.png",
+ "cell": {
+  "width": 178,
+  "height": 69
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49997,
+  "y": 0.97761
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-racing-vehicles-trophy-truck-side-endommage",
+  "model": "warlike-racing-trophy-truck",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "4484e037ab676b06e786f3bac0b5599e2a4380078dedb97d6dc3c720673bf2ba",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49997,
+   "y": 0.97761
+  },
+  "pivotPx": [
+   89.0,
+   67.46
+  ],
+  "materials": {
+   "mask": "../masks/damaged/trophy-truck.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-racing-trophy-truck.damagedlight.side.32"
+ }
+}

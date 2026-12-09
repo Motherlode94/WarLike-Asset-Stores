@@ -1,0 +1,254 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "patrol-boat.static.side.32.png",
+ "cell": {
+  "width": 542,
+  "height": 214
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49978,
+  "y": 0.98766
+ },
+ "warlikeOriginals": {
+  "id": "warlike-ship-patrol-boat.static.side.32",
+  "model": "warlike-ship-patrol-boat",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "e6a9daf3808b1029da18ec7471977c4d7e344681222c756640ad050796b27418",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49978,
+   "y": 0.98766
+  },
+  "pivotPx": [
+   270.88,
+   211.36
+  ],
+  "materials": {
+   "mask": "../masks/side/patrol-boat.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "mount_mount": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 418.1,
+      "y": 138.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 123.7,
+      "y": 138.4,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "mount_searchlight": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 322.1,
+      "y": 80.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 219.7,
+      "y": 80.2,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "mount_radar": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 255.5,
+      "y": 54.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 286.2,
+      "y": 54.6,
+      "angle": 0.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 461.0,
+      "y": 106.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 80.8,
+      "y": 106.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "gunner": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 400.5,
+      "y": 138.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 141.3,
+      "y": 138.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 331.7,
+      "y": 73.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 210.1,
+      "y": 73.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "helm": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 296.5,
+      "y": 144.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 245.3,
+      "y": 144.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "waterline": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 270.9,
+      "y": 179.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 270.9,
+      "y": 179.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "wake": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 21.3,
+      "y": 179.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 520.5,
+      "y": 179.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 30.9,
+      "y": 160.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 510.9,
+      "y": 160.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

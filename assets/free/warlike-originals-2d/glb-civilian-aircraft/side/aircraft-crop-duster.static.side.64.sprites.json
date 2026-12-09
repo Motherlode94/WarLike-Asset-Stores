@@ -1,0 +1,218 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-crop-duster.static.side.64.png",
+ "cell": {
+  "width": 662,
+  "height": 230
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50042,
+  "y": 0.9903
+ },
+ "warlikeOriginals": {
+  "id": "warlike-civil-aircraft-crop-duster.static.side.64",
+  "model": "warlike-civil-aircraft-crop-duster",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "2355efaf6a0f130cd75579a38c1c89cc47edbdab0e446ac042fc8cee53261850",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50042,
+   "y": 0.9903
+  },
+  "pivotPx": [
+   331.28,
+   227.77
+  ],
+  "materials": {
+   "mask": "../masks/side/aircraft-crop-duster.static.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_nav_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 390.8,
+      "y": 111.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 271.8,
+      "y": 111.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_nav_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 390.8,
+      "y": 111.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 271.8,
+      "y": 111.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light_beacon": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 36.9,
+      "y": 3.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 625.7,
+      "y": 3.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "spray_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 289.7,
+      "y": 141.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 372.9,
+      "y": 141.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "spray_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 289.7,
+      "y": 141.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 372.9,
+      "y": 141.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 308.9,
+      "y": 96.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 353.7,
+      "y": 96.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 446.5,
+      "y": 106.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 216.1,
+      "y": 106.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 315.3,
+      "y": 67.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 347.3,
+      "y": 67.8,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

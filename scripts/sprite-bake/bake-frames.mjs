@@ -25,7 +25,7 @@ try{
     const out=[];
     try{for(const j of jobs){
      const base={width:j.width,height:j.height,pixelsPerMeter:j.ppm,yaw:j.yaw,pitch:j.pitch,pivot:j.pivot||[0,0,0],anchor:j.anchor,clip:j.clip,time:j.time,loop:j.loop??!!j.clip,supersample:j.supersample||2};
-     const rgba=await b64(await spriteFramePng(b.capture({...base,materialColors:{}})));
+     let rgba;try{rgba=await b64(await spriteFramePng(b.capture({...base,materialColors:{}})))}catch(e){throw Error(j.name+' ('+url+'): '+e.message)}
      const keyed=key?await b64(await spriteFramePng(b.capture({...base,supersample:1,materialColors:key}))):null;
      out.push({name:j.name,rgba,keyed});
     }}finally{b.dispose()}

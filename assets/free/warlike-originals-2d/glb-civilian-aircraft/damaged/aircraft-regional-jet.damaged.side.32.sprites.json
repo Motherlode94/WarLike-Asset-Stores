@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-regional-jet.damaged.side.32.png",
+ "cell": {
+  "width": 984,
+  "height": 312
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49947,
+  "y": 0.99141
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-aircraft-aircraft-regional-jet-side-endommage",
+  "model": "warlike-civil-aircraft-regional-jet",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3e85555ae4ec6af66efc8dac8071b76b6f56f83603483cae46580d8ca02df9fb",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49947,
+   "y": 0.99141
+  },
+  "pivotPx": [
+   491.48,
+   309.32
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-regional-jet.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-civil-aircraft-regional-jet.damagedlight.side.32"
+ }
+}

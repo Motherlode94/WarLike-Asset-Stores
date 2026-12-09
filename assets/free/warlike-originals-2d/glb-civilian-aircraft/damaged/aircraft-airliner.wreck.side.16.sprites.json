@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-airliner.wreck.side.16.png",
+ "cell": {
+  "width": 632,
+  "height": 198
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49924,
+  "y": 0.99051
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-aircraft-aircraft-airliner-side-epave",
+  "model": "warlike-civil-aircraft-airliner",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 16,
+  "sourceSha256": "b6c05c403b48d4b4e6e8a16f3c88509602620b70f44c2e4a3e3650fc41202c27",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49924,
+   "y": 0.99051
+  },
+  "pivotPx": [
+   315.52,
+   196.12
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-airliner.wreck.side.16.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-civil-aircraft-airliner.destroyed.side.16"
+ }
+}

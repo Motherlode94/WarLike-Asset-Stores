@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "box-truck.damaged.side.32.png",
+ "cell": {
+  "width": 251,
+  "height": 116
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50149,
+  "y": 0.98578
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-logistics-vehicles-box-truck-side-endommage",
+  "model": "warlike-logistics-box-truck",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3945324327fec77dd3a49114e7bd44ea424e2a8962ffd20302c5a2462025dc67",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50149,
+   "y": 0.98578
+  },
+  "pivotPx": [
+   125.88,
+   114.35
+  ],
+  "materials": {
+   "mask": "../masks/damaged/box-truck.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-logistics-box-truck.damagedlight.side.32"
+ }
+}

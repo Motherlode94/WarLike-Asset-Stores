@@ -1,0 +1,131 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "transport-helicopter.rotor.side.32.png",
+ "cell": {
+  "width": 465,
+  "height": 13
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_right",
+    "fps": 16.0,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_left",
+    "fps": 16.0,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49948,
+  "y": 0.49962
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-transport-helicopter-rotor-side",
+  "model": "warlike-aircraft-transport-helicopter",
+  "layer": "rotor",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "c5a7dd3988cee999eeb9b2bf5e881f434b980d374d1bea552d8aba41e275a9c6",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49948,
+   "y": 0.49962
+  },
+  "pivotPx": [
+   232.26,
+   6.5
+  ],
+  "materials": {
+   "mask": "../masks/animations/transport-helicopter.rotor.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-transport-helicopter.rotor.side.32"
+ }
+}

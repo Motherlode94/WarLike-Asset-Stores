@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "backhoe-loader.damaged.side.64.png",
+ "cell": {
+  "width": 716,
+  "height": 262
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50025,
+  "y": 0.9863
+ },
+ "warlikeOriginals": {
+  "id": "warlike-construction-backhoe-loader.damagedlight.side.64",
+  "model": "warlike-construction-backhoe-loader",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "25256c55f805e33a0c1ddffc3229cd088e30e5f6954a341dd46cbbb5577cc20d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50025,
+   "y": 0.9863
+  },
+  "pivotPx": [
+   358.18,
+   258.41
+  ],
+  "materials": {
+   "mask": "../masks/damaged/backhoe-loader.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

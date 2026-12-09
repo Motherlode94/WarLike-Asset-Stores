@@ -1,0 +1,1019 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-racing-racing-kart",
+ "name": "Kart de compétition",
+ "kind": "racing-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/racing-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/racing-vehicles/racing-kart.glb",
+  "sha256": "896921c7b8655a6fdb0c6bbc4608cecd39f60db107c745ff6f565f4bd1feaec6",
+  "destroyed": "./assets/free/warlike/racing-vehicles/damaged/racing-kart.glb",
+  "destroyedSha256": "ac9098c223a665a53ef74ca16b5579fd9157c1ec0566df5ba3aa4c11c702097a",
+  "damagedLight": "./assets/free/warlike/racing-vehicles/damaged-light/racing-kart.glb",
+  "damagedLightSha256": "63708bd75f1ac9ab2e13a14480aa7af5d47c38b1d5d507576a521fc527d689e9"
+ },
+ "sizeMeters": {
+  "width": 1.492,
+  "height": 0.621,
+  "length": 1.86
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the car",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/racing-vehicles/metadata.json#palettes",
+  "names": [
+   "livrée · rouge",
+   "livrée · bleu",
+   "livrée · jaune",
+   "livrée · vert",
+   "livrée · blanc",
+   "livrée · noir",
+   "livrée · orange",
+   "livrée · violet",
+   "livrée · argent",
+   "livrée · ciel"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "camera_cockpit",
+    "camera_chase",
+    "exhaust",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 2.4,
+   "loop": true,
+   "fps": 3.333,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/racing-kart.static.top.64.png",
+   "mask": "masks/top/racing-kart.static.top.64.materials.png",
+   "json": "top/racing-kart.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 97164,
+   "pivotPx": [
+    67.4,
+    67.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/racing-kart.static.top.32.png",
+   "mask": "masks/top/racing-kart.static.top.32.materials.png",
+   "json": "top/racing-kart.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 53790,
+   "pivotPx": [
+    33.7,
+    33.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/racing-kart.static.iso.64.png",
+   "mask": "masks/iso/racing-kart.static.iso.64.materials.png",
+   "json": "iso/racing-kart.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    136,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 74681,
+   "pivotPx": [
+    67.4,
+    50.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/racing-kart.static.iso.32.png",
+   "mask": "masks/iso/racing-kart.static.iso.32.materials.png",
+   "json": "iso/racing-kart.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    68,
+    40
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36053,
+   "pivotPx": [
+    33.7,
+    25.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/racing-kart.static.side.64.png",
+   "mask": "masks/side/racing-kart.static.side.64.materials.png",
+   "json": "side/racing-kart.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    136,
+    46
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9826,
+   "pivotPx": [
+    67.3,
+    42.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/racing-kart.static.side.32.png",
+   "mask": "masks/side/racing-kart.static.side.32.materials.png",
+   "json": "side/racing-kart.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    68,
+    23
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 5204,
+   "pivotPx": [
+    33.7,
+    21.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/racing-kart.top.64.png",
+   "mask": "masks/animations/racing-kart.top.64.materials.png",
+   "json": "animations/racing-kart.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 11,
+   "rows": 10,
+   "cells": 103,
+   "bytes": 324839,
+   "pivotPx": [
+    67.4,
+    67.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/racing-kart.top.32.png",
+   "mask": "masks/animations/racing-kart.top.32.materials.png",
+   "json": "animations/racing-kart.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 11,
+   "rows": 10,
+   "cells": 102,
+   "bytes": 176866,
+   "pivotPx": [
+    33.7,
+    33.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/racing-kart.iso.64.png",
+   "mask": "masks/animations/racing-kart.iso.64.materials.png",
+   "json": "animations/racing-kart.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    136,
+    80
+   ],
+   "columns": 8,
+   "rows": 13,
+   "cells": 98,
+   "bytes": 288166,
+   "pivotPx": [
+    67.4,
+    50.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/racing-kart.iso.32.png",
+   "mask": "masks/animations/racing-kart.iso.32.materials.png",
+   "json": "animations/racing-kart.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    68,
+    40
+   ],
+   "columns": 8,
+   "rows": 13,
+   "cells": 97,
+   "bytes": 146491,
+   "pivotPx": [
+    33.7,
+    25.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/racing-kart.side.64.png",
+   "mask": "masks/animations/racing-kart.side.64.materials.png",
+   "json": "animations/racing-kart.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left"
+   ],
+   "cell": [
+    136,
+    48
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 24,
+   "bytes": 55515,
+   "pivotPx": [
+    67.3,
+    44.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/racing-kart.side.32.png",
+   "mask": "masks/animations/racing-kart.side.32.materials.png",
+   "json": "animations/racing-kart.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left"
+   ],
+   "cell": [
+    68,
+    24
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 24,
+   "bytes": 18671,
+   "pivotPx": [
+    33.7,
+    22.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.wreck.top.64.png",
+   "mask": "masks/damaged/racing-kart.wreck.top.64.materials.png",
+   "json": "damaged/racing-kart.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 90809,
+   "pivotPx": [
+    67.4,
+    67.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.wreck.top.32.png",
+   "mask": "masks/damaged/racing-kart.wreck.top.32.materials.png",
+   "json": "damaged/racing-kart.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 51259,
+   "pivotPx": [
+    33.7,
+    33.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.wreck.iso.64.png",
+   "mask": "masks/damaged/racing-kart.wreck.iso.64.materials.png",
+   "json": "damaged/racing-kart.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    136,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 71827,
+   "pivotPx": [
+    67.4,
+    50.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.wreck.iso.32.png",
+   "mask": "masks/damaged/racing-kart.wreck.iso.32.materials.png",
+   "json": "damaged/racing-kart.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    68,
+    40
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35104,
+   "pivotPx": [
+    33.7,
+    25.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.wreck.side.64.png",
+   "mask": "masks/damaged/racing-kart.wreck.side.64.materials.png",
+   "json": "damaged/racing-kart.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    136,
+    46
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9712,
+   "pivotPx": [
+    67.3,
+    42.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.wreck.side.32.png",
+   "mask": "masks/damaged/racing-kart.wreck.side.32.materials.png",
+   "json": "damaged/racing-kart.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    68,
+    23
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 5150,
+   "pivotPx": [
+    33.7,
+    21.2
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/racing-kart.png",
+  "board": "previews/racing-kart.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.damaged.top.64.png",
+   "mask": "masks/damaged/racing-kart.damaged.top.64.materials.png",
+   "json": "damaged/racing-kart.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    136,
+    136
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 97198,
+   "pivotPx": [
+    67.4,
+    67.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.damaged.top.32.png",
+   "mask": "masks/damaged/racing-kart.damaged.top.32.materials.png",
+   "json": "damaged/racing-kart.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    68,
+    68
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 54100,
+   "pivotPx": [
+    33.7,
+    33.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.damaged.iso.64.png",
+   "mask": "masks/damaged/racing-kart.damaged.iso.64.materials.png",
+   "json": "damaged/racing-kart.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    136,
+    80
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 74829,
+   "pivotPx": [
+    67.4,
+    50.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.damaged.iso.32.png",
+   "mask": "masks/damaged/racing-kart.damaged.iso.32.materials.png",
+   "json": "damaged/racing-kart.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    68,
+    40
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 36201,
+   "pivotPx": [
+    33.7,
+    25.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/racing-kart.damaged.side.64.png",
+   "mask": "masks/damaged/racing-kart.damaged.side.64.materials.png",
+   "json": "damaged/racing-kart.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    136,
+    46
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 9861,
+   "pivotPx": [
+    67.3,
+    42.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/racing-kart.damaged.side.32.png",
+   "mask": "masks/damaged/racing-kart.damaged.side.32.materials.png",
+   "json": "damaged/racing-kart.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    68,
+    23
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 5218,
+   "pivotPx": [
+    33.7,
+    21.2
+   ]
+  }
+ ]
+}

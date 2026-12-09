@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "articulated-tractor.wreck.side.64.png",
+ "cell": {
+  "width": 452,
+  "height": 280
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50095,
+  "y": 0.98943
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-articulated-tractor.destroyed.side.64",
+  "model": "warlike-farm-articulated-tractor",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "c445026ff2cb2096f49e0c89bebe99fa57f47ff3320596e2a895313b1204760c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50095,
+   "y": 0.98943
+  },
+  "pivotPx": [
+   226.43,
+   277.04
+  ],
+  "materials": {
+   "mask": "../masks/damaged/articulated-tractor.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

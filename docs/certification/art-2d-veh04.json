@@ -1,0 +1,409 @@
+{
+ "schema": "warlike.store.engine-certification.v1",
+ "lot": "art-2d-veh04",
+ "collections": [
+  "glb-logistics-vehicles"
+ ],
+ "engine": {
+  "repo": "Motherlode94/WarLike-Engine",
+  "ref": "main",
+  "commit": "b1a9d635",
+  "note": "after #664 (native JSON pivot) and #665 (physical size from pixelsPerMeter): no manual compensation"
+ },
+ "sources": "art-3d-veh04 f04e52fe (GLBs of 6a17048c: masters, damaged-light, wreck)",
+ "browser": "Chrome (Playwright, SwiftShader)",
+ "date": "2026-12-08",
+ "script": "scripts/sprite-bake/certify-lot-in-engine.mjs",
+ "checks": [
+  "import",
+  "side",
+  "top",
+  "iso",
+  "animations",
+  "sockets",
+  "pivots",
+  "recolour",
+  "save",
+  "export",
+  "dimensions"
+ ],
+ "certified": 15,
+ "models": {
+  "warlike-logistics-delivery-van": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "132 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 41367 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-box-truck": {
+   "entries": 14,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "120 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 101425 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-refrigerated-truck": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "110 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 88817 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-curtain-truck": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "100 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 113793 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-flatbed-truck": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 63542 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-fuel-truck": {
+   "entries": 13,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "80 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 80040 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-semi-tractor": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 48417 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-long-nose-tractor": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 71111 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-terminal-tractor": {
+   "entries": 11,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "110 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 29889 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-box-trailer": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 157745 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-container-trailer": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "88 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 154623 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-tanker-trailer": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "66 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 103471 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-flatbed-trailer": {
+   "entries": 10,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "66 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "2 objects outside the visible canvas (not sampled)",
+    "export: 1021 files, game started, 77287 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-forklift": {
+   "entries": 12,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "114 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 37849 sprite pixels drawn"
+   ],
+   "certified": true
+  },
+  "warlike-logistics-pallet-truck": {
+   "entries": 9,
+   "checks": {
+    "recolour": true,
+    "import": true,
+    "dimensions": true,
+    "sockets": true,
+    "side": true,
+    "top": true,
+    "iso": true,
+    "animations": true,
+    "pivots": true,
+    "play": true,
+    "export": true,
+    "save": true,
+    "console": true
+   },
+   "failures": [],
+   "notes": [
+    "104 multi-frame clips advance in Engine",
+    "JSON pivots applied natively by Engine to every object",
+    "export: 1021 files, game started, 17329 sprite pixels drawn"
+   ],
+   "certified": true
+  }
+ }
+}

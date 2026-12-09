@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "landing-craft.damaged.side.32.png",
+ "cell": {
+  "width": 700,
+  "height": 244
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50084,
+  "y": 0.9852
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-landing-craft-side-endommage",
+  "model": "warlike-ship-landing-craft",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "b4b5154a1de8a3fb3ef75d4f6b53749be01000a0971b5f458cfbca9751b12f35",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50084,
+   "y": 0.9852
+  },
+  "pivotPx": [
+   350.59,
+   240.39
+  ],
+  "materials": {
+   "mask": "../masks/damaged/landing-craft.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-landing-craft.damagedlight.side.32"
+ }
+}

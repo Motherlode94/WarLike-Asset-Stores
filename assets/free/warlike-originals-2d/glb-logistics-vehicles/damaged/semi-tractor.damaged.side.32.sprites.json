@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "semi-tractor.damaged.side.32.png",
+ "cell": {
+  "width": 206,
+  "height": 131
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49917,
+  "y": 0.98626
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-logistics-vehicles-semi-tractor-side-endommage",
+  "model": "warlike-logistics-semi-tractor",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "c280557ae262be50bc5fb03ef1ab2eeb4457a30ac1f6227e014847a3d9af8a7c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49917,
+   "y": 0.98626
+  },
+  "pivotPx": [
+   102.83,
+   129.2
+  ],
+  "materials": {
+   "mask": "../masks/damaged/semi-tractor.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-logistics-semi-tractor.damagedlight.side.32"
+ }
+}

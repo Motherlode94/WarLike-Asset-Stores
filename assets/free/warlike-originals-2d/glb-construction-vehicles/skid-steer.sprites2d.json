@@ -1,0 +1,1157 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-skid-steer",
+ "name": "Chargeuse compacte",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/skid-steer.glb",
+  "sha256": "c2a5d8bfdce589a4d58514783af8240ab93f72553aee2c9a2db6970a6612e6dd",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/skid-steer.glb",
+  "destroyedSha256": "6357eea62f442d87d774eac5f201386f5fcd7676fe2ef6e9ad191915292f4870",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/skid-steer.glb",
+  "damagedLightSha256": "b57b33dbce5980e484f3d4aa9bd0a5199f96abc0867c814b6c1765266b075a52"
+ },
+ "sizeMeters": {
+  "width": 1.888,
+  "height": 2.67,
+  "length": 3.966
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "tool",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "ArmRaise",
+    "BucketDump"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.68,
+   "loop": true,
+   "fps": 4.762,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "ArmRaise": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Arm",
+    "Bucket"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BucketDump": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Bucket"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/skid-steer.static.top.64.png",
+   "mask": "masks/top/skid-steer.static.top.64.materials.png",
+   "json": "top/skid-steer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 76419,
+   "pivotPx": [
+    156.5,
+    156.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/skid-steer.static.top.32.png",
+   "mask": "masks/top/skid-steer.static.top.32.materials.png",
+   "json": "top/skid-steer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    156,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 64284,
+   "pivotPx": [
+    78.3,
+    78.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/skid-steer.static.iso.64.png",
+   "mask": "masks/iso/skid-steer.static.iso.64.materials.png",
+   "json": "iso/skid-steer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    314,
+    260
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 128951,
+   "pivotPx": [
+    157.1,
+    175.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/skid-steer.static.iso.32.png",
+   "mask": "masks/iso/skid-steer.static.iso.32.materials.png",
+   "json": "iso/skid-steer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    157,
+    130
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 94045,
+   "pivotPx": [
+    78.6,
+    87.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/skid-steer.static.side.64.png",
+   "mask": "masks/side/skid-steer.static.side.64.materials.png",
+   "json": "side/skid-steer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    312,
+    176
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 24424,
+   "pivotPx": [
+    156.4,
+    171.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/skid-steer.static.side.32.png",
+   "mask": "masks/side/skid-steer.static.side.32.materials.png",
+   "json": "side/skid-steer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    156,
+    88
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 20427,
+   "pivotPx": [
+    78.2,
+    85.7
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/skid-steer.top.64.p1.png",
+   "mask": "masks/animations/skid-steer.top.64.p1.materials.png",
+   "json": "animations/skid-steer.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "ArmRaise_e",
+    "BucketDump_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "ArmRaise_se",
+    "BucketDump_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "ArmRaise_s",
+    "BucketDump_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "ArmRaise_sw",
+    "BucketDump_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "ArmRaise_w",
+    "BucketDump_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "ArmRaise_nw",
+    "BucketDump_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "ArmRaise_n",
+    "BucketDump_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    354,
+    354
+   ],
+   "columns": 11,
+   "rows": 11,
+   "cells": 120,
+   "bytes": 553799,
+   "pivotPx": [
+    176.5,
+    176.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/skid-steer.top.64.p2.png",
+   "mask": "masks/animations/skid-steer.top.64.p2.materials.png",
+   "json": "animations/skid-steer.top.64.p2.sprites.json",
+   "clips": [
+    "ArmRaise_ne",
+    "BucketDump_ne"
+   ],
+   "cell": [
+    354,
+    354
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 73595,
+   "pivotPx": [
+    176.5,
+    176.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/skid-steer.top.32.p1.png",
+   "mask": "masks/animations/skid-steer.top.32.p1.materials.png",
+   "json": "animations/skid-steer.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "ArmRaise_e",
+    "BucketDump_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "ArmRaise_se",
+    "BucketDump_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "ArmRaise_s",
+    "BucketDump_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "ArmRaise_sw",
+    "BucketDump_sw"
+   ],
+   "cell": [
+    177,
+    177
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 235294,
+   "pivotPx": [
+    88.3,
+    88.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/skid-steer.top.32.p2.png",
+   "mask": "masks/animations/skid-steer.top.32.p2.materials.png",
+   "json": "animations/skid-steer.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "ArmRaise_w",
+    "BucketDump_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "ArmRaise_nw",
+    "BucketDump_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "ArmRaise_n",
+    "BucketDump_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "ArmRaise_ne",
+    "BucketDump_ne"
+   ],
+   "cell": [
+    177,
+    177
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 234005,
+   "pivotPx": [
+    88.3,
+    88.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/skid-steer.iso.64.p1.png",
+   "mask": "masks/animations/skid-steer.iso.64.p1.materials.png",
+   "json": "animations/skid-steer.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "ArmRaise_e",
+    "BucketDump_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "ArmRaise_se",
+    "BucketDump_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "ArmRaise_s",
+    "BucketDump_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "ArmRaise_sw",
+    "BucketDump_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "ArmRaise_w",
+    "BucketDump_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "ArmRaise_nw",
+    "BucketDump_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "ArmRaise_n",
+    "BucketDump_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    354,
+    362
+   ],
+   "columns": 11,
+   "rows": 11,
+   "cells": 120,
+   "bytes": 784509,
+   "pivotPx": [
+    177.1,
+    263.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/skid-steer.iso.64.p2.png",
+   "mask": "masks/animations/skid-steer.iso.64.p2.materials.png",
+   "json": "animations/skid-steer.iso.64.p2.sprites.json",
+   "clips": [
+    "ArmRaise_ne",
+    "BucketDump_ne"
+   ],
+   "cell": [
+    354,
+    362
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 118809,
+   "pivotPx": [
+    177.1,
+    263.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/skid-steer.iso.32.p1.png",
+   "mask": "masks/animations/skid-steer.iso.32.p1.materials.png",
+   "json": "animations/skid-steer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "ArmRaise_e",
+    "BucketDump_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "ArmRaise_se",
+    "BucketDump_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "ArmRaise_s",
+    "BucketDump_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "ArmRaise_sw",
+    "BucketDump_sw"
+   ],
+   "cell": [
+    177,
+    181
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 351602,
+   "pivotPx": [
+    88.6,
+    131.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/skid-steer.iso.32.p2.png",
+   "mask": "masks/animations/skid-steer.iso.32.p2.materials.png",
+   "json": "animations/skid-steer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "ArmRaise_w",
+    "BucketDump_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "ArmRaise_nw",
+    "BucketDump_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "ArmRaise_n",
+    "BucketDump_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "ArmRaise_ne",
+    "BucketDump_ne"
+   ],
+   "cell": [
+    177,
+    181
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 64,
+   "bytes": 354430,
+   "pivotPx": [
+    88.6,
+    131.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/skid-steer.side.64.png",
+   "mask": "masks/animations/skid-steer.side.64.materials.png",
+   "json": "animations/skid-steer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "ArmRaise_right",
+    "BucketDump_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "ArmRaise_left",
+    "BucketDump_left"
+   ],
+   "cell": [
+    354,
+    242
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 196542,
+   "pivotPx": [
+    176.4,
+    207.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/skid-steer.side.32.png",
+   "mask": "masks/animations/skid-steer.side.32.materials.png",
+   "json": "animations/skid-steer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "ArmRaise_right",
+    "BucketDump_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "ArmRaise_left",
+    "BucketDump_left"
+   ],
+   "cell": [
+    177,
+    121
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 32,
+   "bytes": 166427,
+   "pivotPx": [
+    88.2,
+    103.7
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.wreck.top.64.png",
+   "mask": "masks/damaged/skid-steer.wreck.top.64.materials.png",
+   "json": "damaged/skid-steer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 49830,
+   "pivotPx": [
+    156.5,
+    156.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.wreck.top.32.png",
+   "mask": "masks/damaged/skid-steer.wreck.top.32.materials.png",
+   "json": "damaged/skid-steer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    156,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 42068,
+   "pivotPx": [
+    78.3,
+    78.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.wreck.iso.64.png",
+   "mask": "masks/damaged/skid-steer.wreck.iso.64.materials.png",
+   "json": "damaged/skid-steer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    314,
+    260
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 98047,
+   "pivotPx": [
+    157.1,
+    175.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.wreck.iso.32.png",
+   "mask": "masks/damaged/skid-steer.wreck.iso.32.materials.png",
+   "json": "damaged/skid-steer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    157,
+    130
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 69434,
+   "pivotPx": [
+    78.6,
+    87.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.wreck.side.64.png",
+   "mask": "masks/damaged/skid-steer.wreck.side.64.materials.png",
+   "json": "damaged/skid-steer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    312,
+    176
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 18787,
+   "pivotPx": [
+    156.4,
+    171.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.wreck.side.32.png",
+   "mask": "masks/damaged/skid-steer.wreck.side.32.materials.png",
+   "json": "damaged/skid-steer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    156,
+    88
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 15544,
+   "pivotPx": [
+    78.2,
+    85.7
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.damaged.top.64.png",
+   "mask": "masks/damaged/skid-steer.damaged.top.64.materials.png",
+   "json": "damaged/skid-steer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    312,
+    312
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 68469,
+   "pivotPx": [
+    156.5,
+    156.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.damaged.top.32.png",
+   "mask": "masks/damaged/skid-steer.damaged.top.32.materials.png",
+   "json": "damaged/skid-steer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    156,
+    156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 58425,
+   "pivotPx": [
+    78.3,
+    78.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.damaged.iso.64.png",
+   "mask": "masks/damaged/skid-steer.damaged.iso.64.materials.png",
+   "json": "damaged/skid-steer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    314,
+    260
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 117699,
+   "pivotPx": [
+    157.1,
+    175.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.damaged.iso.32.png",
+   "mask": "masks/damaged/skid-steer.damaged.iso.32.materials.png",
+   "json": "damaged/skid-steer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    157,
+    130
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 88520,
+   "pivotPx": [
+    78.6,
+    87.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/skid-steer.damaged.side.64.png",
+   "mask": "masks/damaged/skid-steer.damaged.side.64.materials.png",
+   "json": "damaged/skid-steer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    312,
+    176
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 21928,
+   "pivotPx": [
+    156.4,
+    171.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/skid-steer.damaged.side.32.png",
+   "mask": "masks/damaged/skid-steer.damaged.side.32.materials.png",
+   "json": "damaged/skid-steer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    156,
+    88
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 18630,
+   "pivotPx": [
+    78.2,
+    85.7
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/skid-steer.png",
+  "board": "previews/skid-steer.board.png"
+ }
+}

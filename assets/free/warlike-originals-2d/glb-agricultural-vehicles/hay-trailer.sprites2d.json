@@ -1,0 +1,988 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-farm-hay-trailer",
+ "name": "Plateau à paille",
+ "kind": "agricultural-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/agricultural-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/agricultural-vehicles/hay-trailer.glb",
+  "sha256": "a75ae37dc93555c788b1b9cba91539e381da50262deee0f58fb701f8fe26be21",
+  "destroyed": "./assets/free/warlike/agricultural-vehicles/damaged/hay-trailer.glb",
+  "destroyedSha256": "04ef4a6fadef3d1539aa7dc72223b9332e90b6d49141e3735193c80dd40f5a6d",
+  "damagedLight": "./assets/free/warlike/agricultural-vehicles/damaged-light/hay-trailer.glb",
+  "damagedLightSha256": "98b3096f744a772d7003380d0273fb2293895cb973e9cb5ed368b3a02822acf8"
+ },
+ "sizeMeters": {
+  "width": 2.688,
+  "height": 3.58,
+  "length": 9.27
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine and couples tractors, implements and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/agricultural-vehicles/metadata.json#palettes",
+  "names": [
+   "ferme · vert",
+   "ferme · rouge",
+   "ferme · bleu",
+   "ferme · orange",
+   "ferme · jaune",
+   "ferme · gris",
+   "ferme · blanc",
+   "ferme · bordeaux",
+   "ferme · turquoise",
+   "ferme · noir"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "hitch",
+    "tow",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.9599999999999997,
+   "loop": true,
+   "fps": 4.082,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/hay-trailer.static.top.64.png",
+   "mask": "masks/top/hay-trailer.static.top.64.materials.png",
+   "json": "top/hay-trailer.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    712,
+    712
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 162367,
+   "pivotPx": [
+    356.2,
+    356.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/hay-trailer.static.top.32.png",
+   "mask": "masks/top/hay-trailer.static.top.32.materials.png",
+   "json": "top/hay-trailer.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 123205,
+   "pivotPx": [
+    178.1,
+    178.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/hay-trailer.static.iso.64.png",
+   "mask": "masks/iso/hay-trailer.static.iso.64.materials.png",
+   "json": "iso/hay-trailer.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    712,
+    470
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 362214,
+   "pivotPx": [
+    356.2,
+    322.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/hay-trailer.static.iso.32.png",
+   "mask": "masks/iso/hay-trailer.static.iso.32.materials.png",
+   "json": "iso/hay-trailer.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    356,
+    235
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 233179,
+   "pivotPx": [
+    178.1,
+    161.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/hay-trailer.static.side.64.png",
+   "mask": "masks/side/hay-trailer.static.side.64.materials.png",
+   "json": "side/hay-trailer.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    712,
+    236
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 70853,
+   "pivotPx": [
+    355.9,
+    232.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/hay-trailer.static.side.32.png",
+   "mask": "masks/side/hay-trailer.static.side.32.materials.png",
+   "json": "side/hay-trailer.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    356,
+    118
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 55289,
+   "pivotPx": [
+    177.9,
+    116.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hay-trailer.top.64.png",
+   "mask": "masks/animations/hay-trailer.top.64.materials.png",
+   "json": "animations/hay-trailer.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    712,
+    712
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 21,
+   "bytes": 284191,
+   "pivotPx": [
+    356.2,
+    356.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hay-trailer.top.32.png",
+   "mask": "masks/animations/hay-trailer.top.32.materials.png",
+   "json": "animations/hay-trailer.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 19,
+   "bytes": 163806,
+   "pivotPx": [
+    178.1,
+    178.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hay-trailer.iso.64.png",
+   "mask": "masks/animations/hay-trailer.iso.64.materials.png",
+   "json": "animations/hay-trailer.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    712,
+    470
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 628570,
+   "pivotPx": [
+    356.2,
+    322.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hay-trailer.iso.32.p1.png",
+   "mask": "masks/animations/hay-trailer.iso.32.p1.materials.png",
+   "json": "animations/hay-trailer.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    356,
+    235
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 211017,
+   "pivotPx": [
+    178.1,
+    161.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hay-trailer.iso.32.p2.png",
+   "mask": "masks/animations/hay-trailer.iso.32.p2.materials.png",
+   "json": "animations/hay-trailer.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    356,
+    235
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 256015,
+   "pivotPx": [
+    178.1,
+    161.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/hay-trailer.side.64.png",
+   "mask": "masks/animations/hay-trailer.side.64.materials.png",
+   "json": "animations/hay-trailer.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left"
+   ],
+   "cell": [
+    712,
+    236
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 148718,
+   "pivotPx": [
+    355.9,
+    232.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/hay-trailer.side.32.png",
+   "mask": "masks/animations/hay-trailer.side.32.materials.png",
+   "json": "animations/hay-trailer.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left"
+   ],
+   "cell": [
+    356,
+    118
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 111535,
+   "pivotPx": [
+    177.9,
+    116.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.wreck.top.64.png",
+   "mask": "masks/damaged/hay-trailer.wreck.top.64.materials.png",
+   "json": "damaged/hay-trailer.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    712,
+    712
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 130689,
+   "pivotPx": [
+    356.2,
+    356.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.wreck.top.32.png",
+   "mask": "masks/damaged/hay-trailer.wreck.top.32.materials.png",
+   "json": "damaged/hay-trailer.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 98272,
+   "pivotPx": [
+    178.1,
+    178.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.wreck.iso.64.png",
+   "mask": "masks/damaged/hay-trailer.wreck.iso.64.materials.png",
+   "json": "damaged/hay-trailer.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    712,
+    470
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 263357,
+   "pivotPx": [
+    356.2,
+    322.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.wreck.iso.32.png",
+   "mask": "masks/damaged/hay-trailer.wreck.iso.32.materials.png",
+   "json": "damaged/hay-trailer.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    356,
+    235
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 179537,
+   "pivotPx": [
+    178.1,
+    161.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.wreck.side.64.png",
+   "mask": "masks/damaged/hay-trailer.wreck.side.64.materials.png",
+   "json": "damaged/hay-trailer.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    712,
+    236
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 47691,
+   "pivotPx": [
+    355.9,
+    232.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.wreck.side.32.png",
+   "mask": "masks/damaged/hay-trailer.wreck.side.32.materials.png",
+   "json": "damaged/hay-trailer.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    356,
+    118
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 35444,
+   "pivotPx": [
+    177.9,
+    116.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.damaged.top.64.png",
+   "mask": "masks/damaged/hay-trailer.damaged.top.64.materials.png",
+   "json": "damaged/hay-trailer.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    712,
+    712
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 159096,
+   "pivotPx": [
+    356.2,
+    356.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.damaged.top.32.png",
+   "mask": "masks/damaged/hay-trailer.damaged.top.32.materials.png",
+   "json": "damaged/hay-trailer.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    356,
+    356
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 121152,
+   "pivotPx": [
+    178.1,
+    178.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.damaged.iso.64.png",
+   "mask": "masks/damaged/hay-trailer.damaged.iso.64.materials.png",
+   "json": "damaged/hay-trailer.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    712,
+    470
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 321154,
+   "pivotPx": [
+    356.2,
+    322.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.damaged.iso.32.png",
+   "mask": "masks/damaged/hay-trailer.damaged.iso.32.materials.png",
+   "json": "damaged/hay-trailer.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    356,
+    235
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 215010,
+   "pivotPx": [
+    178.1,
+    161.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/hay-trailer.damaged.side.64.png",
+   "mask": "masks/damaged/hay-trailer.damaged.side.64.materials.png",
+   "json": "damaged/hay-trailer.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    712,
+    236
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 60283,
+   "pivotPx": [
+    355.9,
+    232.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/hay-trailer.damaged.side.32.png",
+   "mask": "masks/damaged/hay-trailer.damaged.side.32.materials.png",
+   "json": "damaged/hay-trailer.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    356,
+    118
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 46189,
+   "pivotPx": [
+    177.9,
+    116.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/hay-trailer.png",
+  "board": "previews/hay-trailer.board.png"
+ }
+}

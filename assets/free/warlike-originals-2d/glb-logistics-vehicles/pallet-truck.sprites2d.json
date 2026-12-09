@@ -1,0 +1,1064 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-logistics-pallet-truck",
+ "name": "Transpalette électrique",
+ "kind": "logistics-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/logistics-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/logistics-vehicles/pallet-truck.glb",
+  "sha256": "7aa895a3ad15c0d6d5c3f34bda9e4f31b59bbcbbda57d97dff29dd07d1316f9f",
+  "destroyed": "./assets/free/warlike/logistics-vehicles/damaged/pallet-truck.glb",
+  "destroyedSha256": "764a321a16b54de5808f76269c20ed5e46089656f998f6b090055a0a722998c1",
+  "damagedLight": "./assets/free/warlike/logistics-vehicles/damaged-light/pallet-truck.glb",
+  "damagedLightSha256": "4db6b02aaf1d519f5dbc813be05c6359b90f2dbf06a1b43838fd026eb9e033e2"
+ },
+ "sizeMeters": {
+  "width": 0.812,
+  "height": 1.348,
+  "length": 2.32
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle and couples tractors and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/logistics-vehicles/metadata.json#palettes",
+  "names": [
+   "flotte · blanc",
+   "flotte · bleu",
+   "flotte · rouge",
+   "flotte · vert",
+   "flotte · jaune",
+   "flotte · orange",
+   "flotte · noir",
+   "flotte · gris",
+   "flotte · bordeaux",
+   "flotte · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "cargo",
+    "hand_l",
+    "hand_r",
+    "light_l"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "ForksRaise"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 2.2399999999999998,
+   "loop": true,
+   "fps": 3.571,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ForksRaise": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "Forks"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/pallet-truck.static.top.64.png",
+   "mask": "masks/top/pallet-truck.static.top.64.materials.png",
+   "json": "top/pallet-truck.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    168,
+    168
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20731,
+   "pivotPx": [
+    84.4,
+    84.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/pallet-truck.static.top.32.png",
+   "mask": "masks/top/pallet-truck.static.top.32.materials.png",
+   "json": "top/pallet-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    84,
+    84
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21211,
+   "pivotPx": [
+    42.2,
+    42.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/pallet-truck.static.iso.64.png",
+   "mask": "masks/iso/pallet-truck.static.iso.64.materials.png",
+   "json": "iso/pallet-truck.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    168,
+    144
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 24056,
+   "pivotPx": [
+    84.4,
+    111.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/pallet-truck.static.iso.32.png",
+   "mask": "masks/iso/pallet-truck.static.iso.32.materials.png",
+   "json": "iso/pallet-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    84,
+    72
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21892,
+   "pivotPx": [
+    42.2,
+    55.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/pallet-truck.static.side.64.png",
+   "mask": "masks/side/pallet-truck.static.side.64.materials.png",
+   "json": "side/pallet-truck.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    168,
+    92
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3821,
+   "pivotPx": [
+    84.3,
+    89.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/pallet-truck.static.side.32.png",
+   "mask": "masks/side/pallet-truck.static.side.32.materials.png",
+   "json": "side/pallet-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    84,
+    46
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3509,
+   "pivotPx": [
+    42.2,
+    44.7
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/pallet-truck.top.64.png",
+   "mask": "masks/animations/pallet-truck.top.64.materials.png",
+   "json": "animations/pallet-truck.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ForksRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ForksRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ForksRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ForksRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ForksRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ForksRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ForksRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ForksRaise_ne"
+   ],
+   "cell": [
+    168,
+    168
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 77207,
+   "pivotPx": [
+    84.4,
+    84.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/pallet-truck.top.32.png",
+   "mask": "masks/animations/pallet-truck.top.32.materials.png",
+   "json": "animations/pallet-truck.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ForksRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ForksRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ForksRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ForksRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ForksRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ForksRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ForksRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ForksRaise_ne"
+   ],
+   "cell": [
+    84,
+    84
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 55807,
+   "pivotPx": [
+    42.2,
+    42.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/pallet-truck.iso.64.png",
+   "mask": "masks/animations/pallet-truck.iso.64.materials.png",
+   "json": "animations/pallet-truck.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ForksRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ForksRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ForksRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ForksRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ForksRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ForksRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ForksRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ForksRaise_ne"
+   ],
+   "cell": [
+    168,
+    144
+   ],
+   "columns": 9,
+   "rows": 10,
+   "cells": 89,
+   "bytes": 118851,
+   "pivotPx": [
+    84.4,
+    111.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/pallet-truck.iso.32.png",
+   "mask": "masks/animations/pallet-truck.iso.32.materials.png",
+   "json": "animations/pallet-truck.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ForksRaise_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ForksRaise_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ForksRaise_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ForksRaise_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ForksRaise_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ForksRaise_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ForksRaise_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ForksRaise_ne"
+   ],
+   "cell": [
+    84,
+    72
+   ],
+   "columns": 9,
+   "rows": 10,
+   "cells": 88,
+   "bytes": 99633,
+   "pivotPx": [
+    42.2,
+    55.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/pallet-truck.side.64.png",
+   "mask": "masks/animations/pallet-truck.side.64.materials.png",
+   "json": "animations/pallet-truck.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "ForksRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "ForksRaise_left"
+   ],
+   "cell": [
+    168,
+    92
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 23477,
+   "pivotPx": [
+    84.3,
+    89.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/pallet-truck.side.32.png",
+   "mask": "masks/animations/pallet-truck.side.32.materials.png",
+   "json": "animations/pallet-truck.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "ForksRaise_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "ForksRaise_left"
+   ],
+   "cell": [
+    84,
+    46
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 18074,
+   "pivotPx": [
+    42.2,
+    44.7
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.wreck.top.64.png",
+   "mask": "masks/damaged/pallet-truck.wreck.top.64.materials.png",
+   "json": "damaged/pallet-truck.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    168,
+    168
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 17762,
+   "pivotPx": [
+    84.4,
+    84.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.wreck.top.32.png",
+   "mask": "masks/damaged/pallet-truck.wreck.top.32.materials.png",
+   "json": "damaged/pallet-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    84,
+    84
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 18185,
+   "pivotPx": [
+    42.2,
+    42.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.wreck.iso.64.png",
+   "mask": "masks/damaged/pallet-truck.wreck.iso.64.materials.png",
+   "json": "damaged/pallet-truck.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    168,
+    144
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20908,
+   "pivotPx": [
+    84.4,
+    111.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/pallet-truck.wreck.iso.32.materials.png",
+   "json": "damaged/pallet-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    84,
+    72
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 19886,
+   "pivotPx": [
+    42.2,
+    55.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.wreck.side.64.png",
+   "mask": "masks/damaged/pallet-truck.wreck.side.64.materials.png",
+   "json": "damaged/pallet-truck.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    168,
+    92
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3527,
+   "pivotPx": [
+    84.3,
+    89.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.wreck.side.32.png",
+   "mask": "masks/damaged/pallet-truck.wreck.side.32.materials.png",
+   "json": "damaged/pallet-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    84,
+    46
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3201,
+   "pivotPx": [
+    42.2,
+    44.7
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.damaged.top.64.png",
+   "mask": "masks/damaged/pallet-truck.damaged.top.64.materials.png",
+   "json": "damaged/pallet-truck.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    168,
+    168
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20769,
+   "pivotPx": [
+    84.4,
+    84.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.damaged.top.32.png",
+   "mask": "masks/damaged/pallet-truck.damaged.top.32.materials.png",
+   "json": "damaged/pallet-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    84,
+    84
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21302,
+   "pivotPx": [
+    42.2,
+    42.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.damaged.iso.64.png",
+   "mask": "masks/damaged/pallet-truck.damaged.iso.64.materials.png",
+   "json": "damaged/pallet-truck.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    168,
+    144
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 24098,
+   "pivotPx": [
+    84.4,
+    111.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/pallet-truck.damaged.iso.32.materials.png",
+   "json": "damaged/pallet-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    84,
+    72
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21948,
+   "pivotPx": [
+    42.2,
+    55.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/pallet-truck.damaged.side.64.png",
+   "mask": "masks/damaged/pallet-truck.damaged.side.64.materials.png",
+   "json": "damaged/pallet-truck.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    168,
+    92
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3801,
+   "pivotPx": [
+    84.3,
+    89.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/pallet-truck.damaged.side.32.png",
+   "mask": "masks/damaged/pallet-truck.damaged.side.32.materials.png",
+   "json": "damaged/pallet-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    84,
+    46
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 3492,
+   "pivotPx": [
+    42.2,
+    44.7
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/pallet-truck.png",
+  "board": "previews/pallet-truck.board.png"
+ }
+}

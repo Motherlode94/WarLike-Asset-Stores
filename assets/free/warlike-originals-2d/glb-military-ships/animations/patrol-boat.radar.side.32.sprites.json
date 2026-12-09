@@ -1,0 +1,131 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "patrol-boat.radar.side.32.png",
+ "cell": {
+  "width": 60,
+  "height": 32
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RadarSpin_right",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      4
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RadarSpin_left",
+    "fps": 2.667,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      4,
+      5,
+      6,
+      7,
+      4,
+      5,
+      6,
+      7
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.498,
+  "y": 0.51125
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-ships-patrol-boat-radar-side",
+  "model": "warlike-ship-patrol-boat",
+  "layer": "radar",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "e6a9daf3808b1029da18ec7471977c4d7e344681222c756640ad050796b27418",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.498,
+   "y": 0.51125
+  },
+  "pivotPx": [
+   29.88,
+   16.36
+  ],
+  "materials": {
+   "mask": "../masks/animations/patrol-boat.radar.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-ship-patrol-boat.radar.side.32"
+ }
+}

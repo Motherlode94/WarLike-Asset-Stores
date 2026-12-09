@@ -1,0 +1,1066 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-moto-motocross",
+ "name": "Moto de cross",
+ "kind": "motorcycles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/motorcycles/metadata.json",
+  "glb": "./assets/free/warlike/motorcycles/motocross.glb",
+  "sha256": "79061e4341ffa7673635fc6926f62db02643f61d84e279aaf5af41dd8b6adf5c",
+  "destroyed": "./assets/free/warlike/motorcycles/damaged/motocross.glb",
+  "destroyedSha256": "1b59fdb73bd082fda96cd5cd05948346ab34160bf0a042e855dfb022b53c8f8b",
+  "damagedLight": "./assets/free/warlike/motorcycles/damaged-light/motocross.glb",
+  "damagedLightSha256": "5dc1e6e1827a07cc858e1d33067b3b4f303d39bd00ad67162e8fa6d458786019"
+ },
+ "sizeMeters": {
+  "width": 0.822,
+  "height": 1.491,
+  "length": 2.188
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine rides, leans and moves the motorcycle",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/motorcycles/metadata.json#palettes",
+  "names": [
+   "couleur · rouge",
+   "couleur · noir",
+   "couleur · bleu",
+   "couleur · vert",
+   "couleur · jaune",
+   "couleur · orange",
+   "couleur · blanc",
+   "couleur · argent",
+   "couleur · bordeaux",
+   "couleur · sable"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "hand_r",
+    "hand_l",
+    "light",
+    "exhaust",
+    "foot_r",
+    "foot_l",
+    "rider",
+    "camera_chase",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "KickstandDown"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 0.6,
+   "loop": true,
+   "fps": 13.333,
+   "frames": 8,
+   "nodes": [
+    "Wheel_F",
+    "Wheel_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_F",
+    "Wheel_R"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "KickstandDown": {
+   "duration": 0.3,
+   "loop": false,
+   "fps": 13.333,
+   "frames": 5,
+   "nodes": [
+    "Kickstand"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/motocross.static.top.64.png",
+   "mask": "masks/top/motocross.static.top.64.materials.png",
+   "json": "top/motocross.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    148,
+    148
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 47175,
+   "pivotPx": [
+    73.5,
+    73.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/motocross.static.top.32.png",
+   "mask": "masks/top/motocross.static.top.32.materials.png",
+   "json": "top/motocross.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    74,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 24398,
+   "pivotPx": [
+    36.8,
+    36.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/motocross.static.iso.64.png",
+   "mask": "masks/iso/motocross.static.iso.64.materials.png",
+   "json": "iso/motocross.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    148,
+    126
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 77862,
+   "pivotPx": [
+    73.5,
+    96.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/motocross.static.iso.32.png",
+   "mask": "masks/iso/motocross.static.iso.32.materials.png",
+   "json": "iso/motocross.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    74,
+    63
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35339,
+   "pivotPx": [
+    36.8,
+    48.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/motocross.static.side.64.png",
+   "mask": "masks/side/motocross.static.side.64.materials.png",
+   "json": "side/motocross.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    148,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 27756,
+   "pivotPx": [
+    73.4,
+    96.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/motocross.static.side.32.png",
+   "mask": "masks/side/motocross.static.side.32.materials.png",
+   "json": "side/motocross.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    74,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13267,
+   "pivotPx": [
+    36.7,
+    48.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motocross.top.64.png",
+   "mask": "masks/animations/motocross.top.64.materials.png",
+   "json": "animations/motocross.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    148,
+    148
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 257964,
+   "pivotPx": [
+    73.5,
+    73.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motocross.top.32.png",
+   "mask": "masks/animations/motocross.top.32.materials.png",
+   "json": "animations/motocross.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    74,
+    74
+   ],
+   "columns": 12,
+   "rows": 11,
+   "cells": 128,
+   "bytes": 130807,
+   "pivotPx": [
+    36.8,
+    36.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motocross.iso.64.png",
+   "mask": "masks/animations/motocross.iso.64.materials.png",
+   "json": "animations/motocross.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    148,
+    132
+   ],
+   "columns": 11,
+   "rows": 11,
+   "cells": 120,
+   "bytes": 469893,
+   "pivotPx": [
+    73.5,
+    102.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motocross.iso.32.png",
+   "mask": "masks/animations/motocross.iso.32.materials.png",
+   "json": "animations/motocross.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "KickstandDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "KickstandDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "KickstandDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "KickstandDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "KickstandDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "KickstandDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "KickstandDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "KickstandDown_ne"
+   ],
+   "cell": [
+    74,
+    66
+   ],
+   "columns": 11,
+   "rows": 11,
+   "cells": 120,
+   "bytes": 247460,
+   "pivotPx": [
+    36.8,
+    51.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/motocross.side.64.png",
+   "mask": "masks/animations/motocross.side.64.materials.png",
+   "json": "animations/motocross.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "KickstandDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "KickstandDown_left"
+   ],
+   "cell": [
+    148,
+    106
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 31,
+   "bytes": 236472,
+   "pivotPx": [
+    73.4,
+    96.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/motocross.side.32.png",
+   "mask": "masks/animations/motocross.side.32.materials.png",
+   "json": "animations/motocross.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "KickstandDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "KickstandDown_left"
+   ],
+   "cell": [
+    74,
+    53
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 27,
+   "bytes": 92093,
+   "pivotPx": [
+    36.7,
+    48.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.wreck.top.64.png",
+   "mask": "masks/damaged/motocross.wreck.top.64.materials.png",
+   "json": "damaged/motocross.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    148,
+    148
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35897,
+   "pivotPx": [
+    73.5,
+    73.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.wreck.top.32.png",
+   "mask": "masks/damaged/motocross.wreck.top.32.materials.png",
+   "json": "damaged/motocross.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    74,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21006,
+   "pivotPx": [
+    36.8,
+    36.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.wreck.iso.64.png",
+   "mask": "masks/damaged/motocross.wreck.iso.64.materials.png",
+   "json": "damaged/motocross.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    148,
+    126
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 68372,
+   "pivotPx": [
+    73.5,
+    96.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.wreck.iso.32.png",
+   "mask": "masks/damaged/motocross.wreck.iso.32.materials.png",
+   "json": "damaged/motocross.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    74,
+    63
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 31774,
+   "pivotPx": [
+    36.8,
+    48.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.wreck.side.64.png",
+   "mask": "masks/damaged/motocross.wreck.side.64.materials.png",
+   "json": "damaged/motocross.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    148,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 23852,
+   "pivotPx": [
+    73.4,
+    96.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.wreck.side.32.png",
+   "mask": "masks/damaged/motocross.wreck.side.32.materials.png",
+   "json": "damaged/motocross.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    74,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 11784,
+   "pivotPx": [
+    36.7,
+    48.4
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.damaged.top.64.png",
+   "mask": "masks/damaged/motocross.damaged.top.64.materials.png",
+   "json": "damaged/motocross.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    148,
+    148
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 47092,
+   "pivotPx": [
+    73.5,
+    73.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.damaged.top.32.png",
+   "mask": "masks/damaged/motocross.damaged.top.32.materials.png",
+   "json": "damaged/motocross.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    74,
+    74
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 24404,
+   "pivotPx": [
+    36.8,
+    36.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.damaged.iso.64.png",
+   "mask": "masks/damaged/motocross.damaged.iso.64.materials.png",
+   "json": "damaged/motocross.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    148,
+    126
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 77959,
+   "pivotPx": [
+    73.5,
+    96.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.damaged.iso.32.png",
+   "mask": "masks/damaged/motocross.damaged.iso.32.materials.png",
+   "json": "damaged/motocross.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    74,
+    63
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 35359,
+   "pivotPx": [
+    36.8,
+    48.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/motocross.damaged.side.64.png",
+   "mask": "masks/damaged/motocross.damaged.side.64.materials.png",
+   "json": "damaged/motocross.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    148,
+    100
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 27741,
+   "pivotPx": [
+    73.4,
+    96.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/motocross.damaged.side.32.png",
+   "mask": "masks/damaged/motocross.damaged.side.32.materials.png",
+   "json": "damaged/motocross.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    74,
+    50
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 13270,
+   "pivotPx": [
+    36.7,
+    48.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/motocross.png",
+  "board": "previews/motocross.board.png"
+ }
+}

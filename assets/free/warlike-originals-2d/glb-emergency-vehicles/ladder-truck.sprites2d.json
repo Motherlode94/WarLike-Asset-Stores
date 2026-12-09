@@ -1,0 +1,1777 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-emergency-ladder-truck",
+ "name": "Échelle aérienne",
+ "kind": "emergency-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/emergency-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/emergency-vehicles/ladder-truck.glb",
+  "sha256": "296aa57fe2dec9290a0272f0d4b2f6e433ae61523312bb85b0a6d37e4495fdcd",
+  "destroyed": "./assets/free/warlike/emergency-vehicles/damaged/ladder-truck.glb",
+  "destroyedSha256": "4e33b6458425311b82e74cf862e932168b8b6520e4219ccf489957da7ef0204f",
+  "damagedLight": "./assets/free/warlike/emergency-vehicles/damaged-light/ladder-truck.glb",
+  "damagedLightSha256": "a90273639b0a83cf5424fd9d24cb3a22e50772cf5c9839f1b5e7a67550a70ab3"
+ },
+ "sizeMeters": {
+  "width": 3.015,
+  "height": 3.602,
+  "length": 10.955
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle, lights its beacons and sounds its siren",
+ "pixelsPerMeter": {
+  "master": 32,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/emergency-vehicles/metadata.json#palettes",
+  "names": [
+   "service · noir et blanc",
+   "service · bleu",
+   "service · blanc et bleu",
+   "service · rouge",
+   "service · jaune citron",
+   "service · blanc et orange",
+   "service · blanc et rouge",
+   "service · vert",
+   "service · jaune",
+   "service · gris"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "beacon_l",
+    "beacon_r",
+    "siren",
+    "basket",
+    "exhaust",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "OutriggersDeploy",
+    "TurntableSlew",
+    "LadderRaise",
+    "LadderExtend",
+    "BeaconSpin"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "OutriggersDeploy": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Outrigger_L1",
+    "Outrigger_L2",
+    "Outrigger_R1",
+    "Outrigger_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TurntableSlew": {
+   "duration": 10,
+   "loop": true,
+   "fps": 1.6,
+   "frames": 16,
+   "nodes": [
+    "Turntable"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "LadderRaise": {
+   "duration": 4,
+   "loop": false,
+   "fps": 1.0,
+   "frames": 5,
+   "nodes": [
+    "Ladder",
+    "Basket"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "LadderExtend": {
+   "duration": 4,
+   "loop": false,
+   "fps": 1.0,
+   "frames": 5,
+   "nodes": [
+    "LadderExt"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BeaconSpin": {
+   "duration": 0.9,
+   "loop": true,
+   "fps": 8.889,
+   "frames": 8,
+   "nodes": [
+    "Beacon"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/ladder-truck.static.top.32.png",
+   "mask": "masks/top/ladder-truck.static.top.32.materials.png",
+   "json": "top/ladder-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    370,
+    370
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 109556,
+   "pivotPx": [
+    185.1,
+    185.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/ladder-truck.static.iso.32.png",
+   "mask": "masks/iso/ladder-truck.static.iso.32.materials.png",
+   "json": "iso/ladder-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    370,
+    280
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 169979,
+   "pivotPx": [
+    185.1,
+    194.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/ladder-truck.static.side.32.png",
+   "mask": "masks/side/ladder-truck.static.side.32.materials.png",
+   "json": "side/ladder-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    370,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23027,
+   "pivotPx": [
+    184.8,
+    118.7
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p1.png",
+   "mask": "masks/animations/ladder-truck.top.32.p1.materials.png",
+   "json": "animations/ladder-truck.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "OutriggersDeploy_e",
+    "TurntableSlew_e"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 265730,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p2.png",
+   "mask": "masks/animations/ladder-truck.top.32.p2.materials.png",
+   "json": "animations/ladder-truck.top.32.p2.sprites.json",
+   "clips": [
+    "LadderRaise_e",
+    "LadderExtend_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 197850,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p3.png",
+   "mask": "masks/animations/ladder-truck.top.32.p3.materials.png",
+   "json": "animations/ladder-truck.top.32.p3.sprites.json",
+   "clips": [
+    "OutriggersDeploy_se",
+    "TurntableSlew_se"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 265881,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p4.png",
+   "mask": "masks/animations/ladder-truck.top.32.p4.materials.png",
+   "json": "animations/ladder-truck.top.32.p4.sprites.json",
+   "clips": [
+    "LadderRaise_se",
+    "LadderExtend_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 202302,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p5.png",
+   "mask": "masks/animations/ladder-truck.top.32.p5.materials.png",
+   "json": "animations/ladder-truck.top.32.p5.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "OutriggersDeploy_s",
+    "TurntableSlew_s"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 267333,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p6.png",
+   "mask": "masks/animations/ladder-truck.top.32.p6.materials.png",
+   "json": "animations/ladder-truck.top.32.p6.sprites.json",
+   "clips": [
+    "LadderRaise_s",
+    "LadderExtend_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 196065,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p7.png",
+   "mask": "masks/animations/ladder-truck.top.32.p7.materials.png",
+   "json": "animations/ladder-truck.top.32.p7.sprites.json",
+   "clips": [
+    "OutriggersDeploy_sw",
+    "TurntableSlew_sw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 262428,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p8.png",
+   "mask": "masks/animations/ladder-truck.top.32.p8.materials.png",
+   "json": "animations/ladder-truck.top.32.p8.sprites.json",
+   "clips": [
+    "LadderRaise_sw",
+    "LadderExtend_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 187570,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p9.png",
+   "mask": "masks/animations/ladder-truck.top.32.p9.materials.png",
+   "json": "animations/ladder-truck.top.32.p9.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "OutriggersDeploy_w",
+    "TurntableSlew_w"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 267351,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p10.png",
+   "mask": "masks/animations/ladder-truck.top.32.p10.materials.png",
+   "json": "animations/ladder-truck.top.32.p10.sprites.json",
+   "clips": [
+    "LadderRaise_w",
+    "LadderExtend_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 192321,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p11.png",
+   "mask": "masks/animations/ladder-truck.top.32.p11.materials.png",
+   "json": "animations/ladder-truck.top.32.p11.sprites.json",
+   "clips": [
+    "OutriggersDeploy_nw",
+    "TurntableSlew_nw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 260948,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p12.png",
+   "mask": "masks/animations/ladder-truck.top.32.p12.materials.png",
+   "json": "animations/ladder-truck.top.32.p12.sprites.json",
+   "clips": [
+    "LadderRaise_nw",
+    "LadderExtend_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 189068,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p13.png",
+   "mask": "masks/animations/ladder-truck.top.32.p13.materials.png",
+   "json": "animations/ladder-truck.top.32.p13.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "OutriggersDeploy_n",
+    "TurntableSlew_n"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 266246,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p14.png",
+   "mask": "masks/animations/ladder-truck.top.32.p14.materials.png",
+   "json": "animations/ladder-truck.top.32.p14.sprites.json",
+   "clips": [
+    "LadderRaise_n",
+    "LadderExtend_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 195073,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p15.png",
+   "mask": "masks/animations/ladder-truck.top.32.p15.materials.png",
+   "json": "animations/ladder-truck.top.32.p15.sprites.json",
+   "clips": [
+    "OutriggersDeploy_ne",
+    "TurntableSlew_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 261233,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.top.32.p16.png",
+   "mask": "masks/animations/ladder-truck.top.32.p16.materials.png",
+   "json": "animations/ladder-truck.top.32.p16.sprites.json",
+   "clips": [
+    "LadderRaise_ne",
+    "LadderExtend_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    794,
+    794
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 186143,
+   "pivotPx": [
+    397.1,
+    397.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p1.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p1.materials.png",
+   "json": "animations/ladder-truck.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "OutriggersDeploy_e"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 133143,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p2.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p2.materials.png",
+   "json": "animations/ladder-truck.iso.32.p2.sprites.json",
+   "clips": [
+    "TurntableSlew_e"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 214432,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p3.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p3.materials.png",
+   "json": "animations/ladder-truck.iso.32.p3.sprites.json",
+   "clips": [
+    "LadderRaise_e",
+    "LadderExtend_e"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 202018,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p4.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p4.materials.png",
+   "json": "animations/ladder-truck.iso.32.p4.sprites.json",
+   "clips": [
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 125381,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p5.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p5.materials.png",
+   "json": "animations/ladder-truck.iso.32.p5.sprites.json",
+   "clips": [
+    "Steer_se",
+    "DoorsOpen_se"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 117116,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p6.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p6.materials.png",
+   "json": "animations/ladder-truck.iso.32.p6.sprites.json",
+   "clips": [
+    "OutriggersDeploy_se"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 103144,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p7.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p7.materials.png",
+   "json": "animations/ladder-truck.iso.32.p7.sprites.json",
+   "clips": [
+    "TurntableSlew_se",
+    "LadderRaise_se"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 346852,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p8.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p8.materials.png",
+   "json": "animations/ladder-truck.iso.32.p8.sprites.json",
+   "clips": [
+    "LadderExtend_se",
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 182021,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p9.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p9.materials.png",
+   "json": "animations/ladder-truck.iso.32.p9.sprites.json",
+   "clips": [
+    "Steer_s",
+    "DoorsOpen_s",
+    "OutriggersDeploy_s",
+    "TurntableSlew_s",
+    "LadderRaise_s"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 286106,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p10.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p10.materials.png",
+   "json": "animations/ladder-truck.iso.32.p10.sprites.json",
+   "clips": [
+    "LadderExtend_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 117023,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p11.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p11.materials.png",
+   "json": "animations/ladder-truck.iso.32.p11.sprites.json",
+   "clips": [
+    "Steer_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 105812,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p12.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p12.materials.png",
+   "json": "animations/ladder-truck.iso.32.p12.sprites.json",
+   "clips": [
+    "OutriggersDeploy_sw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 92697,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p13.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p13.materials.png",
+   "json": "animations/ladder-truck.iso.32.p13.sprites.json",
+   "clips": [
+    "TurntableSlew_sw",
+    "LadderRaise_sw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 331729,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p14.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p14.materials.png",
+   "json": "animations/ladder-truck.iso.32.p14.sprites.json",
+   "clips": [
+    "LadderExtend_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 193141,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p15.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p15.materials.png",
+   "json": "animations/ladder-truck.iso.32.p15.sprites.json",
+   "clips": [
+    "Steer_w",
+    "DoorsOpen_w"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 86724,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p16.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p16.materials.png",
+   "json": "animations/ladder-truck.iso.32.p16.sprites.json",
+   "clips": [
+    "OutriggersDeploy_w",
+    "TurntableSlew_w",
+    "LadderRaise_w"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 347952,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p17.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p17.materials.png",
+   "json": "animations/ladder-truck.iso.32.p17.sprites.json",
+   "clips": [
+    "LadderExtend_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 196066,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p18.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p18.materials.png",
+   "json": "animations/ladder-truck.iso.32.p18.sprites.json",
+   "clips": [
+    "Steer_nw",
+    "DoorsOpen_nw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 120547,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p19.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p19.materials.png",
+   "json": "animations/ladder-truck.iso.32.p19.sprites.json",
+   "clips": [
+    "OutriggersDeploy_nw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 106210,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p20.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p20.materials.png",
+   "json": "animations/ladder-truck.iso.32.p20.sprites.json",
+   "clips": [
+    "TurntableSlew_nw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 240516,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p21.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p21.materials.png",
+   "json": "animations/ladder-truck.iso.32.p21.sprites.json",
+   "clips": [
+    "LadderRaise_nw"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 174849,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p22.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p22.materials.png",
+   "json": "animations/ladder-truck.iso.32.p22.sprites.json",
+   "clips": [
+    "LadderExtend_nw",
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 183301,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p23.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p23.materials.png",
+   "json": "animations/ladder-truck.iso.32.p23.sprites.json",
+   "clips": [
+    "Steer_n",
+    "DoorsOpen_n",
+    "OutriggersDeploy_n",
+    "TurntableSlew_n",
+    "LadderRaise_n"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 306015,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p24.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p24.materials.png",
+   "json": "animations/ladder-truck.iso.32.p24.sprites.json",
+   "clips": [
+    "LadderExtend_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 137827,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p25.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p25.materials.png",
+   "json": "animations/ladder-truck.iso.32.p25.sprites.json",
+   "clips": [
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "OutriggersDeploy_ne"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 220765,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p26.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p26.materials.png",
+   "json": "animations/ladder-truck.iso.32.p26.sprites.json",
+   "clips": [
+    "TurntableSlew_ne"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 268296,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p27.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p27.materials.png",
+   "json": "animations/ladder-truck.iso.32.p27.sprites.json",
+   "clips": [
+    "LadderRaise_ne"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 187561,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.iso.32.p28.png",
+   "mask": "masks/animations/ladder-truck.iso.32.p28.materials.png",
+   "json": "animations/ladder-truck.iso.32.p28.sprites.json",
+   "clips": [
+    "LadderExtend_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    794,
+    464
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 166349,
+   "pivotPx": [
+    397.1,
+    332.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.side.32.p1.png",
+   "mask": "masks/animations/ladder-truck.side.32.p1.materials.png",
+   "json": "animations/ladder-truck.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "OutriggersDeploy_right",
+    "TurntableSlew_right",
+    "LadderRaise_right",
+    "LadderExtend_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left"
+   ],
+   "cell": [
+    794,
+    374
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 47,
+   "bytes": 340383,
+   "pivotPx": [
+    396.8,
+    370.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/ladder-truck.side.32.p2.png",
+   "mask": "masks/animations/ladder-truck.side.32.p2.materials.png",
+   "json": "animations/ladder-truck.side.32.p2.sprites.json",
+   "clips": [
+    "OutriggersDeploy_left",
+    "TurntableSlew_left",
+    "LadderRaise_left",
+    "LadderExtend_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    794,
+    374
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 220261,
+   "pivotPx": [
+    396.8,
+    370.7
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.wreck.top.32.png",
+   "mask": "masks/damaged/ladder-truck.wreck.top.32.materials.png",
+   "json": "damaged/ladder-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    370,
+    370
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 72718,
+   "pivotPx": [
+    185.1,
+    185.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/ladder-truck.wreck.iso.32.materials.png",
+   "json": "damaged/ladder-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    370,
+    280
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 132560,
+   "pivotPx": [
+    185.1,
+    194.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.wreck.side.32.png",
+   "mask": "masks/damaged/ladder-truck.wreck.side.32.materials.png",
+   "json": "damaged/ladder-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    370,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19760,
+   "pivotPx": [
+    184.8,
+    118.7
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.damaged.top.32.png",
+   "mask": "masks/damaged/ladder-truck.damaged.top.32.materials.png",
+   "json": "damaged/ladder-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    370
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 107678,
+   "pivotPx": [
+    185.1,
+    185.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/ladder-truck.damaged.iso.32.materials.png",
+   "json": "damaged/ladder-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    370,
+    280
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 169782,
+   "pivotPx": [
+    185.1,
+    194.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/ladder-truck.damaged.side.32.png",
+   "mask": "masks/damaged/ladder-truck.damaged.side.32.materials.png",
+   "json": "damaged/ladder-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    370,
+    122
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23301,
+   "pivotPx": [
+    184.8,
+    118.7
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/ladder-truck.png",
+  "board": "previews/ladder-truck.board.png"
+ }
+}

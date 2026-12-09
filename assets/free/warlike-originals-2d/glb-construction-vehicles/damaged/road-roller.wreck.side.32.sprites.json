@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "road-roller.wreck.side.32.png",
+ "cell": {
+  "width": 155,
+  "height": 117
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50081,
+  "y": 0.9856
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-construction-vehicles-road-roller-side-epave",
+  "model": "warlike-construction-road-roller",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3acc4c541dbc07411ca1bd1f5cca7c24bc8d140a6360b029d9c3f7080bde342c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50081,
+   "y": 0.9856
+  },
+  "pivotPx": [
+   77.62,
+   115.31
+  ],
+  "materials": {
+   "mask": "../masks/damaged/road-roller.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-construction-road-roller.destroyed.side.32"
+ }
+}

@@ -1,0 +1,1889 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-aircraft-transport-helicopter",
+ "name": "Hélicoptère de transport",
+ "kind": "military-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/military-aircraft/transport-helicopter.glb",
+  "sha256": "c5a7dd3988cee999eeb9b2bf5e881f434b980d374d1bea552d8aba41e275a9c6",
+  "destroyed": "./assets/free/warlike/military-aircraft/damaged/transport-helicopter.glb",
+  "destroyedSha256": "c1465b2f974d81a78bf3d6cd202b01b70f29adb8c443a0c310af887aac066c36",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/transport-helicopter.glb",
+  "damagedLightSha256": "e24e3e82aa890ccb64987c17d35471ef213fec9a91c9e5419904b231ed86674d"
+ },
+ "sizeMeters": {
+  "width": 14.4,
+  "height": 4.55,
+  "length": 17.75
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-aircraft/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "pilot",
+    "copilot",
+    "passengers",
+    "hoist",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "TailRotorSpin",
+    "DoorsOpen",
+    "GearUp"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  },
+  "rotor": {
+   "root": "Rotor",
+   "drawOrder": 1,
+   "sockets": [],
+   "clips": [
+    "Idle",
+    "RotorSpin"
+   ],
+   "pivotNode": "Rotor",
+   "pivotMeters": [
+    0,
+    4.35,
+    0.9
+   ],
+   "composite": "its pivot (the Rotor node) goes on the base socket mount_rotor; drawn above the base"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base",
+    "rotor"
+   ]
+  },
+  "RotorSpin": {
+   "duration": 0.5,
+   "loop": true,
+   "fps": 16.0,
+   "frames": 8,
+   "nodes": [
+    "Rotor"
+   ],
+   "layers": [
+    "rotor"
+   ],
+   "headings": 16,
+   "method": "top/iso: frames of the part alone at the nearest of 16 headings (22.5°) to its real yaw at each time; side: rendered frame by frame; sockets exact"
+  },
+  "TailRotorSpin": {
+   "duration": 0.3,
+   "loop": true,
+   "fps": 26.667,
+   "frames": 8,
+   "nodes": [
+    "TailRotor"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "GearUp": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Gear_N",
+    "Gear_L",
+    "Gear_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/transport-helicopter.static.top.64.png",
+   "mask": "masks/top/transport-helicopter.static.top.64.materials.png",
+   "json": "top/transport-helicopter.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 484311,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/transport-helicopter.static.iso.64.png",
+   "mask": "masks/iso/transport-helicopter.static.iso.64.materials.png",
+   "json": "iso/transport-helicopter.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1240,
+    696
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 418575,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/transport-helicopter.static.side.64.png",
+   "mask": "masks/side/transport-helicopter.static.side.64.materials.png",
+   "json": "side/transport-helicopter.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    1240,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 68530,
+   "pivotPx": [
+    619.5,
+    293.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/transport-helicopter.static.top.32.png",
+   "mask": "masks/top/transport-helicopter.static.top.32.materials.png",
+   "json": "top/transport-helicopter.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 297324,
+   "pivotPx": [
+    310.0,
+    310.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/transport-helicopter.static.iso.32.png",
+   "mask": "masks/iso/transport-helicopter.static.iso.32.materials.png",
+   "json": "iso/transport-helicopter.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    620,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 273263,
+   "pivotPx": [
+    310.0,
+    267.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/transport-helicopter.static.side.32.png",
+   "mask": "masks/side/transport-helicopter.static.side.32.materials.png",
+   "json": "side/transport-helicopter.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    620,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 57175,
+   "pivotPx": [
+    309.8,
+    146.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p1.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p1.materials.png",
+   "json": "animations/transport-helicopter.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 111479,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p2.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p2.materials.png",
+   "json": "animations/transport-helicopter.top.64.p2.sprites.json",
+   "clips": [
+    "DoorsOpen_e",
+    "GearUp_e"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 174510,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p3.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p3.materials.png",
+   "json": "animations/transport-helicopter.top.64.p3.sprites.json",
+   "clips": [
+    "Idle_se",
+    "TailRotorSpin_se"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 203120,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p4.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p4.materials.png",
+   "json": "animations/transport-helicopter.top.64.p4.sprites.json",
+   "clips": [
+    "DoorsOpen_se",
+    "GearUp_se"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 320067,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p5.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p5.materials.png",
+   "json": "animations/transport-helicopter.top.64.p5.sprites.json",
+   "clips": [
+    "Idle_s",
+    "TailRotorSpin_s",
+    "DoorsOpen_s"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 200029,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p6.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p6.materials.png",
+   "json": "animations/transport-helicopter.top.64.p6.sprites.json",
+   "clips": [
+    "GearUp_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 204274,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p7.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p7.materials.png",
+   "json": "animations/transport-helicopter.top.64.p7.sprites.json",
+   "clips": [
+    "TailRotorSpin_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 280670,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p8.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p8.materials.png",
+   "json": "animations/transport-helicopter.top.64.p8.sprites.json",
+   "clips": [
+    "GearUp_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 223329,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p9.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p9.materials.png",
+   "json": "animations/transport-helicopter.top.64.p9.sprites.json",
+   "clips": [
+    "TailRotorSpin_w",
+    "DoorsOpen_w"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 167474,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p10.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p10.materials.png",
+   "json": "animations/transport-helicopter.top.64.p10.sprites.json",
+   "clips": [
+    "GearUp_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 189576,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p11.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p11.materials.png",
+   "json": "animations/transport-helicopter.top.64.p11.sprites.json",
+   "clips": [
+    "TailRotorSpin_nw",
+    "DoorsOpen_nw"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 306014,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p12.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p12.materials.png",
+   "json": "animations/transport-helicopter.top.64.p12.sprites.json",
+   "clips": [
+    "GearUp_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 250606,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p13.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p13.materials.png",
+   "json": "animations/transport-helicopter.top.64.p13.sprites.json",
+   "clips": [
+    "TailRotorSpin_n",
+    "DoorsOpen_n"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 198697,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p14.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p14.materials.png",
+   "json": "animations/transport-helicopter.top.64.p14.sprites.json",
+   "clips": [
+    "GearUp_n",
+    "Idle_ne",
+    "TailRotorSpin_ne"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 292579,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.top.64.p15.png",
+   "mask": "masks/animations/transport-helicopter.top.64.p15.materials.png",
+   "json": "animations/transport-helicopter.top.64.p15.sprites.json",
+   "clips": [
+    "DoorsOpen_ne",
+    "GearUp_ne"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 286486,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.rotor.top.64.png",
+   "mask": "masks/animations/transport-helicopter.rotor.top.64.materials.png",
+   "json": "animations/transport-helicopter.rotor.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    930,
+    930
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 75225,
+   "pivotPx": [
+    465.0,
+    465.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p1.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p1.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "DoorsOpen_e",
+    "GearUp_e",
+    "Idle_se"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 323828,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p2.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p2.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p2.sprites.json",
+   "clips": [
+    "TailRotorSpin_se",
+    "DoorsOpen_se",
+    "GearUp_se",
+    "Idle_s"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 476215,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p3.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p3.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p3.sprites.json",
+   "clips": [
+    "TailRotorSpin_s",
+    "DoorsOpen_s",
+    "GearUp_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 349326,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p4.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p4.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p4.sprites.json",
+   "clips": [
+    "TailRotorSpin_sw",
+    "DoorsOpen_sw",
+    "GearUp_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 429367,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p5.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p5.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p5.sprites.json",
+   "clips": [
+    "TailRotorSpin_w",
+    "DoorsOpen_w",
+    "GearUp_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 313933,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p6.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p6.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p6.sprites.json",
+   "clips": [
+    "TailRotorSpin_nw",
+    "DoorsOpen_nw",
+    "GearUp_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 405932,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p7.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p7.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p7.sprites.json",
+   "clips": [
+    "TailRotorSpin_n",
+    "DoorsOpen_n",
+    "GearUp_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 258878,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.iso.64.p8.png",
+   "mask": "masks/animations/transport-helicopter.iso.64.p8.materials.png",
+   "json": "animations/transport-helicopter.iso.64.p8.sprites.json",
+   "clips": [
+    "TailRotorSpin_ne",
+    "DoorsOpen_ne",
+    "GearUp_ne"
+   ],
+   "cell": [
+    1240,
+    702
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 334719,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.rotor.iso.64.png",
+   "mask": "masks/animations/transport-helicopter.rotor.iso.64.materials.png",
+   "json": "animations/transport-helicopter.rotor.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    930,
+    480
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 207477,
+   "pivotPx": [
+    465.0,
+    240.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.side.64.png",
+   "mask": "masks/animations/transport-helicopter.side.64.materials.png",
+   "json": "animations/transport-helicopter.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TailRotorSpin_right",
+    "DoorsOpen_right",
+    "GearUp_right",
+    "Idle_left",
+    "TailRotorSpin_left",
+    "DoorsOpen_left",
+    "GearUp_left"
+   ],
+   "cell": [
+    1240,
+    296
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 24,
+   "bytes": 436494,
+   "pivotPx": [
+    619.5,
+    293.0
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/transport-helicopter.rotor.side.64.png",
+   "mask": "masks/animations/transport-helicopter.rotor.side.64.materials.png",
+   "json": "animations/transport-helicopter.rotor.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "Idle_left",
+    "RotorSpin_left"
+   ],
+   "cell": [
+    930,
+    26
+   ],
+   "columns": 1,
+   "rows": 4,
+   "cells": 4,
+   "bytes": 3310,
+   "pivotPx": [
+    464.5,
+    13.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.top.32.p1.png",
+   "mask": "masks/animations/transport-helicopter.top.32.p1.materials.png",
+   "json": "animations/transport-helicopter.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "DoorsOpen_e",
+    "GearUp_e",
+    "Idle_se",
+    "TailRotorSpin_se",
+    "DoorsOpen_se",
+    "GearUp_se",
+    "Idle_s",
+    "TailRotorSpin_s",
+    "DoorsOpen_s"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 33,
+   "bytes": 354326,
+   "pivotPx": [
+    310.01,
+    310.01
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.top.32.p2.png",
+   "mask": "masks/animations/transport-helicopter.top.32.p2.materials.png",
+   "json": "animations/transport-helicopter.top.32.p2.sprites.json",
+   "clips": [
+    "GearUp_s",
+    "Idle_sw",
+    "TailRotorSpin_sw",
+    "DoorsOpen_sw",
+    "GearUp_sw"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 18,
+   "bytes": 220455,
+   "pivotPx": [
+    310.01,
+    310.01
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.top.32.p3.png",
+   "mask": "masks/animations/transport-helicopter.top.32.p3.materials.png",
+   "json": "animations/transport-helicopter.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "TailRotorSpin_w",
+    "DoorsOpen_w",
+    "GearUp_w",
+    "Idle_nw",
+    "TailRotorSpin_nw"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 217300,
+   "pivotPx": [
+    310.01,
+    310.01
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.top.32.p4.png",
+   "mask": "masks/animations/transport-helicopter.top.32.p4.materials.png",
+   "json": "animations/transport-helicopter.top.32.p4.sprites.json",
+   "clips": [
+    "DoorsOpen_nw",
+    "GearUp_nw",
+    "Idle_n",
+    "TailRotorSpin_n",
+    "DoorsOpen_n"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 236418,
+   "pivotPx": [
+    310.01,
+    310.01
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.top.32.p5.png",
+   "mask": "masks/animations/transport-helicopter.top.32.p5.materials.png",
+   "json": "animations/transport-helicopter.top.32.p5.sprites.json",
+   "clips": [
+    "GearUp_n",
+    "Idle_ne",
+    "TailRotorSpin_ne",
+    "DoorsOpen_ne",
+    "GearUp_ne"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 218897,
+   "pivotPx": [
+    310.01,
+    310.01
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.rotor.top.32.png",
+   "mask": "masks/animations/transport-helicopter.rotor.top.32.materials.png",
+   "json": "animations/transport-helicopter.rotor.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    465,
+    465
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 34679,
+   "pivotPx": [
+    232.5,
+    232.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.iso.32.p1.png",
+   "mask": "masks/animations/transport-helicopter.iso.32.p1.materials.png",
+   "json": "animations/transport-helicopter.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "TailRotorSpin_e",
+    "DoorsOpen_e",
+    "GearUp_e",
+    "Idle_se"
+   ],
+   "cell": [
+    620,
+    351
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 199577,
+   "pivotPx": [
+    310.01,
+    267.73
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.iso.32.p2.png",
+   "mask": "masks/animations/transport-helicopter.iso.32.p2.materials.png",
+   "json": "animations/transport-helicopter.iso.32.p2.sprites.json",
+   "clips": [
+    "TailRotorSpin_se",
+    "DoorsOpen_se",
+    "GearUp_se",
+    "Idle_s",
+    "TailRotorSpin_s",
+    "DoorsOpen_s"
+   ],
+   "cell": [
+    620,
+    351
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 266481,
+   "pivotPx": [
+    310.01,
+    267.73
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.iso.32.p3.png",
+   "mask": "masks/animations/transport-helicopter.iso.32.p3.materials.png",
+   "json": "animations/transport-helicopter.iso.32.p3.sprites.json",
+   "clips": [
+    "GearUp_s",
+    "Idle_sw",
+    "TailRotorSpin_sw",
+    "DoorsOpen_sw",
+    "GearUp_sw"
+   ],
+   "cell": [
+    620,
+    351
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 18,
+   "bytes": 267507,
+   "pivotPx": [
+    310.01,
+    267.73
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.iso.32.p4.png",
+   "mask": "masks/animations/transport-helicopter.iso.32.p4.materials.png",
+   "json": "animations/transport-helicopter.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_w",
+    "TailRotorSpin_w",
+    "DoorsOpen_w",
+    "GearUp_w",
+    "Idle_nw",
+    "TailRotorSpin_nw"
+   ],
+   "cell": [
+    620,
+    351
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 172672,
+   "pivotPx": [
+    310.01,
+    267.73
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.iso.32.p5.png",
+   "mask": "masks/animations/transport-helicopter.iso.32.p5.materials.png",
+   "json": "animations/transport-helicopter.iso.32.p5.sprites.json",
+   "clips": [
+    "DoorsOpen_nw",
+    "GearUp_nw",
+    "Idle_n",
+    "TailRotorSpin_n",
+    "DoorsOpen_n",
+    "GearUp_n",
+    "Idle_ne",
+    "TailRotorSpin_ne",
+    "DoorsOpen_ne",
+    "GearUp_ne"
+   ],
+   "cell": [
+    620,
+    351
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 354840,
+   "pivotPx": [
+    310.01,
+    267.73
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.rotor.iso.32.png",
+   "mask": "masks/animations/transport-helicopter.rotor.iso.32.materials.png",
+   "json": "animations/transport-helicopter.rotor.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RotorSpin_e",
+    "Idle_se",
+    "RotorSpin_se",
+    "Idle_s",
+    "RotorSpin_s",
+    "Idle_sw",
+    "RotorSpin_sw",
+    "Idle_w",
+    "RotorSpin_w",
+    "Idle_nw",
+    "RotorSpin_nw",
+    "Idle_n",
+    "RotorSpin_n",
+    "Idle_ne",
+    "RotorSpin_ne"
+   ],
+   "cell": [
+    465,
+    240
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 174407,
+   "pivotPx": [
+    232.5,
+    120.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.side.32.png",
+   "mask": "masks/animations/transport-helicopter.side.32.materials.png",
+   "json": "animations/transport-helicopter.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "TailRotorSpin_right",
+    "DoorsOpen_right",
+    "GearUp_right",
+    "Idle_left",
+    "TailRotorSpin_left",
+    "DoorsOpen_left",
+    "GearUp_left"
+   ],
+   "cell": [
+    620,
+    148
+   ],
+   "columns": 3,
+   "rows": 8,
+   "cells": 23,
+   "bytes": 310282,
+   "pivotPx": [
+    309.8,
+    146.5
+   ]
+  },
+  {
+   "layer": "rotor",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/transport-helicopter.rotor.side.32.png",
+   "mask": "masks/animations/transport-helicopter.rotor.side.32.materials.png",
+   "json": "animations/transport-helicopter.rotor.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RotorSpin_right",
+    "Idle_left",
+    "RotorSpin_left"
+   ],
+   "cell": [
+    465,
+    13
+   ],
+   "columns": 1,
+   "rows": 4,
+   "cells": 4,
+   "bytes": 1966,
+   "pivotPx": [
+    232.3,
+    6.5
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.wreck.top.64.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.top.64.materials.png",
+   "json": "damaged/transport-helicopter.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1156,
+    1156
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 415768,
+   "pivotPx": [
+    578.0,
+    578.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.wreck.iso.64.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.iso.64.materials.png",
+   "json": "damaged/transport-helicopter.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1156,
+    696
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 378569,
+   "pivotPx": [
+    578.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.wreck.side.64.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.side.64.materials.png",
+   "json": "damaged/transport-helicopter.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    1158,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 62026,
+   "pivotPx": [
+    579.5,
+    293.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.wreck.top.32.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.top.32.materials.png",
+   "json": "damaged/transport-helicopter.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    578,
+    578
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 251072,
+   "pivotPx": [
+    289.0,
+    289.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.wreck.iso.32.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.iso.32.materials.png",
+   "json": "damaged/transport-helicopter.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    578,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 240160,
+   "pivotPx": [
+    289.0,
+    267.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.wreck.side.32.png",
+   "mask": "masks/damaged/transport-helicopter.wreck.side.32.materials.png",
+   "json": "damaged/transport-helicopter.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    579,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 50318,
+   "pivotPx": [
+    289.8,
+    146.5
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/transport-helicopter.png",
+  "board": "previews/transport-helicopter.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.top.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.top.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1240,
+    1240
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 467649,
+   "pivotPx": [
+    620.0,
+    620.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.top.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.top.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    620,
+    620
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 272632,
+   "pivotPx": [
+    310.0,
+    310.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.iso.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.iso.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1240,
+    696
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 411611,
+   "pivotPx": [
+    620.0,
+    535.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.iso.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.iso.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    620,
+    348
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 254970,
+   "pivotPx": [
+    310.0,
+    267.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/transport-helicopter.damaged.side.64.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.side.64.materials.png",
+   "json": "damaged/transport-helicopter.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1240,
+    296
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 67211,
+   "pivotPx": [
+    619.5,
+    293.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/transport-helicopter.damaged.side.32.png",
+   "mask": "masks/damaged/transport-helicopter.damaged.side.32.materials.png",
+   "json": "damaged/transport-helicopter.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    620,
+    148
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 54234,
+   "pivotPx": [
+    309.8,
+    146.5
+   ]
+  }
+ ]
+}

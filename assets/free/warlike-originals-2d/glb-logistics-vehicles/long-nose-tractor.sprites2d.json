@@ -1,0 +1,1164 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-logistics-long-nose-tractor",
+ "name": "Tracteur à capot",
+ "kind": "logistics-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/logistics-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/logistics-vehicles/long-nose-tractor.glb",
+  "sha256": "ed44eaaa97b090fb1768552a8aed9ad2462b83aadbbfd557ae041b1a724cead1",
+  "destroyed": "./assets/free/warlike/logistics-vehicles/damaged/long-nose-tractor.glb",
+  "destroyedSha256": "e36ded953eee0d52cce3487ed805e238d28c50dd188db3847bd8ba5482da8dc2",
+  "damagedLight": "./assets/free/warlike/logistics-vehicles/damaged-light/long-nose-tractor.glb",
+  "damagedLightSha256": "c1c3ccd4774fc77fc2b422fa9311a110c79ab660afbf537171c4e89705828a2e"
+ },
+ "sizeMeters": {
+  "width": 3.015,
+  "height": 3.552,
+  "length": 7.825
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle and couples tractors and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/logistics-vehicles/metadata.json#palettes",
+  "names": [
+   "flotte · blanc",
+   "flotte · bleu",
+   "flotte · rouge",
+   "flotte · vert",
+   "flotte · jaune",
+   "flotte · orange",
+   "flotte · noir",
+   "flotte · gris",
+   "flotte · bordeaux",
+   "flotte · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "exhaust",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "fifthwheel"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2",
+    "Wheel_L3",
+    "Wheel_R3"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/long-nose-tractor.static.top.64.png",
+   "mask": "masks/top/long-nose-tractor.static.top.64.materials.png",
+   "json": "top/long-nose-tractor.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    514,
+    514
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 155334,
+   "pivotPx": [
+    257.7,
+    257.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/long-nose-tractor.static.top.32.png",
+   "mask": "masks/top/long-nose-tractor.static.top.32.materials.png",
+   "json": "top/long-nose-tractor.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    257,
+    257
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 136566,
+   "pivotPx": [
+    128.8,
+    128.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/long-nose-tractor.static.iso.64.png",
+   "mask": "masks/iso/long-nose-tractor.static.iso.64.materials.png",
+   "json": "iso/long-nose-tractor.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    514,
+    372
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 188652,
+   "pivotPx": [
+    257.7,
+    249.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/long-nose-tractor.static.iso.32.png",
+   "mask": "masks/iso/long-nose-tractor.static.iso.32.materials.png",
+   "json": "iso/long-nose-tractor.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    257,
+    186
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 133303,
+   "pivotPx": [
+    128.8,
+    124.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/long-nose-tractor.static.side.64.png",
+   "mask": "masks/side/long-nose-tractor.static.side.64.materials.png",
+   "json": "side/long-nose-tractor.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    514,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 31851,
+   "pivotPx": [
+    257.5,
+    229.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/long-nose-tractor.static.side.32.png",
+   "mask": "masks/side/long-nose-tractor.static.side.32.materials.png",
+   "json": "side/long-nose-tractor.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    257,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23853,
+   "pivotPx": [
+    128.7,
+    114.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/long-nose-tractor.top.64.p1.png",
+   "mask": "masks/animations/long-nose-tractor.top.64.p1.materials.png",
+   "json": "animations/long-nose-tractor.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    514,
+    514
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 49,
+   "bytes": 412022,
+   "pivotPx": [
+    257.7,
+    257.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/long-nose-tractor.top.64.p2.png",
+   "mask": "masks/animations/long-nose-tractor.top.64.p2.materials.png",
+   "json": "animations/long-nose-tractor.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    514,
+    514
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 395896,
+   "pivotPx": [
+    257.7,
+    257.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/long-nose-tractor.top.32.p1.png",
+   "mask": "masks/animations/long-nose-tractor.top.32.p1.materials.png",
+   "json": "animations/long-nose-tractor.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    257,
+    257
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 272378,
+   "pivotPx": [
+    128.8,
+    128.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/long-nose-tractor.top.32.p2.png",
+   "mask": "masks/animations/long-nose-tractor.top.32.p2.materials.png",
+   "json": "animations/long-nose-tractor.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    257,
+    257
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 48,
+   "bytes": 272974,
+   "pivotPx": [
+    128.8,
+    128.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/long-nose-tractor.iso.64.p1.png",
+   "mask": "masks/animations/long-nose-tractor.iso.64.p1.materials.png",
+   "json": "animations/long-nose-tractor.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n"
+   ],
+   "cell": [
+    514,
+    372
+   ],
+   "columns": 7,
+   "rows": 11,
+   "cells": 76,
+   "bytes": 780664,
+   "pivotPx": [
+    257.7,
+    249.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/long-nose-tractor.iso.64.p2.png",
+   "mask": "masks/animations/long-nose-tractor.iso.64.p2.materials.png",
+   "json": "animations/long-nose-tractor.iso.64.p2.sprites.json",
+   "clips": [
+    "Steer_n",
+    "DoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    514,
+    372
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 259106,
+   "pivotPx": [
+    257.7,
+    249.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/long-nose-tractor.iso.32.p1.png",
+   "mask": "masks/animations/long-nose-tractor.iso.32.p1.materials.png",
+   "json": "animations/long-nose-tractor.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    257,
+    186
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 48,
+   "bytes": 265330,
+   "pivotPx": [
+    128.8,
+    124.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/long-nose-tractor.iso.32.p2.png",
+   "mask": "masks/animations/long-nose-tractor.iso.32.p2.materials.png",
+   "json": "animations/long-nose-tractor.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne"
+   ],
+   "cell": [
+    257,
+    186
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 48,
+   "bytes": 271471,
+   "pivotPx": [
+    128.8,
+    124.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/long-nose-tractor.side.64.png",
+   "mask": "masks/animations/long-nose-tractor.side.64.materials.png",
+   "json": "animations/long-nose-tractor.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left"
+   ],
+   "cell": [
+    514,
+    232
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 198360,
+   "pivotPx": [
+    257.5,
+    229.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/long-nose-tractor.side.32.png",
+   "mask": "masks/animations/long-nose-tractor.side.32.materials.png",
+   "json": "animations/long-nose-tractor.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left"
+   ],
+   "cell": [
+    257,
+    116
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 128905,
+   "pivotPx": [
+    128.7,
+    114.5
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.wreck.top.64.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.top.64.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    514,
+    514
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 116321,
+   "pivotPx": [
+    257.7,
+    257.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.wreck.top.32.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.top.32.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    257,
+    257
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108374,
+   "pivotPx": [
+    128.8,
+    128.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.wreck.iso.64.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.iso.64.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    514,
+    372
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 173006,
+   "pivotPx": [
+    257.7,
+    249.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.wreck.iso.32.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.iso.32.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    257,
+    186
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 120741,
+   "pivotPx": [
+    128.8,
+    124.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.wreck.side.64.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.side.64.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    514,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28438,
+   "pivotPx": [
+    257.5,
+    229.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.wreck.side.32.png",
+   "mask": "masks/damaged/long-nose-tractor.wreck.side.32.materials.png",
+   "json": "damaged/long-nose-tractor.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    257,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23485,
+   "pivotPx": [
+    128.7,
+    114.5
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.damaged.top.64.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.top.64.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    514,
+    514
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 154247,
+   "pivotPx": [
+    257.7,
+    257.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.damaged.top.32.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.top.32.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    257,
+    257
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 134966,
+   "pivotPx": [
+    128.8,
+    128.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.damaged.iso.64.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.iso.64.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    514,
+    372
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 186672,
+   "pivotPx": [
+    257.7,
+    249.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.damaged.iso.32.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.iso.32.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    257,
+    186
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 129327,
+   "pivotPx": [
+    128.8,
+    124.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/long-nose-tractor.damaged.side.64.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.side.64.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    514,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 31929,
+   "pivotPx": [
+    257.5,
+    229.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/long-nose-tractor.damaged.side.32.png",
+   "mask": "masks/damaged/long-nose-tractor.damaged.side.32.materials.png",
+   "json": "damaged/long-nose-tractor.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    257,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23782,
+   "pivotPx": [
+    128.7,
+    114.5
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/long-nose-tractor.png",
+  "board": "previews/long-nose-tractor.board.png"
+ }
+}

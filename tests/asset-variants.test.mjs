@@ -32,3 +32,19 @@ test('catalog prioritizes textured assets without hiding untextured shapes or or
  assert.deepEqual(preferred.map(x=>x.id),[models[1].id,models[3].id,models[4].id,models[5].id]);
  assert.equal(models.length,6,'Original GLB variants remain available');
 });
+
+import {damageFamily,preferMasterStates} from '../asset-variants.js';
+import {expandStoreStates,toStoreAsset} from '../catalog-bundled.js';
+test('damage variants retain their own GLB and historical identity',()=>{
+ const master={id:'warlike-car',name:'Car',pack:'cars',category:'Vehicles',url:'./assets/free/warlike-originals/car.glb',states:{damagedLight:{url:'./assets/free/warlike-originals/light.glb'},damaged:{url:'./assets/free/warlike-originals/wreck.glb'}}};
+ const wreck={...master,id:'warlike-car-damaged',url:master.states.damaged.url};
+ const raw=expandStoreStates([master,wreck],'WarLike Originals');
+ assert.equal(raw.length,3);assert.equal(raw[1],wreck);
+ const rows=raw.map(a=>toStoreAsset(a,'WarLike Originals'));
+ assert.deepEqual(damageFamily(rows[0],rows).map(v=>v.key),['master','damagedLight','damaged']);
+ assert.deepEqual(preferMasterStates(rows),[rows[0]]);
+ assert.deepEqual(preferMasterStates([rows[1]],rows),[rows[1]]);
+ assert.ok(rows[2].url.endsWith('/light.glb'));
+ assert.equal(rows[2].thumb,null);
+ assert.equal(expandStoreStates([{...master,states:{damagedLight:{url:'https://example.com/light.glb'}}}],'WarLike Originals').length,1);
+});
