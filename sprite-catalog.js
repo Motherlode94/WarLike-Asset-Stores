@@ -28,7 +28,7 @@ export function isAnimated(asset){return clipsOf(asset).some(([,paths])=>paths.l
 export function frameCount(asset){if(asset?.sheet)return new Set(clipsOf(asset).flatMap(([,cells])=>cells)).size||1;return new Set(clipsOf(asset).flatMap(([,paths])=>paths)).size||1}
 
 export function searchText(asset){
- return normalize([asset.name,packLabel(asset),asset.pack,categoryOf(asset),categoryLabel(categoryOf(asset)),asset.author,asset.family,asset.faction,asset.variant,asset.perspectiveLabel,(asset.tags||[]).join(' '),clipsOf(asset).map(([name])=>name+' '+clipLabel(name)).join(' ')].join(' '));
+ return normalize([asset.name,packLabel(asset),asset.pack,categoryOf(asset),categoryLabel(categoryOf(asset)),asset.author,asset.family,asset.faction,asset.variant,asset.game,asset.theme,asset.perspective,asset.perspectiveLabel,...(Array.isArray(asset.genres)?asset.genres:[]),...(Array.isArray(asset.taxonomy?.games)?asset.taxonomy.games:[]),(asset.tags||[]).join(' '),clipsOf(asset).map(([name])=>name+' '+clipLabel(name)).join(' ')].join(' '));
 }
 
 export function filterSprites(data,{q='',cat='all',pack='all',animated=false,installedOnly=false,installed=new Set()}={}){

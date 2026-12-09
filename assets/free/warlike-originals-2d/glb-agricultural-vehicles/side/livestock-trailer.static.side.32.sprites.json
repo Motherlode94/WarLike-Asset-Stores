@@ -1,0 +1,128 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "livestock-trailer.static.side.32.png",
+ "cell": {
+  "width": 324,
+  "height": 102
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50028,
+  "y": 0.98559
+ },
+ "warlikeOriginals": {
+  "id": "warlike-farm-livestock-trailer.static.side.32",
+  "model": "warlike-farm-livestock-trailer",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "4f0090b38b3afb40e4ddd129022d36e6d273c8f362d41bccfdad245c56e5fd0f",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50028,
+   "y": 0.98559
+  },
+  "pivotPx": [
+   162.09,
+   100.53
+  ],
+  "materials": {
+   "mask": "../masks/side/livestock-trailer.static.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "hitch": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 320.8,
+      "y": 81.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.4,
+      "y": 81.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 59.7,
+      "y": 81.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 264.5,
+      "y": 81.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 162.1,
+      "y": 65.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 162.1,
+      "y": 65.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

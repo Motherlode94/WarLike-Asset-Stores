@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "cargo-plane.wreck.side.32.png",
+ "cell": {
+  "width": 798,
+  "height": 284
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49971,
+  "y": 0.98965
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-military-aircraft-cargo-plane-side-epave",
+  "model": "warlike-aircraft-cargo-plane",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "0f993820a25b066eff4faff5ddba273c4d8e7fa25c7a26234ff068fce9f554ef",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49971,
+   "y": 0.98965
+  },
+  "pivotPx": [
+   398.77,
+   281.06
+  ],
+  "materials": {
+   "mask": "../masks/damaged/cargo-plane.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-aircraft-cargo-plane.destroyed.side.32"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "minivan.damaged.side.32.png",
+ "cell": {
+  "width": 160,
+  "height": 60
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50134,
+  "y": 0.97875
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-vehicles-minivan-side-endommage",
+  "model": "warlike-car-minivan",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "e572f2b55b0f0137ecd8c8de07a93d282e16c5cdbad27d9e5ea9b7f03b062047",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50134,
+   "y": 0.97875
+  },
+  "pivotPx": [
+   80.22,
+   58.72
+  ],
+  "materials": {
+   "mask": "../masks/damaged/minivan.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-car-minivan.damagedlight.side.32"
+ }
+}
