@@ -1,0 +1,1400 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-military-coalition-commando",
+ "name": "Coalition Atlas · Commando",
+ "kind": "military",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military/metadata.json",
+  "glb": "./assets/free/warlike/military/coalition-commando.glb",
+  "sha256": "c7b7fa7d4840c6dcc789764f1ac51a5f9fa37a593caf7110760c2ff740d50c65",
+  "destroyed": null,
+  "destroyedSha256": null,
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 2.366,
+  "height": 1.888,
+  "length": 0.44
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves the root; Hips moves inside the clip (crouch, jump, death) and comes back for looping clips",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military/metadata.json#palettes",
+  "names": [
+   "fluvia",
+   "hexa",
+   "coalition",
+   "boreal",
+   "jade",
+   "steppe",
+   "akatsu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "righthand",
+    "lefthand",
+    "back",
+    "head",
+    "righthip",
+    "lefthip",
+    "weapon",
+    "sling"
+   ],
+   "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Sprint",
+    "Jump",
+    "Crouch",
+    "Sit",
+    "Attack",
+    "Aim",
+    "Carry",
+    "Interact",
+    "Death",
+    "Climb",
+    "Sling",
+    "Unsling"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 2.4,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Walk": {
+   "duration": 1.05,
+   "loop": true,
+   "fps": 7.619,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Run": {
+   "duration": 0.72,
+   "loop": true,
+   "fps": 11.111,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sprint": {
+   "duration": 0.56,
+   "loop": true,
+   "fps": 14.286,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Jump": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Crouch": {
+   "duration": 2.4,
+   "loop": true,
+   "fps": 3.333,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sit": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Attack": {
+   "duration": 0.9,
+   "loop": false,
+   "fps": 4.444,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Aim": {
+   "duration": 2,
+   "loop": true,
+   "fps": 4.0,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Carry": {
+   "duration": 2,
+   "loop": true,
+   "fps": 4.0,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Interact": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Death": {
+   "duration": 1.6,
+   "loop": false,
+   "fps": 2.5,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Climb": {
+   "duration": 1.2,
+   "loop": true,
+   "fps": 6.667,
+   "frames": 8,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Sling": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  },
+  "Unsling": {
+   "duration": 1.1,
+   "loop": false,
+   "fps": 3.636,
+   "frames": 5,
+   "nodes": [],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/coalition-commando.static.top.64.png",
+   "mask": "masks/top/coalition-commando.static.top.64.materials.png",
+   "json": "top/coalition-commando.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    134,
+    134
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 27730,
+   "pivotPx": [
+    67.0,
+    67.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/coalition-commando.static.top.32.png",
+   "mask": "masks/top/coalition-commando.static.top.32.materials.png",
+   "json": "top/coalition-commando.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    67,
+    67
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 11924,
+   "pivotPx": [
+    33.5,
+    33.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/coalition-commando.static.iso.64.png",
+   "mask": "masks/iso/coalition-commando.static.iso.64.materials.png",
+   "json": "iso/coalition-commando.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    136,
+    120
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 51070,
+   "pivotPx": [
+    67.8,
+    110.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/coalition-commando.static.iso.32.png",
+   "mask": "masks/iso/coalition-commando.static.iso.32.materials.png",
+   "json": "iso/coalition-commando.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    68,
+    60
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 22242,
+   "pivotPx": [
+    33.9,
+    55.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/coalition-commando.static.side.64.png",
+   "mask": "masks/side/coalition-commando.static.side.64.materials.png",
+   "json": "side/coalition-commando.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    134,
+    126
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 12033,
+   "pivotPx": [
+    66.9,
+    123.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/coalition-commando.static.side.32.png",
+   "mask": "masks/side/coalition-commando.static.side.32.materials.png",
+   "json": "side/coalition-commando.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    67,
+    63
+   ],
+   "columns": 2,
+   "rows": 1,
+   "cells": 2,
+   "bytes": 5912,
+   "pivotPx": [
+    33.5,
+    61.5
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/coalition-commando.top.64.p1.png",
+   "mask": "masks/animations/coalition-commando.top.64.p1.materials.png",
+   "json": "animations/coalition-commando.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se",
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw",
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw",
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 23,
+   "rows": 23,
+   "cells": 526,
+   "bytes": 1832489,
+   "pivotPx": [
+    89.0,
+    89.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/coalition-commando.top.64.p2.png",
+   "mask": "masks/animations/coalition-commando.top.64.p2.materials.png",
+   "json": "animations/coalition-commando.top.64.p2.sprites.json",
+   "clips": [
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    178,
+    178
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 57,
+   "bytes": 214976,
+   "pivotPx": [
+    89.0,
+    89.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.top.32.p1.png",
+   "mask": "masks/animations/coalition-commando.top.32.p1.materials.png",
+   "json": "animations/coalition-commando.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se"
+   ],
+   "cell": [
+    89,
+    89
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 143,
+   "bytes": 230775,
+   "pivotPx": [
+    44.5,
+    44.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.top.32.p2.png",
+   "mask": "masks/animations/coalition-commando.top.32.p2.materials.png",
+   "json": "animations/coalition-commando.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw"
+   ],
+   "cell": [
+    89,
+    89
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 144,
+   "bytes": 236696,
+   "pivotPx": [
+    44.5,
+    44.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.top.32.p3.png",
+   "mask": "masks/animations/coalition-commando.top.32.p3.materials.png",
+   "json": "animations/coalition-commando.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw"
+   ],
+   "cell": [
+    89,
+    89
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 143,
+   "bytes": 235459,
+   "pivotPx": [
+    44.5,
+    44.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.top.32.p4.png",
+   "mask": "masks/animations/coalition-commando.top.32.p4.materials.png",
+   "json": "animations/coalition-commando.top.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    89,
+    89
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 141,
+   "bytes": 234109,
+   "pivotPx": [
+    44.5,
+    44.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/coalition-commando.iso.64.p1.png",
+   "mask": "masks/animations/coalition-commando.iso.64.p1.materials.png",
+   "json": "animations/coalition-commando.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se",
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw",
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w",
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw",
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n"
+   ],
+   "cell": [
+    180,
+    176
+   ],
+   "columns": 22,
+   "rows": 23,
+   "cells": 506,
+   "bytes": 2559788,
+   "pivotPx": [
+    89.8,
+    134.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/coalition-commando.iso.64.p2.png",
+   "mask": "masks/animations/coalition-commando.iso.64.p2.materials.png",
+   "json": "animations/coalition-commando.iso.64.p2.sprites.json",
+   "clips": [
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    180,
+    176
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 78,
+   "bytes": 406538,
+   "pivotPx": [
+    89.8,
+    134.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.iso.32.p1.png",
+   "mask": "masks/animations/coalition-commando.iso.32.p1.materials.png",
+   "json": "animations/coalition-commando.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Walk_e",
+    "Run_e",
+    "Sprint_e",
+    "Jump_e",
+    "Crouch_e",
+    "Sit_e",
+    "Attack_e",
+    "Aim_e",
+    "Carry_e",
+    "Interact_e",
+    "Death_e",
+    "Climb_e",
+    "Sling_e",
+    "Unsling_e",
+    "Idle_se",
+    "Walk_se",
+    "Run_se",
+    "Sprint_se",
+    "Jump_se",
+    "Crouch_se",
+    "Sit_se",
+    "Attack_se",
+    "Aim_se",
+    "Carry_se",
+    "Interact_se",
+    "Death_se",
+    "Climb_se",
+    "Sling_se",
+    "Unsling_se"
+   ],
+   "cell": [
+    90,
+    88
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 143,
+   "bytes": 357498,
+   "pivotPx": [
+    44.9,
+    67.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.iso.32.p2.png",
+   "mask": "masks/animations/coalition-commando.iso.32.p2.materials.png",
+   "json": "animations/coalition-commando.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Walk_s",
+    "Run_s",
+    "Sprint_s",
+    "Jump_s",
+    "Crouch_s",
+    "Sit_s",
+    "Attack_s",
+    "Aim_s",
+    "Carry_s",
+    "Interact_s",
+    "Death_s",
+    "Climb_s",
+    "Sling_s",
+    "Unsling_s",
+    "Idle_sw",
+    "Walk_sw",
+    "Run_sw",
+    "Sprint_sw",
+    "Jump_sw",
+    "Crouch_sw",
+    "Sit_sw",
+    "Attack_sw",
+    "Aim_sw",
+    "Carry_sw",
+    "Interact_sw",
+    "Death_sw",
+    "Climb_sw",
+    "Sling_sw",
+    "Unsling_sw"
+   ],
+   "cell": [
+    90,
+    88
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 142,
+   "bytes": 325775,
+   "pivotPx": [
+    44.9,
+    67.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.iso.32.p3.png",
+   "mask": "masks/animations/coalition-commando.iso.32.p3.materials.png",
+   "json": "animations/coalition-commando.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Walk_w",
+    "Run_w",
+    "Sprint_w",
+    "Jump_w",
+    "Crouch_w",
+    "Sit_w",
+    "Attack_w",
+    "Aim_w",
+    "Carry_w",
+    "Interact_w",
+    "Death_w",
+    "Climb_w",
+    "Sling_w",
+    "Unsling_w"
+   ],
+   "cell": [
+    90,
+    88
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 75,
+   "bytes": 204367,
+   "pivotPx": [
+    44.9,
+    67.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.iso.32.p4.png",
+   "mask": "masks/animations/coalition-commando.iso.32.p4.materials.png",
+   "json": "animations/coalition-commando.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Walk_nw",
+    "Run_nw",
+    "Sprint_nw",
+    "Jump_nw",
+    "Crouch_nw",
+    "Sit_nw",
+    "Attack_nw",
+    "Aim_nw",
+    "Carry_nw",
+    "Interact_nw",
+    "Death_nw",
+    "Climb_nw",
+    "Sling_nw",
+    "Unsling_nw"
+   ],
+   "cell": [
+    90,
+    88
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 168648,
+   "pivotPx": [
+    44.9,
+    67.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.iso.32.p5.png",
+   "mask": "masks/animations/coalition-commando.iso.32.p5.materials.png",
+   "json": "animations/coalition-commando.iso.32.p5.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Walk_n",
+    "Run_n",
+    "Sprint_n",
+    "Jump_n",
+    "Crouch_n",
+    "Sit_n",
+    "Attack_n",
+    "Aim_n",
+    "Carry_n",
+    "Interact_n",
+    "Death_n",
+    "Climb_n",
+    "Sling_n",
+    "Unsling_n",
+    "Idle_ne",
+    "Walk_ne",
+    "Run_ne",
+    "Sprint_ne",
+    "Jump_ne",
+    "Crouch_ne",
+    "Sit_ne",
+    "Attack_ne",
+    "Aim_ne",
+    "Carry_ne",
+    "Interact_ne",
+    "Death_ne",
+    "Climb_ne",
+    "Sling_ne",
+    "Unsling_ne"
+   ],
+   "cell": [
+    90,
+    88
+   ],
+   "columns": 12,
+   "rows": 12,
+   "cells": 141,
+   "bytes": 314479,
+   "pivotPx": [
+    44.9,
+    67.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/coalition-commando.side.64.png",
+   "mask": "masks/animations/coalition-commando.side.64.materials.png",
+   "json": "animations/coalition-commando.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Walk_right",
+    "Run_right",
+    "Sprint_right",
+    "Jump_right",
+    "Crouch_right",
+    "Sit_right",
+    "Attack_right",
+    "Aim_right",
+    "Carry_right",
+    "Interact_right",
+    "Death_right",
+    "Climb_right",
+    "Sling_right",
+    "Unsling_right",
+    "Idle_left",
+    "Walk_left",
+    "Run_left",
+    "Sprint_left",
+    "Jump_left",
+    "Crouch_left",
+    "Sit_left",
+    "Attack_left",
+    "Aim_left",
+    "Carry_left",
+    "Interact_left",
+    "Death_left",
+    "Climb_left",
+    "Sling_left",
+    "Unsling_left"
+   ],
+   "cell": [
+    178,
+    160
+   ],
+   "columns": 12,
+   "rows": 13,
+   "cells": 149,
+   "bytes": 787310,
+   "pivotPx": [
+    88.9,
+    149.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.side.32.p1.png",
+   "mask": "masks/animations/coalition-commando.side.32.p1.materials.png",
+   "json": "animations/coalition-commando.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Walk_right",
+    "Run_right",
+    "Sprint_right",
+    "Jump_right",
+    "Crouch_right",
+    "Sit_right",
+    "Attack_right",
+    "Aim_right",
+    "Carry_right",
+    "Interact_right",
+    "Death_right",
+    "Climb_right",
+    "Sling_right",
+    "Unsling_right"
+   ],
+   "cell": [
+    89,
+    80
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 185902,
+   "pivotPx": [
+    44.5,
+    74.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/coalition-commando.side.32.p2.png",
+   "mask": "masks/animations/coalition-commando.side.32.p2.materials.png",
+   "json": "animations/coalition-commando.side.32.p2.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Walk_left",
+    "Run_left",
+    "Sprint_left",
+    "Jump_left",
+    "Crouch_left",
+    "Sit_left",
+    "Attack_left",
+    "Aim_left",
+    "Carry_left",
+    "Interact_left",
+    "Death_left",
+    "Climb_left",
+    "Sling_left",
+    "Unsling_left"
+   ],
+   "cell": [
+    89,
+    80
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 75,
+   "bytes": 193884,
+   "pivotPx": [
+    44.5,
+    74.5
+   ]
+  }
+ ],
+ "destroyed": [],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/coalition-commando.png",
+  "board": "previews/coalition-commando.board.png"
+ }
+}
