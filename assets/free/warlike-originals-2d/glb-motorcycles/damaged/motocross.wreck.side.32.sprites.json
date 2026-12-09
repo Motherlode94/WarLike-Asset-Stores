@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "motocross.wreck.side.32.png",
+ "cell": {
+  "width": 74,
+  "height": 50
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49581,
+  "y": 0.969
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-motorcycles-motocross-side-epave",
+  "model": "warlike-moto-motocross",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "1b59fdb73bd082fda96cd5cd05948346ab34160bf0a042e855dfb022b53c8f8b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49581,
+   "y": 0.969
+  },
+  "pivotPx": [
+   36.69,
+   48.45
+  ],
+  "materials": {
+   "mask": "../masks/damaged/motocross.wreck.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-moto-motocross.destroyed.side.32"
+ }
+}

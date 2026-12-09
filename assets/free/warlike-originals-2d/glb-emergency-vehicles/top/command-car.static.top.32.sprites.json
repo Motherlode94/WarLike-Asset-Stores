@@ -1,0 +1,830 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "command-car.static.top.32.png",
+ "cell": {
+  "width": 192,
+  "height": 192
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_e",
+  "clips": [
+   {
+    "name": "Idle_e",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_se",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_s",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      3
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_w",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      4
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_nw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_n",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      6
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_ne",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      7
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49906,
+  "y": 0.49906
+ },
+ "warlikeOriginals": {
+  "id": "warlike-emergency-command-car.static.top.32",
+  "model": "warlike-emergency-command-car",
+  "layer": "static",
+  "view": "top",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "505b6eaee91698ba03f2805189658840065a1b3e09edced86460759d916fce90",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49906,
+   "y": 0.49906
+  },
+  "pivotPx": [
+   95.82,
+   95.82
+  ],
+  "materials": {
+   "mask": "../masks/top/command-car.static.top.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "driver": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 105.0,
+      "y": 82.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 112.0,
+      "y": 92.6,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 109.5,
+      "y": 105.0,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 99.0,
+      "y": 112.0,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 86.7,
+      "y": 109.5,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 79.7,
+      "y": 99.0,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 82.1,
+      "y": 86.7,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 92.6,
+      "y": 79.7,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "passenger": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 105.0,
+      "y": 109.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 92.6,
+      "y": 112.0,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 82.1,
+      "y": 105.0,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 79.7,
+      "y": 92.6,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 86.7,
+      "y": 82.1,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 99.0,
+      "y": 79.7,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 109.5,
+      "y": 86.7,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 112.0,
+      "y": 99.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 74.6,
+      "y": 95.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 80.8,
+      "y": 80.8,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 95.8,
+      "y": 74.6,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 110.8,
+      "y": 80.8,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 117.1,
+      "y": 95.8,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 110.8,
+      "y": 110.8,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 95.8,
+      "y": 117.1,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 80.8,
+      "y": 110.8,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 6.9,
+      "y": 80.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 43.7,
+      "y": 22.2,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 111.0,
+      "y": 6.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 169.5,
+      "y": 43.7,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 184.8,
+      "y": 111.0,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 148.0,
+      "y": 169.5,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 80.6,
+      "y": 184.8,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 22.2,
+      "y": 148.0,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 28.6,
+      "y": 95.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 48.3,
+      "y": 48.3,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 95.8,
+      "y": 28.6,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 143.3,
+      "y": 48.3,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 163.0,
+      "y": 95.8,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 143.3,
+      "y": 143.3,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 95.8,
+      "y": 163.0,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 48.3,
+      "y": 143.3,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "tow": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 6.2,
+      "y": 95.8,
+      "angle": -0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 32.5,
+      "y": 32.5,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 95.8,
+      "y": 6.2,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 159.2,
+      "y": 32.5,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 185.4,
+      "y": 95.8,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 159.2,
+      "y": 159.2,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 95.8,
+      "y": 185.4,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 32.5,
+      "y": 159.2,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "light_l": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 183.8,
+      "y": 77.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 171.4,
+      "y": 144.7,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 114.7,
+      "y": 183.8,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 46.9,
+      "y": 171.4,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 7.8,
+      "y": 114.7,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 20.3,
+      "y": 46.9,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 77.0,
+      "y": 7.8,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 144.7,
+      "y": 20.3,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "light_r": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 183.8,
+      "y": 114.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 144.7,
+      "y": 171.4,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 77.0,
+      "y": 183.8,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 20.3,
+      "y": 144.7,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 7.8,
+      "y": 77.0,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 46.9,
+      "y": 20.3,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 114.7,
+      "y": 7.8,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 171.4,
+      "y": 46.9,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "beacon_l": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 92.6,
+      "y": 84.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 101.3,
+      "y": 85.8,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 106.8,
+      "y": 92.6,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 105.8,
+      "y": 101.3,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 99.0,
+      "y": 106.8,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 90.3,
+      "y": 105.8,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 84.9,
+      "y": 99.0,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 85.8,
+      "y": 90.3,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "beacon_r": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 92.6,
+      "y": 106.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 85.8,
+      "y": 101.3,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 84.9,
+      "y": 92.6,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 90.3,
+      "y": 85.8,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 99.0,
+      "y": 84.9,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 105.8,
+      "y": 90.3,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 106.8,
+      "y": 99.0,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 101.3,
+      "y": 105.8,
+      "angle": -45.0
+     }
+    ]
+   }
+  },
+  "siren": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 97.1,
+      "y": 95.8,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 96.7,
+      "y": 96.7,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 95.8,
+      "y": 97.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 94.9,
+      "y": 96.7,
+      "angle": 135.0
+     }
+    ],
+    "Idle_w": [
+     {
+      "x": 94.5,
+      "y": 95.8,
+      "angle": 180.0
+     }
+    ],
+    "Idle_nw": [
+     {
+      "x": 94.9,
+      "y": 94.9,
+      "angle": -135.0
+     }
+    ],
+    "Idle_n": [
+     {
+      "x": 95.8,
+      "y": 94.5,
+      "angle": -90.0
+     }
+    ],
+    "Idle_ne": [
+     {
+      "x": 96.7,
+      "y": 94.9,
+      "angle": -45.0
+     }
+    ]
+   }
+  }
+ }
+}

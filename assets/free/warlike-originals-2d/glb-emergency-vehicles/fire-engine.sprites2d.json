@@ -1,0 +1,1416 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-emergency-fire-engine",
+ "name": "Fourgon-pompe",
+ "kind": "emergency-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/emergency-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/emergency-vehicles/fire-engine.glb",
+  "sha256": "2e6fade06805a0718650742f26ebe9b80b374e966e58173ae8c8a581d2b68162",
+  "destroyed": "./assets/free/warlike/emergency-vehicles/damaged/fire-engine.glb",
+  "destroyedSha256": "8e3bd89c5c5b8689f88716b9352dfca21d9b099f4193cd7ac06734eaa9eac8ee",
+  "damagedLight": "./assets/free/warlike/emergency-vehicles/damaged-light/fire-engine.glb",
+  "damagedLightSha256": "34dcf0542c29454cf95b9a9286711c32b302a21b52ab5b527ba501999336cd95"
+ },
+ "sizeMeters": {
+  "width": 3.015,
+  "height": 3.371,
+  "length": 8.545
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle, lights its beacons and sounds its siren",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/emergency-vehicles/metadata.json#palettes",
+  "names": [
+   "service · noir et blanc",
+   "service · bleu",
+   "service · blanc et bleu",
+   "service · rouge",
+   "service · jaune citron",
+   "service · blanc et orange",
+   "service · blanc et rouge",
+   "service · vert",
+   "service · jaune",
+   "service · gris"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "beacon_l",
+    "beacon_r",
+    "siren",
+    "nozzle",
+    "exhaust",
+    "cargo"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "MonitorSweep",
+    "BeaconSpin"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "MonitorSweep": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "Monitor"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BeaconSpin": {
+   "duration": 0.9,
+   "loop": true,
+   "fps": 8.889,
+   "frames": 8,
+   "nodes": [
+    "Beacon"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/fire-engine.static.top.64.png",
+   "mask": "masks/top/fire-engine.static.top.64.materials.png",
+   "json": "top/fire-engine.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 156154,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/fire-engine.static.top.32.png",
+   "mask": "masks/top/fire-engine.static.top.32.materials.png",
+   "json": "top/fire-engine.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 138478,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/fire-engine.static.iso.64.png",
+   "mask": "masks/iso/fire-engine.static.iso.64.materials.png",
+   "json": "iso/fire-engine.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 201876,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/fire-engine.static.iso.32.png",
+   "mask": "masks/iso/fire-engine.static.iso.32.materials.png",
+   "json": "iso/fire-engine.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 158570,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/fire-engine.static.side.64.png",
+   "mask": "masks/side/fire-engine.static.side.64.materials.png",
+   "json": "side/fire-engine.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    552,
+    222
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28883,
+   "pivotPx": [
+    275.9,
+    218.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/fire-engine.static.side.32.png",
+   "mask": "masks/side/fire-engine.static.side.32.materials.png",
+   "json": "side/fire-engine.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    276,
+    111
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23883,
+   "pivotPx": [
+    137.9,
+    109.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.top.64.p1.png",
+   "mask": "masks/animations/fire-engine.top.64.p1.materials.png",
+   "json": "animations/fire-engine.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se",
+    "Idle_s"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 47,
+   "bytes": 379931,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.top.64.p2.png",
+   "mask": "masks/animations/fire-engine.top.64.p2.materials.png",
+   "json": "animations/fire-engine.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 47,
+   "bytes": 371348,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.top.64.p3.png",
+   "mask": "masks/animations/fire-engine.top.64.p3.materials.png",
+   "json": "animations/fire-engine.top.64.p3.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 47,
+   "bytes": 375933,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.top.64.p4.png",
+   "mask": "masks/animations/fire-engine.top.64.p4.materials.png",
+   "json": "animations/fire-engine.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 358966,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.top.32.p1.png",
+   "mask": "masks/animations/fire-engine.top.32.p1.materials.png",
+   "json": "animations/fire-engine.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 231747,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.top.32.p2.png",
+   "mask": "masks/animations/fire-engine.top.32.p2.materials.png",
+   "json": "animations/fire-engine.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 239152,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.top.32.p3.png",
+   "mask": "masks/animations/fire-engine.top.32.p3.materials.png",
+   "json": "animations/fire-engine.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 232366,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.top.32.p4.png",
+   "mask": "masks/animations/fire-engine.top.32.p4.materials.png",
+   "json": "animations/fire-engine.top.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 46,
+   "bytes": 237028,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.iso.64.p1.png",
+   "mask": "masks/animations/fire-engine.iso.64.p1.materials.png",
+   "json": "animations/fire-engine.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 7,
+   "rows": 10,
+   "cells": 70,
+   "bytes": 602748,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.iso.64.p2.png",
+   "mask": "masks/animations/fire-engine.iso.64.p2.materials.png",
+   "json": "animations/fire-engine.iso.64.p2.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "MonitorSweep_nw"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 7,
+   "rows": 10,
+   "cells": 67,
+   "bytes": 665133,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.iso.64.p3.png",
+   "mask": "masks/animations/fire-engine.iso.64.p3.materials.png",
+   "json": "animations/fire-engine.iso.64.p3.sprites.json",
+   "clips": [
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 7,
+   "rows": 8,
+   "cells": 51,
+   "bytes": 443228,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.iso.32.p1.png",
+   "mask": "masks/animations/fire-engine.iso.32.p1.materials.png",
+   "json": "animations/fire-engine.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "MonitorSweep_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "MonitorSweep_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 310193,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.iso.32.p2.png",
+   "mask": "masks/animations/fire-engine.iso.32.p2.materials.png",
+   "json": "animations/fire-engine.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "MonitorSweep_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "MonitorSweep_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 266352,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.iso.32.p3.png",
+   "mask": "masks/animations/fire-engine.iso.32.p3.materials.png",
+   "json": "animations/fire-engine.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "MonitorSweep_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "MonitorSweep_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 304904,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.iso.32.p4.png",
+   "mask": "masks/animations/fire-engine.iso.32.p4.materials.png",
+   "json": "animations/fire-engine.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "MonitorSweep_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "MonitorSweep_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 282736,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fire-engine.side.64.png",
+   "mask": "masks/animations/fire-engine.side.64.materials.png",
+   "json": "animations/fire-engine.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "MonitorSweep_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "MonitorSweep_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    552,
+    222
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 46,
+   "bytes": 313534,
+   "pivotPx": [
+    275.9,
+    218.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fire-engine.side.32.png",
+   "mask": "masks/animations/fire-engine.side.32.materials.png",
+   "json": "animations/fire-engine.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "MonitorSweep_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "MonitorSweep_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    276,
+    111
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 46,
+   "bytes": 219704,
+   "pivotPx": [
+    137.9,
+    109.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.wreck.top.64.png",
+   "mask": "masks/damaged/fire-engine.wreck.top.64.materials.png",
+   "json": "damaged/fire-engine.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 108089,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.wreck.top.32.png",
+   "mask": "masks/damaged/fire-engine.wreck.top.32.materials.png",
+   "json": "damaged/fire-engine.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 95319,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.wreck.iso.64.png",
+   "mask": "masks/damaged/fire-engine.wreck.iso.64.materials.png",
+   "json": "damaged/fire-engine.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 144951,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.wreck.iso.32.png",
+   "mask": "masks/damaged/fire-engine.wreck.iso.32.materials.png",
+   "json": "damaged/fire-engine.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 115003,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.wreck.side.64.png",
+   "mask": "masks/damaged/fire-engine.wreck.side.64.materials.png",
+   "json": "damaged/fire-engine.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    552,
+    222
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22679,
+   "pivotPx": [
+    275.9,
+    218.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.wreck.side.32.png",
+   "mask": "masks/damaged/fire-engine.wreck.side.32.materials.png",
+   "json": "damaged/fire-engine.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    276,
+    111
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19290,
+   "pivotPx": [
+    137.9,
+    109.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.damaged.top.64.png",
+   "mask": "masks/damaged/fire-engine.damaged.top.64.materials.png",
+   "json": "damaged/fire-engine.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    552,
+    552
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 145380,
+   "pivotPx": [
+    276.1,
+    276.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.damaged.top.32.png",
+   "mask": "masks/damaged/fire-engine.damaged.top.32.materials.png",
+   "json": "damaged/fire-engine.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    276,
+    276
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 132786,
+   "pivotPx": [
+    138.1,
+    138.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.damaged.iso.64.png",
+   "mask": "masks/damaged/fire-engine.damaged.iso.64.materials.png",
+   "json": "damaged/fire-engine.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    552,
+    402
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 199525,
+   "pivotPx": [
+    276.1,
+    297.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.damaged.iso.32.png",
+   "mask": "masks/damaged/fire-engine.damaged.iso.32.materials.png",
+   "json": "damaged/fire-engine.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    276,
+    201
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 156724,
+   "pivotPx": [
+    138.1,
+    148.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fire-engine.damaged.side.64.png",
+   "mask": "masks/damaged/fire-engine.damaged.side.64.materials.png",
+   "json": "damaged/fire-engine.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    552,
+    222
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 29154,
+   "pivotPx": [
+    275.9,
+    218.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fire-engine.damaged.side.32.png",
+   "mask": "masks/damaged/fire-engine.damaged.side.32.materials.png",
+   "json": "damaged/fire-engine.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    276,
+    111
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 24258,
+   "pivotPx": [
+    137.9,
+    109.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/fire-engine.png",
+  "board": "previews/fire-engine.board.png"
+ }
+}

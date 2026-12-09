@@ -1,0 +1,2539 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-construction-backhoe-loader",
+ "name": "Tractopelle",
+ "kind": "construction-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/construction-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/construction-vehicles/backhoe-loader.glb",
+  "sha256": "1667b4366789b390acd498381fc0062c9be7e738c49d493129e0546199f16d74",
+  "destroyed": "./assets/free/warlike/construction-vehicles/damaged/backhoe-loader.glb",
+  "destroyedSha256": "893ffa820f7cb76775c53b5f19fdbfec25e90220319f3e0a969467c2d066cd48",
+  "damagedLight": "./assets/free/warlike/construction-vehicles/damaged-light/backhoe-loader.glb",
+  "damagedLightSha256": "25256c55f805e33a0c1ddffc3229cd088e30e5f6954a341dd46cbbb5577cc20d"
+ },
+ "sizeMeters": {
+  "width": 3.1,
+  "height": 4.029,
+  "length": 9.7
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the machine, the clips only move its working parts",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/construction-vehicles/metadata.json#palettes",
+  "names": [
+   "chantier · jaune",
+   "chantier · orange",
+   "chantier · rouge",
+   "chantier · vert",
+   "chantier · bleu",
+   "chantier · blanc",
+   "chantier · gris",
+   "chantier · sable",
+   "chantier · noir",
+   "chantier · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "exhaust",
+    "light_l",
+    "light_r",
+    "driver",
+    "camera_cockpit",
+    "tool",
+    "tow"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "ArmRaise",
+    "BackhoeDig",
+    "BackhoeSwing",
+    "StabilisersUp"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1.6,
+   "loop": true,
+   "fps": 5.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 2.2399999999999998,
+   "loop": true,
+   "fps": 3.571,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_L2",
+    "Wheel_R1",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ArmRaise": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Arm"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BackhoeDig": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "BackBoom",
+    "BackStick",
+    "BackBucket"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BackhoeSwing": {
+   "duration": 6,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 16,
+   "nodes": [
+    "BackBoom"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "StabilisersUp": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Stabiliser_L",
+    "Stabiliser_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/backhoe-loader.static.top.64.png",
+   "mask": "masks/top/backhoe-loader.static.top.64.materials.png",
+   "json": "top/backhoe-loader.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 119835,
+   "pivotPx": [
+    358.5,
+    358.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/backhoe-loader.static.top.32.png",
+   "mask": "masks/top/backhoe-loader.static.top.32.materials.png",
+   "json": "top/backhoe-loader.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 100147,
+   "pivotPx": [
+    179.2,
+    179.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/backhoe-loader.static.iso.64.png",
+   "mask": "masks/iso/backhoe-loader.static.iso.64.materials.png",
+   "json": "iso/backhoe-loader.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    716,
+    458
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 206030,
+   "pivotPx": [
+    358.5,
+    323.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/backhoe-loader.static.iso.32.png",
+   "mask": "masks/iso/backhoe-loader.static.iso.32.materials.png",
+   "json": "iso/backhoe-loader.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    358,
+    229
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 156174,
+   "pivotPx": [
+    179.2,
+    161.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/backhoe-loader.static.side.64.png",
+   "mask": "masks/side/backhoe-loader.static.side.64.materials.png",
+   "json": "side/backhoe-loader.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    716,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 45046,
+   "pivotPx": [
+    358.2,
+    258.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/backhoe-loader.static.side.32.png",
+   "mask": "masks/side/backhoe-loader.static.side.32.materials.png",
+   "json": "side/backhoe-loader.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    358,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 37075,
+   "pivotPx": [
+    179.1,
+    129.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p1.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p1.materials.png",
+   "json": "animations/backhoe-loader.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ArmRaise_e"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 101741,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p2.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p2.materials.png",
+   "json": "animations/backhoe-loader.top.64.p2.sprites.json",
+   "clips": [
+    "BackhoeDig_e"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 103182,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p3.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p3.materials.png",
+   "json": "animations/backhoe-loader.top.64.p3.sprites.json",
+   "clips": [
+    "BackhoeSwing_e",
+    "StabilisersUp_e",
+    "Idle_se"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 160532,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p4.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p4.materials.png",
+   "json": "animations/backhoe-loader.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ArmRaise_se"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 171579,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p5.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p5.materials.png",
+   "json": "animations/backhoe-loader.top.64.p5.sprites.json",
+   "clips": [
+    "BackhoeDig_se"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 192928,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p6.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p6.materials.png",
+   "json": "animations/backhoe-loader.top.64.p6.sprites.json",
+   "clips": [
+    "BackhoeSwing_se",
+    "StabilisersUp_se",
+    "Idle_s"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 184648,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p7.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p7.materials.png",
+   "json": "animations/backhoe-loader.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ArmRaise_s"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 105272,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p8.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p8.materials.png",
+   "json": "animations/backhoe-loader.top.64.p8.sprites.json",
+   "clips": [
+    "BackhoeDig_s"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 108997,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p9.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p9.materials.png",
+   "json": "animations/backhoe-loader.top.64.p9.sprites.json",
+   "clips": [
+    "BackhoeSwing_s",
+    "StabilisersUp_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 159073,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p10.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p10.materials.png",
+   "json": "animations/backhoe-loader.top.64.p10.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ArmRaise_sw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 165297,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p11.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p11.materials.png",
+   "json": "animations/backhoe-loader.top.64.p11.sprites.json",
+   "clips": [
+    "BackhoeDig_sw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 175084,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p12.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p12.materials.png",
+   "json": "animations/backhoe-loader.top.64.p12.sprites.json",
+   "clips": [
+    "BackhoeSwing_sw",
+    "StabilisersUp_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 184161,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p13.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p13.materials.png",
+   "json": "animations/backhoe-loader.top.64.p13.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ArmRaise_w"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 100691,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p14.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p14.materials.png",
+   "json": "animations/backhoe-loader.top.64.p14.sprites.json",
+   "clips": [
+    "BackhoeDig_w"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 102339,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p15.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p15.materials.png",
+   "json": "animations/backhoe-loader.top.64.p15.sprites.json",
+   "clips": [
+    "BackhoeSwing_w",
+    "StabilisersUp_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 159364,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p16.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p16.materials.png",
+   "json": "animations/backhoe-loader.top.64.p16.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ArmRaise_nw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 170729,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p17.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p17.materials.png",
+   "json": "animations/backhoe-loader.top.64.p17.sprites.json",
+   "clips": [
+    "BackhoeDig_nw"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 191001,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p18.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p18.materials.png",
+   "json": "animations/backhoe-loader.top.64.p18.sprites.json",
+   "clips": [
+    "BackhoeSwing_nw",
+    "StabilisersUp_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 185262,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p19.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p19.materials.png",
+   "json": "animations/backhoe-loader.top.64.p19.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ArmRaise_n"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 105094,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p20.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p20.materials.png",
+   "json": "animations/backhoe-loader.top.64.p20.sprites.json",
+   "clips": [
+    "BackhoeDig_n"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 108903,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p21.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p21.materials.png",
+   "json": "animations/backhoe-loader.top.64.p21.sprites.json",
+   "clips": [
+    "BackhoeSwing_n",
+    "StabilisersUp_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 159369,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p22.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p22.materials.png",
+   "json": "animations/backhoe-loader.top.64.p22.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ArmRaise_ne"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 165146,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p23.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p23.materials.png",
+   "json": "animations/backhoe-loader.top.64.p23.sprites.json",
+   "clips": [
+    "BackhoeDig_ne"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 174265,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.top.64.p24.png",
+   "mask": "masks/animations/backhoe-loader.top.64.p24.materials.png",
+   "json": "animations/backhoe-loader.top.64.p24.sprites.json",
+   "clips": [
+    "BackhoeSwing_ne",
+    "StabilisersUp_ne"
+   ],
+   "cell": [
+    836,
+    836
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 176186,
+   "pivotPx": [
+    418.5,
+    418.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p1.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p1.materials.png",
+   "json": "animations/backhoe-loader.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ArmRaise_e",
+    "BackhoeDig_e",
+    "BackhoeSwing_e"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 39,
+   "bytes": 179748,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p2.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p2.materials.png",
+   "json": "animations/backhoe-loader.top.32.p2.sprites.json",
+   "clips": [
+    "StabilisersUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ArmRaise_se",
+    "BackhoeDig_se"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 235735,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p3.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p3.materials.png",
+   "json": "animations/backhoe-loader.top.32.p3.sprites.json",
+   "clips": [
+    "BackhoeSwing_se",
+    "StabilisersUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ArmRaise_s"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 29,
+   "bytes": 173661,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p4.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p4.materials.png",
+   "json": "animations/backhoe-loader.top.32.p4.sprites.json",
+   "clips": [
+    "BackhoeDig_s",
+    "BackhoeSwing_s",
+    "StabilisersUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ArmRaise_sw"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 240654,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p5.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p5.materials.png",
+   "json": "animations/backhoe-loader.top.32.p5.sprites.json",
+   "clips": [
+    "BackhoeDig_sw",
+    "BackhoeSwing_sw",
+    "StabilisersUp_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 224356,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p6.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p6.materials.png",
+   "json": "animations/backhoe-loader.top.32.p6.sprites.json",
+   "clips": [
+    "ArmRaise_w",
+    "BackhoeDig_w",
+    "BackhoeSwing_w",
+    "StabilisersUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 40,
+   "bytes": 200879,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p7.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p7.materials.png",
+   "json": "animations/backhoe-loader.top.32.p7.sprites.json",
+   "clips": [
+    "Steer_nw",
+    "ArmRaise_nw",
+    "BackhoeDig_nw",
+    "BackhoeSwing_nw",
+    "StabilisersUp_nw",
+    "Idle_n",
+    "Drive_n"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 295269,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p8.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p8.materials.png",
+   "json": "animations/backhoe-loader.top.32.p8.sprites.json",
+   "clips": [
+    "Reverse_n",
+    "Steer_n",
+    "ArmRaise_n",
+    "BackhoeDig_n",
+    "BackhoeSwing_n",
+    "StabilisersUp_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 44,
+   "bytes": 218759,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.top.32.p9.png",
+   "mask": "masks/animations/backhoe-loader.top.32.p9.materials.png",
+   "json": "animations/backhoe-loader.top.32.p9.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ArmRaise_ne",
+    "BackhoeDig_ne",
+    "BackhoeSwing_ne",
+    "StabilisersUp_ne"
+   ],
+   "cell": [
+    418,
+    418
+   ],
+   "columns": 7,
+   "rows": 7,
+   "cells": 43,
+   "bytes": 286375,
+   "pivotPx": [
+    209.2,
+    209.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p1.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p1.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "ArmRaise_e",
+    "BackhoeDig_e"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 31,
+   "bytes": 531758,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p2.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p2.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p2.sprites.json",
+   "clips": [
+    "BackhoeSwing_e",
+    "StabilisersUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ArmRaise_se"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 508713,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p3.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p3.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p3.sprites.json",
+   "clips": [
+    "BackhoeDig_se",
+    "BackhoeSwing_se",
+    "StabilisersUp_se",
+    "Idle_s"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 443753,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p4.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p4.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p4.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ArmRaise_s",
+    "BackhoeDig_s"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 31,
+   "bytes": 159948,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p5.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p5.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p5.sprites.json",
+   "clips": [
+    "BackhoeSwing_s",
+    "StabilisersUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "ArmRaise_sw"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 365781,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p6.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p6.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p6.sprites.json",
+   "clips": [
+    "BackhoeDig_sw",
+    "BackhoeSwing_sw",
+    "StabilisersUp_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 441175,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p7.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p7.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p7.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "ArmRaise_w",
+    "BackhoeDig_w"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 31,
+   "bytes": 519509,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p8.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p8.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p8.sprites.json",
+   "clips": [
+    "BackhoeSwing_w",
+    "StabilisersUp_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ArmRaise_nw"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 487900,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p9.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p9.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p9.sprites.json",
+   "clips": [
+    "BackhoeDig_nw",
+    "BackhoeSwing_nw",
+    "StabilisersUp_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 457658,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p10.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p10.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p10.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ArmRaise_n",
+    "BackhoeDig_n"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 31,
+   "bytes": 154883,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p11.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p11.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p11.sprites.json",
+   "clips": [
+    "BackhoeSwing_n",
+    "StabilisersUp_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "ArmRaise_ne"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 398879,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.iso.64.p12.png",
+   "mask": "masks/animations/backhoe-loader.iso.64.p12.materials.png",
+   "json": "animations/backhoe-loader.iso.64.p12.sprites.json",
+   "clips": [
+    "BackhoeDig_ne",
+    "BackhoeSwing_ne",
+    "StabilisersUp_ne"
+   ],
+   "cell": [
+    836,
+    482
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 453754,
+   "pivotPx": [
+    418.5,
+    329.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p1.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p1.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 105571,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p2.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p2.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p2.sprites.json",
+   "clips": [
+    "Steer_e",
+    "ArmRaise_e"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 116192,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p3.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p3.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p3.sprites.json",
+   "clips": [
+    "BackhoeDig_e",
+    "BackhoeSwing_e"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 321255,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p4.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p4.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p4.sprites.json",
+   "clips": [
+    "StabilisersUp_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "ArmRaise_se",
+    "BackhoeDig_se"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 36,
+   "bytes": 355679,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p5.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p5.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p5.sprites.json",
+   "clips": [
+    "BackhoeSwing_se",
+    "StabilisersUp_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "ArmRaise_s"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 202321,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p6.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p6.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p6.sprites.json",
+   "clips": [
+    "BackhoeDig_s",
+    "BackhoeSwing_s",
+    "StabilisersUp_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 40,
+   "bytes": 241282,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p7.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p7.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p7.sprites.json",
+   "clips": [
+    "ArmRaise_sw",
+    "BackhoeDig_sw",
+    "BackhoeSwing_sw"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 28,
+   "bytes": 278222,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p8.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p8.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p8.sprites.json",
+   "clips": [
+    "StabilisersUp_sw",
+    "Idle_w",
+    "Drive_w"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 176966,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p9.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p9.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p9.sprites.json",
+   "clips": [
+    "Reverse_w",
+    "Steer_w",
+    "ArmRaise_w"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 163505,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p10.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p10.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p10.sprites.json",
+   "clips": [
+    "BackhoeDig_w",
+    "BackhoeSwing_w",
+    "StabilisersUp_w"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 28,
+   "bytes": 348248,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p11.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p11.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p11.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "ArmRaise_nw",
+    "BackhoeDig_nw"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 31,
+   "bytes": 306686,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p12.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p12.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p12.sprites.json",
+   "clips": [
+    "BackhoeSwing_nw",
+    "StabilisersUp_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "ArmRaise_n"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 203187,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p13.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p13.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p13.sprites.json",
+   "clips": [
+    "BackhoeDig_n",
+    "BackhoeSwing_n",
+    "StabilisersUp_n",
+    "Idle_ne",
+    "Drive_ne"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 8,
+   "cells": 36,
+   "bytes": 249855,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p14.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p14.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p14.sprites.json",
+   "clips": [
+    "Reverse_ne",
+    "Steer_ne",
+    "ArmRaise_ne"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 145149,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.iso.32.p15.png",
+   "mask": "masks/animations/backhoe-loader.iso.32.p15.materials.png",
+   "json": "animations/backhoe-loader.iso.32.p15.sprites.json",
+   "clips": [
+    "BackhoeDig_ne",
+    "BackhoeSwing_ne",
+    "StabilisersUp_ne"
+   ],
+   "cell": [
+    418,
+    241
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 28,
+   "bytes": 305546,
+   "pivotPx": [
+    209.2,
+    164.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.side.64.p1.png",
+   "mask": "masks/animations/backhoe-loader.side.64.p1.materials.png",
+   "json": "animations/backhoe-loader.side.64.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "ArmRaise_right",
+    "BackhoeDig_right",
+    "BackhoeSwing_right",
+    "StabilisersUp_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "ArmRaise_left"
+   ],
+   "cell": [
+    836,
+    278
+   ],
+   "columns": 4,
+   "rows": 14,
+   "cells": 54,
+   "bytes": 746399,
+   "pivotPx": [
+    418.2,
+    272.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/backhoe-loader.side.64.p2.png",
+   "mask": "masks/animations/backhoe-loader.side.64.p2.materials.png",
+   "json": "animations/backhoe-loader.side.64.p2.sprites.json",
+   "clips": [
+    "BackhoeDig_left",
+    "BackhoeSwing_left",
+    "StabilisersUp_left"
+   ],
+   "cell": [
+    836,
+    278
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 28,
+   "bytes": 439213,
+   "pivotPx": [
+    418.2,
+    272.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.side.32.p1.png",
+   "mask": "masks/animations/backhoe-loader.side.32.p1.materials.png",
+   "json": "animations/backhoe-loader.side.32.p1.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right"
+   ],
+   "cell": [
+    418,
+    139
+   ],
+   "columns": 2,
+   "rows": 5,
+   "cells": 9,
+   "bytes": 118987,
+   "pivotPx": [
+    209.1,
+    136.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.side.32.p2.png",
+   "mask": "masks/animations/backhoe-loader.side.32.p2.materials.png",
+   "json": "animations/backhoe-loader.side.32.p2.sprites.json",
+   "clips": [
+    "ArmRaise_right",
+    "BackhoeDig_right",
+    "BackhoeSwing_right",
+    "StabilisersUp_right"
+   ],
+   "cell": [
+    418,
+    139
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 32,
+   "bytes": 341851,
+   "pivotPx": [
+    209.1,
+    136.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.side.32.p3.png",
+   "mask": "masks/animations/backhoe-loader.side.32.p3.materials.png",
+   "json": "animations/backhoe-loader.side.32.p3.sprites.json",
+   "clips": [
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left"
+   ],
+   "cell": [
+    418,
+    139
+   ],
+   "columns": 2,
+   "rows": 4,
+   "cells": 8,
+   "bytes": 97841,
+   "pivotPx": [
+    209.1,
+    136.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/backhoe-loader.side.32.p4.png",
+   "mask": "masks/animations/backhoe-loader.side.32.p4.materials.png",
+   "json": "animations/backhoe-loader.side.32.p4.sprites.json",
+   "clips": [
+    "ArmRaise_left",
+    "BackhoeDig_left",
+    "BackhoeSwing_left",
+    "StabilisersUp_left"
+   ],
+   "cell": [
+    418,
+    139
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 32,
+   "bytes": 351890,
+   "pivotPx": [
+    209.1,
+    136.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.wreck.top.64.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.top.64.materials.png",
+   "json": "damaged/backhoe-loader.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 92268,
+   "pivotPx": [
+    358.5,
+    358.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.wreck.top.32.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.top.32.materials.png",
+   "json": "damaged/backhoe-loader.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 74272,
+   "pivotPx": [
+    179.2,
+    179.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.wreck.iso.64.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.iso.64.materials.png",
+   "json": "damaged/backhoe-loader.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    716,
+    458
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 164999,
+   "pivotPx": [
+    358.5,
+    323.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.wreck.iso.32.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.iso.32.materials.png",
+   "json": "damaged/backhoe-loader.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    358,
+    229
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 117599,
+   "pivotPx": [
+    179.2,
+    161.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.wreck.side.64.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.side.64.materials.png",
+   "json": "damaged/backhoe-loader.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    716,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 31289,
+   "pivotPx": [
+    358.2,
+    258.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.wreck.side.32.png",
+   "mask": "masks/damaged/backhoe-loader.wreck.side.32.materials.png",
+   "json": "damaged/backhoe-loader.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    358,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 24981,
+   "pivotPx": [
+    179.1,
+    129.2
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.damaged.top.64.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.top.64.materials.png",
+   "json": "damaged/backhoe-loader.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 118765,
+   "pivotPx": [
+    358.5,
+    358.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.damaged.top.32.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.top.32.materials.png",
+   "json": "damaged/backhoe-loader.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 99157,
+   "pivotPx": [
+    179.2,
+    179.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.damaged.iso.64.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.iso.64.materials.png",
+   "json": "damaged/backhoe-loader.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    716,
+    458
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 204215,
+   "pivotPx": [
+    358.5,
+    323.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.damaged.iso.32.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.iso.32.materials.png",
+   "json": "damaged/backhoe-loader.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    358,
+    229
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 151976,
+   "pivotPx": [
+    179.2,
+    161.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/backhoe-loader.damaged.side.64.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.side.64.materials.png",
+   "json": "damaged/backhoe-loader.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    716,
+    262
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 44673,
+   "pivotPx": [
+    358.2,
+    258.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/backhoe-loader.damaged.side.32.png",
+   "mask": "masks/damaged/backhoe-loader.damaged.side.32.materials.png",
+   "json": "damaged/backhoe-loader.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    358,
+    131
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 35991,
+   "pivotPx": [
+    179.1,
+    129.2
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/backhoe-loader.png",
+  "board": "previews/backhoe-loader.board.png"
+ }
+}

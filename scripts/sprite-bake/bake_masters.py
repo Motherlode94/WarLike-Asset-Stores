@@ -56,6 +56,19 @@ ORIENT = {"e": (1, 0), "se": (1, 1), "s": (0, 1), "sw": (-1, 1), "w": (-1, 0), "
 MOUNTED = ("Turret", "Mount", "Cupola", "Mast", "CraneBase", "ArmBase", "LampMast", "Searchlight", "Dish", "Radar", "Rotor", "Ciws",
            "Periscope", "Crown")  # parts on top of their model: drawn as layers above the base
 KEY = {"Paint1": "#ff0000", "Paint2": "#00ff00", "Paint3": "#0000ff", "Insignia": "#ffffff"}
+
+
+def key_of(doc):
+    """Mask key colours of a collection: its recolourable materials (metadata.json) in order, R, G, B, then white.
+    Vehicles: Paint1, Paint2, Paint3, Insignia. Soldiers: Camo1, Camo2, Camo3, Camo4 (white)."""
+    rec = [r for r in (doc.get("recolourable") or []) if isinstance(r, str)]
+    if not rec or rec[:3] == ["Paint1", "Paint2", "Paint3"]:
+        return KEY
+    return dict(zip(rec[:4], ("#ff0000", "#00ff00", "#0000ff", "#ffffff")))
+
+
+# WARLIKE_SKIP="MastRaise:top,…": clips that Engine's Sprite Baker cannot capture in a view (depth range), documented per lot
+SKIP = {x for x in os.environ.get("WARLIKE_SKIP", "").split(",") if x}
 MARGIN = 2
 HEADINGS = 16  # a mounted part turning about the vertical (turret sweep, radar spin…): 16 headings, shared by all clips
 # Engine pages: Engine imports ≤ 1 MB, and a faction variant re-encoded by the browser (Store « Variante pour Engine »,
@@ -149,7 +162,7 @@ def reach(m, glb):
     for c in m["clips"]:
         if c["name"] == "Idle":
             continue
-        for t in np.linspace(0, float(c["duration"]), 9):
+        for t in np.linspace(0, float(c["duration"]), 17):
             ov = glb.overrides(c["name"], float(t), bool(c.get("loop")))
             for n in names:
                 i = glb.by_name[n]
@@ -183,7 +196,7 @@ def plan_model(key, meta, force=None):
     sockets = [n["name"] for n in m["nodes"] if n["kind"] == "socket"]
     tips = [GP.socket_pose(glb, s)[0] for s in sockets]
     mats = {x["name"] for x in m.get("materials", [])}
-    keyc = {k: v for k, v in KEY.items() if k in mats}
+    keyc = {k: v for k, v in key_of(meta[3]).items() if k in mats}
     layers = layers_of(m, glb)
     node_layer = {n: ly for ly, ns in layers.items() for n in ns}
     rings = ring_pivots(m, layers)
@@ -193,8 +206,10 @@ def plan_model(key, meta, force=None):
         if c["name"] == "Idle":
             clips.append(("Idle", [0.0], True, 1, None, set(layers)))
             continue
-        on = {node_layer.get(n, "base") for n in c.get("nodes", [])} or {"base"}
-        if c["name"] == "Reverse" and "Drive" in cl and sorted(c.get("nodes", [])) == sorted(cl["Drive"].get("nodes", [])):
+        if c["name"].startswith("Face_"):  # facial clips (soldiers): the face is a few pixels at 64 px/m, nothing to draw
+            continue
+        on = {node_layer.get(n, "base") for n in (c.get("nodes") if isinstance(c.get("nodes"), list) else [])} or {"base"}
+        if c["name"] == "Reverse" and "Drive" in cl and sorted((c.get("nodes") if isinstance(c.get("nodes"), list) else [])) == sorted((cl["Drive"].get("nodes") if isinstance(cl["Drive"].get("nodes"), list) else [])):
             n = len(frame_times(cl["Drive"])[0])
             clips.append(("Reverse", None, True, round(n / float(c["duration"]), 3), "Drive", on))
             continue
@@ -221,8 +236,10 @@ def plan_model(key, meta, force=None):
     for fam, o, yaw, pitch in views():
         x0, y0, x1, y1 = ext[fam]
         x0, y0, x1, y1 = x0 - off, y0 - off, x1 + off, y1 + off
-        cams[(fam, o)] = dict(width=min(2048, int(math.ceil((x1 - x0 + 16) / 2) * 2)), height=min(2048, int(math.ceil((y1 - y0 + 16) / 2) * 2)),
-                              anchor=[round(-x0 + 8, 2), round(-y0 + 8, 2)], yaw=yaw, pitch=pitch)
+        # margin: 8 px a side, or 4 % of the frame (arms of loaders swing between the sampled instants)
+        pad = max(8.0, float(os.environ.get("WARLIKE_FRAME_PAD", "0.04")) * max(x1 - x0, y1 - y0))  # WARLIKE_FRAME_PAD: a wider margin for one model
+        cams[(fam, o)] = dict(width=min(2048, int(math.ceil((x1 - x0 + 2 * pad) / 2) * 2)), height=min(2048, int(math.ceil((y1 - y0 + 2 * pad) / 2) * 2)),
+                              anchor=[round(-x0 + pad, 2), round(-y0 + pad, 2)], yaw=yaw, pitch=pitch)
     os.makedirs(os.path.join(ENGINE, LAYER_DIR), exist_ok=True)
     variants = []
     for ly, keep in layers.items():
@@ -236,10 +253,10 @@ def plan_model(key, meta, force=None):
             base = dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
                         pivot=rings[ly])
             for clip, times, loop, fps, derived, on in clips:
-                if ly not in on or (derived and not (derived == "heading" and fam == "side")):
+                if ly not in on or (derived and not (derived == "heading" and fam == "side")) or f"{clip}:{fam}" in SKIP:
                     continue
                 for k, t in enumerate(times):
-                    jobs.append(dict(base, name=f"{ly}.{fam}.{o}.{clip}.{k}", clip=None if clip == "Idle" else clip, time=t, loop=loop))
+                    jobs.append(dict(base, name=f"{ly}.{fam}.{o}.{clip}.{k}", clip=clip, time=t, loop=loop))  # Idle is a real pose (soldiers)
         if any(c[4] == "heading" and ly in c[5] for c in clips):
             for fam in ("top", "iso"):
                 cam = next(v for k_, v in cams.items() if k_[0] == fam)
@@ -247,11 +264,12 @@ def plan_model(key, meta, force=None):
                     jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=h * 360 / HEADINGS, pitch=cam["pitch"],
                                      anchor=cam["anchor"], supersample=SUPERSAMPLE, pivot=rings[ly], name=f"{ly}.{fam}.h{h}.Heading.0", clip=None, time=0, loop=False))
         variants.append({"name": ly, "url": url, "jobs": jobs, "keyColors": lkey})
+    idle = "Idle" if any(c["name"] == "Idle" for c in m["clips"]) else None  # the static pose: Idle at 0 s (not the rig's T-pose)
     jobs = []  # static: the whole model at rest, one image per orientation (side/, top/, iso/)
     for fam, o, yaw, pitch in views():
         cam = cams[(fam, o)]
         jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
-                         name=f"static.{fam}.{o}.Idle.0", clip=None, time=0, loop=False))
+                         name=f"static.{fam}.{o}.Idle.0", clip=idle, time=0, loop=False))
     variants.append({"name": "static", "url": m["glb"]["url"], "jobs": jobs, "keyColors": keyc})
     dest = m.get("destroyed") or m.get("wreck")
     if dest:
@@ -262,7 +280,7 @@ def plan_model(key, meta, force=None):
             cam = cams[(fam, o)]
             jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
                              name=f"destroyed.{fam}.{o}.Destroyed.0", clip=None, time=0, loop=False))
-        variants.append({"name": "destroyed", "url": dest["url"], "jobs": jobs, "keyColors": {k: v for k, v in KEY.items() if k in dmats}})
+        variants.append({"name": "destroyed", "url": dest["url"], "jobs": jobs, "keyColors": {k: v for k, v in key_of(meta[3]).items() if k in dmats}})
     light = m.get("damagedLight")
     if light:  # intermediate damage (impacts, torn parts, no smoke/fire): same structure as the master, static like the wreck
         lglb = GP.Glb(os.path.join(ENGINE, rel, "damaged-light", os.path.basename(light["url"])))
@@ -272,7 +290,15 @@ def plan_model(key, meta, force=None):
             cam = cams[(fam, o)]
             jobs.append(dict(width=cam["width"], height=cam["height"], ppm=MASTER_PPM, yaw=yaw, pitch=pitch, anchor=cam["anchor"], supersample=SUPERSAMPLE,
                              name=f"damagedlight.{fam}.{o}.Damaged.0", clip=None, time=0, loop=False))
-        variants.append({"name": "damagedlight", "url": light["url"], "jobs": jobs, "keyColors": {k: v for k, v in KEY.items() if k in lmats}})
+        variants.append({"name": "damagedlight", "url": light["url"], "jobs": jobs, "keyColors": {k: v for k, v in key_of(meta[3]).items() if k in lmats}})
+    # top view: the Sprite Baker puts its eye a fixed distance above the pivot; a part rising high above it (a ladder or a
+    # mast deployed) would pass the camera. Height does not move anything on screen from straight above, so the pivot of
+    # every top-view job is lifted to the highest point the model reaches (picture, anchor and sockets unchanged)
+    for v in variants:
+        for j in v["jobs"]:
+            if j.get("pitch") == 90.0:
+                p = list(j.get("pivot") or [0.0, 0.0, 0.0])
+                j["pivot"] = [p[0], max(p[1], rt[1]), p[2]]
     return {"id": key, "variants": variants}, glb, clips, cams, sockets, layers, node_layer, rings
 
 
@@ -390,7 +416,7 @@ def sockets_at(glb, names, clip, t, loop, cam, crop, scale, pivot=(0, 0, 0), mou
         x, y = GP.project(ring, cam["yaw"], cam["pitch"], MASTER_PPM, cam["anchor"])
         out[f"mount_{ly}"] = {"x": round((x - crop[0]) * scale, 1), "y": round((y - crop[1]) * scale, 1), "angle": 0.0}
     for s in names:
-        p, d = GP.socket_pose(glb, s, None if clip in ("Idle", None) else clip, t or 0.0, loop)
+        p, d = GP.socket_pose(glb, s, clip, t or 0.0, loop)  # Idle is a real pose (a soldier's rest pose is the T-pose)
         x, y = GP.project(p, cam["yaw"], cam["pitch"], MASTER_PPM, cam["anchor"], pivot)
         tx, ty = GP.project(tuple(p[i] + d[i] * 0.5 for i in range(3)), cam["yaw"], cam["pitch"], MASTER_PPM, cam["anchor"], pivot)
         ang = math.degrees(math.atan2(ty - y, tx - x)) if math.hypot(tx - x, ty - y) > 0.5 else 0.0
@@ -433,7 +459,7 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                      "at each time; side: rendered frame by frame; sockets exact"}
         elif derived:
             extra = {"derivedFrom": derived, "order": "reversed"}
-        rec["animations"][clip] = {"duration": c["duration"], "loop": loop, "fps": fps, "frames": nfr, "nodes": c.get("nodes", []),
+        rec["animations"][clip] = {"duration": c["duration"], "loop": loop, "fps": fps, "frames": nfr, "nodes": (c.get("nodes") if isinstance(c.get("nodes"), list) else []),
                                    "layers": sorted(on), **extra}
     rec_root = lambda ly: "Hull" if ly == "base" else next(r for r in MOUNTED if r.lower() == ly)
     for ly in layers:
@@ -483,11 +509,11 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                         img, k_ = load(n).crop(crop), loadk(n).crop(crop)
                         if scale != 1:
                             img, k_ = half(img), half(k_)
-                        socks = sockets_at(glb, sockets, None, 0, False, cam, crop, scale, (0, 0, 0), {k: v for k, v in rings.items() if k != "base"}) if ly == "static" else {}
+                        socks = sockets_at(glb, sockets, "Idle", 0, False, cam, crop, scale, (0, 0, 0), {k: v for k, v in rings.items() if k != "base"}) if ly == "static" else {}
                         units.append((f"{clipname}_{o}", [(img, mask_of(img, k_), socks)], 1, True))
                         continue
                     for clip, times, loop, fps, derived, on in clips:
-                        if ly not in on:
+                        if ly not in on or f"{clip}:{fam}" in SKIP:
                             continue
                         if derived == "heading" and fam != "side":
                             root = next(r for r in MOUNTED if r.lower() == ly)
@@ -567,7 +593,7 @@ def previews(out_dir, key, rec):
     canvas.save(os.path.join(out_dir, "previews", f"{key}.png"), optimize=True)
     rows = []
     for view, ors in (("iso", list(ORIENT)), ("top", list(ORIENT)), ("side", ["right", "left"])):
-        rows.append((f"{view} 32 px/m", [_cell(out_dir, st[(view, RTS_PPM)], f"Idle_{o}") for o in ors]))
+        rows.append((f"{view} {RTS_PPM} px/m", [_cell(out_dir, st[(view, RTS_PPM)], f"Idle_{o}") for o in ors]))
     lit = {(e["view"], e["pixelsPerMeter"]): e for e in rec.get("damagedLight", [])}
     if ("iso", RTS_PPM) in lit:
         rows.append(("damaged-light/ iso", [_cell(out_dir, lit[("iso", RTS_PPM)], f"Damaged_{o}") for o in ("se", "sw", "nw", "ne")]))
@@ -614,6 +640,8 @@ def main(keys):
     work = tempfile.mkdtemp(prefix="masters-")
     for key in keys or list(meta):
         force = None
+        if os.environ.get("WARLIKE_FORCE_PPM"):  # e.g. "32,32": a very long model (mobile crane) whose 64 px/m frames do not fit in memory
+            force = tuple(int(v) for v in os.environ["WARLIKE_FORCE_PPM"].split(","))
         if only:  # same scales as the existing bake of this model (its manifest), whatever the current fitting rule says
             ex = json.load(open(os.path.join(OUT, "glb-" + meta[key][0], f"{key}.sprites2d.json")))["pixelsPerMeter"]
             force = (ex["master"], ex["rts"])

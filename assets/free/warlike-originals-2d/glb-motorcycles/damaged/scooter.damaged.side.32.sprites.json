@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "scooter.damaged.side.32.png",
+ "cell": {
+  "width": 63,
+  "height": 48
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49484,
+  "y": 0.97552
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-motorcycles-scooter-side-endommage",
+  "model": "warlike-moto-scooter",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "5fdbf59e50c32a261e090a009e54cca0149e7b4539c0103a18d56890acebfd52",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49484,
+   "y": 0.97552
+  },
+  "pivotPx": [
+   31.18,
+   46.82
+  ],
+  "materials": {
+   "mask": "../masks/damaged/scooter.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-moto-scooter.damagedlight.side.32"
+ }
+}

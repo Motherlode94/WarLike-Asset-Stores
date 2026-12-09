@@ -1,0 +1,1260 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-car-off-roader",
+ "name": "Tout-terrain civil",
+ "kind": "civilian-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/civilian-vehicles/off-roader.glb",
+  "sha256": "651cc5250174fc8c44bc148abbf9cec46b4e604da5ad8720ea3be323925e0743",
+  "destroyed": "./assets/free/warlike/civilian-vehicles/damaged/off-roader.glb",
+  "destroyedSha256": "5b99e01b05fb892e72c9e6a2e8ed4dc13aa644be5345b3881c18dedfcf249597",
+  "damagedLight": "./assets/free/warlike/civilian-vehicles/damaged-light/off-roader.glb",
+  "damagedLightSha256": "25177ecdaa71cd02c7c9e2a1c40791e1c8af2b1aeaea528229eeac8bc33aa653"
+ },
+ "sizeMeters": {
+  "width": 2.2,
+  "height": 1.982,
+  "length": 4.775
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the car",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-vehicles/metadata.json#palettes",
+  "names": [
+   "couleur · blanc",
+   "couleur · noir",
+   "couleur · gris",
+   "couleur · argent",
+   "couleur · rouge",
+   "couleur · bleu",
+   "couleur · vert",
+   "couleur · jaune",
+   "couleur · orange",
+   "couleur · sable"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "driver",
+    "passenger",
+    "passengers",
+    "exhaust",
+    "cargo",
+    "tow",
+    "light_l",
+    "light_r"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "HoodOpen",
+    "TrunkOpen"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_FL",
+    "Wheel_RL",
+    "Wheel_FR",
+    "Wheel_RR"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_FL",
+    "Door_FR",
+    "Door_RL",
+    "Door_RR"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "HoodOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Hood"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "TrunkOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "Trunk"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/off-roader.static.top.64.png",
+   "mask": "masks/top/off-roader.static.top.64.materials.png",
+   "json": "top/off-roader.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    316,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 87442,
+   "pivotPx": [
+    157.3,
+    157.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/off-roader.static.top.32.png",
+   "mask": "masks/top/off-roader.static.top.32.materials.png",
+   "json": "top/off-roader.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    158,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 67652,
+   "pivotPx": [
+    78.7,
+    78.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/off-roader.static.iso.64.png",
+   "mask": "masks/iso/off-roader.static.iso.64.materials.png",
+   "json": "iso/off-roader.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    316,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 116609,
+   "pivotPx": [
+    157.3,
+    177.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/off-roader.static.iso.32.png",
+   "mask": "masks/iso/off-roader.static.iso.32.materials.png",
+   "json": "iso/off-roader.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    158,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78438,
+   "pivotPx": [
+    78.7,
+    88.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/off-roader.static.side.64.png",
+   "mask": "masks/side/off-roader.static.side.64.materials.png",
+   "json": "side/off-roader.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    318,
+    132
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 20633,
+   "pivotPx": [
+    159.2,
+    129.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/off-roader.static.side.32.png",
+   "mask": "masks/side/off-roader.static.side.32.materials.png",
+   "json": "side/off-roader.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    159,
+    66
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15442,
+   "pivotPx": [
+    79.6,
+    64.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/off-roader.top.64.p1.png",
+   "mask": "masks/animations/off-roader.top.64.p1.materials.png",
+   "json": "animations/off-roader.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 10,
+   "rows": 10,
+   "cells": 98,
+   "bytes": 439786,
+   "pivotPx": [
+    193.3,
+    193.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/off-roader.top.64.p2.png",
+   "mask": "masks/animations/off-roader.top.64.p2.materials.png",
+   "json": "animations/off-roader.top.64.p2.sprites.json",
+   "clips": [
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    388,
+    388
+   ],
+   "columns": 7,
+   "rows": 6,
+   "cells": 39,
+   "bytes": 200667,
+   "pivotPx": [
+    193.3,
+    193.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/off-roader.top.32.p1.png",
+   "mask": "masks/animations/off-roader.top.32.p1.materials.png",
+   "json": "animations/off-roader.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 68,
+   "bytes": 217596,
+   "pivotPx": [
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/off-roader.top.32.p2.png",
+   "mask": "masks/animations/off-roader.top.32.p2.materials.png",
+   "json": "animations/off-roader.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 68,
+   "bytes": 217617,
+   "pivotPx": [
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/off-roader.iso.64.p1.png",
+   "mask": "masks/animations/off-roader.iso.64.p1.materials.png",
+   "json": "animations/off-roader.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n"
+   ],
+   "cell": [
+    388,
+    242
+   ],
+   "columns": 10,
+   "rows": 16,
+   "cells": 160,
+   "bytes": 730227,
+   "pivotPx": [
+    193.3,
+    181.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/off-roader.iso.64.p2.png",
+   "mask": "masks/animations/off-roader.iso.64.p2.materials.png",
+   "json": "animations/off-roader.iso.64.p2.sprites.json",
+   "clips": [
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    388,
+    242
+   ],
+   "columns": 5,
+   "rows": 6,
+   "cells": 29,
+   "bytes": 202617,
+   "pivotPx": [
+    193.3,
+    181.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/off-roader.iso.32.p1.png",
+   "mask": "masks/animations/off-roader.iso.32.p1.materials.png",
+   "json": "animations/off-roader.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "HoodOpen_e",
+    "TrunkOpen_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "HoodOpen_se",
+    "TrunkOpen_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "HoodOpen_s",
+    "TrunkOpen_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "HoodOpen_sw",
+    "TrunkOpen_sw"
+   ],
+   "cell": [
+    194,
+    121
+   ],
+   "columns": 8,
+   "rows": 12,
+   "cells": 92,
+   "bytes": 287276,
+   "pivotPx": [
+    96.7,
+    90.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/off-roader.iso.32.p2.png",
+   "mask": "masks/animations/off-roader.iso.32.p2.materials.png",
+   "json": "animations/off-roader.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "HoodOpen_w",
+    "TrunkOpen_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "HoodOpen_nw",
+    "TrunkOpen_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "HoodOpen_n",
+    "TrunkOpen_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "HoodOpen_ne",
+    "TrunkOpen_ne"
+   ],
+   "cell": [
+    194,
+    121
+   ],
+   "columns": 8,
+   "rows": 12,
+   "cells": 96,
+   "bytes": 300146,
+   "pivotPx": [
+    96.7,
+    90.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/off-roader.side.64.png",
+   "mask": "masks/animations/off-roader.side.64.materials.png",
+   "json": "animations/off-roader.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    388,
+    132
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 188833,
+   "pivotPx": [
+    193.2,
+    129.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/off-roader.side.32.png",
+   "mask": "masks/animations/off-roader.side.32.materials.png",
+   "json": "animations/off-roader.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "HoodOpen_right",
+    "TrunkOpen_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "HoodOpen_left",
+    "TrunkOpen_left"
+   ],
+   "cell": [
+    194,
+    66
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 128389,
+   "pivotPx": [
+    96.6,
+    64.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.wreck.top.64.png",
+   "mask": "masks/damaged/off-roader.wreck.top.64.materials.png",
+   "json": "damaged/off-roader.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    316,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 49924,
+   "pivotPx": [
+    157.3,
+    157.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.wreck.top.32.png",
+   "mask": "masks/damaged/off-roader.wreck.top.32.materials.png",
+   "json": "damaged/off-roader.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    158,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 38768,
+   "pivotPx": [
+    78.7,
+    78.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.wreck.iso.64.png",
+   "mask": "masks/damaged/off-roader.wreck.iso.64.materials.png",
+   "json": "damaged/off-roader.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    316,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 99120,
+   "pivotPx": [
+    157.3,
+    177.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.wreck.iso.32.png",
+   "mask": "masks/damaged/off-roader.wreck.iso.32.materials.png",
+   "json": "damaged/off-roader.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    158,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 61947,
+   "pivotPx": [
+    78.7,
+    88.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.wreck.side.64.png",
+   "mask": "masks/damaged/off-roader.wreck.side.64.materials.png",
+   "json": "damaged/off-roader.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    318,
+    132
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19128,
+   "pivotPx": [
+    159.2,
+    129.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.wreck.side.32.png",
+   "mask": "masks/damaged/off-roader.wreck.side.32.materials.png",
+   "json": "damaged/off-roader.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    159,
+    66
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 12691,
+   "pivotPx": [
+    79.6,
+    64.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/off-roader.png",
+  "board": "previews/off-roader.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.top.64.png",
+   "mask": "masks/damaged/off-roader.damaged.top.64.materials.png",
+   "json": "damaged/off-roader.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    316,
+    316
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78545,
+   "pivotPx": [
+    157.3,
+    157.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.top.32.png",
+   "mask": "masks/damaged/off-roader.damaged.top.32.materials.png",
+   "json": "damaged/off-roader.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    158,
+    158
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 66519,
+   "pivotPx": [
+    78.7,
+    78.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.iso.64.png",
+   "mask": "masks/damaged/off-roader.damaged.iso.64.materials.png",
+   "json": "damaged/off-roader.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    316,
+    238
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 112873,
+   "pivotPx": [
+    157.3,
+    177.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.iso.32.png",
+   "mask": "masks/damaged/off-roader.damaged.iso.32.materials.png",
+   "json": "damaged/off-roader.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    158,
+    119
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 78433,
+   "pivotPx": [
+    78.7,
+    88.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/off-roader.damaged.side.64.png",
+   "mask": "masks/damaged/off-roader.damaged.side.64.materials.png",
+   "json": "damaged/off-roader.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    318,
+    132
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 20576,
+   "pivotPx": [
+    159.2,
+    129.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/off-roader.damaged.side.32.png",
+   "mask": "masks/damaged/off-roader.damaged.side.32.materials.png",
+   "json": "damaged/off-roader.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    159,
+    66
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 15229,
+   "pivotPx": [
+    79.6,
+    64.9
+   ]
+  }
+ ]
+}

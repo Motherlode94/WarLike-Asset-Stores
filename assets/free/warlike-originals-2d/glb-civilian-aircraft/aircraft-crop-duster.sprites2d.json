@@ -1,0 +1,2037 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-civil-aircraft-crop-duster",
+ "name": "Avion d'épandage agricole",
+ "kind": "civilian-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/civilian-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/civilian-aircraft/crop-duster.glb",
+  "sha256": "2355efaf6a0f130cd75579a38c1c89cc47edbdab0e446ac042fc8cee53261850",
+  "destroyed": "./assets/free/warlike/civilian-aircraft/damaged/crop-duster.glb",
+  "destroyedSha256": "b568291ef48c3b2a93570c9cb33c2f08c2984095b7b7cfcf7adfedb94fbaa385",
+  "damagedLight": "./assets/free/warlike/civilian-aircraft/damaged-light/crop-duster.glb",
+  "damagedLightSha256": "694597aea4857c551acdbd556cfcc667f33c3325d66476059683ec9425e29ca2"
+ },
+ "sizeMeters": {
+  "width": 15.5,
+  "height": 3.51,
+  "length": 10.227
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies and taxis the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/civilian-aircraft/metadata.json#palettes",
+  "names": [
+   "livrée · blanc et bleu",
+   "livrée · blanc et rouge",
+   "livrée · blanc et vert",
+   "livrée · blanc et orange",
+   "livrée · jaune",
+   "livrée · rouge",
+   "livrée · bleu nuit",
+   "livrée · gris",
+   "livrée · turquoise",
+   "livrée · noir et or"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_nav_l",
+    "light_nav_r",
+    "light_beacon",
+    "spray_l",
+    "spray_r",
+    "pilot",
+    "cargo",
+    "camera_cockpit"
+   ],
+   "clips": [
+    "Idle",
+    "RudderTurn",
+    "ElevatorTilt",
+    "AileronsRoll",
+    "FlapsDown",
+    "PropSpin"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RudderTurn": {
+   "duration": 4,
+   "loop": true,
+   "fps": 2.0,
+   "frames": 8,
+   "nodes": [
+    "Rudder"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ElevatorTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "AileronsRoll": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Aileron_L",
+    "Aileron_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "FlapsDown": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Flap_L",
+    "Flap_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "PropSpin": {
+   "duration": 0.4,
+   "loop": true,
+   "fps": 20.0,
+   "frames": 8,
+   "nodes": [
+    "Prop"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/aircraft-crop-duster.static.top.64.png",
+   "mask": "masks/top/aircraft-crop-duster.static.top.64.materials.png",
+   "json": "top/aircraft-crop-duster.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 450121,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/aircraft-crop-duster.static.top.32.png",
+   "mask": "masks/top/aircraft-crop-duster.static.top.32.materials.png",
+   "json": "top/aircraft-crop-duster.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 282625,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/aircraft-crop-duster.static.iso.64.png",
+   "mask": "masks/iso/aircraft-crop-duster.static.iso.64.materials.png",
+   "json": "iso/aircraft-crop-duster.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 365538,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/aircraft-crop-duster.static.iso.32.png",
+   "mask": "masks/iso/aircraft-crop-duster.static.iso.32.materials.png",
+   "json": "iso/aircraft-crop-duster.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 274125,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/aircraft-crop-duster.static.side.64.png",
+   "mask": "masks/side/aircraft-crop-duster.static.side.64.materials.png",
+   "json": "side/aircraft-crop-duster.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    662,
+    230
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 48393,
+   "pivotPx": [
+    331.3,
+    227.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/aircraft-crop-duster.static.side.32.png",
+   "mask": "masks/side/aircraft-crop-duster.static.side.32.materials.png",
+   "json": "side/aircraft-crop-duster.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    331,
+    115
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 35796,
+   "pivotPx": [
+    165.6,
+    113.9
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p1.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p1.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 249586,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p2.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p2.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p2.sprites.json",
+   "clips": [
+    "FlapsDown_e",
+    "PropSpin_e",
+    "Idle_se"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 291111,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p3.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p3.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p3.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 446477,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p4.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p4.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p4.sprites.json",
+   "clips": [
+    "FlapsDown_se",
+    "PropSpin_se",
+    "Idle_s"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 396476,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p5.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p5.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p5.sprites.json",
+   "clips": [
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 239929,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p6.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p6.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p6.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "PropSpin_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 279309,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p7.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p7.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p7.sprites.json",
+   "clips": [
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 420935,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p8.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p8.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p8.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 380899,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p9.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p9.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p9.sprites.json",
+   "clips": [
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 249358,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p10.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p10.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p10.sprites.json",
+   "clips": [
+    "FlapsDown_w",
+    "PropSpin_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 290561,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p11.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p11.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p11.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 439230,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p12.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p12.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p12.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 391776,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p13.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p13.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p13.sprites.json",
+   "clips": [
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 238111,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p14.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p14.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p14.sprites.json",
+   "clips": [
+    "FlapsDown_n",
+    "PropSpin_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 279444,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p15.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p15.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p15.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 423914,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.top.64.p16.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.64.p16.materials.png",
+   "json": "animations/aircraft-crop-duster.top.64.p16.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 334671,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p1.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p1.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "Idle_se",
+    "RudderTurn_se"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 29,
+   "bytes": 259691,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p2.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p2.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p2.sprites.json",
+   "clips": [
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 290349,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p3.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p3.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 148436,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p4.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p4.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p4.sprites.json",
+   "clips": [
+    "FlapsDown_s",
+    "PropSpin_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 29,
+   "bytes": 326440,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p5.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p5.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p5.sprites.json",
+   "clips": [
+    "PropSpin_sw",
+    "Idle_w",
+    "RudderTurn_w",
+    "ElevatorTilt_w"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 231545,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p6.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p6.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p6.sprites.json",
+   "clips": [
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 211219,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p7.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p7.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p7.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "Idle_n",
+    "RudderTurn_n"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 6,
+   "rows": 5,
+   "cells": 29,
+   "bytes": 342922,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p8.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p8.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p8.sprites.json",
+   "clips": [
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 20,
+   "bytes": 169969,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p9.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p9.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p9.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 13,
+   "bytes": 248463,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.top.32.p10.png",
+   "mask": "masks/animations/aircraft-crop-duster.top.32.p10.materials.png",
+   "json": "animations/aircraft-crop-duster.top.32.p10.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 12,
+   "bytes": 192903,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p1.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p1.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "Idle_se"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 365630,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p2.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p2.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p2.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se",
+    "PropSpin_se",
+    "Idle_s"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 479395,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p3.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p3.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p3.sprites.json",
+   "clips": [
+    "RudderTurn_s",
+    "ElevatorTilt_s",
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 319872,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p4.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p4.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p4.sprites.json",
+   "clips": [
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw",
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 455845,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p5.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p5.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p5.sprites.json",
+   "clips": [
+    "RudderTurn_w",
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 360588,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p6.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p6.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p6.sprites.json",
+   "clips": [
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw",
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 567415,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p7.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p7.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p7.sprites.json",
+   "clips": [
+    "RudderTurn_n",
+    "ElevatorTilt_n",
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 408367,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.iso.64.p8.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.64.p8.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.64.p8.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "ElevatorTilt_ne",
+    "AileronsRoll_ne",
+    "FlapsDown_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 24,
+   "bytes": 562522,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p1.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p1.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "RudderTurn_e",
+    "ElevatorTilt_e",
+    "AileronsRoll_e",
+    "FlapsDown_e",
+    "PropSpin_e",
+    "Idle_se"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 7,
+   "cells": 25,
+   "bytes": 252705,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p2.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p2.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p2.sprites.json",
+   "clips": [
+    "RudderTurn_se",
+    "ElevatorTilt_se",
+    "AileronsRoll_se",
+    "FlapsDown_se"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 247279,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p3.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p3.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p3.sprites.json",
+   "clips": [
+    "PropSpin_se",
+    "Idle_s",
+    "RudderTurn_s",
+    "ElevatorTilt_s"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 193809,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p4.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p4.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p4.sprites.json",
+   "clips": [
+    "AileronsRoll_s",
+    "FlapsDown_s",
+    "PropSpin_s",
+    "Idle_sw",
+    "RudderTurn_sw",
+    "ElevatorTilt_sw",
+    "AileronsRoll_sw"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 8,
+   "cells": 29,
+   "bytes": 332589,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p5.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p5.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p5.sprites.json",
+   "clips": [
+    "FlapsDown_sw",
+    "PropSpin_sw",
+    "Idle_w",
+    "RudderTurn_w"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 219995,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p6.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p6.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p6.sprites.json",
+   "clips": [
+    "ElevatorTilt_w",
+    "AileronsRoll_w",
+    "FlapsDown_w",
+    "PropSpin_w"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 20,
+   "bytes": 173926,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p7.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p7.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p7.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "RudderTurn_nw",
+    "ElevatorTilt_nw",
+    "AileronsRoll_nw"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 264219,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p8.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p8.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p8.sprites.json",
+   "clips": [
+    "FlapsDown_nw",
+    "PropSpin_nw",
+    "Idle_n",
+    "RudderTurn_n",
+    "ElevatorTilt_n"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 314187,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p9.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p9.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p9.sprites.json",
+   "clips": [
+    "AileronsRoll_n",
+    "FlapsDown_n",
+    "PropSpin_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 17,
+   "bytes": 248680,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p10.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p10.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p10.sprites.json",
+   "clips": [
+    "RudderTurn_ne",
+    "ElevatorTilt_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 172845,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p11.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p11.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p11.sprites.json",
+   "clips": [
+    "AileronsRoll_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 2,
+   "rows": 3,
+   "cells": 5,
+   "bytes": 158960,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.iso.32.p12.png",
+   "mask": "masks/animations/aircraft-crop-duster.iso.32.p12.materials.png",
+   "json": "animations/aircraft-crop-duster.iso.32.p12.sprites.json",
+   "clips": [
+    "FlapsDown_ne",
+    "PropSpin_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 253111,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/aircraft-crop-duster.side.64.png",
+   "mask": "masks/animations/aircraft-crop-duster.side.64.materials.png",
+   "json": "animations/aircraft-crop-duster.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left"
+   ],
+   "cell": [
+    662,
+    230
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 413681,
+   "pivotPx": [
+    331.3,
+    227.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/aircraft-crop-duster.side.32.png",
+   "mask": "masks/animations/aircraft-crop-duster.side.32.materials.png",
+   "json": "animations/aircraft-crop-duster.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "RudderTurn_right",
+    "ElevatorTilt_right",
+    "AileronsRoll_right",
+    "FlapsDown_right",
+    "PropSpin_right",
+    "Idle_left",
+    "RudderTurn_left",
+    "ElevatorTilt_left",
+    "AileronsRoll_left",
+    "FlapsDown_left",
+    "PropSpin_left"
+   ],
+   "cell": [
+    331,
+    115
+   ],
+   "columns": 5,
+   "rows": 10,
+   "cells": 48,
+   "bytes": 268777,
+   "pivotPx": [
+    165.6,
+    113.9
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.wreck.top.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.top.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 359678,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.wreck.top.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.top.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 247797,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.wreck.iso.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.iso.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 320548,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.wreck.iso.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.iso.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 249516,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.wreck.side.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.side.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    662,
+    230
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 41484,
+   "pivotPx": [
+    331.3,
+    227.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.wreck.side.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.wreck.side.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    331,
+    115
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 32382,
+   "pivotPx": [
+    165.6,
+    113.9
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.damaged.top.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.top.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    998,
+    998
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 425636,
+   "pivotPx": [
+    499.7,
+    499.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.damaged.top.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.top.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    499,
+    499
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 281734,
+   "pivotPx": [
+    249.9,
+    249.9
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.damaged.iso.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.iso.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    998,
+    530
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 335781,
+   "pivotPx": [
+    499.7,
+    378.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.damaged.iso.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.iso.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    499,
+    265
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 267355,
+   "pivotPx": [
+    249.9,
+    189.4
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/aircraft-crop-duster.damaged.side.64.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.side.64.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    662,
+    230
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 45552,
+   "pivotPx": [
+    331.3,
+    227.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/aircraft-crop-duster.damaged.side.32.png",
+   "mask": "masks/damaged/aircraft-crop-duster.damaged.side.32.materials.png",
+   "json": "damaged/aircraft-crop-duster.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    331,
+    115
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 34597,
+   "pivotPx": [
+    165.6,
+    113.9
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/aircraft-crop-duster.png",
+  "board": "previews/aircraft-crop-duster.board.png"
+ }
+}

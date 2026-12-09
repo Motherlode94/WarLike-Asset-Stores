@@ -1,0 +1,1610 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-aircraft-fighter-jet",
+ "name": "Avion de chasse",
+ "kind": "military-aircraft",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/military-aircraft/metadata.json",
+  "glb": "./assets/free/warlike/military-aircraft/fighter-jet.glb",
+  "sha256": "765fdb51f31c933241aacc6ef7a11d257e3e7a9cae183d6ac5c1ff76dd6034da",
+  "destroyed": "./assets/free/warlike/military-aircraft/damaged/fighter-jet.glb",
+  "destroyedSha256": "f53391d34d634d9afebcfaa3a735ae24684b44d2ab20e8b52a2ec22e9eb22a1d",
+  "damagedLight": "./assets/free/warlike/military-aircraft/damaged-light/fighter-jet.glb",
+  "damagedLightSha256": "a735c7cb56b4940c46d338bc59447c4daa3a69f1a1ed72cea2d71d90c6a43109"
+ },
+ "sizeMeters": {
+  "width": 10.68,
+  "height": 4.8,
+  "length": 15.82
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine flies the aircraft",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "note": "rts = master downscaled ×0.5; Engine imports the 32 px/m pages (≤ 1 MB)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/military-aircraft/metadata.json#palettes",
+  "names": [
+   "faction · RDC (Garde de Fluvia)",
+   "faction · France (Brigade Hexa)",
+   "faction · États-Unis (Coalition Atlas)",
+   "faction · Russie (Front Boréal)",
+   "faction · Chine (Armée du Jade)",
+   "faction · Ukraine (Garde des Steppes)",
+   "faction · Japon (Force Akatsu)",
+   "terrain · forêt",
+   "terrain · désert",
+   "terrain · urbain",
+   "terrain · hiver",
+   "état · usé",
+   "état · boue",
+   "teinte · noir",
+   "teinte · bleu"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "missile_l",
+    "missile_r",
+    "pilot",
+    "exhaust",
+    "muzzle"
+   ],
+   "clips": [
+    "Idle",
+    "CanopyOpen",
+    "GearUp",
+    "ElevatorsTilt"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "CanopyOpen": {
+   "duration": 1.4,
+   "loop": false,
+   "fps": 2.857,
+   "frames": 5,
+   "nodes": [
+    "Canopy"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "GearUp": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Gear_N",
+    "Gear_L",
+    "Gear_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "ElevatorsTilt": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Elevator_L",
+    "Elevator_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/fighter-jet.static.top.64.png",
+   "mask": "masks/top/fighter-jet.static.top.64.materials.png",
+   "json": "top/fighter-jet.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 514800,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/fighter-jet.static.iso.64.png",
+   "mask": "masks/iso/fighter-jet.static.iso.64.materials.png",
+   "json": "iso/fighter-jet.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    1068,
+    644
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 424457,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/fighter-jet.static.side.64.png",
+   "mask": "masks/side/fighter-jet.static.side.64.materials.png",
+   "json": "side/fighter-jet.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    1068,
+    312
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 51055,
+   "pivotPx": [
+    534.8,
+    309.3
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/fighter-jet.static.top.32.p1.png",
+   "mask": "masks/top/fighter-jet.static.top.32.p1.materials.png",
+   "json": "top/fighter-jet.static.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 188629,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/fighter-jet.static.top.32.p2.png",
+   "mask": "masks/top/fighter-jet.static.top.32.p2.materials.png",
+   "json": "top/fighter-jet.static.top.32.p2.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 188946,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/fighter-jet.static.iso.32.png",
+   "mask": "masks/iso/fighter-jet.static.iso.32.materials.png",
+   "json": "iso/fighter-jet.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    534,
+    322
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 326078,
+   "pivotPx": [
+    266.6,
+    242.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/fighter-jet.static.side.32.png",
+   "mask": "masks/side/fighter-jet.static.side.32.materials.png",
+   "json": "side/fighter-jet.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    534,
+    156
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 45998,
+   "pivotPx": [
+    267.4,
+    154.6
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p1.png",
+   "mask": "masks/animations/fighter-jet.top.64.p1.materials.png",
+   "json": "animations/fighter-jet.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CanopyOpen_e",
+    "GearUp_e",
+    "ElevatorsTilt_e"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 216588,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p2.png",
+   "mask": "masks/animations/fighter-jet.top.64.p2.materials.png",
+   "json": "animations/fighter-jet.top.64.p2.sprites.json",
+   "clips": [
+    "Idle_se",
+    "CanopyOpen_se",
+    "GearUp_se",
+    "ElevatorsTilt_se"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 349149,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p3.png",
+   "mask": "masks/animations/fighter-jet.top.64.p3.materials.png",
+   "json": "animations/fighter-jet.top.64.p3.sprites.json",
+   "clips": [
+    "Idle_s",
+    "CanopyOpen_s",
+    "GearUp_s",
+    "ElevatorsTilt_s"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 234075,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p4.png",
+   "mask": "masks/animations/fighter-jet.top.64.p4.materials.png",
+   "json": "animations/fighter-jet.top.64.p4.sprites.json",
+   "clips": [
+    "Idle_sw",
+    "CanopyOpen_sw",
+    "GearUp_sw",
+    "ElevatorsTilt_sw"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 330194,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p5.png",
+   "mask": "masks/animations/fighter-jet.top.64.p5.materials.png",
+   "json": "animations/fighter-jet.top.64.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "CanopyOpen_w",
+    "GearUp_w",
+    "ElevatorsTilt_w"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 215911,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p6.png",
+   "mask": "masks/animations/fighter-jet.top.64.p6.materials.png",
+   "json": "animations/fighter-jet.top.64.p6.sprites.json",
+   "clips": [
+    "Idle_nw",
+    "CanopyOpen_nw",
+    "GearUp_nw",
+    "ElevatorsTilt_nw"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 349134,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p7.png",
+   "mask": "masks/animations/fighter-jet.top.64.p7.materials.png",
+   "json": "animations/fighter-jet.top.64.p7.sprites.json",
+   "clips": [
+    "Idle_n",
+    "CanopyOpen_n",
+    "GearUp_n",
+    "ElevatorsTilt_n"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 231759,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.top.64.p8.png",
+   "mask": "masks/animations/fighter-jet.top.64.p8.materials.png",
+   "json": "animations/fighter-jet.top.64.p8.sprites.json",
+   "clips": [
+    "Idle_ne",
+    "CanopyOpen_ne",
+    "GearUp_ne",
+    "ElevatorsTilt_ne"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 330654,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p1.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p1.materials.png",
+   "json": "animations/fighter-jet.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CanopyOpen_e",
+    "GearUp_e",
+    "ElevatorsTilt_e",
+    "Idle_se",
+    "CanopyOpen_se"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 470195,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p2.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p2.materials.png",
+   "json": "animations/fighter-jet.iso.64.p2.sprites.json",
+   "clips": [
+    "GearUp_se",
+    "ElevatorsTilt_se",
+    "Idle_s",
+    "CanopyOpen_s",
+    "GearUp_s"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 465199,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p3.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p3.materials.png",
+   "json": "animations/fighter-jet.iso.64.p3.sprites.json",
+   "clips": [
+    "ElevatorsTilt_s",
+    "Idle_sw",
+    "CanopyOpen_sw",
+    "GearUp_sw",
+    "ElevatorsTilt_sw"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 512088,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p4.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p4.materials.png",
+   "json": "animations/fighter-jet.iso.64.p4.sprites.json",
+   "clips": [
+    "Idle_w",
+    "CanopyOpen_w",
+    "GearUp_w",
+    "ElevatorsTilt_w",
+    "Idle_nw",
+    "CanopyOpen_nw"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 472146,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p5.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p5.materials.png",
+   "json": "animations/fighter-jet.iso.64.p5.sprites.json",
+   "clips": [
+    "GearUp_nw",
+    "ElevatorsTilt_nw",
+    "Idle_n",
+    "CanopyOpen_n",
+    "GearUp_n"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 17,
+   "bytes": 432429,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.iso.64.p6.png",
+   "mask": "masks/animations/fighter-jet.iso.64.p6.materials.png",
+   "json": "animations/fighter-jet.iso.64.p6.sprites.json",
+   "clips": [
+    "ElevatorsTilt_n",
+    "Idle_ne",
+    "CanopyOpen_ne",
+    "GearUp_ne",
+    "ElevatorsTilt_ne"
+   ],
+   "cell": [
+    1068,
+    646
+   ],
+   "columns": 3,
+   "rows": 6,
+   "cells": 18,
+   "bytes": 498716,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/fighter-jet.side.64.png",
+   "mask": "masks/animations/fighter-jet.side.64.materials.png",
+   "json": "animations/fighter-jet.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "CanopyOpen_right",
+    "GearUp_right",
+    "ElevatorsTilt_right",
+    "Idle_left",
+    "CanopyOpen_left",
+    "GearUp_left",
+    "ElevatorsTilt_left"
+   ],
+   "cell": [
+    1068,
+    312
+   ],
+   "columns": 3,
+   "rows": 9,
+   "cells": 26,
+   "bytes": 413603,
+   "pivotPx": [
+    534.8,
+    309.3
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p1.png",
+   "mask": "masks/animations/fighter-jet.top.32.p1.materials.png",
+   "json": "animations/fighter-jet.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CanopyOpen_e",
+    "GearUp_e",
+    "ElevatorsTilt_e",
+    "Idle_se"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 10,
+   "bytes": 234406,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p2.png",
+   "mask": "masks/animations/fighter-jet.top.32.p2.materials.png",
+   "json": "animations/fighter-jet.top.32.p2.sprites.json",
+   "clips": [
+    "CanopyOpen_se",
+    "GearUp_se",
+    "ElevatorsTilt_se",
+    "Idle_s",
+    "CanopyOpen_s"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 332721,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p3.png",
+   "mask": "masks/animations/fighter-jet.top.32.p3.materials.png",
+   "json": "animations/fighter-jet.top.32.p3.sprites.json",
+   "clips": [
+    "GearUp_s",
+    "ElevatorsTilt_s",
+    "Idle_sw",
+    "CanopyOpen_sw",
+    "GearUp_sw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 10,
+   "bytes": 244092,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p4.png",
+   "mask": "masks/animations/fighter-jet.top.32.p4.materials.png",
+   "json": "animations/fighter-jet.top.32.p4.sprites.json",
+   "clips": [
+    "ElevatorsTilt_sw",
+    "Idle_w",
+    "CanopyOpen_w"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 3,
+   "cells": 10,
+   "bytes": 242956,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p5.png",
+   "mask": "masks/animations/fighter-jet.top.32.p5.materials.png",
+   "json": "animations/fighter-jet.top.32.p5.sprites.json",
+   "clips": [
+    "GearUp_w",
+    "ElevatorsTilt_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 2,
+   "cells": 6,
+   "bytes": 164798,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p6.png",
+   "mask": "masks/animations/fighter-jet.top.32.p6.materials.png",
+   "json": "animations/fighter-jet.top.32.p6.sprites.json",
+   "clips": [
+    "CanopyOpen_nw",
+    "GearUp_nw",
+    "ElevatorsTilt_nw",
+    "Idle_n",
+    "CanopyOpen_n"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 334530,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.top.32.p7.png",
+   "mask": "masks/animations/fighter-jet.top.32.p7.materials.png",
+   "json": "animations/fighter-jet.top.32.p7.sprites.json",
+   "clips": [
+    "GearUp_n",
+    "ElevatorsTilt_n",
+    "Idle_ne",
+    "CanopyOpen_ne",
+    "GearUp_ne",
+    "ElevatorsTilt_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 14,
+   "bytes": 334598,
+   "pivotPx": [
+    266.61,
+    266.61
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p1.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p1.materials.png",
+   "json": "animations/fighter-jet.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "CanopyOpen_e",
+    "GearUp_e",
+    "ElevatorsTilt_e",
+    "Idle_se",
+    "CanopyOpen_se"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 4,
+   "rows": 5,
+   "cells": 18,
+   "bytes": 320032,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p2.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p2.materials.png",
+   "json": "animations/fighter-jet.iso.32.p2.sprites.json",
+   "clips": [
+    "GearUp_se",
+    "ElevatorsTilt_se",
+    "Idle_s"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 220661,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p3.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p3.materials.png",
+   "json": "animations/fighter-jet.iso.32.p3.sprites.json",
+   "clips": [
+    "CanopyOpen_s",
+    "GearUp_s",
+    "ElevatorsTilt_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 271350,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p4.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p4.materials.png",
+   "json": "animations/fighter-jet.iso.32.p4.sprites.json",
+   "clips": [
+    "CanopyOpen_sw",
+    "GearUp_sw",
+    "ElevatorsTilt_sw"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 276496,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p5.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p5.materials.png",
+   "json": "animations/fighter-jet.iso.32.p5.sprites.json",
+   "clips": [
+    "Idle_w",
+    "CanopyOpen_w",
+    "GearUp_w"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 9,
+   "bytes": 139111,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p6.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p6.materials.png",
+   "json": "animations/fighter-jet.iso.32.p6.sprites.json",
+   "clips": [
+    "ElevatorsTilt_w",
+    "Idle_nw",
+    "CanopyOpen_nw"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 10,
+   "bytes": 237372,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p7.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p7.materials.png",
+   "json": "animations/fighter-jet.iso.32.p7.sprites.json",
+   "clips": [
+    "GearUp_nw",
+    "ElevatorsTilt_nw",
+    "Idle_n",
+    "CanopyOpen_n"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 14,
+   "bytes": 251416,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.iso.32.p8.png",
+   "mask": "masks/animations/fighter-jet.iso.32.p8.materials.png",
+   "json": "animations/fighter-jet.iso.32.p8.sprites.json",
+   "clips": [
+    "GearUp_n",
+    "ElevatorsTilt_n",
+    "Idle_ne",
+    "CanopyOpen_ne",
+    "GearUp_ne",
+    "ElevatorsTilt_ne"
+   ],
+   "cell": [
+    534,
+    323
+   ],
+   "columns": 4,
+   "rows": 6,
+   "cells": 21,
+   "bytes": 334818,
+   "pivotPx": [
+    266.61,
+    241.99
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/fighter-jet.side.32.png",
+   "mask": "masks/animations/fighter-jet.side.32.materials.png",
+   "json": "animations/fighter-jet.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "CanopyOpen_right",
+    "GearUp_right",
+    "ElevatorsTilt_right",
+    "Idle_left",
+    "CanopyOpen_left",
+    "GearUp_left",
+    "ElevatorsTilt_left"
+   ],
+   "cell": [
+    534,
+    156
+   ],
+   "columns": 3,
+   "rows": 9,
+   "cells": 26,
+   "bytes": 315483,
+   "pivotPx": [
+    267.4,
+    154.6
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.wreck.top.64.png",
+   "mask": "masks/damaged/fighter-jet.wreck.top.64.materials.png",
+   "json": "damaged/fighter-jet.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 426141,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.wreck.iso.64.png",
+   "mask": "masks/damaged/fighter-jet.wreck.iso.64.materials.png",
+   "json": "damaged/fighter-jet.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    1068,
+    644
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 380516,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.wreck.side.64.png",
+   "mask": "masks/damaged/fighter-jet.wreck.side.64.materials.png",
+   "json": "damaged/fighter-jet.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    1068,
+    312
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 45174,
+   "pivotPx": [
+    534.8,
+    309.3
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.wreck.top.32.png",
+   "mask": "masks/damaged/fighter-jet.wreck.top.32.materials.png",
+   "json": "damaged/fighter-jet.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 330636,
+   "pivotPx": [
+    266.6,
+    266.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.wreck.iso.32.png",
+   "mask": "masks/damaged/fighter-jet.wreck.iso.32.materials.png",
+   "json": "damaged/fighter-jet.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    534,
+    322
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 290329,
+   "pivotPx": [
+    266.6,
+    242.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.wreck.side.32.png",
+   "mask": "masks/damaged/fighter-jet.wreck.side.32.materials.png",
+   "json": "damaged/fighter-jet.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    534,
+    156
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 40952,
+   "pivotPx": [
+    267.4,
+    154.6
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/fighter-jet.png",
+  "board": "previews/fighter-jet.board.png"
+ },
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.top.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1068,
+    1068
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 511489,
+   "pivotPx": [
+    533.2,
+    533.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.top.32.p1.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.32.p1.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.32.p1.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 184793,
+   "pivotPx": [
+    266.6,
+    266.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.top.32.p2.png",
+   "mask": "masks/damaged/fighter-jet.damaged.top.32.p2.materials.png",
+   "json": "damaged/fighter-jet.damaged.top.32.p2.sprites.json",
+   "clips": [
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    534
+   ],
+   "columns": 2,
+   "rows": 2,
+   "cells": 4,
+   "bytes": 185245,
+   "pivotPx": [
+    266.6,
+    266.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.iso.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.iso.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    1068,
+    644
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 423695,
+   "pivotPx": [
+    533.2,
+    484.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.iso.32.png",
+   "mask": "masks/damaged/fighter-jet.damaged.iso.32.materials.png",
+   "json": "damaged/fighter-jet.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    534,
+    322
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 312215,
+   "pivotPx": [
+    266.6,
+    242.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/fighter-jet.damaged.side.64.png",
+   "mask": "masks/damaged/fighter-jet.damaged.side.64.materials.png",
+   "json": "damaged/fighter-jet.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    1068,
+    312
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 50398,
+   "pivotPx": [
+    534.8,
+    309.3
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/fighter-jet.damaged.side.32.png",
+   "mask": "masks/damaged/fighter-jet.damaged.side.32.materials.png",
+   "json": "damaged/fighter-jet.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    534,
+    156
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 43534,
+   "pivotPx": [
+    267.4,
+    154.6
+   ]
+  }
+ ]
+}

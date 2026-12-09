@@ -45,8 +45,9 @@ COLLECTION = {
     "airport": ("Aéroport", ["aeroport", "civil"]),
     "racing-vehicles": ("Véhicules de course", ["course", "voiture", "racing"]),
     "weapons": ("Armes", ["arme", "weapon"]),
+    "military": ("Soldats", ["soldat", "infanterie"]),
 }
-CATEGORY = {"weapons": ("Weapons", "arme"), "military-structures": ("Buildings", "structure"), "airport": ("Buildings", "aeroport")}
+CATEGORY = {"military": ("Characters", "soldat"), "weapons": ("Weapons", "arme"), "military-structures": ("Buildings", "structure"), "airport": ("Buildings", "aeroport")}
 FAMILY = [("helicopter", "Hélicoptères"), ("jet", "Avions"), ("plane", "Avions"), ("robot", "Robots"), ("ugv", "Robots"), ("usv", "Drones"),
           ("drone", "Drones"), ("copter", "Drones"), ("fpv", "Drones"), ("loitering", "Drones"), ("vtol", "Drones"), ("submarine", "Sous-marins"),
           ("boat", "Bateaux"), ("machine-pistol", "Pistolets-mitrailleurs"), ("smg", "Pistolets-mitrailleurs"), ("pistol", "Armes de poing"), ("revolver", "Armes de poing"), ("rifle", "Fusils"), ("carbine", "Fusils"), ("shotgun", "Fusils à pompe"), ("machine-gun", "Mitrailleuses"), ("launcher", "Lance-roquettes et lance-grenades"), ("grenade", "Grenades"), ("knife", "Armes blanches"), ("bayonet", "Armes blanches"), ("machete", "Armes blanches"), ("kart", "Karts"), ("formula", "Monoplaces"), ("buggy", "Tout-terrain"), ("truck", "Tout-terrain"), ("rib", "Bateaux"), ("craft", "Bateaux"), ("corvette", "Navires"), ("car", "Voitures")]
@@ -228,6 +229,8 @@ def variant_safe(base, key, rec):
 
 
 def family_of(m, coll):
+    if coll == "military":  # soldiers: special forces apart, the others by faction
+        return "Forces spéciales" if m["id"].rsplit("-", 1)[-1] in ("commando", "sniper", "recon", "breacher", "freefall", "jtac") else "Infanterie"
     text = (m.get("role", "") + " " + m["id"]).lower()
     f = next((f for k, f in FAMILY if k in text), COLLECTION.get(coll, ("Véhicules",))[0])
     return "Voitures de course" if coll == "racing-vehicles" and f in ("Voitures", "Véhicules de course") else f
@@ -265,7 +268,10 @@ def catalogue(coll):
         keys.append(key)
         ppm = rec["pixelsPerMeter"]["rts"]
         mats = {x["name"]: x["color"] for x in m.get("materials", [])}
-        slots = [{"channel": ch, "id": sid, "label": lab, "default": mats[n]} for ch, n, sid, lab in SLOTS if n in mats]
+        rec_names = [r for r in (md.get("recolourable") or []) if isinstance(r, str)]
+        slot_def = SLOTS if not rec_names or rec_names[:3] == ["Paint1", "Paint2", "Paint3"] else \
+            [(ch, n, n.lower(), f"Camouflage {i + 1}") for i, (ch, n) in enumerate(zip("rgb", rec_names[:3]))]
+        slots = [{"channel": ch, "id": sid, "label": lab, "default": mats[n]} for ch, n, sid, lab in slot_def if n in mats]
         category, noun = CATEGORY.get(coll, ("Vehicles", "vehicule"))
         common = {"category": category, "pack": pack, "packName": pack_name, "game": game, "family": family_of(m, coll), "genres": genres,
                   "sourceType": "png", "license": "CC0-1.0", "author": "WarLike Originals", "sourceUrl": "https://github.com/Motherlode94/WarLike-Asset-Stores",
@@ -335,7 +341,7 @@ def catalogue(coll):
                 n = len(pages("atlases", "base"))
                 eid = f"free-wlo2d-{cid}-{key}-{view}" + (f"-p{i + 1}" if n > 1 else "")
                 nm = f"{rec['name']} · {vlabel}" + (f" ({i + 1}/{n})" if n > 1 else "")
-                a, d, grid, clips = entry(e, eid, nm, "vehicle", {})
+                a, d, grid, clips = entry(e, eid, nm, {"Vehicles": "vehicle", "Characters": "unit", "Weapons": "weapon", "Buildings": "building"}.get(category, "prop"), {})
                 sheet(a, d, grid, clips, e, nm)
                 a["static"] = [{"json": rel(os.path.join(base, s["json"])), "png": rel(os.path.join(base, s["atlas"]))} for s in pages("static", "static")]
                 a["master"] = [{"json": rel(os.path.join(base, s["json"])), "png": rel(os.path.join(base, s["atlas"]))}

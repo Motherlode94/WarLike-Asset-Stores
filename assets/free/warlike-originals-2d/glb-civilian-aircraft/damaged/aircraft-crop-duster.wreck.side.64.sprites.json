@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-crop-duster.wreck.side.64.png",
+ "cell": {
+  "width": 662,
+  "height": 230
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50042,
+  "y": 0.9903
+ },
+ "warlikeOriginals": {
+  "id": "warlike-civil-aircraft-crop-duster.destroyed.side.64",
+  "model": "warlike-civil-aircraft-crop-duster",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "b568291ef48c3b2a93570c9cb33c2f08c2984095b7b7cfcf7adfedb94fbaa385",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50042,
+   "y": 0.9903
+  },
+  "pivotPx": [
+   331.28,
+   227.77
+  ],
+  "materials": {
+   "mask": "../masks/damaged/aircraft-crop-duster.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

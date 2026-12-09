@@ -1,0 +1,131 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-utility-helicopter.rotor.side.32.png",
+ "cell": {
+  "width": 366,
+  "height": 16
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_right",
+    "fps": 16.0,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "RotorSpin_left",
+    "fps": 16.0,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 4,
+     "sequence": [
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49984,
+  "y": 0.51938
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-civilian-aircraft-aircraft-utility-helicopter-rotor-side",
+  "model": "warlike-civil-aircraft-utility-helicopter",
+  "layer": "rotor",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "3c04c5823d3b62e86b537404c394b7f54864b8c0a898e93048e596a0200590aa",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49984,
+   "y": 0.51938
+  },
+  "pivotPx": [
+   182.94,
+   8.31
+  ],
+  "materials": {
+   "mask": "../masks/animations/aircraft-utility-helicopter.rotor.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-civil-aircraft-utility-helicopter.rotor.side.32"
+ }
+}

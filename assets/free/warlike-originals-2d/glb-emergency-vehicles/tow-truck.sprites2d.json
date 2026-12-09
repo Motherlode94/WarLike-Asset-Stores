@@ -1,0 +1,1576 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-emergency-tow-truck",
+ "name": "Dépanneuse",
+ "kind": "emergency-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/emergency-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/emergency-vehicles/tow-truck.glb",
+  "sha256": "75fb3f36b8cfc12796c6ab74ee71eeeeed76f7484eac40903cca772044cabb1b",
+  "destroyed": "./assets/free/warlike/emergency-vehicles/damaged/tow-truck.glb",
+  "destroyedSha256": "b37af5f1998e57a6f30a6f3f60fbe8b7c76d6f125085330d5162e8ddbd40835a",
+  "damagedLight": "./assets/free/warlike/emergency-vehicles/damaged-light/tow-truck.glb",
+  "damagedLightSha256": "b2e2026f109cee8a13c758dded92318f6abb0849008e28d98591fc58a7f00e0e"
+ },
+ "sizeMeters": {
+  "width": 2.918,
+  "height": 3.072,
+  "length": 8.725
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle, lights its beacons and sounds its siren",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/emergency-vehicles/metadata.json#palettes",
+  "names": [
+   "service · noir et blanc",
+   "service · bleu",
+   "service · blanc et bleu",
+   "service · rouge",
+   "service · jaune citron",
+   "service · blanc et orange",
+   "service · blanc et rouge",
+   "service · vert",
+   "service · jaune",
+   "service · gris"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "beacon_l",
+    "beacon_r",
+    "siren",
+    "hook",
+    "lift",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "BoomRaise",
+    "LiftLower",
+    "BeaconSpin"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BoomRaise": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Boom",
+    "Hook"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "LiftLower": {
+   "duration": 2,
+   "loop": false,
+   "fps": 2.0,
+   "frames": 5,
+   "nodes": [
+    "Lift"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "BeaconSpin": {
+   "duration": 0.9,
+   "loop": true,
+   "fps": 8.889,
+   "frames": 8,
+   "nodes": [
+    "Beacon"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/tow-truck.static.top.64.png",
+   "mask": "masks/top/tow-truck.static.top.64.materials.png",
+   "json": "top/tow-truck.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    652,
+    652
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 144851,
+   "pivotPx": [
+    325.2,
+    325.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/tow-truck.static.top.32.png",
+   "mask": "masks/top/tow-truck.static.top.32.materials.png",
+   "json": "top/tow-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    326,
+    326
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 124917,
+   "pivotPx": [
+    162.6,
+    162.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/tow-truck.static.iso.64.png",
+   "mask": "masks/iso/tow-truck.static.iso.64.materials.png",
+   "json": "iso/tow-truck.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    652,
+    406
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 184420,
+   "pivotPx": [
+    325.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/tow-truck.static.iso.32.png",
+   "mask": "masks/iso/tow-truck.static.iso.32.materials.png",
+   "json": "iso/tow-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    326,
+    203
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 148714,
+   "pivotPx": [
+    162.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/tow-truck.static.side.64.png",
+   "mask": "masks/side/tow-truck.static.side.64.materials.png",
+   "json": "side/tow-truck.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    650,
+    202
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 28905,
+   "pivotPx": [
+    325.0,
+    198.8
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/tow-truck.static.side.32.png",
+   "mask": "masks/side/tow-truck.static.side.32.materials.png",
+   "json": "side/tow-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    325,
+    101
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 25959,
+   "pivotPx": [
+    162.5,
+    99.4
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p1.png",
+   "mask": "masks/animations/tow-truck.top.64.p1.materials.png",
+   "json": "animations/tow-truck.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "BoomRaise_e",
+    "LiftLower_e",
+    "BeaconSpin_e",
+    "Idle_se"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 176920,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p2.png",
+   "mask": "masks/animations/tow-truck.top.64.p2.materials.png",
+   "json": "animations/tow-truck.top.64.p2.sprites.json",
+   "clips": [
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "BoomRaise_se",
+    "LiftLower_se",
+    "BeaconSpin_se",
+    "Idle_s"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 259614,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p3.png",
+   "mask": "masks/animations/tow-truck.top.64.p3.materials.png",
+   "json": "animations/tow-truck.top.64.p3.sprites.json",
+   "clips": [
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "BoomRaise_s",
+    "LiftLower_s",
+    "BeaconSpin_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 178348,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p4.png",
+   "mask": "masks/animations/tow-truck.top.64.p4.materials.png",
+   "json": "animations/tow-truck.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "BoomRaise_sw",
+    "LiftLower_sw",
+    "BeaconSpin_sw",
+    "Idle_w"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 250330,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p5.png",
+   "mask": "masks/animations/tow-truck.top.64.p5.materials.png",
+   "json": "animations/tow-truck.top.64.p5.sprites.json",
+   "clips": [
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "BoomRaise_w",
+    "LiftLower_w",
+    "BeaconSpin_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 177394,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p6.png",
+   "mask": "masks/animations/tow-truck.top.64.p6.materials.png",
+   "json": "animations/tow-truck.top.64.p6.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "BoomRaise_nw",
+    "LiftLower_nw",
+    "BeaconSpin_nw",
+    "Idle_n"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 251106,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p7.png",
+   "mask": "masks/animations/tow-truck.top.64.p7.materials.png",
+   "json": "animations/tow-truck.top.64.p7.sprites.json",
+   "clips": [
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "BoomRaise_n",
+    "LiftLower_n",
+    "BeaconSpin_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 24,
+   "bytes": 179563,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.top.64.p8.png",
+   "mask": "masks/animations/tow-truck.top.64.p8.materials.png",
+   "json": "animations/tow-truck.top.64.p8.sprites.json",
+   "clips": [
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "BoomRaise_ne",
+    "LiftLower_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    716,
+    716
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 23,
+   "bytes": 239237,
+   "pivotPx": [
+    357.2,
+    357.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.top.32.p1.png",
+   "mask": "masks/animations/tow-truck.top.32.p1.materials.png",
+   "json": "animations/tow-truck.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "BoomRaise_e",
+    "LiftLower_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "BoomRaise_se",
+    "LiftLower_se",
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 58,
+   "bytes": 284195,
+   "pivotPx": [
+    178.6,
+    178.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.top.32.p2.png",
+   "mask": "masks/animations/tow-truck.top.32.p2.materials.png",
+   "json": "animations/tow-truck.top.32.p2.sprites.json",
+   "clips": [
+    "BoomRaise_s",
+    "LiftLower_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "BoomRaise_sw",
+    "LiftLower_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "BoomRaise_w",
+    "LiftLower_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 8,
+   "rows": 8,
+   "cells": 62,
+   "bytes": 299690,
+   "pivotPx": [
+    178.6,
+    178.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.top.32.p3.png",
+   "mask": "masks/animations/tow-truck.top.32.p3.materials.png",
+   "json": "animations/tow-truck.top.32.p3.sprites.json",
+   "clips": [
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "BoomRaise_nw",
+    "LiftLower_nw",
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "BoomRaise_n",
+    "LiftLower_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "BoomRaise_ne",
+    "LiftLower_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    358,
+    358
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 66,
+   "bytes": 339093,
+   "pivotPx": [
+    178.6,
+    178.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.iso.64.p1.png",
+   "mask": "masks/animations/tow-truck.iso.64.p1.materials.png",
+   "json": "animations/tow-truck.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "BoomRaise_e",
+    "LiftLower_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "BoomRaise_se",
+    "LiftLower_se"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 44,
+   "bytes": 513920,
+   "pivotPx": [
+    357.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.iso.64.p2.png",
+   "mask": "masks/animations/tow-truck.iso.64.p2.materials.png",
+   "json": "animations/tow-truck.iso.64.p2.sprites.json",
+   "clips": [
+    "BeaconSpin_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "BoomRaise_s",
+    "LiftLower_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "BoomRaise_sw"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 43,
+   "bytes": 370010,
+   "pivotPx": [
+    357.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.iso.64.p3.png",
+   "mask": "masks/animations/tow-truck.iso.64.p3.materials.png",
+   "json": "animations/tow-truck.iso.64.p3.sprites.json",
+   "clips": [
+    "LiftLower_sw",
+    "BeaconSpin_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "BoomRaise_w",
+    "LiftLower_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 43,
+   "bytes": 465390,
+   "pivotPx": [
+    357.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.iso.64.p4.png",
+   "mask": "masks/animations/tow-truck.iso.64.p4.materials.png",
+   "json": "animations/tow-truck.iso.64.p4.sprites.json",
+   "clips": [
+    "BoomRaise_nw",
+    "LiftLower_nw",
+    "BeaconSpin_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "BoomRaise_n",
+    "LiftLower_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 5,
+   "rows": 9,
+   "cells": 44,
+   "bytes": 379720,
+   "pivotPx": [
+    357.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.iso.64.p5.png",
+   "mask": "masks/animations/tow-truck.iso.64.p5.materials.png",
+   "json": "animations/tow-truck.iso.64.p5.sprites.json",
+   "clips": [
+    "DoorsOpen_ne",
+    "BoomRaise_ne",
+    "LiftLower_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    716,
+    446
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 214905,
+   "pivotPx": [
+    357.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.iso.32.p1.png",
+   "mask": "masks/animations/tow-truck.iso.32.p1.materials.png",
+   "json": "animations/tow-truck.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "BoomRaise_e",
+    "LiftLower_e",
+    "BeaconSpin_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "BoomRaise_se",
+    "LiftLower_se",
+    "BeaconSpin_se"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 346538,
+   "pivotPx": [
+    178.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.iso.32.p2.png",
+   "mask": "masks/animations/tow-truck.iso.32.p2.materials.png",
+   "json": "animations/tow-truck.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "BoomRaise_s",
+    "LiftLower_s",
+    "BeaconSpin_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "BoomRaise_sw",
+    "LiftLower_sw",
+    "BeaconSpin_sw"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 268478,
+   "pivotPx": [
+    178.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.iso.32.p3.png",
+   "mask": "masks/animations/tow-truck.iso.32.p3.materials.png",
+   "json": "animations/tow-truck.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "BoomRaise_w",
+    "LiftLower_w",
+    "BeaconSpin_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "BoomRaise_nw",
+    "LiftLower_nw",
+    "BeaconSpin_nw"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 47,
+   "bytes": 332762,
+   "pivotPx": [
+    178.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.iso.32.p4.png",
+   "mask": "masks/animations/tow-truck.iso.32.p4.materials.png",
+   "json": "animations/tow-truck.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "BoomRaise_n",
+    "LiftLower_n",
+    "BeaconSpin_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "BoomRaise_ne",
+    "LiftLower_ne",
+    "BeaconSpin_ne"
+   ],
+   "cell": [
+    358,
+    223
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 46,
+   "bytes": 290687,
+   "pivotPx": [
+    178.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/tow-truck.side.64.png",
+   "mask": "masks/animations/tow-truck.side.64.materials.png",
+   "json": "animations/tow-truck.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "BoomRaise_right",
+    "LiftLower_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "BoomRaise_left",
+    "LiftLower_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    714,
+    202
+   ],
+   "columns": 4,
+   "rows": 12,
+   "cells": 46,
+   "bytes": 330263,
+   "pivotPx": [
+    357.0,
+    198.8
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/tow-truck.side.32.png",
+   "mask": "masks/animations/tow-truck.side.32.materials.png",
+   "json": "animations/tow-truck.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "BoomRaise_right",
+    "LiftLower_right",
+    "BeaconSpin_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "BoomRaise_left",
+    "LiftLower_left",
+    "BeaconSpin_left"
+   ],
+   "cell": [
+    357,
+    101
+   ],
+   "columns": 4,
+   "rows": 12,
+   "cells": 46,
+   "bytes": 257092,
+   "pivotPx": [
+    178.5,
+    99.4
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.wreck.top.64.png",
+   "mask": "masks/damaged/tow-truck.wreck.top.64.materials.png",
+   "json": "damaged/tow-truck.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    652,
+    652
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 101348,
+   "pivotPx": [
+    325.2,
+    325.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.wreck.top.32.png",
+   "mask": "masks/damaged/tow-truck.wreck.top.32.materials.png",
+   "json": "damaged/tow-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    326,
+    326
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 90264,
+   "pivotPx": [
+    162.6,
+    162.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.wreck.iso.64.png",
+   "mask": "masks/damaged/tow-truck.wreck.iso.64.materials.png",
+   "json": "damaged/tow-truck.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    652,
+    406
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 142157,
+   "pivotPx": [
+    325.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/tow-truck.wreck.iso.32.materials.png",
+   "json": "damaged/tow-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    326,
+    203
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 113533,
+   "pivotPx": [
+    162.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.wreck.side.64.png",
+   "mask": "masks/damaged/tow-truck.wreck.side.64.materials.png",
+   "json": "damaged/tow-truck.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    650,
+    202
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 21328,
+   "pivotPx": [
+    325.0,
+    198.8
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.wreck.side.32.png",
+   "mask": "masks/damaged/tow-truck.wreck.side.32.materials.png",
+   "json": "damaged/tow-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    325,
+    101
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19434,
+   "pivotPx": [
+    162.5,
+    99.4
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.damaged.top.64.png",
+   "mask": "masks/damaged/tow-truck.damaged.top.64.materials.png",
+   "json": "damaged/tow-truck.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    652,
+    652
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 139781,
+   "pivotPx": [
+    325.2,
+    325.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.damaged.top.32.png",
+   "mask": "masks/damaged/tow-truck.damaged.top.32.materials.png",
+   "json": "damaged/tow-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    326,
+    326
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 122101,
+   "pivotPx": [
+    162.6,
+    162.6
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.damaged.iso.64.png",
+   "mask": "masks/damaged/tow-truck.damaged.iso.64.materials.png",
+   "json": "damaged/tow-truck.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    652,
+    406
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 176339,
+   "pivotPx": [
+    325.2,
+    274.2
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/tow-truck.damaged.iso.32.materials.png",
+   "json": "damaged/tow-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    326,
+    203
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 146125,
+   "pivotPx": [
+    162.6,
+    137.1
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/tow-truck.damaged.side.64.png",
+   "mask": "masks/damaged/tow-truck.damaged.side.64.materials.png",
+   "json": "damaged/tow-truck.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    650,
+    202
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 27996,
+   "pivotPx": [
+    325.0,
+    198.8
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/tow-truck.damaged.side.32.png",
+   "mask": "masks/damaged/tow-truck.damaged.side.32.materials.png",
+   "json": "damaged/tow-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    325,
+    101
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 25974,
+   "pivotPx": [
+    162.5,
+    99.4
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/tow-truck.png",
+  "board": "previews/tow-truck.board.png"
+ }
+}

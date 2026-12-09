@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "gt-coupe.damaged.side.32.png",
+ "cell": {
+  "width": 167,
+  "height": 47
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50108,
+  "y": 0.96787
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-racing-vehicles-gt-coupe-side-endommage",
+  "model": "warlike-racing-gt-coupe",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "609c1cf4c10b8a1608e3b6623b885cef0100ba390b72ed2bdf874f773d4b8787",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50108,
+   "y": 0.96787
+  },
+  "pivotPx": [
+   83.68,
+   45.49
+  ],
+  "materials": {
+   "mask": "../masks/damaged/gt-coupe.damaged.side.32.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-racing-gt-coupe.damagedlight.side.32"
+ }
+}
