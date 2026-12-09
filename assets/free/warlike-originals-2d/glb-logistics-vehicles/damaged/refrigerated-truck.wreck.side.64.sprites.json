@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "refrigerated-truck.wreck.side.64.png",
+ "cell": {
+  "width": 554,
+  "height": 244
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49957,
+  "y": 0.98943
+ },
+ "warlikeOriginals": {
+  "id": "warlike-logistics-refrigerated-truck.destroyed.side.64",
+  "model": "warlike-logistics-refrigerated-truck",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "f64dc85c20136aa55f416a7a1d76eb78591c58bebc75b9380de6577dfa75129c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49957,
+   "y": 0.98943
+  },
+  "pivotPx": [
+   276.76,
+   241.42
+  ],
+  "materials": {
+   "mask": "../masks/damaged/refrigerated-truck.wreck.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}

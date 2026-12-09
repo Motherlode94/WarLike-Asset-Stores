@@ -1,0 +1,1413 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-logistics-box-truck",
+ "name": "Camion fourgon",
+ "kind": "logistics-vehicles",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/logistics-vehicles/metadata.json",
+  "glb": "./assets/free/warlike/logistics-vehicles/box-truck.glb",
+  "sha256": "59e53ddb4f1e2bffeb4af9dbceef8b55a6f8ce3bb17e304608b1338e64502fc3",
+  "destroyed": "./assets/free/warlike/logistics-vehicles/damaged/box-truck.glb",
+  "destroyedSha256": "1d612121041fec0c47c6762aec95d4557987d0411329689bcd2bec66775d4d18",
+  "damagedLight": "./assets/free/warlike/logistics-vehicles/damaged-light/box-truck.glb",
+  "damagedLightSha256": "3945324327fec77dd3a49114e7bd44ea424e2a8962ffd20302c5a2462025dc67"
+ },
+ "sizeMeters": {
+  "width": 2.966,
+  "height": 3.517,
+  "length": 7.635
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine drives the vehicle and couples tractors and trailers",
+ "pixelsPerMeter": {
+  "master": 64,
+  "rts": 32,
+  "supersample": 2,
+  "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/logistics-vehicles/metadata.json#palettes",
+  "names": [
+   "flotte · blanc",
+   "flotte · bleu",
+   "flotte · rouge",
+   "flotte · vert",
+   "flotte · jaune",
+   "flotte · orange",
+   "flotte · noir",
+   "flotte · gris",
+   "flotte · bordeaux",
+   "flotte · turquoise"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "light_l",
+    "light_r",
+    "driver",
+    "passenger",
+    "camera_cockpit",
+    "tow",
+    "cargo",
+    "exhaust"
+   ],
+   "clips": [
+    "Idle",
+    "Drive",
+    "Reverse",
+    "Steer",
+    "DoorsOpen",
+    "RearDoorsOpen",
+    "LiftgateDown"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Drive": {
+   "duration": 1,
+   "loop": true,
+   "fps": 8.0,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reverse": {
+   "duration": 1.4,
+   "loop": true,
+   "fps": 5.714,
+   "frames": 8,
+   "nodes": [
+    "Wheel_L1",
+    "Wheel_R1",
+    "Wheel_L2",
+    "Wheel_R2"
+   ],
+   "layers": [
+    "base"
+   ],
+   "derivedFrom": "Drive",
+   "order": "reversed"
+  },
+  "Steer": {
+   "duration": 3,
+   "loop": true,
+   "fps": 2.667,
+   "frames": 8,
+   "nodes": [
+    "Steer_L",
+    "Steer_R",
+    "SteeringWheel"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "DoorsOpen": {
+   "duration": 1,
+   "loop": false,
+   "fps": 4.0,
+   "frames": 5,
+   "nodes": [
+    "Door_L",
+    "Door_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "RearDoorsOpen": {
+   "duration": 1.2,
+   "loop": false,
+   "fps": 3.333,
+   "frames": 5,
+   "nodes": [
+    "RearDoor_L",
+    "RearDoor_R"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "LiftgateDown": {
+   "duration": 1.5,
+   "loop": false,
+   "fps": 2.667,
+   "frames": 5,
+   "nodes": [
+    "Liftgate"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "top/box-truck.static.top.64.png",
+   "mask": "masks/top/box-truck.static.top.64.materials.png",
+   "json": "top/box-truck.static.top.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    500,
+    500
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 120863,
+   "pivotPx": [
+    250.0,
+    250.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "top/box-truck.static.top.32.png",
+   "mask": "masks/top/box-truck.static.top.32.materials.png",
+   "json": "top/box-truck.static.top.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    250,
+    250
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 87794,
+   "pivotPx": [
+    125.0,
+    125.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "iso/box-truck.static.iso.64.png",
+   "mask": "masks/iso/box-truck.static.iso.64.materials.png",
+   "json": "iso/box-truck.static.iso.64.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    500,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 145916,
+   "pivotPx": [
+    250.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "iso/box-truck.static.iso.32.png",
+   "mask": "masks/iso/box-truck.static.iso.32.materials.png",
+   "json": "iso/box-truck.static.iso.32.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    250,
+    208
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 115668,
+   "pivotPx": [
+    125.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "side/box-truck.static.side.64.png",
+   "mask": "masks/side/box-truck.static.side.64.materials.png",
+   "json": "side/box-truck.static.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    502,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 22765,
+   "pivotPx": [
+    251.8,
+    228.7
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "side/box-truck.static.side.32.png",
+   "mask": "masks/side/box-truck.static.side.32.materials.png",
+   "json": "side/box-truck.static.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    251,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19745,
+   "pivotPx": [
+    125.9,
+    114.3
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.top.64.p1.png",
+   "mask": "masks/animations/box-truck.top.64.p1.materials.png",
+   "json": "animations/box-truck.top.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "LiftgateDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se"
+   ],
+   "cell": [
+    680,
+    680
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 272248,
+   "pivotPx": [
+    340.0,
+    340.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.top.64.p2.png",
+   "mask": "masks/animations/box-truck.top.64.p2.materials.png",
+   "json": "animations/box-truck.top.64.p2.sprites.json",
+   "clips": [
+    "LiftgateDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "LiftgateDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw"
+   ],
+   "cell": [
+    680,
+    680
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 33,
+   "bytes": 281561,
+   "pivotPx": [
+    340.0,
+    340.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.top.64.p3.png",
+   "mask": "masks/animations/box-truck.top.64.p3.materials.png",
+   "json": "animations/box-truck.top.64.p3.sprites.json",
+   "clips": [
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "LiftgateDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "LiftgateDown_w",
+    "Idle_nw"
+   ],
+   "cell": [
+    680,
+    680
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 299474,
+   "pivotPx": [
+    340.0,
+    340.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.top.64.p4.png",
+   "mask": "masks/animations/box-truck.top.64.p4.materials.png",
+   "json": "animations/box-truck.top.64.p4.sprites.json",
+   "clips": [
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "LiftgateDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n"
+   ],
+   "cell": [
+    680,
+    680
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 278954,
+   "pivotPx": [
+    340.0,
+    340.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.top.64.p5.png",
+   "mask": "masks/animations/box-truck.top.64.p5.materials.png",
+   "json": "animations/box-truck.top.64.p5.sprites.json",
+   "clips": [
+    "LiftgateDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "LiftgateDown_ne"
+   ],
+   "cell": [
+    680,
+    680
+   ],
+   "columns": 5,
+   "rows": 5,
+   "cells": 25,
+   "bytes": 213492,
+   "pivotPx": [
+    340.0,
+    340.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.top.32.p1.png",
+   "mask": "masks/animations/box-truck.top.32.p1.materials.png",
+   "json": "animations/box-truck.top.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "LiftgateDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "LiftgateDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "LiftgateDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw"
+   ],
+   "cell": [
+    340,
+    340
+   ],
+   "columns": 9,
+   "rows": 8,
+   "cells": 72,
+   "bytes": 282284,
+   "pivotPx": [
+    170.0,
+    170.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.top.32.p2.png",
+   "mask": "masks/animations/box-truck.top.32.p2.materials.png",
+   "json": "animations/box-truck.top.32.p2.sprites.json",
+   "clips": [
+    "RearDoorsOpen_sw",
+    "LiftgateDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "LiftgateDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "LiftgateDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "LiftgateDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne"
+   ],
+   "cell": [
+    340,
+    340
+   ],
+   "columns": 9,
+   "rows": 9,
+   "cells": 73,
+   "bytes": 307653,
+   "pivotPx": [
+    170.0,
+    170.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.top.32.p3.png",
+   "mask": "masks/animations/box-truck.top.32.p3.materials.png",
+   "json": "animations/box-truck.top.32.p3.sprites.json",
+   "clips": [
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "LiftgateDown_ne"
+   ],
+   "cell": [
+    340,
+    340
+   ],
+   "columns": 5,
+   "rows": 4,
+   "cells": 17,
+   "bytes": 102839,
+   "pivotPx": [
+    170.0,
+    170.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.iso.64.p1.png",
+   "mask": "masks/animations/box-truck.iso.64.p1.materials.png",
+   "json": "animations/box-truck.iso.64.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "LiftgateDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "LiftgateDown_se",
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "LiftgateDown_s",
+    "Idle_sw"
+   ],
+   "cell": [
+    680,
+    436
+   ],
+   "columns": 6,
+   "rows": 9,
+   "cells": 54,
+   "bytes": 459086,
+   "pivotPx": [
+    340.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.iso.64.p2.png",
+   "mask": "masks/animations/box-truck.iso.64.p2.materials.png",
+   "json": "animations/box-truck.iso.64.p2.sprites.json",
+   "clips": [
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "LiftgateDown_sw",
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "LiftgateDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw"
+   ],
+   "cell": [
+    680,
+    436
+   ],
+   "columns": 6,
+   "rows": 9,
+   "cells": 53,
+   "bytes": 465562,
+   "pivotPx": [
+    340.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.iso.64.p3.png",
+   "mask": "masks/animations/box-truck.iso.64.p3.materials.png",
+   "json": "animations/box-truck.iso.64.p3.sprites.json",
+   "clips": [
+    "RearDoorsOpen_nw",
+    "LiftgateDown_nw",
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "LiftgateDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "LiftgateDown_ne"
+   ],
+   "cell": [
+    680,
+    436
+   ],
+   "columns": 6,
+   "rows": 9,
+   "cells": 49,
+   "bytes": 425371,
+   "pivotPx": [
+    340.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.iso.32.p1.png",
+   "mask": "masks/animations/box-truck.iso.32.p1.materials.png",
+   "json": "animations/box-truck.iso.32.p1.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Drive_e",
+    "Reverse_e",
+    "Steer_e",
+    "DoorsOpen_e",
+    "RearDoorsOpen_e",
+    "LiftgateDown_e",
+    "Idle_se",
+    "Drive_se",
+    "Reverse_se",
+    "Steer_se",
+    "DoorsOpen_se",
+    "RearDoorsOpen_se",
+    "LiftgateDown_se"
+   ],
+   "cell": [
+    340,
+    218
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 40,
+   "bytes": 244940,
+   "pivotPx": [
+    170.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.iso.32.p2.png",
+   "mask": "masks/animations/box-truck.iso.32.p2.materials.png",
+   "json": "animations/box-truck.iso.32.p2.sprites.json",
+   "clips": [
+    "Idle_s",
+    "Drive_s",
+    "Reverse_s",
+    "Steer_s",
+    "DoorsOpen_s",
+    "RearDoorsOpen_s",
+    "LiftgateDown_s",
+    "Idle_sw",
+    "Drive_sw",
+    "Reverse_sw",
+    "Steer_sw",
+    "DoorsOpen_sw",
+    "RearDoorsOpen_sw",
+    "LiftgateDown_sw"
+   ],
+   "cell": [
+    340,
+    218
+   ],
+   "columns": 5,
+   "rows": 7,
+   "cells": 33,
+   "bytes": 191608,
+   "pivotPx": [
+    170.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.iso.32.p3.png",
+   "mask": "masks/animations/box-truck.iso.32.p3.materials.png",
+   "json": "animations/box-truck.iso.32.p3.sprites.json",
+   "clips": [
+    "Idle_w",
+    "Drive_w",
+    "Reverse_w",
+    "Steer_w",
+    "DoorsOpen_w",
+    "RearDoorsOpen_w",
+    "LiftgateDown_w",
+    "Idle_nw",
+    "Drive_nw",
+    "Reverse_nw",
+    "Steer_nw",
+    "DoorsOpen_nw",
+    "RearDoorsOpen_nw",
+    "LiftgateDown_nw"
+   ],
+   "cell": [
+    340,
+    218
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 41,
+   "bytes": 233393,
+   "pivotPx": [
+    170.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.iso.32.p4.png",
+   "mask": "masks/animations/box-truck.iso.32.p4.materials.png",
+   "json": "animations/box-truck.iso.32.p4.sprites.json",
+   "clips": [
+    "Idle_n",
+    "Drive_n",
+    "Reverse_n",
+    "Steer_n",
+    "DoorsOpen_n",
+    "RearDoorsOpen_n",
+    "LiftgateDown_n",
+    "Idle_ne",
+    "Drive_ne",
+    "Reverse_ne",
+    "Steer_ne",
+    "DoorsOpen_ne",
+    "RearDoorsOpen_ne",
+    "LiftgateDown_ne"
+   ],
+   "cell": [
+    340,
+    218
+   ],
+   "columns": 6,
+   "rows": 7,
+   "cells": 40,
+   "bytes": 213608,
+   "pivotPx": [
+    170.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "animations/box-truck.side.64.png",
+   "mask": "masks/animations/box-truck.side.64.materials.png",
+   "json": "animations/box-truck.side.64.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "RearDoorsOpen_right",
+    "LiftgateDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "RearDoorsOpen_left",
+    "LiftgateDown_left"
+   ],
+   "cell": [
+    680,
+    232
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 234227,
+   "pivotPx": [
+    339.8,
+    228.7
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "animations/box-truck.side.32.png",
+   "mask": "masks/animations/box-truck.side.32.materials.png",
+   "json": "animations/box-truck.side.32.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Drive_right",
+    "Reverse_right",
+    "Steer_right",
+    "DoorsOpen_right",
+    "RearDoorsOpen_right",
+    "LiftgateDown_right",
+    "Idle_left",
+    "Drive_left",
+    "Reverse_left",
+    "Steer_left",
+    "DoorsOpen_left",
+    "RearDoorsOpen_left",
+    "LiftgateDown_left"
+   ],
+   "cell": [
+    340,
+    116
+   ],
+   "columns": 4,
+   "rows": 10,
+   "cells": 40,
+   "bytes": 168800,
+   "pivotPx": [
+    169.9,
+    114.3
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.wreck.top.64.png",
+   "mask": "masks/damaged/box-truck.wreck.top.64.materials.png",
+   "json": "damaged/box-truck.wreck.top.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    500,
+    500
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 60150,
+   "pivotPx": [
+    250.0,
+    250.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.wreck.top.32.png",
+   "mask": "masks/damaged/box-truck.wreck.top.32.materials.png",
+   "json": "damaged/box-truck.wreck.top.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    250,
+    250
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 48329,
+   "pivotPx": [
+    125.0,
+    125.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.wreck.iso.64.png",
+   "mask": "masks/damaged/box-truck.wreck.iso.64.materials.png",
+   "json": "damaged/box-truck.wreck.iso.64.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    500,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 117764,
+   "pivotPx": [
+    250.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.wreck.iso.32.png",
+   "mask": "masks/damaged/box-truck.wreck.iso.32.materials.png",
+   "json": "damaged/box-truck.wreck.iso.32.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    250,
+    208
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 91512,
+   "pivotPx": [
+    125.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.wreck.side.64.png",
+   "mask": "masks/damaged/box-truck.wreck.side.64.materials.png",
+   "json": "damaged/box-truck.wreck.side.64.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    502,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 19746,
+   "pivotPx": [
+    251.8,
+    228.7
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.wreck.side.32.png",
+   "mask": "masks/damaged/box-truck.wreck.side.32.materials.png",
+   "json": "damaged/box-truck.wreck.side.32.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    251,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 17128,
+   "pivotPx": [
+    125.9,
+    114.3
+   ]
+  }
+ ],
+ "damagedLight": [
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.damaged.top.64.png",
+   "mask": "masks/damaged/box-truck.damaged.top.64.materials.png",
+   "json": "damaged/box-truck.damaged.top.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    500,
+    500
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 113267,
+   "pivotPx": [
+    250.0,
+    250.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "top",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.damaged.top.32.png",
+   "mask": "masks/damaged/box-truck.damaged.top.32.materials.png",
+   "json": "damaged/box-truck.damaged.top.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    250,
+    250
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 84618,
+   "pivotPx": [
+    125.0,
+    125.0
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.damaged.iso.64.png",
+   "mask": "masks/damaged/box-truck.damaged.iso.64.materials.png",
+   "json": "damaged/box-truck.damaged.iso.64.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    500,
+    416
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 145568,
+   "pivotPx": [
+    250.0,
+    321.5
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "iso",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.damaged.iso.32.png",
+   "mask": "masks/damaged/box-truck.damaged.iso.32.materials.png",
+   "json": "damaged/box-truck.damaged.iso.32.sprites.json",
+   "clips": [
+    "Damaged_e",
+    "Damaged_se",
+    "Damaged_s",
+    "Damaged_sw",
+    "Damaged_w",
+    "Damaged_nw",
+    "Damaged_n",
+    "Damaged_ne"
+   ],
+   "cell": [
+    250,
+    208
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 115687,
+   "pivotPx": [
+    125.0,
+    160.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 64,
+   "atlas": "damaged/box-truck.damaged.side.64.png",
+   "mask": "masks/damaged/box-truck.damaged.side.64.materials.png",
+   "json": "damaged/box-truck.damaged.side.64.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    502,
+    232
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 23465,
+   "pivotPx": [
+    251.8,
+    228.7
+   ]
+  },
+  {
+   "layer": "damagedlight",
+   "view": "side",
+   "pixelsPerMeter": 32,
+   "atlas": "damaged/box-truck.damaged.side.32.png",
+   "mask": "masks/damaged/box-truck.damaged.side.32.materials.png",
+   "json": "damaged/box-truck.damaged.side.32.sprites.json",
+   "clips": [
+    "Damaged_right",
+    "Damaged_left"
+   ],
+   "cell": [
+    251,
+    116
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 20809,
+   "pivotPx": [
+    125.9,
+    114.3
+   ]
+  }
+ ],
+ "previews": {
+  "thumbnail": "previews/box-truck.png",
+  "board": "previews/box-truck.board.png"
+ }
+}
