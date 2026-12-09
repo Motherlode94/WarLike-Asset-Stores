@@ -1,0 +1,462 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "aircraft-regional-jet.static.top.32.p1.png",
+ "cell": {
+  "width": 984,
+  "height": 984
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_e",
+  "clips": [
+   {
+    "name": "Idle_e",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_se",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_s",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 2,
+     "sequence": [
+      2
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_sw",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 2,
+     "sequence": [
+      3
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49992,
+  "y": 0.49992
+ },
+ "warlikeOriginals": {
+  "id": "warlike-civil-aircraft-regional-jet.static.top.32",
+  "model": "warlike-civil-aircraft-regional-jet",
+  "layer": "static",
+  "view": "top",
+  "pixelsPerMeter": 32,
+  "sourceSha256": "1a598b500028021e35fba6188830b91ae81626c631b1ba1f7b1f9c81a1226f16",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49992,
+   "y": 0.49992
+  },
+  "pivotPx": [
+   491.92,
+   491.92
+  ],
+  "materials": {
+   "mask": "../masks/top/aircraft-regional-jet.static.top.32.p1.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "light_nav_l": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 415.4,
+      "y": 75.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 732.0,
+      "y": 143.7,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 907.9,
+      "y": 415.4,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 840.2,
+      "y": 732.0,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "light_nav_r": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 415.4,
+      "y": 907.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 143.7,
+      "y": 732.0,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 75.9,
+      "y": 415.4,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 251.8,
+      "y": 143.7,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "light_beacon": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 32.7,
+      "y": 491.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 167.2,
+      "y": 167.2,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 491.9,
+      "y": 32.7,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 816.6,
+      "y": 167.2,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "exhaust_1": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 456.7,
+      "y": 354.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 564.3,
+      "y": 369.7,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 629.5,
+      "y": 456.7,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 614.1,
+      "y": 564.3,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "exhaust_2": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 456.7,
+      "y": 629.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 369.7,
+      "y": 564.3,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 354.3,
+      "y": 456.7,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 419.5,
+      "y": 369.7,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "door": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 831.1,
+      "y": 424.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 779.5,
+      "y": 684.0,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 559.4,
+      "y": 831.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 299.8,
+      "y": 779.5,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "pilot": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 875.9,
+      "y": 475.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 774.8,
+      "y": 752.1,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 507.9,
+      "y": 875.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 231.7,
+      "y": 774.8,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "copilot": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 875.9,
+      "y": 507.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 752.1,
+      "y": 774.8,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 475.9,
+      "y": 875.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 209.1,
+      "y": 752.1,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "passengers": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 491.9,
+      "y": 491.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 491.9,
+      "y": 491.9,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 491.9,
+      "y": 491.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 491.9,
+      "y": 491.9,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "cargo": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 619.9,
+      "y": 491.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 582.4,
+      "y": 582.4,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 491.9,
+      "y": 619.9,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 401.4,
+      "y": 582.4,
+      "angle": 135.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_e": [
+     {
+      "x": 879.1,
+      "y": 475.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_se": [
+     {
+      "x": 777.0,
+      "y": 754.4,
+      "angle": 45.0
+     }
+    ],
+    "Idle_s": [
+     {
+      "x": 507.9,
+      "y": 879.1,
+      "angle": 90.0
+     }
+    ],
+    "Idle_sw": [
+     {
+      "x": 229.4,
+      "y": 777.0,
+      "angle": 135.0
+     }
+    ]
+   }
+  }
+ }
+}
