@@ -1,0 +1,254 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "sport-bike.static.side.64.png",
+ "cell": {
+  "width": 134,
+  "height": 86
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49679,
+  "y": 0.96895
+ },
+ "warlikeOriginals": {
+  "id": "warlike-moto-sport-bike.static.side.64",
+  "model": "warlike-moto-sport-bike",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "53ed12b081f0a3ad62c4fb796cd6ab9c1e34856513f467f4b150e61dd9a19af8",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49679,
+   "y": 0.96895
+  },
+  "pivotPx": [
+   66.57,
+   83.33
+  ],
+  "materials": {
+   "mask": "../masks/side/sport-bike.static.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "hand_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 86.0,
+      "y": 17.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 47.1,
+      "y": 17.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "hand_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 86.0,
+      "y": 17.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 47.1,
+      "y": 17.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "light": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 125.6,
+      "y": 28.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 7.5,
+      "y": 28.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "exhaust": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 16.6,
+      "y": 25.1,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 116.5,
+      "y": 25.1,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "foot_r": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 47.4,
+      "y": 53.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 85.8,
+      "y": 53.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "foot_l": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 47.4,
+      "y": 53.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 85.8,
+      "y": 53.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "rider": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 59.4,
+      "y": 27.7,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 73.8,
+      "y": 27.7,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "pillion": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 44.3,
+      "y": 21.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 88.8,
+      "y": 21.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_chase": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": -144.6,
+      "y": -27.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 277.8,
+      "y": -27.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "camera_cockpit": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 61.4,
+      "y": -9.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 71.7,
+      "y": -9.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "naked-roadster.damaged.side.64.png",
+ "cell": {
+  "width": 136,
+  "height": 98
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Damaged_right",
+  "clips": [
+   {
+    "name": "Damaged_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Damaged_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 2,
+     "rows": 1,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49985,
+  "y": 0.9652
+ },
+ "warlikeOriginals": {
+  "id": "warlike-moto-naked-roadster.damagedlight.side.64",
+  "model": "warlike-moto-naked-roadster",
+  "layer": "damagedlight",
+  "view": "side",
+  "pixelsPerMeter": 64,
+  "sourceSha256": "8fd0d8b7be692b14fef81a6a78559648402f67ef0531d4c2852dd2b7ac2bc62d",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49985,
+   "y": 0.9652
+  },
+  "pivotPx": [
+   67.98,
+   94.59
+  ],
+  "materials": {
+   "mask": "../masks/damaged/naked-roadster.damaged.side.64.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ }
+}
