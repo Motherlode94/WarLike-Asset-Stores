@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "combat-knife.wreck.side.256.png",
+ "cell": {
+  "width": 128,
+  "height": 20
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49984,
+  "y": 0.464
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-combat-knife-side-epave",
+  "model": "warlike-weapon-combat-knife",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "664f8bedcb753412a34a23d0ef2eb5fe22f87c4243aea7e7c1083f2cb8910b75",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49984,
+   "y": 0.464
+  },
+  "pivotPx": [
+   63.98,
+   9.28
+  ],
+  "materials": {
+   "mask": "../masks/damaged/combat-knife.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-combat-knife.destroyed.side.256"
+ }
+}

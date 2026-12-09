@@ -1,0 +1,200 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "sniper-rifle.static.side.256.png",
+ "cell": {
+  "width": 476,
+  "height": 102
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.4988,
+  "y": 0.46324
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-sniper-rifle.static.side.256",
+  "model": "warlike-weapon-sniper-rifle",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "4d1f63df3415646791cbc11b1a3fe580dbeced324f7a19422590e73162392b09",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.4988,
+   "y": 0.46324
+  },
+  "pivotPx": [
+   237.43,
+   47.25
+  ],
+  "materials": {
+   "mask": "../masks/side/sniper-rifle.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "stock": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 121.7,
+      "y": 34.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 353.1,
+      "y": 34.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "support": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 330.9,
+      "y": 39.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 144.0,
+      "y": 39.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 473.0,
+      "y": 29.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 1.9,
+      "y": 29.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "magazine": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 263.0,
+      "y": 39.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 211.8,
+      "y": 39.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "eject": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 232.3,
+      "y": 28.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 242.6,
+      "y": 28.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "optic": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 247.7,
+      "y": 21.6,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 227.2,
+      "y": 21.6,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 237.4,
+      "y": 47.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 237.4,
+      "y": 47.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

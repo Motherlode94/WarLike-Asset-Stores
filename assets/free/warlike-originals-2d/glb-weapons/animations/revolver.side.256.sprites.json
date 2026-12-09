@@ -1,0 +1,419 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "revolver.side.256.png",
+ "cell": {
+  "width": 108,
+  "height": 50
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Fire_right",
+    "fps": 13.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      0
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reload_right",
+    "fps": 1.818,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      0,
+      4,
+      4,
+      4,
+      0
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      5
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Fire_left",
+    "fps": 13.333,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      5,
+      6,
+      7,
+      8,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Reload_left",
+    "fps": 1.818,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 4,
+     "sequence": [
+      5,
+      9,
+      9,
+      9,
+      5
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50111,
+  "y": 0.5582
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-revolver-side",
+  "model": "warlike-weapon-revolver",
+  "layer": "base",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "835f78d59d8506a3dab06faf8470a9f30e34aaf22ea6e18c317026efaebf859c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50111,
+   "y": 0.5582
+  },
+  "pivotPx": [
+   54.12,
+   27.91
+  ],
+  "materials": {
+   "mask": "../masks/animations/revolver.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-revolver.base.side.256"
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     }
+    ],
+    "Reload_right": [
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     },
+     {
+      "x": 104.8,
+      "y": 12.0,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     }
+    ],
+    "Reload_left": [
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     },
+     {
+      "x": 3.4,
+      "y": 12.0,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     }
+    ],
+    "Fire_right": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     }
+    ],
+    "Reload_right": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     }
+    ],
+    "Fire_left": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     }
+    ],
+    "Reload_left": [
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     },
+     {
+      "x": 54.1,
+      "y": 27.9,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

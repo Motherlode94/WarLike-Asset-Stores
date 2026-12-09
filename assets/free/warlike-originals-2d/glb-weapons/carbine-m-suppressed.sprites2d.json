@@ -1,0 +1,504 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-carbine-m-suppressed",
+ "name": "Carabine M silencieuse",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/carbine-m-suppressed.glb",
+  "sha256": "9317c348a36b7101e4001aff3d4350763a1d5884a205a562e147b61bb3fba846",
+  "destroyed": "./assets/free/warlike/weapons/damaged/carbine-m-suppressed.glb",
+  "destroyedSha256": "1b52c8ab338dd14e304813979c925ee73140d46838715454fff62894f574b2ce",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.06,
+  "height": 0.299,
+  "length": 0.933
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "stock",
+    "support",
+    "muzzle",
+    "magazine",
+    "eject",
+    "optic",
+    "grip"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Reload"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.1,
+   "loop": false,
+   "fps": 40.0,
+   "frames": 5,
+   "nodes": [
+    "Bolt",
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reload": {
+   "duration": 1.8,
+   "loop": false,
+   "fps": 2.222,
+   "frames": 5,
+   "nodes": [
+    "Magazine"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/carbine-m-suppressed.static.top.256.png",
+   "mask": "masks/top/carbine-m-suppressed.static.top.256.materials.png",
+   "json": "top/carbine-m-suppressed.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    314,
+    314
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20942,
+   "pivotPx": [
+    157.0,
+    157.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/carbine-m-suppressed.static.iso.256.png",
+   "mask": "masks/iso/carbine-m-suppressed.static.iso.256.materials.png",
+   "json": "iso/carbine-m-suppressed.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    314,
+    168
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 30007,
+   "pivotPx": [
+    157.6,
+    100.1
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/carbine-m-suppressed.static.side.256.png",
+   "mask": "masks/side/carbine-m-suppressed.static.side.256.materials.png",
+   "json": "side/carbine-m-suppressed.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    314,
+    82
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6752,
+   "pivotPx": [
+    156.8,
+    44.7
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/carbine-m-suppressed.top.256.png",
+   "mask": "masks/animations/carbine-m-suppressed.top.256.materials.png",
+   "json": "animations/carbine-m-suppressed.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    314,
+    314
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 34,
+   "bytes": 49669,
+   "pivotPx": [
+    157.0,
+    157.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/carbine-m-suppressed.iso.256.png",
+   "mask": "masks/animations/carbine-m-suppressed.iso.256.materials.png",
+   "json": "animations/carbine-m-suppressed.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    314,
+    194
+   ],
+   "columns": 6,
+   "rows": 8,
+   "cells": 47,
+   "bytes": 67529,
+   "pivotPx": [
+    157.6,
+    100.1
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/carbine-m-suppressed.side.256.png",
+   "mask": "masks/animations/carbine-m-suppressed.side.256.materials.png",
+   "json": "animations/carbine-m-suppressed.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Reload_right",
+    "Idle_left",
+    "Fire_left",
+    "Reload_left"
+   ],
+   "cell": [
+    314,
+    132
+   ],
+   "columns": 3,
+   "rows": 4,
+   "cells": 12,
+   "bytes": 22283,
+   "pivotPx": [
+    156.8,
+    44.7
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/carbine-m-suppressed.wreck.top.256.png",
+   "mask": "masks/damaged/carbine-m-suppressed.wreck.top.256.materials.png",
+   "json": "damaged/carbine-m-suppressed.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    314,
+    314
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 19051,
+   "pivotPx": [
+    157.0,
+    157.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/carbine-m-suppressed.wreck.iso.256.png",
+   "mask": "masks/damaged/carbine-m-suppressed.wreck.iso.256.materials.png",
+   "json": "damaged/carbine-m-suppressed.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    314,
+    168
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 27121,
+   "pivotPx": [
+    157.6,
+    100.1
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/carbine-m-suppressed.wreck.side.256.png",
+   "mask": "masks/damaged/carbine-m-suppressed.wreck.side.256.materials.png",
+   "json": "damaged/carbine-m-suppressed.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    314,
+    66
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 6161,
+   "pivotPx": [
+    156.8,
+    28.7
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/carbine-m-suppressed.png",
+  "board": "previews/carbine-m-suppressed.board.png"
+ }
+}

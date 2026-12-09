@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "combat-knife.static.side.256.png",
+ "cell": {
+  "width": 128,
+  "height": 20
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.49984,
+  "y": 0.464
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-combat-knife.static.side.256",
+  "model": "warlike-weapon-combat-knife",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "0c0b1a0a3d8f463bbe2bc0f0a5ac46ca832c7a87c6f01008bd3d0ce2f4c98e00",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.49984,
+   "y": 0.464
+  },
+  "pivotPx": [
+   63.98,
+   9.28
+  ],
+  "materials": {
+   "mask": "../masks/side/combat-knife.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 64.0,
+      "y": 9.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 64.0,
+      "y": 9.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 124.7,
+      "y": 9.3,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.3,
+      "y": 9.3,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

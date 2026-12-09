@@ -1,0 +1,437 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "rocket-launcher.top.256.p7.png",
+ "cell": {
+  "width": 1080,
+  "height": 1080
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_n",
+  "clips": [
+   {
+    "name": "Idle_n",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Fire_n",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   {
+    "name": "SightFold_n",
+    "fps": 10.0,
+    "loop": false,
+    "grid": {
+     "columns": 3,
+     "rows": 3,
+     "sequence": [
+      0,
+      5,
+      6,
+      7,
+      8
+     ],
+     "durations": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50053,
+  "y": 0.50053
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-rocket-launcher-top-p7",
+  "model": "warlike-weapon-rocket-launcher",
+  "layer": "base",
+  "view": "top",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "d1ecb3419e37df7100f865f7516f164c7bbd118badc34572e84a4b9dcd7301e0",
+  "orientations": [
+   "e",
+   "se",
+   "s",
+   "sw",
+   "w",
+   "nw",
+   "n",
+   "ne"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50053,
+   "y": 0.50053
+  },
+  "pivotPx": [
+   540.57,
+   540.57
+  ],
+  "materials": {
+   "mask": "../masks/animations/rocket-launcher.top.256.p7.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-rocket-launcher.base.top.256"
+ },
+ "sockets": {
+  "muzzle": {
+   "clips": {
+    "Idle_n": [
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     }
+    ],
+    "Fire_n": [
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     }
+    ],
+    "SightFold_n": [
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 310.2,
+      "angle": -90.0
+     }
+    ]
+   }
+  },
+  "backblast": {
+   "clips": {
+    "Idle_n": [
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     }
+    ],
+    "Fire_n": [
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     }
+    ],
+    "SightFold_n": [
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 717.2,
+      "angle": -90.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_n": [
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     }
+    ],
+    "Fire_n": [
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     }
+    ],
+    "SightFold_n": [
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 540.6,
+      "angle": -90.0
+     }
+    ]
+   }
+  },
+  "support": {
+   "clips": {
+    "Idle_n": [
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     }
+    ],
+    "Fire_n": [
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     }
+    ],
+    "SightFold_n": [
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 484.2,
+      "angle": -90.0
+     }
+    ]
+   }
+  },
+  "shoulder": {
+   "clips": {
+    "Idle_n": [
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     }
+    ],
+    "Fire_n": [
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     }
+    ],
+    "SightFold_n": [
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     },
+     {
+      "x": 540.6,
+      "y": 596.9,
+      "angle": -90.0
+     }
+    ]
+   }
+  }
+ }
+}

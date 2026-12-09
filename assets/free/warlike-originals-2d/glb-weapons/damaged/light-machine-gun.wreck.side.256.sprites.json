@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "light-machine-gun.wreck.side.256.png",
+ "cell": {
+  "width": 398,
+  "height": 90
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50005,
+  "y": 0.439
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-light-machine-gun-side-epave",
+  "model": "warlike-weapon-light-machine-gun",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "c9ef3b813e64ccd5c2658bcd09505648fa8d6319de21a1383ed758c350a0c1bc",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50005,
+   "y": 0.439
+  },
+  "pivotPx": [
+   199.02,
+   39.51
+  ],
+  "materials": {
+   "mask": "../masks/damaged/light-machine-gun.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-light-machine-gun.destroyed.side.256"
+ }
+}

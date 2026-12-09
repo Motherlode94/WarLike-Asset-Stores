@@ -1,0 +1,503 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-shotgun-pump",
+ "name": "Fusil à pompe",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/shotgun-pump.glb",
+  "sha256": "7f0e90a69fb411f38da4280880a1ba8475301b61ef623bf3e1e6984bf601454f",
+  "destroyed": "./assets/free/warlike/weapons/damaged/shotgun-pump.glb",
+  "destroyedSha256": "fd8ed494635e78ae531b64c51f37df40dd0bc3c027bd06f11ab96fb318b7798b",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.06,
+  "height": 0.205,
+  "length": 1.053
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "stock",
+    "support",
+    "muzzle",
+    "eject",
+    "optic",
+    "grip"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Pump"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.2,
+   "loop": false,
+   "fps": 20.0,
+   "frames": 5,
+   "nodes": [
+    "Bolt",
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Pump": {
+   "duration": 0.5,
+   "loop": false,
+   "fps": 8.0,
+   "frames": 5,
+   "nodes": [
+    "Pump"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/shotgun-pump.static.top.256.png",
+   "mask": "masks/top/shotgun-pump.static.top.256.materials.png",
+   "json": "top/shotgun-pump.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    344,
+    344
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 21892,
+   "pivotPx": [
+    171.2,
+    171.2
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/shotgun-pump.static.iso.256.png",
+   "mask": "masks/iso/shotgun-pump.static.iso.256.materials.png",
+   "json": "iso/shotgun-pump.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    344,
+    190
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 26409,
+   "pivotPx": [
+    171.2,
+    115.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/shotgun-pump.static.side.256.png",
+   "mask": "masks/side/shotgun-pump.static.side.256.materials.png",
+   "json": "side/shotgun-pump.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    342,
+    58
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 4868,
+   "pivotPx": [
+    171.0,
+    37.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/shotgun-pump.top.256.png",
+   "mask": "masks/animations/shotgun-pump.top.256.materials.png",
+   "json": "animations/shotgun-pump.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Pump_e",
+    "Idle_se",
+    "Fire_se",
+    "Pump_se",
+    "Idle_s",
+    "Fire_s",
+    "Pump_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Pump_sw",
+    "Idle_w",
+    "Fire_w",
+    "Pump_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Pump_nw",
+    "Idle_n",
+    "Fire_n",
+    "Pump_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Pump_ne"
+   ],
+   "cell": [
+    344,
+    344
+   ],
+   "columns": 8,
+   "rows": 7,
+   "cells": 56,
+   "bytes": 80902,
+   "pivotPx": [
+    171.2,
+    171.2
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/shotgun-pump.iso.256.png",
+   "mask": "masks/animations/shotgun-pump.iso.256.materials.png",
+   "json": "animations/shotgun-pump.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Pump_e",
+    "Idle_se",
+    "Fire_se",
+    "Pump_se",
+    "Idle_s",
+    "Fire_s",
+    "Pump_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Pump_sw",
+    "Idle_w",
+    "Fire_w",
+    "Pump_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Pump_nw",
+    "Idle_n",
+    "Fire_n",
+    "Pump_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Pump_ne"
+   ],
+   "cell": [
+    344,
+    190
+   ],
+   "columns": 6,
+   "rows": 10,
+   "cells": 56,
+   "bytes": 86734,
+   "pivotPx": [
+    171.2,
+    115.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/shotgun-pump.side.256.png",
+   "mask": "masks/animations/shotgun-pump.side.256.materials.png",
+   "json": "animations/shotgun-pump.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Pump_right",
+    "Idle_left",
+    "Fire_left",
+    "Pump_left"
+   ],
+   "cell": [
+    342,
+    58
+   ],
+   "columns": 2,
+   "rows": 7,
+   "cells": 14,
+   "bytes": 22168,
+   "pivotPx": [
+    171.0,
+    37.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/shotgun-pump.wreck.top.256.png",
+   "mask": "masks/damaged/shotgun-pump.wreck.top.256.materials.png",
+   "json": "damaged/shotgun-pump.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    344,
+    344
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20658,
+   "pivotPx": [
+    171.2,
+    171.2
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/shotgun-pump.wreck.iso.256.png",
+   "mask": "masks/damaged/shotgun-pump.wreck.iso.256.materials.png",
+   "json": "damaged/shotgun-pump.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    344,
+    190
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 26175,
+   "pivotPx": [
+    171.2,
+    115.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/shotgun-pump.wreck.side.256.png",
+   "mask": "masks/damaged/shotgun-pump.wreck.side.256.materials.png",
+   "json": "damaged/shotgun-pump.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    342,
+    58
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 4823,
+   "pivotPx": [
+    171.0,
+    37.2
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/shotgun-pump.png",
+  "board": "previews/shotgun-pump.board.png"
+ }
+}

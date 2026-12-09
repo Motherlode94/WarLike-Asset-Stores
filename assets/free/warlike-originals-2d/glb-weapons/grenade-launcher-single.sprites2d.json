@@ -1,0 +1,500 @@
+{
+ "schema": "warlike.sprites2d.v1",
+ "id": "warlike-weapon-grenade-launcher-single",
+ "name": "Lance-grenades monocoup",
+ "kind": "weapons",
+ "source": {
+  "repo": "WarLike-Engine",
+  "metadata": "assets/free/warlike/weapons/metadata.json",
+  "glb": "./assets/free/warlike/weapons/grenade-launcher-single.glb",
+  "sha256": "e108894fa721a0a1c801415e9e1ab7b2202e4ad4b96d6d611b356e09d8c87cf5",
+  "destroyed": "./assets/free/warlike/weapons/damaged/grenade-launcher-single.glb",
+  "destroyedSha256": "0739619701c8b78293eecfba923b2309039f30a0ef5c76034cb98e81cc51ce24",
+  "damagedLight": null,
+  "damagedLightSha256": null
+ },
+ "sizeMeters": {
+  "width": 0.06,
+  "height": 0.209,
+  "length": 0.696
+ },
+ "units": "metres",
+ "facing": "+Z",
+ "bodyMotion": "in place: no clip moves Hull; the engine parents the weapon to a hand socket",
+ "pixelsPerMeter": {
+  "master": 256,
+  "rts": 256,
+  "supersample": 2,
+  "note": "256 px/m for the master and the Engine pages (one set): the collection scale (spritePixelsPerMetre); Engine shows them at their physical size (#665)"
+ },
+ "palettes": {
+  "source": "assets/free/warlike/weapons/metadata.json#palettes",
+  "names": [
+   "finition · noir",
+   "finition · bois",
+   "finition · sable",
+   "finition · olive",
+   "finition · gris",
+   "finition · neige",
+   "finition · bleu",
+   "finition · usé"
+  ],
+  "slots": {
+   "r": "Paint1",
+   "g": "Paint2",
+   "b": "Paint3",
+   "white": "Insignia"
+  },
+  "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"
+ },
+ "views": {
+  "top": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 90.0
+    },
+    "se": {
+     "yaw": 315.0,
+     "pitch": 90.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 90.0
+    },
+    "sw": {
+     "yaw": 45.0,
+     "pitch": 90.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 90.0
+    },
+    "nw": {
+     "yaw": 135.0,
+     "pitch": 90.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 90.0
+    },
+    "ne": {
+     "yaw": 225.0,
+     "pitch": 90.0
+    }
+   },
+   "note": "vue de dessus, avant vers l'orientation"
+  },
+  "iso": {
+   "orientations": {
+    "e": {
+     "yaw": 270.0,
+     "pitch": 30.0
+    },
+    "se": {
+     "yaw": 333.434949,
+     "pitch": 30.0
+    },
+    "s": {
+     "yaw": 0.0,
+     "pitch": 30.0
+    },
+    "sw": {
+     "yaw": 26.565051,
+     "pitch": 30.0
+    },
+    "w": {
+     "yaw": 90.0,
+     "pitch": 30.0
+    },
+    "nw": {
+     "yaw": 153.434949,
+     "pitch": 30.0
+    },
+    "n": {
+     "yaw": 180.0,
+     "pitch": 30.0
+    },
+    "ne": {
+     "yaw": 206.565051,
+     "pitch": 30.0
+    }
+   },
+   "note": "isométrique 2:1 (pitch 30°), avant vers l'orientation"
+  },
+  "side": {
+   "orientations": {
+    "right": {
+     "yaw": 270.0,
+     "pitch": 0.0
+    },
+    "left": {
+     "yaw": 90.0,
+     "pitch": 0.0
+    }
+   },
+   "note": "profil : right = avant à droite, flanc droit visible ; left = avant à gauche, flanc gauche visible"
+  }
+ },
+ "layers": {
+  "base": {
+   "root": "Hull",
+   "drawOrder": 0,
+   "sockets": [
+    "stock",
+    "muzzle",
+    "grip",
+    "support"
+   ],
+   "clips": [
+    "Idle",
+    "Fire",
+    "Reload"
+   ],
+   "pivotNode": "Hull",
+   "pivotMeters": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "composite": "drawn first; carries a mount_<layer> socket per frame"
+  }
+ },
+ "animations": {
+  "Idle": {
+   "duration": 1,
+   "loop": true,
+   "fps": 1,
+   "frames": 1,
+   "nodes": [
+    "Hull"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Fire": {
+   "duration": 0.25,
+   "loop": false,
+   "fps": 16.0,
+   "frames": 5,
+   "nodes": [
+    "Trigger"
+   ],
+   "layers": [
+    "base"
+   ]
+  },
+  "Reload": {
+   "duration": 2.4,
+   "loop": false,
+   "fps": 1.667,
+   "frames": 5,
+   "nodes": [
+    "Barrel"
+   ],
+   "layers": [
+    "base"
+   ]
+  }
+ },
+ "static": [
+  {
+   "layer": "static",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "top/grenade-launcher-single.static.top.256.png",
+   "mask": "masks/top/grenade-launcher-single.static.top.256.materials.png",
+   "json": "top/grenade-launcher-single.static.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 11773,
+   "pivotPx": [
+    97.0,
+    97.0
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "iso/grenade-launcher-single.static.iso.256.png",
+   "mask": "masks/iso/grenade-launcher-single.static.iso.256.materials.png",
+   "json": "iso/grenade-launcher-single.static.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Idle_se",
+    "Idle_s",
+    "Idle_sw",
+    "Idle_w",
+    "Idle_nw",
+    "Idle_n",
+    "Idle_ne"
+   ],
+   "cell": [
+    196,
+    124
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20444,
+   "pivotPx": [
+    97.2,
+    71.6
+   ]
+  },
+  {
+   "layer": "static",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "side/grenade-launcher-single.static.side.256.png",
+   "mask": "masks/side/grenade-launcher-single.static.side.256.materials.png",
+   "json": "side/grenade-launcher-single.static.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Idle_left"
+   ],
+   "cell": [
+    196,
+    58
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 3752,
+   "pivotPx": [
+    98.8,
+    38.2
+   ]
+  }
+ ],
+ "atlases": [
+  {
+   "layer": "base",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-launcher-single.top.256.png",
+   "mask": "masks/animations/grenade-launcher-single.top.256.materials.png",
+   "json": "animations/grenade-launcher-single.top.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 4,
+   "rows": 4,
+   "cells": 16,
+   "bytes": 21433,
+   "pivotPx": [
+    97.0,
+    97.0
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-launcher-single.iso.256.png",
+   "mask": "masks/animations/grenade-launcher-single.iso.256.materials.png",
+   "json": "animations/grenade-launcher-single.iso.256.sprites.json",
+   "clips": [
+    "Idle_e",
+    "Fire_e",
+    "Reload_e",
+    "Idle_se",
+    "Fire_se",
+    "Reload_se",
+    "Idle_s",
+    "Fire_s",
+    "Reload_s",
+    "Idle_sw",
+    "Fire_sw",
+    "Reload_sw",
+    "Idle_w",
+    "Fire_w",
+    "Reload_w",
+    "Idle_nw",
+    "Fire_nw",
+    "Reload_nw",
+    "Idle_n",
+    "Fire_n",
+    "Reload_n",
+    "Idle_ne",
+    "Fire_ne",
+    "Reload_ne"
+   ],
+   "cell": [
+    196,
+    142
+   ],
+   "columns": 6,
+   "rows": 6,
+   "cells": 36,
+   "bytes": 52915,
+   "pivotPx": [
+    97.2,
+    71.6
+   ]
+  },
+  {
+   "layer": "base",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "animations/grenade-launcher-single.side.256.png",
+   "mask": "masks/animations/grenade-launcher-single.side.256.materials.png",
+   "json": "animations/grenade-launcher-single.side.256.sprites.json",
+   "clips": [
+    "Idle_right",
+    "Fire_right",
+    "Reload_right",
+    "Idle_left",
+    "Fire_left",
+    "Reload_left"
+   ],
+   "cell": [
+    196,
+    76
+   ],
+   "columns": 3,
+   "rows": 5,
+   "cells": 13,
+   "bytes": 17407,
+   "pivotPx": [
+    98.8,
+    38.2
+   ]
+  }
+ ],
+ "destroyed": [
+  {
+   "layer": "destroyed",
+   "view": "top",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-launcher-single.wreck.top.256.png",
+   "mask": "masks/damaged/grenade-launcher-single.wreck.top.256.materials.png",
+   "json": "damaged/grenade-launcher-single.wreck.top.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    194,
+    194
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 11773,
+   "pivotPx": [
+    97.0,
+    97.0
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "iso",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-launcher-single.wreck.iso.256.png",
+   "mask": "masks/damaged/grenade-launcher-single.wreck.iso.256.materials.png",
+   "json": "damaged/grenade-launcher-single.wreck.iso.256.sprites.json",
+   "clips": [
+    "Destroyed_e",
+    "Destroyed_se",
+    "Destroyed_s",
+    "Destroyed_sw",
+    "Destroyed_w",
+    "Destroyed_nw",
+    "Destroyed_n",
+    "Destroyed_ne"
+   ],
+   "cell": [
+    196,
+    124
+   ],
+   "columns": 3,
+   "rows": 3,
+   "cells": 8,
+   "bytes": 20454,
+   "pivotPx": [
+    97.2,
+    71.6
+   ]
+  },
+  {
+   "layer": "destroyed",
+   "view": "side",
+   "pixelsPerMeter": 256,
+   "atlas": "damaged/grenade-launcher-single.wreck.side.256.png",
+   "mask": "masks/damaged/grenade-launcher-single.wreck.side.256.materials.png",
+   "json": "damaged/grenade-launcher-single.wreck.side.256.sprites.json",
+   "clips": [
+    "Destroyed_right",
+    "Destroyed_left"
+   ],
+   "cell": [
+    196,
+    58
+   ],
+   "columns": 1,
+   "rows": 2,
+   "cells": 2,
+   "bytes": 3769,
+   "pivotPx": [
+    98.8,
+    38.2
+   ]
+  }
+ ],
+ "damagedLight": [],
+ "previews": {
+  "thumbnail": "previews/grenade-launcher-single.png",
+  "board": "previews/grenade-launcher-single.board.png"
+ }
+}

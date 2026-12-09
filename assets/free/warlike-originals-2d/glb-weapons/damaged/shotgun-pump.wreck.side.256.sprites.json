@@ -1,0 +1,73 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "shotgun-pump.wreck.side.256.png",
+ "cell": {
+  "width": 342,
+  "height": 58
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Destroyed_right",
+  "clips": [
+   {
+    "name": "Destroyed_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Destroyed_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50009,
+  "y": 0.6419
+ },
+ "warlikeOriginals": {
+  "id": "free-wlo2d-glb-weapons-shotgun-pump-side-epave",
+  "model": "warlike-weapon-shotgun-pump",
+  "layer": "destroyed",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "fd8ed494635e78ae531b64c51f37df40dd0bc3c027bd06f11ab96fb318b7798b",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50009,
+   "y": 0.6419
+  },
+  "pivotPx": [
+   171.03,
+   37.23
+  ],
+  "materials": {
+   "mask": "../masks/damaged/shotgun-pump.wreck.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  },
+  "page": "warlike-weapon-shotgun-pump.destroyed.side.256"
+ }
+}

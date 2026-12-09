@@ -1,0 +1,110 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "machete.static.side.256.png",
+ "cell": {
+  "width": 260,
+  "height": 24
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50358,
+  "y": 0.47875
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-machete.static.side.256",
+  "model": "warlike-weapon-machete",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "9d066710a6e95e9909f2f05c89505e415ba01f7eec0f943f12796b2fc531194c",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50358,
+   "y": 0.47875
+  },
+  "pivotPx": [
+   130.93,
+   11.49
+  ],
+  "materials": {
+   "mask": "../masks/side/machete.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 130.9,
+      "y": 11.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 130.9,
+      "y": 11.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "tip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 258.2,
+      "y": 11.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 3.7,
+      "y": 11.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}

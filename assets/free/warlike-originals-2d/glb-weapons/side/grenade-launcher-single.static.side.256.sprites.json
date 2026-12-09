@@ -1,0 +1,146 @@
+{
+ "schema": "warlike.animated.sprites.v1",
+ "image": "grenade-launcher-single.static.side.256.png",
+ "cell": {
+  "width": 196,
+  "height": 58
+ },
+ "spriteAnimation2d": {
+  "activeClip": "Idle_right",
+  "clips": [
+   {
+    "name": "Idle_right",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      0
+     ],
+     "durations": [
+      1
+     ]
+    }
+   },
+   {
+    "name": "Idle_left",
+    "fps": 1,
+    "loop": true,
+    "grid": {
+     "columns": 1,
+     "rows": 2,
+     "sequence": [
+      1
+     ],
+     "durations": [
+      1
+     ]
+    }
+   }
+  ]
+ },
+ "pivot": {
+  "x": 0.50429,
+  "y": 0.6581
+ },
+ "warlikeOriginals": {
+  "id": "warlike-weapon-grenade-launcher-single.static.side.256",
+  "model": "warlike-weapon-grenade-launcher-single",
+  "layer": "static",
+  "view": "side",
+  "pixelsPerMeter": 256,
+  "sourceSha256": "e108894fa721a0a1c801415e9e1ab7b2202e4ad4b96d6d611b356e09d8c87cf5",
+  "orientations": [
+   "right",
+   "left"
+  ],
+  "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)",
+  "pivot": {
+   "x": 0.50429,
+   "y": 0.6581
+  },
+  "pivotPx": [
+   98.84,
+   38.17
+  ],
+  "materials": {
+   "mask": "../masks/side/grenade-launcher-single.static.side.256.materials.png",
+   "encoding": "R,G,B = Paint1,Paint2,Paint3 coverage; white = Insignia"
+  }
+ },
+ "sockets": {
+  "stock": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 13.8,
+      "y": 25.4,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 183.8,
+      "y": 25.4,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "muzzle": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 194.8,
+      "y": 20.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 2.8,
+      "y": 20.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "grip": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 98.8,
+      "y": 38.2,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 98.8,
+      "y": 38.2,
+      "angle": 180.0
+     }
+    ]
+   }
+  },
+  "support": {
+   "clips": {
+    "Idle_right": [
+     {
+      "x": 155.2,
+      "y": 30.5,
+      "angle": 0.0
+     }
+    ],
+    "Idle_left": [
+     {
+      "x": 42.5,
+      "y": 30.5,
+      "angle": 180.0
+     }
+    ]
+   }
+  }
+ }
+}
