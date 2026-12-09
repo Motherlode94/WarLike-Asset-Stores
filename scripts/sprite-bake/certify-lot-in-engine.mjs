@@ -124,30 +124,16 @@ for(const model of models){
     const base=o.socket2d?state.entities.find(e=>e.id===o.socket2d.targetId):null;if(base){base.visible=false;await frame()}
     const a=gx.getImageData(x,y,w,h).data;o.visible=false;await frame();const b=gx.getImageData(x,y,w,h).data;o.visible=true;if(base)base.visible=true;await frame();
     let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>12)n++;drawn.push({name:o.name,colours:n})}
-   Object.assign(cam,saved);notify();await frame();
+   // leave the scene cheap to draw: a software GPU redrawing dozens of large sheets starves the page's main thread
+   for(const o of state.entities.filter(o=>o.spriteAnimation2d))o.visible=false;Object.assign(cam,saved);cam.zoom=.02;notify();await frame();
    return {socks,drawn,playing:state.playing}`);
   stage('play checked');await page.screenshot({path:path.join(out,model+'.play.png')});
   for(const s of live.socks)ok('sockets',s.d!==null&&s.d<1.5*(UNITS?UNITS/32:1),s.c+' is '+(s.d===null?'without socket':s.d.toFixed(2)+' px')+' from its mount in Play');
   const offscreen=live.drawn.filter(d=>d.colours<0).length;if(offscreen)r.notes.push(offscreen+' objects outside the visible canvas (not sampled)');
   for(const d of live.drawn.filter(d=>d.colours>=0)){const m=all.find(m=>m.name===d.name);const key=m?.kind==='variant'?'recolour':m?.persp==='topdown'?'top':m?.persp||'import';ok(key,d.colours>0,d.name+' not drawn (no pixel changes when hidden)')}
   ok('play',live.playing===true,'Play did not start');
-  await page.locator('#play').click();await page.waitForTimeout(400);
-  // ---- web export (before the reload, from the live scene)
-  const exp=await page.evaluate(`(async()=>{const {state}=await ${I('/js/core/state.js')},G=await ${I('/js/core/game-build.js')};
-   const {blob,files}=await G.exportGamePackage({entities:state.entities,camera:state.camera,mode:'2d'});const u8=new Uint8Array(await blob.arrayBuffer());
-   let t='';for(let i=0;i<u8.length;i+=32768)t+=String.fromCharCode(...u8.subarray(i,i+32768));return {b64:btoa(t),files}})()`).catch(e=>({error:String(e.message||e).slice(0,300)}));
-  if(exp.error)ok('export',false,'exportGamePackage: '+exp.error);
-  else{const files=unzipStored(new Uint8Array(Buffer.from(exp.b64,'base64'))),game=JSON.parse(new TextDecoder().decode(files.get('game.json')));
-   const ents=game.project.scenes.flatMap(s=>s.entities).filter(o=>o.spriteAnimation2d);ok('export',ents.length===all.length,'package carries '+ents.length+'/'+all.length+' sprite objects');
-   ok('export',ents.every(o=>typeof o.spriteDataUrl==='string'&&o.spriteDataUrl.startsWith('data:image/png')),'a sprite lost its image in the package');
-   await rm(exportRoot,{recursive:true,force:true});for(const [n,b] of files){const f=path.join(exportRoot,n);await mkdir(path.dirname(f),{recursive:true});await writeFile(f,b)}
-   const gp=await ctx.newPage(),gerr=[];gp.on('pageerror',e=>gerr.push(e.message));gp.on('console',m=>{if(m.type()==='error'&&!/404|Failed to load resource|favicon/.test(m.text()))gerr.push(m.text().slice(0,200))});
-   await gp.goto(exportOrigin+'/index.html',{waitUntil:'load'});await gp.waitForTimeout(2500);
-   const start=gp.locator('button:has-text("Jouer"), button:has-text("Play"), #startGame, .start-button').first();if(await start.count()&&await start.isVisible().catch(()=>false)){await start.click().catch(()=>{});await gp.waitForTimeout(2000)}
-   const painted=await gp.evaluate(()=>{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];if(!c)return -1;const g=c.getContext('2d');if(!g)return -2;const d=g.getImageData(0,0,c.width,c.height).data,h=new Map();for(let i=0;i<d.length;i+=4){const k=d[i]<<16|d[i+1]<<8|d[i+2];h.set(k,(h.get(k)||0)+1)}let bg=0;for(const v of h.values())bg=Math.max(bg,v);return d.length/4-bg});// pixels that are not the background
-   await gp.screenshot({path:path.join(out,model+'.export.png')});await gp.close();
-   ok('export',!gerr.length,'exported game errors: '+gerr.slice(0,3).join(' | '));ok('export',painted>=40,'exported game draws '+painted+' non-background pixels');r.notes.push('export: '+exp.files+' files, game started, '+painted+' sprite pixels drawn')}
-  stage('exported');
+  // zoom far out first: dozens of large sheets drawn every frame by a software GPU starve the page's main thread
+  stage('stopping Play');await page.locator('#play').click({timeout:120000});await page.waitForTimeout(400);stage('Play stopped');
   // ---- save and reopen
   const before=await st(`return state.entities.filter(o=>o.spriteAnimation2d).map(o=>({name:o.name,clips:o.spriteAnimation2d.clips.length,bytes:o.spriteDataUrl.length,socket:o.socket2d?.socket||null,target:o.socket2d?state.entities.find(e=>e.id===o.socket2d.targetId)?.name:null}))`);
   const saved=await page.evaluate(`(async()=>{const H=await ${I('/js/core/project-hub.js')},D=await ${I('/js/core/durable-storage.js')};const ok=H.saveProject();await D.flushDurableStorage();return ok})()`);
@@ -160,6 +146,29 @@ for(const model of models){
    return state.entities.filter(o=>o.socket2d).map(o=>{const p=S.spriteSocketWorld2d(state.entities.find(e=>e.id===o.socket2d.targetId),o.socket2d.socket,0,false);const q=P.spritePivot2d(o);return p?Math.hypot(q.x-p.x,q.y-p.y):99})`);
   ok('save',re.every(d=>d<1.5*(UNITS?UNITS/32:1)),'after reopening, parts off their sockets: '+re.filter(d=>d>=1.5).length);
   await page.screenshot({path:path.join(out,model+'.reopened.png')});
+  stage('saved and reopened');
+  // ---- web export (before the reload, from the live scene)
+  const exp=await Promise.race([new Promise(r=>setTimeout(()=>r({error:'export did not finish within 5 min'}),300000)),page.evaluate(`(async()=>{const {state}=await ${I('/js/core/state.js')},G=await ${I('/js/core/game-build.js')};
+   // a scene of at most 8 sprite objects (parts with their bases first): a whole page group of a long airliner makes a
+   // package of hundreds of MB that the browser cannot hand back in one piece
+   for(const o of state.entities)if(o.spriteAnimation2d)o.visible=true;const all=state.entities.filter(o=>o.spriteAnimation2d),pick=new Set();for(const o of all.filter(o=>o.socket2d)){pick.add(o);pick.add(all.find(e=>e.id===o.socket2d.targetId))}
+   for(const o of all){if(pick.size>=8)break;pick.add(o)}
+   const scene=state.entities.filter(o=>!o.spriteAnimation2d||pick.has(o));state.entities.splice(0,state.entities.length,...scene);globalThis.__certExportCount=[...pick].filter(Boolean).length;
+   const {blob,files}=await G.exportGamePackage({entities:scene,camera:state.camera,mode:'2d'});const u8=new Uint8Array(await blob.arrayBuffer());
+   let t='';for(let i=0;i<u8.length;i+=32768)t+=String.fromCharCode(...u8.subarray(i,i+32768));return {b64:btoa(t),files,count:globalThis.__certExportCount}})()`).catch(e=>({error:String(e.message||e).slice(0,300)}))]);
+  stage('export package built ('+(exp.b64?Math.round(exp.b64.length/1e6)+' MB base64':'error')+')');
+  if(exp.error)ok('export',false,'exportGamePackage: '+exp.error);
+  else{const files=unzipStored(new Uint8Array(Buffer.from(exp.b64,'base64'))),game=JSON.parse(new TextDecoder().decode(files.get('game.json')));
+   const ents=game.project.scenes.flatMap(s=>s.entities).filter(o=>o.spriteAnimation2d);ok('export',ents.length===exp.count,'package carries '+ents.length+'/'+exp.count+' sprite objects of the exported scene');
+   ok('export',ents.every(o=>typeof o.spriteDataUrl==='string'&&o.spriteDataUrl.startsWith('data:image/png')),'a sprite lost its image in the package');
+   await rm(exportRoot,{recursive:true,force:true});for(const [n,b] of files){const f=path.join(exportRoot,n);await mkdir(path.dirname(f),{recursive:true});await writeFile(f,b)}
+   const gp=await ctx.newPage(),gerr=[];gp.on('pageerror',e=>gerr.push(e.message));gp.on('console',m=>{if(m.type()==='error'&&!/404|Failed to load resource|favicon/.test(m.text()))gerr.push(m.text().slice(0,200))});
+   stage('export unzipped');await gp.goto(exportOrigin+'/index.html',{waitUntil:'load',timeout:120000});stage('exported game loaded');await gp.waitForTimeout(2500);
+   const start=gp.locator('button:has-text("Jouer"), button:has-text("Play"), #startGame, .start-button').first();if(await start.count()&&await start.isVisible().catch(()=>false)){await start.click().catch(()=>{});await gp.waitForTimeout(2000)}
+   const painted=await gp.evaluate(()=>{const c=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];if(!c)return -1;const g=c.getContext('2d');if(!g)return -2;const d=g.getImageData(0,0,c.width,c.height).data,h=new Map();for(let i=0;i<d.length;i+=4){const k=d[i]<<16|d[i+1]<<8|d[i+2];h.set(k,(h.get(k)||0)+1)}let bg=0;for(const v of h.values())bg=Math.max(bg,v);return d.length/4-bg});// pixels that are not the background
+   await gp.screenshot({path:path.join(out,model+'.export.png')});await gp.close();
+   ok('export',!gerr.length,'exported game errors: '+gerr.slice(0,3).join(' | '));ok('export',painted>=40,'exported game draws '+painted+' non-background pixels');r.notes.push('export: '+exp.files+' files, game started, '+painted+' sprite pixels drawn')}
+  stage('exported');
   ok('console',!errs.length,errs.slice(0,3).join(' | '));
  }catch(e){r.failures.push('run: '+String(e.message||e).slice(0,300));r.checks.run=false}
  finally{await ctx.close()}
