@@ -40,7 +40,9 @@ for(const [lot,family] of [['VEH.01','civilian-vehicles'],['VEH.02','racing-vehi
   for(const v of variants)verify(v.url,v);
   assert.equal(a.lods?.length,2,a.id+' LODs');
   for(const l of a.lods)verify(l.url,l);
-  assert.equal(toStoreAsset(a,'WarLike Originals').variants.length,2);
+  assert.deepEqual(a.variants.map(v=>v.level),['lod0','lod1','lod2']);
+  for(const v of a.variants){assert.equal(v.contentType,'model/gltf-binary');verify(v.url,v)}
+  assert.equal(toStoreAsset(a,'WarLike Originals').variants.length,3);
   verify(a.url,a);
  }
  rows.push({lot,family,masters:masters.length,stateRecords:all.length});

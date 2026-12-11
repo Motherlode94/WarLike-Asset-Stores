@@ -46,8 +46,10 @@ jobs:
           mkdir -p docs
           node scripts/verify-veh01-03.mjs "$RUNNER_TEMP/vehicle-apply.json" "$RUNNER_TEMP/vehicle-repeat.json" > docs/store-sync-02a-receipt.json
           cat docs/store-sync-02a-receipt.json
-      - name: Run Store tests
-        run: npm test
+      - name: Run Store tests and verify canonical variant manifest
+        run: |
+          node scripts/build-model-variants.mjs --check
+          npm test
       - name: Commit only verified asset files to the feature branch
         run: |
           set -euo pipefail
