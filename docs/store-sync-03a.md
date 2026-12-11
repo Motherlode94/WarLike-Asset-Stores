@@ -1,0 +1,3 @@
+# STORE.SYNC.03a — Artillerie, aéronefs et drones
+
+Pinned Engine source: `39995eb714a97cf3de7293f2e8089a43df252078`. 4 + 5 + 8 = 17 registered virtual game-asset masters, 51 state records, 34 additional LODs, 85 GLBs expected. The one-time branch-scoped workflow uses the canonical synchronizer, validates real source bytes, previews, manifest, idempotence and Store tests before committing the asset batch. No 2D assets, no R2 uploads, no deployment, no Engine modifications. Existing military-vehicle identities and legacy metadata need a separate refresh-compatible batch; no historical IDs are replaced here. Do not merge before the asset commit, receipt, tests and Pages build are verified. Missing damaged-light thumbnails are reported, not invented.
