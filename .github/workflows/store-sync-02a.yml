@@ -1,0 +1,65 @@
+name: STORE.SYNC.02a — VEH.01 to VEH.03
+# One-time, branch-scoped import. Never runs on main or pull_request.
+on:
+  push:
+    branches: [feat/store-sync-02a-veh01-03]
+    paths: ['.github/workflows/store-sync-02a.yml']
+permissions:
+  contents: write
+concurrency:
+  group: store-sync-02a
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/store-sync-02a-veh01-03
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          repository: Motherlode94/WarLike-Engine
+          ref: '6401b23473cec7af59bfe98c1b8a02de9a5ebed7'
+          path: _engine
+          persist-credentials: false
+          sparse-checkout: |
+            js/assets
+            assets/free/warlike/civilian-vehicles
+            assets/free/warlike/racing-vehicles
+            assets/free/warlike/motorcycles
+      - name: Install thumbnail dependency
+        run: |
+          python3 -m venv "$RUNNER_TEMP/asset-venv"
+          "$RUNNER_TEMP/asset-venv/bin/pip" install 'Pillow==12.0.0'
+          echo "$RUNNER_TEMP/asset-venv/bin" >> "$GITHUB_PATH"
+      - name: Plan and import real assets
+        run: |
+          set -euo pipefail
+          args=(--family civilian-vehicles --family racing-vehicles --family motorcycles)
+          node scripts/sync-warlike-collections.mjs _engine "${args[@]}" > "$RUNNER_TEMP/vehicle-plan.json"
+          node scripts/sync-warlike-collections.mjs _engine "${args[@]}" --apply > "$RUNNER_TEMP/vehicle-apply.json"
+          node scripts/sync-warlike-collections.mjs _engine "${args[@]}" > "$RUNNER_TEMP/vehicle-repeat.json"
+          mkdir -p docs
+          node scripts/verify-veh01-03.mjs "$RUNNER_TEMP/vehicle-apply.json" "$RUNNER_TEMP/vehicle-repeat.json" > docs/store-sync-02a-receipt.json
+          cat docs/store-sync-02a-receipt.json
+      - name: Run Store tests and verify canonical variant manifest
+        run: |
+          node scripts/build-model-variants.mjs --check
+          npm test
+      - name: Commit only verified asset files to the feature branch
+        run: |
+          set -euo pipefail
+          git config user.name 'WarLike Asset Sync'
+          git config user.email 'warlike-assets@users.noreply.github.com'
+          git add assets/free/warlike-originals/models.json assets/free/warlike-originals/civilian-vehicles assets/free/warlike-originals/racing-vehicles assets/free/warlike-originals/motorcycles docs/store-sync-02a-receipt.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'assets(store): import verified VEH.01-03 masters, damage states and LODs'
+          git push origin HEAD:refs/heads/feat/store-sync-02a-veh01-03
+      - name: Verify Pages budget (requires current R2 receipts)
+        env:
+          WARLIKE_R2_OFFLOAD: '1'
+        run: npm run build

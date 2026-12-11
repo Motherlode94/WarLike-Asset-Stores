@@ -110,11 +110,15 @@ export function prepare(engine,store,records,manifest,families=[]){
   entry.bytes=primary.bytes;entry.sha256=primary.sha256;entry.animationClips=primary.clips;
   if(parentId){entry.stateOf=inv.idMap.get(parentId);entry.assetState=a.assetState||'damaged'}
   if(!entry.thumbnailUrl)missingPreviews.push(a.id);
-  // Expose actual LOD files through the Store's existing variants contract.
-  const lodVariants=(a.lods||[]).filter(l=>[1,2].includes(l.level)).map(l=>{
-   const f=get(l.url,l);return {level:'lod'+l.level,compression:'none',url:f.target,bytes:f.bytes,sha256:f.sha256,triangles:l.triangles};
-  });
-  if(lodVariants.length)entry.variants=[...(entry.variants||[]).filter(v=>!lodVariants.some(l=>l.level===v.level&&l.compression===v.compression)),...lodVariants];
+  // Match scripts/build-model-variants.mjs exactly, including LOD0 on damage records.
+  const describe=(url,level,compression,triangles,declared={})=>{
+   const f=get(url,declared);
+   return {level,compression,url:f.target,bytes:f.bytes,sha256:f.sha256,contentType:'model/gltf-binary',...(triangles?{triangles}:{})};
+  };
+  entry.variants=[describe(a.url,'lod0','none',a.triangles,a)];
+  (a.lods||[]).forEach((l,i)=>{if(l?.url)entry.variants.push(describe(l.url,'lod'+(i+1),'none',l.triangles,l))});
+  const levels=['lod0','lod1','lod2'],compressions=['none','draco','meshopt','ktx2','draco+ktx2','meshopt+ktx2'];
+  for(const e of a.encodings||[])if(e?.url&&compressions.includes(e.compression))entry.variants.push(describe(e.url,levels.includes(e.level)?e.level:'lod0',e.compression,e.triangles,e));
   entries.push(entry);
  }
  return {entries,files:[...files.values()].sort((a,b)=>a.target.localeCompare(b.target)),existing:inv.existing.map(a=>a.id),missingPreviews};

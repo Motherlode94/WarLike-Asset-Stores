@@ -43,9 +43,9 @@ test('dry plan, verified states, actual animations, LODs, adapter, idempotent ap
  assert.equal(plan.entries.length,3);assert.equal(plan.files.length,4);
  const [first,dead]=plan.entries;
  assert.deepEqual(first.animationClips,['Drive']);assert.deepEqual(dead.animationClips,[]);
- assert.equal(first.collider.shape,'box');assert.equal(first.variants[0].sha256,digest(lod));
+ assert.equal(first.collider.shape,'box');assert.deepEqual(first.variants.map(v=>v.level),['lod0','lod1']);assert.equal(first.variants[0].sha256,digest(raw));assert.equal(first.variants[1].sha256,digest(lod));assert.ok(first.variants.every(v=>v.contentType==='model/gltf-binary'));assert.equal(dead.variants[0].level,'lod0');
  assert.equal(first.states.damaged.url,'./assets/free/warlike-originals/civilian-vehicles/damaged/a.glb');
- assert.equal(dead.stateOf,a.id);assert.equal(toStoreAsset(first,'WarLike Originals').variants.length,1);
+ assert.equal(dead.stateOf,a.id);assert.equal(toStoreAsset(first,'WarLike Originals').variants.length,2);
  applyPlan(engine,store,plan,[],'[]\n');
  const manifest=JSON.parse(fs.readFileSync(path.join(store,mpath),'utf8'));
  assert.equal(prepare(engine,store,records,manifest).entries.length,0);
