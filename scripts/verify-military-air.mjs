@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {toStoreAsset} from '../catalog-bundled.js';
-const revision='6401b23473cec7af59bfe98c1b8a03ae9a5ebed7';
+const revision='39995eb714a97cf3de7293f2e8089a43df252078';
 const manifest=JSON.parse(fs.readFileSync('assets/free/warlike-originals/models.json'));
 const applied=JSON.parse(fs.readFileSync(process.argv[2])),repeat=JSON.parse(fs.readFileSync(process.argv[3]));
 assert.equal(applied.engineRevision,revision);
