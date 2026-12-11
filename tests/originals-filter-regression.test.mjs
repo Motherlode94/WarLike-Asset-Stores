@@ -47,3 +47,14 @@ test('the real Store screens use the same classification helpers',()=>{
  assert.doesNotMatch(html('index.html'),/function utilityFor\(/);
  assert.match(html('3d-departments.html'),/matchesStoreDepartment\(a,section\)/);
 });
+
+test('Engine military taxonomy provides a genre fallback without overriding category or explicit recommendations',()=>{
+ for(const family of ['aircraft','drones','artillery','vehicles','structures','ships']){
+  const item={id:'fixture-'+family,name:'Fixture',shape:'glb',url:'./assets/free/warlike-originals/fixture.glb',category:'Vehicles',theme:'military',taxonomy:{universe:'modern-military',family}};
+  const card=toStoreAsset(item,'WarLike Originals');
+  assert.deepEqual(card.genres,['tactical','strategy']);
+  assert.equal(utilityFor(card),'vehicles');
+  assert.deepEqual(toStoreAsset({...item,genres:['simulation']},'WarLike Originals').genres,['simulation']);
+  assert.deepEqual(toStoreAsset({...item,taxonomy:{universe:'other'}},'WarLike Originals').genres,[]);
+ }
+});

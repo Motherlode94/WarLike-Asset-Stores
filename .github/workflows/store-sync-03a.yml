@@ -46,7 +46,7 @@ jobs:
           mkdir -p docs
           node scripts/verify-military-air.mjs "$RUNNER_TEMP/vehicle-apply.json" "$RUNNER_TEMP/vehicle-repeat.json" > docs/store-sync-03a-receipt.json
           cat docs/store-sync-03a-receipt.json
-      - name: Run Store tests and verify canonical variant manifest
+      - name: Run Store tests and verify canonical variant manifest and genre classification
         run: |
           node scripts/build-model-variants.mjs --check
           npm test

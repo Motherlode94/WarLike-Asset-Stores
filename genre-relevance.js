@@ -30,5 +30,10 @@ export function recommendedGenres(asset){
  const genres=new Set(Object.keys(families).filter(id=>packs[id].has(asset.pack)||(Array.isArray(asset.genres)&&asset.genres.some(g=>families[id].includes(g)))));
  for(const [id,keywords] of Object.entries(extraFamilies))if(Array.isArray(asset.genres)&&asset.genres.some(g=>keywords.includes(g)))genres.add(id);
  if(!asset.genres?.length&&Object.hasOwn(starterGenres,asset.id))for(const id of starterGenres[asset.id])genres.add(id);
+ // New Engine collections can provide an authoritative universe rather than legacy genre tags.
+ // Only use the military fallback when no explicit or legacy recommendation exists.
+ if(!genres.size&&asset.taxonomy?.universe==='modern-military'&&asset.theme==='military'){
+  genres.add('tactical');genres.add('strategy');
+ }
  return [...genres];
 }
