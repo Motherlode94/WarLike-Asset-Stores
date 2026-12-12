@@ -12,12 +12,12 @@ const glb=url=>{const raw=readFileSync(file(url));assert.equal(raw.toString('asc
 
 test('the Engine-only WarLike Originals collections are in the Store: soldiers, creatures, armoured vehicles',()=>{
  assert.ok(soldiers.length>=112,'soldiers '+soldiers.length);assert.ok(weapons.length>=7);assert.ok(creatures.length>=36,'creatures '+creatures.length);assert.equal(vehicles.length,14);
- // Only what a Store card can use: no level-of-detail file, wreck, creature gear or camouflage duplicate (they stay in Engine).
- assert.equal(wrecks.length,0);assert.ok(props.every(m=>m.taxonomy.family==='weapon'));assert.ok(mine.every(m=>!m.lods));assert.ok(soldiers.every(m=>!/-(forest|desert|urban|winter)$/.test(m.id)));
+ // Historical master IDs remain stable. Vehicles now support versioned LODs; other legacy collections retain their original scope.
+ assert.equal(wrecks.length,0);assert.ok(props.every(m=>m.taxonomy.family==='weapon'));assert.ok([...soldiers,...weapons,...creatures,...props].every(m=>!m.lods));assert.ok(soldiers.every(m=>!/-(forest|desert|urban|winter)$/.test(m.id)));
  assert.equal(new Set(all.map(m=>m.id)).size,all.length,'unique ids in models.json');
  for(const m of mine){assert.equal(m.license,'CC0-1.0',m.id);assert.equal(m.original,true);assert.equal(m.author,'WarLike Originals');assert.ok(m.engineId?.startsWith('warlike-'),m.id+' names its Engine id');
   assert.ok(existsSync(file(m.url)),m.id+' file');assert.equal(statSync(file(m.url)).size,m.bytes,m.id+' size');assert.ok(m.bytes<25*1024*1024,m.id+' fits a Pages file');
-  const png=readFileSync(file(m.thumbnailUrl));assert.equal(png.readUInt32BE(0),0x89504e47,m.id+' thumbnail');
+  const thumb=readFileSync(file(m.thumbnailUrl));assert.ok(thumb.readUInt32BE(0)===0x89504e47||(thumb.toString('ascii',0,4)==='RIFF'&&thumb.toString('ascii',8,12)==='WEBP'),m.id+' PNG/WebP thumbnail');
   const card=toStoreAsset(m,'WarLike Originals');assert.ok(card?.url&&card.thumb,m.id+' makes a Store card');assert.equal(card.animationClips,m.animationClips.length);assert.ok(recommendedGenres(m).length>0,m.id+' is recommended for a genre');
   for(const lod of m.lods||[])assert.ok(existsSync(file(lod.url)),m.id+' LOD '+lod.level)}
 });
