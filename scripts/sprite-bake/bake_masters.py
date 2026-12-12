@@ -47,7 +47,7 @@ sys.path.insert(0, HERE)
 import glb_pose as GP  # noqa: E402
 
 ENGINE = os.path.abspath(os.environ.get("WARLIKE_ENGINE", os.path.join(STORE, "..", "WarLike-Engine")))
-OUT = os.path.join(STORE, "assets", "free", "warlike-originals-2d")  # one Store collection folder per source: glb-<collection>/
+OUT = os.path.abspath(os.environ.get("WARLIKE_OUT") or os.path.join(STORE, "assets", "free", "warlike-originals-2d"))  # one Store collection folder per source: glb-<collection>/ (WARLIKE_OUT: another output root, e.g. for pilots and certification runs)
 SOURCES_ROOT = "assets/free/warlike"  # every <collection>/metadata.json of schema warlike.master-models.v1
 LAYER_DIR = ".sprite-bake-layers"  # temporary layer GLBs, served from the Engine checkout, never committed
 MASTER_PPM, RTS_PPM = 64, 32
@@ -328,6 +328,17 @@ def half(im):
     return Image.fromarray(out, "RGBA")
 
 
+def glb_default_colours(glb, doc):
+    """Base colour (sRGB hex) of each recolourable material in the GLB: the colour the mask slots have before any palette."""
+    out = {}
+    for mat in glb.json.get("materials", []):
+        c = (mat.get("pbrMetallicRoughness") or {}).get("baseColorFactor")
+        if c and mat.get("name") in KEY:
+            lin = [max(0.0, min(1.0, v)) for v in c[:3]]
+            out[mat["name"]] = "#%02x%02x%02x" % tuple(round(255 * (v ** (1 / 2.2))) for v in lin)
+    return out
+
+
 def png_bytes(im):
     b = io.BytesIO()
     im.save(b, "PNG", optimize=True)
@@ -447,7 +458,10 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                               "note": "rts = the Engine pages (≤ 1 MB), 32 px/m like every WarLike 2D scene: the 64 px/m master halved, or the master itself when the model only fits the 2048 px capture frame at 32 px/m (one set, no duplicate)"},
            "palettes": {"source": f"{rel}/metadata.json#palettes", "names": list(doc["palettes"]),
                         "slots": {"r": "Paint1", "g": "Paint2", "b": "Paint3", "white": "Insignia"},
-                        "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette"},
+                        "rule": "pixel = mix(pixel, colour × luminance(pixel) / luminance(default), weight); never one image per palette",
+                        # resolved colours (copied from metadata.json#palettes, same names and slots) so the sheets are self-describing in the Store
+                        "colours": {name: {slot: col for slot, col in pal.items()} for name, pal in doc["palettes"].items()},
+                        "defaults": glb_default_colours(glb, doc)},
            "views": {}, "layers": {}, "animations": {}, "static": [], "atlases": [], "destroyed": [], "damagedLight": [],
            "previews": {"thumbnail": f"previews/{key}.png", "board": f"previews/{key}.board.png"}}
     for clip, times, loop, fps, derived, on in clips:

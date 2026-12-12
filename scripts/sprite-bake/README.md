@@ -1,0 +1,29 @@
+# WAR Sprite Baker (Store side) — pipeline générique 2D / 2.5D depuis les modèles maîtres GLB
+
+Un seul pipeline, pour toutes les familles de maîtres d'Engine (militaire, civil, agricole, ferroviaire, naval, aérien, science-fiction, structures) : tout dossier `assets/free/warlike/<collection>/metadata.json` de schéma `warlike.master-models.v1` est pris en charge, sans code par famille.
+
+| Étape | Script | Rôle |
+|---|---|---|
+| Planification (sans navigateur) | `plan_all.py` | Planifie tous les maîtres : couches, clips, nombre de captures, échelles atteignables ; liste ceux qui ne tiennent pas à 64 px/m |
+| Cuisson | `bake_masters.py <id>…` | Plan de captures, appel de `bake-frames.mjs` (Sprite Baker d'Engine, #661), masques R/G/B/blanc, atlas, pivots, sockets, `<id>.sprites2d.json` |
+| Capture | `bake-frames.mjs` | Chromium + Sprite Baker d'Engine : une image RGBA par vue, direction, clip, instant, plus la passe de masque |
+| Contrôle interne | `verify_masters.py <collection>` | SHA, fichiers, clips, limites Engine, tailles affichées |
+| **Certification indépendante** | `verify_bake.py` | Compare les images au GLB avec un second moteur (voir ci-dessous) |
+| Reproductibilité | `verify_bake.py --determinism A B` | SHA-256 de chaque fichier de deux cuissons |
+
+## Ce que le pipeline couvre
+Profil droit et gauche, vue de dessus et isométrique 2:1 en 8 directions ; échelle maître 64 px/m et pages Engine 32 px/m (mêmes pixels) ; états intact, `damaged-light` et détruit ; un calque par pièce montée qui tourne ou se lève seule (tourelle, rotor, radar, mât, grue…), 16 caps pour les rotations autour de la verticale ; tous les clips de `metadata.json` (écoutilles, rampes, portes, hélices, roues, bras…) sans liste par famille ; cellule commune par calque et par vue, marge de 2 px, cadre calculé sur la portée maximale de tous les clips ; image identique stockée une fois ; masque `R,G,B = Paint1,Paint2,Paint3`, blanc = Insignia ; pivot au sol, sockets recalculés depuis les nœuds du GLB ; identifiants et SHA-256 du GLB dans le manifeste.
+
+## Palettes (WAR.RECOVERY.02)
+`<id>.sprites2d.json` → `palettes.colours` reprend, nom pour nom, les palettes de `metadata.json` (factions, terrains, usure, teintes) et `palettes.defaults` les couleurs de base des matériaux du GLB : la feuille est autodescriptive dans la boutique, sans lire Engine. Aucune image par palette.
+
+## Certification indépendante (`verify_bake.py`)
+```
+WARLIKE_ENGINE=<Engine> python3 scripts/sprite-bake/verify_bake.py --out <racine de cuisson> --report <dossier> <id>…
+```
+Identité (SHA du manifeste = metadata.json = fichier GLB), atlas (taille, séquences, cellules non vides, ≤ 4096 px), absence de troncature (aucun pixel visible, alpha > 24, sur le bord d'une cellule), transparence, pivots uniques, 32 px/m = 64 px/m divisé par deux, fidélité (silhouette du GLB reprojetée avec les formules de la caméra d'Engine et rastérisée par le CPU, comparée à l'alpha du sprite ; planches GLB | sprite | différence), couleur des zones de masque contre les couleurs du GLB, clips annoncés et mouvement visible. Seuils internes dans le script (`THRESH`).
+
+## Limites connues
+- Le Sprite Baker d'Engine (SB.01) capture au plus 2048 × 2048 px par image et refuse tout modèle qui dépasse le cadre. Les modèles trop grands reçoivent donc un maître à 32 ou 16 px/m : voir `plan_all.py`. Un maître à 64 px/m pour ces modèles demande une capacité côté Engine (capture par tuiles).
+- SB.01 n'accepte que les matériaux PBR sans texture.
+- `WARLIKE_OUT=<dossier>` écrit hors du dépôt (pilotes, certification) ; `WARLIKE_SKIP` et `WARLIKE_FORCE_PPM` existent déjà.
