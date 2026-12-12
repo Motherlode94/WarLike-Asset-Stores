@@ -27,3 +27,32 @@ Identité (SHA du manifeste = metadata.json = fichier GLB), atlas (taille, séqu
 - Le Sprite Baker d'Engine (SB.01) capture au plus 2048 × 2048 px par image et refuse tout modèle qui dépasse le cadre. Les modèles trop grands reçoivent donc un maître à 32 ou 16 px/m : voir `plan_all.py`. Un maître à 64 px/m pour ces modèles demande une capacité côté Engine (capture par tuiles).
 - SB.01 n'accepte que les matériaux PBR sans texture.
 - `WARLIKE_OUT=<dossier>` écrit hors du dépôt (pilotes, certification) ; `WARLIKE_SKIP` et `WARLIKE_FORCE_PPM` existent déjà.
+
+## BAKER.03 — Master atlas tuilé haute résolution (production)
+
+Le module `large_atlas.py` accepte les mêmes unités de clips que
+`bake_masters.write_pages` et crée un nouveau dossier autonome contenant
+`atlas.json` (schéma `warlike.tiled.master-atlas.v1`) et des pages PNG RGBA
+avec leurs pages de masques. Cellule logique ≤ 8192 px par côté, tuiles
+≤ 2048 px, pages ≤ 4096 px et limite d'octets vérifiée séparément pour les
+images et masques. Les tuiles identiques sont dédupliquées, les frames
+identiques réutilisées, les sockets conservés par instant. Les pixels
+transparents sont conservés sans perte. Les pages sont écrites dans un
+dossier temporaire avant publication, sans écraser un lot existant.
+
+```python
+from large_atlas import write_master_atlas, reconstruct_frame
+manifest = write_master_atlas("pilot-master", units, cell=(5000, 3000),
+                              pivot=(2500, 2300), pixels_per_meter=64)
+rgba, mask = reconstruct_frame("pilot-master", 0)
+```
+
+Le reconstructeur contrôle les empreintes des pages et des tuiles.
+Tests : `python3 scripts/sprite-bake/test_large_atlas.py` (Pillow).
+Ce format est **réservé aux maîtres de production**, pas à l'importateur
+Engine V1. La génération actuelle, le catalogue et les atlas V1 restent
+inchangés. BAKER.04 devra relier la planification, les captures BAKER.01
+et ce stockage, puis produire et vérifier les variantes Engine à 32 px/m
+sans contourner leurs budgets. Les clips trop grands pour une page V1
+nécessitent un contrat runtime distinct ; ne pas annoncer leur support
+avant certification. Aucun des 38 modèles n'est régénéré par ce commit.
