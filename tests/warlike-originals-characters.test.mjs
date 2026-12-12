@@ -16,13 +16,14 @@ test('the WarLike Originals characters are rigged, skinned, animated GLB files w
   const doc=JSON.parse(raw.toString('utf8',20,20+raw.readUInt32LE(12)).trim());
   assert.equal(doc.skins?.length,1,c.id+' has a skin');assert.equal(doc.skins[0].joints.length,c.rig.bones,c.id);
   assert.ok(doc.nodes.some(n=>n.name==='mixamorig:Hips')&&doc.nodes.some(n=>n.name==='mixamorig:RightHand'),c.id+' Mixamo bone names');
-  assert.deepEqual(doc.animations.map(a=>a.name),CLIPS,c.id);assert.deepEqual(c.animationClips,CLIPS);
+  const names=doc.animations.map(a=>a.name);// Body clips first, then the facial expressions of Engine's face rig (Face_*).
+  assert.deepEqual(names.slice(0,CLIPS.length),CLIPS,c.id);assert.ok(names.slice(CLIPS.length).every(n=>/^Face_[A-Za-z]+$/.test(n)),c.id+' extra clips are facial expressions');assert.deepEqual(c.animationClips,names);
   assert.ok(doc.meshes.every(m=>m.primitives.every(p=>p.attributes.JOINTS_0!==undefined&&p.attributes.WEIGHTS_0!==undefined)),c.id+' skinned primitives');
   for(const s of c.rig.sockets)assert.ok(doc.nodes.some(n=>n.name===s),c.id+' socket '+s);
   assert.equal(doc.asset.extras?.warlikeCharacter?.author,'WarLike Originals');
   assert.ok(c.triangles>1000&&c.triangles<8000,c.id);assert.ok(c.rig.materials.length>0&&c.rig.garments.includes('Body'));
   assert.ok(existsSync(file(c.thumbnailUrl)),c.id);
-  const store=toStoreAsset(c,'WarLike Originals');assert.ok(store?.url&&store.thumb,c.id);assert.equal(store.animationClips,12);
+  const store=toStoreAsset(c,'WarLike Originals');assert.ok(store?.url&&store.thumb,c.id);assert.equal(store.animationClips,names.length);
   assert.ok(recommendedGenres(c).length>0,c.id);
  }
 });

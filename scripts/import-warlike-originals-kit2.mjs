@@ -3,9 +3,12 @@
 // Usage: node scripts/import-warlike-originals-kit2.mjs ../WarLike-Engine
 // The Engine is the source of truth (procedural recipes, GLBs, sprites); this script
 // only copies files and writes the Store manifests. Re-run it after the Engine kit changes.
+// Store cards show the Engine's 256 px previews (rendered from the GLB, cut from its thumbnail atlas with python3 + Pillow),
+// not the 64 px/m sprites: a 54 px prop sprite is blurry once enlarged to a card.
 import {copyFileSync,mkdirSync,readFileSync,writeFileSync,existsSync,rmSync,statSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 
 const engine=resolve(process.argv[2]||'../WarLike-Engine');
 const store=resolve(new URL('..',import.meta.url).pathname);
@@ -24,20 +27,26 @@ const THEMES={nature:'Nature',survival:'Survie',rpg:'RPG',adventure:'Aventure',a
 const SOURCE='https://github.com/Motherlode94/WarLike-Asset-Stores';
 
 rmSync(dest,{recursive:true,force:true});
-for(const dir of ['','iso','side'])mkdirSync(join(dest,dir),{recursive:true});
+for(const dir of ['','iso','side','previews'])mkdirSync(join(dest,dir),{recursive:true});
 copyFileSync(join(src,'LICENSE.txt'),join(dest,'LICENSE.txt'));
 
+const atlas=JSON.parse(readFileSync(join(src,'previews/atlas.json'),'utf8')),crops=[];
 const models=[],sprites=[];
 for(const a of kit){
  const slug=a.id.replace(/^warlike-kit2-/,'');
  if(!/^[a-z0-9-]+$/.test(slug))throw Error('Identifiant invalide : '+a.id);
  copyFileSync(join(src,slug+'.glb'),join(dest,slug+'.glb'));
  for(const view of ['iso','side'])copyFileSync(join(src,view,slug+'.png'),join(dest,view,slug+'.png'));
+ const item=atlas.items[slug+'.webp'];if(!item)throw Error('Vignette absente : '+a.id);
+ crops.push([join(src,'previews',atlas.sheets[item[0]]),...item.slice(1),join(dest,'previews',slug+'.png')]);
  models.push({id:'warlike-originals-kit2-'+slug,name:a.name,category:a.category,pack:'warlike-originals-kit2-'+a.theme,packName:'WarLike Originals · Kit 2 · '+THEMES[a.theme],
-  theme:a.theme,genres:GENRES[a.theme]||[],shape:'glb',url:'./assets/free/warlike-originals/kit2/'+slug+'.glb',thumbnailUrl:'./assets/free/warlike-originals/kit2/iso/'+slug+'.png',
+  theme:a.theme,genres:GENRES[a.theme]||[],shape:'glb',url:'./assets/free/warlike-originals/kit2/'+slug+'.glb',thumbnailUrl:'./assets/free/warlike-originals/kit2/previews/'+slug+'.png',
   license:'CC0-1.0',sourceUrl:SOURCE,animationClips:[],bytes:statSync(join(dest,slug+'.glb')).size,triangles:a.triangles||0,
   placeSize:a.placeSize,notes:'Modèle 3D original low-poly à taille réelle (64 px = 1 m). La recette procédurale est incluse dans le GLB : il se rouvre dans Modèle procédural 3D de WarLike Engine.'});
 }
+execFileSync('python3',['-c',`import json,sys
+from PIL import Image
+for sheet,x,y,w,h,out in json.loads(sys.argv[1]):Image.open(sheet).crop((x,y,x+w,y+h)).save(out,optimize=False)`,JSON.stringify(crops)]);
 for(const s of warlikeOriginalSprites2d.filter(s=>s.pack?.startsWith('originals-kit2-'))){
  const slug=s.model3dId.replace(/^warlike-kit2-/,''),view=s.view==='iso'?'iso':'side';
  sprites.push({id:'free-warlike-originals-kit2-'+view+'-'+slug,name:s.name,category:s.category,kind:s.kind||'prop',pack:'warlike-originals-kit2-'+view,

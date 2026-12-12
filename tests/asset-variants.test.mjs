@@ -69,5 +69,14 @@ test('real military catalog groups historical amphibious armor and both states',
  assert.equal(family.length,3);
  assert.equal(new Set(family.map(v=>v.asset.url)).size,3);
  assert.deepEqual(browseMasterStates(family.map(v=>v.asset),rows),[base]);
- assert.equal(family[1].asset.thumb,null,'missing thumbnail is not replaced with the intact model');
+ const thumbs=family.map(v=>v.asset.thumb);
+ assert.ok(thumbs.every(Boolean),'all three amphibious armor states now have thumbnails');
+ assert.equal(new Set(thumbs).size,3,'each state must use its own thumbnail');
+ assert.ok(thumbs[1].endsWith('/amphibious-armor-damaged-light.png'),'light damage uses its dedicated preview');
+ const images=thumbs.map(url=>readFileSync(new URL(url)));
+ for(const image of images)assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a','each referenced thumbnail is a real PNG');
+ assert.equal(new Set(images.map(image=>image.toString('base64'))).size,3,'no duplicated intact or wreck image');
+ const lightRecords=raw.filter(a=>/-damaged-light$/.test(a.id));
+ assert.ok(lightRecords.length>0);
+ assert.ok(lightRecords.every(a=>a.thumbnailUrl),'every published damaged-light record declares its preview');
 });
