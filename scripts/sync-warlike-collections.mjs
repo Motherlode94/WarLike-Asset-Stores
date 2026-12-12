@@ -150,7 +150,7 @@ export function applyPlan(engine,store,plan,manifest,originalText){
  try{
   for(const item of plan.files)writeNew(store,item,materialize(engine,item),created);
   if(fs.readFileSync(manifestPath,'utf8')!==originalText)throw Error('Store manifest changed during sync');
-  fs.writeFileSync(temp,JSON.stringify([...manifest,...plan.entries],null,2)+'\n',{flag:'wx'});tempCreated=true;
+  fs.writeFileSync(temp,JSON.stringify(plan.nextManifest??[...manifest,...plan.entries],null,2)+'\n',{flag:'wx'});tempCreated=true;
   fs.renameSync(temp,manifestPath);tempCreated=false;
  }catch(error){
   if(tempCreated)fs.rmSync(temp,{force:true});
