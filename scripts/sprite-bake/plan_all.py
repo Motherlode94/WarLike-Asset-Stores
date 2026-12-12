@@ -3,7 +3,7 @@
 For each warlike.master-models.v1 collection (military, civil, agricultural, rail, naval, air, sci-fi, structures...) it runs
 bake_masters.plan_model and reports: layers, clips, number of capture jobs, the master / Engine scales actually reachable,
 and the models whose master falls below 64 px/m because Engine's Sprite Baker captures at most 2048 px per frame.
-Layer GLBs are written to <Engine>/.sprite-bake-layers (temporary, never committed).
+Dry planning does not write layer GLBs or modify the Engine checkout.
 
 Usage: WARLIKE_ENGINE=<Engine checkout> python3 scripts/sprite-bake/plan_all.py [--json out.json]
 Exit code 1 when a model cannot be planned."""
