@@ -35,5 +35,24 @@ class PilotGuards(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "explicit unique"):
                 B.main([])
 
+class WorkspaceCleanup(unittest.TestCase):
+    def test_legacy_workspace_removed_on_success_and_failure(self):
+        for fail in (False, True):
+            seen = []
+            def simulate(keys, work):
+                seen.append(work)
+                with open(os.path.join(work, "layer.glb"), "wb") as stream:
+                    stream.write(b"temporary")
+                if fail:
+                    raise RuntimeError("capture failed")
+            with patch.object(B, "HD_PILOT", False), patch.object(B, "_main", side_effect=simulate):
+                if fail:
+                    with self.assertRaisesRegex(RuntimeError, "capture failed"):
+                        B.main(["pilot"])
+                else:
+                    B.main(["pilot"])
+            self.assertEqual(len(seen), 1)
+            self.assertFalse(os.path.exists(seen[0]))
+
 if __name__ == "__main__":
     unittest.main()
