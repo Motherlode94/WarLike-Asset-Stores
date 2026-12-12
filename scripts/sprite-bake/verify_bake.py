@@ -171,6 +171,16 @@ def check_model(root, key, coll, report):
             if not rec.get(group):
                 fail("identity", f"no {tag} sprites")
     res["numbers"]["pixelsPerMeter"] = rec["pixelsPerMeter"]
+    tiled = "masterAtlases" in rec
+    # A tiled master is never a V1 sheet. Run full paired-frame checks before
+    # the historical independent geometry/animation verifier at runtime scale.
+    geometry_ppm = rec["pixelsPerMeter"]["rts" if tiled else "master"]
+    if tiled:
+        from verify_tiled import verify_tiled
+        try:
+            res["numbers"]["tiled"] = verify_tiled(base, rec)
+        except Exception as exc:
+            fail("tiled", str(exc))
     # atlases, truncation, transparency, pivots
     pivots, cellsizes, nframes, cells_total, trunc_cells, fringe_cells = {}, {}, 0, 0, 0, 0
     atlases = {}
@@ -218,10 +228,10 @@ def check_model(root, key, coll, report):
         if len(v) > 1 and kk[0] != "destroyed":
             fail("pivots", f"{len(v)} different pivot/cell pairs for {kk[1:4]} {kk[4]}")
     # scales: rts = master halved
-    if rec["pixelsPerMeter"]["master"] != rec["pixelsPerMeter"]["rts"]:
+    if not tiled and rec["pixelsPerMeter"]["master"] != rec["pixelsPerMeter"]["rts"]:
         worst = 1.0
         for (grp, ly, view, ppm, name), (a, d, im) in atlases.items():
-            if grp != "static" or ppm != rec["pixelsPerMeter"]["master"]:
+            if grp != "static" or ppm != geometry_ppm:
                 continue
             other = next((x for k2, x in atlases.items() if k2[:3] == (grp, ly, view) and k2[3] == rec["pixelsPerMeter"]["rts"]), None)
             if not other:
@@ -250,7 +260,7 @@ def check_model(root, key, coll, report):
     else:
         os.makedirs(report, exist_ok=True) if report else None
         for (grp, ly, view, ppm, name), (a, d, im) in atlases.items():
-            if grp != "static" or ppm != rec["pixelsPerMeter"]["master"]:
+            if grp != "static" or ppm != geometry_ppm:
                 continue
             for o in rec["views"][view]["orientations"]:
                 if (view, o) not in {("iso", "se"), ("iso", "w"), ("top", "e"), ("top", "n"), ("side", "right"), ("side", "left")}:
@@ -288,10 +298,21 @@ def check_model(root, key, coll, report):
                         if err > THRESH["chroma"]:
                             fail("colour", f"{mat}: chromaticity error {err:.3f}")
     res["numbers"]["silhouetteIoU"] = fid
+    if tiled:
+        if skinned or not len(tris):
+            fail("fidelity", "Independent skinned geometry proof not available")
+        elif set(fid) != {"iso:se", "iso:w", "top:e", "top:n", "side:right", "side:left"}:
+            fail("fidelity", "Missing independent silhouette views")
+        materials = glb.json.get("materials", [])
+        if any(any(k in mat for k in ("normalTexture", "occlusionTexture", "emissiveTexture"))
+               or any(k in mat.get("pbrMetallicRoughness", {}) for k in ("baseColorTexture", "metallicRoughnessTexture"))
+               or mat.get("alphaMode", "OPAQUE") != "OPAQUE" or mat.get("extensions") for mat in materials):
+            fail("fidelity", "Independent textured/alpha/extension PBR comparison remains required")
+        res["numbers"]["certificationScope"] = "structural, resampling, CPU silhouette; browser and categorical mask fidelity not certified"
     # animation: every clip announced by metadata.json is baked on the layers it animates (top and iso, 8 orientations, master scale), and
     # an animated clip shows motion in at least one orientation (a door on the left flank is hidden from some corners: not a defect)
     clips = [c for c in m["clips"] if c["name"] != "Idle" and not c["name"].startswith("Face_")]
-    ppm0 = rec["pixelsPerMeter"]["master"]
+    ppm0 = geometry_ppm
     moving_in = {}  # (layer, clip) -> {view: orientations showing motion}
     for view in ("iso", "top"):
         seen = {}  # (layer, clip) -> [orientations with >= 2 distinct frames, orientations baked]
@@ -321,6 +342,8 @@ def check_model(root, key, coll, report):
         elif not all(views.values()):  # e.g. wheels turning seen from above: a property of the view, reported, not a defect
             res["numbers"].setdefault("clipsStaticInOneView", []).append(f"{ly}:{cn}:{[v for v, k in views.items() if not k]}")
     res["ok"] = not any(bad.values())
+    if tiled:
+        res["publicationReady"] = False  # real browser and independent mask/PBR evidence required
     return res
 
 
@@ -385,6 +408,8 @@ def main(argv):
             if doc.get("schema") == "warlike.master-models.v1":
                 for mm in doc["models"]:
                     meta[mm["id"].split("-", 2)[2]] = coll
+    if not out or not ids:
+        raise SystemExit("Explicit --out and at least one model ID required")
     results, failed = [], 0
     for key in ids:
         r = check_model(out, key, meta[key], report)
