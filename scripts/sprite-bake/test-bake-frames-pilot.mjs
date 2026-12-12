@@ -33,3 +33,33 @@ test('colour and key use the same supersampling in tiled and legacy capture',asy
   assert.match(legacy,/b\.capture\(\{\.\.\.base,materialColors:\{\}\}\)/);
   assert.match(legacy,/b\.capture\(\{\.\.\.base,materialColors:key\}\)/);
 });
+
+
+test('isolated layer route serves only files inside the run directory',async()=>{
+  const {mkdtemp,writeFile,mkdir,rm,realpath}=await import('node:fs/promises');
+  const {tmpdir}=await import('node:os');
+  const {join}=await import('node:path');
+  const {installLayerRoute}=await import('./layer-route.mjs');
+  const temp=await mkdtemp(join(tmpdir(),'baker-route-'));
+  try{
+    const root=join(temp,'layers');await mkdir(root);
+    await writeFile(join(root,'pilot.base.glb'),'glb');
+    await writeFile(join(temp,'outside.glb'),'outside');
+    let handler,pattern;
+    const page={route:async(p,h)=>{pattern=p;handler=h}};
+    const origin='http://127.0.0.1:12345';
+    await installLayerRoute(page,origin,root);
+    assert.equal(pattern,origin+'/.sprite-bake-layers/**');
+    const request=async name=>{
+      let result;
+      await handler({request:()=>({url:()=>origin+'/.sprite-bake-layers/'+name}),fulfill:async r=>{result=r}});
+      return result;
+    };
+    assert.equal((await request('pilot.base.glb')).path,join(await realpath(root),'pilot.base.glb'));
+    for(const name of ['missing.glb','%2e%2e%2foutside.glb','sub/pilot.base.glb','outside.glb','pilot.txt']){
+      assert.equal((await request(name)).status,404);
+    }
+    await installLayerRoute(page,origin,undefined);
+    assert.equal((await request('pilot.base.glb')).status,404);
+  }finally{await rm(temp,{recursive:true,force:true})}
+});
