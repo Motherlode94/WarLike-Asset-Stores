@@ -54,7 +54,7 @@ HD_PILOT = os.environ.get("WARLIKE_HD_PILOT") == "1"
 ENGINE = os.path.abspath(os.environ.get("WARLIKE_ENGINE", os.path.join(STORE, "..", "WarLike-Engine")))
 OUT = os.path.abspath(os.environ.get("WARLIKE_OUT") or os.path.join(STORE, "assets", "free", "warlike-originals-2d"))  # one Store collection folder per source: glb-<collection>/ (WARLIKE_OUT: another output root, e.g. for pilots and certification runs)
 SOURCES_ROOT = "assets/free/warlike"  # every <collection>/metadata.json of schema warlike.master-models.v1
-LAYER_DIR = ".sprite-bake-layers"  # temporary layer GLBs, served from the Engine checkout, never committed
+LAYER_DIR = ".sprite-bake-layers"  # virtual browser URL prefix, not an Engine directory
 MASTER_PPM, RTS_PPM = 64, 32
 PITCH_ISO = 30.0  # 2:1 dimetric, as every 2.5D sheet of the Store
 ORIENT = {"e": (1, 0), "se": (1, 1), "s": (0, 1), "sw": (-1, 1), "w": (-1, 0), "nw": (-1, -1), "n": (0, -1), "ne": (1, -1)}
@@ -194,7 +194,8 @@ def canvas_ext(rt, tips, yaw, pitch, ppm):
     return min(p[0] for p in xy), min(p[1] for p in xy), max(p[0] for p in xy), max(p[1] for p in xy)
 
 
-def plan_model(key, meta, force=None):
+def plan_model(key, meta, force=None, *, layer_dir=None):
+    # Without a workspace this is a read-only dry plan.
     kind, rel, m, doc = meta
     src = os.path.join(ENGINE, rel, os.path.basename(m["glb"]["url"]))
     glb = GP.Glb(src)
@@ -249,11 +250,13 @@ def plan_model(key, meta, force=None):
             raise ValueError(f"{key}: {fam} capture {width}x{height} exceeds 8192; no silent downscale")
         cams[(fam, o)] = dict(width=width if HD_PILOT else min(2048, width), height=height if HD_PILOT else min(2048, height),
                               anchor=[round(-x0 + pad, 2), round(-y0 + pad, 2)], yaw=yaw, pitch=pitch)
-    os.makedirs(os.path.join(ENGINE, LAYER_DIR), exist_ok=True)
+    if layer_dir is not None:
+        os.makedirs(layer_dir, exist_ok=True)
     variants = []
     for ly, keep in layers.items():
         url = f"{LAYER_DIR}/{key}.{ly}.glb"
-        GP.write_subset(src, os.path.join(ENGINE, url), keep)
+        if layer_dir is not None:
+            GP.write_subset(src, os.path.join(layer_dir, os.path.basename(url)), keep)
         used = GP.materials_of(glb, keep)
         lkey = {k: v for k, v in keyc.items() if k in used}
         jobs = []
@@ -684,6 +687,7 @@ def _main(keys, work):
     only = ["damagedlight"] if "--damaged-light" in keys else None
     keys = [k for k in keys if not k.startswith("--")]
     meta = load_meta()
+    layer_dir = os.path.join(work, LAYER_DIR)
     for key in keys or list(meta):
         force = None
         if os.environ.get("WARLIKE_FORCE_PPM"):  # e.g. "32,32": a very long model (mobile crane) whose 64 px/m frames do not fit in memory
@@ -691,7 +695,7 @@ def _main(keys, work):
         if only:  # same scales as the existing bake of this model (its manifest), whatever the current fitting rule says
             ex = json.load(open(os.path.join(OUT, "glb-" + meta[key][0], f"{key}.sprites2d.json")))["pixelsPerMeter"]
             force = (ex["master"], ex["rts"])
-        plan, glb, clips, cams, sockets, layers, node_layer, rings = plan_model(key, meta[key], force)
+        plan, glb, clips, cams, sockets, layers, node_layer, rings = plan_model(key, meta[key], force, layer_dir=layer_dir)
         if only:
             if not meta[key][2].get("damagedLight"):
                 print(key, "no damagedLight in metadata.json: skipped")
@@ -701,10 +705,10 @@ def _main(keys, work):
         json.dump({"models": [plan]}, open(pf, "w"))
         if HD_PILOT:
             capture_out = os.path.join(work, key + ".capture")
-            subprocess.run(["node", os.path.join(HERE, "bake-frames-pilot.mjs"), pf, capture_out], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
+            subprocess.run(["node", os.path.join(HERE, "bake-frames-pilot.mjs"), pf, capture_out], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE, "WARLIKE_LAYER_DIR": layer_dir})
             shutil.move(os.path.join(capture_out, key), os.path.join(work, key))
         else:
-            subprocess.run(["node", os.path.join(HERE, "bake-frames.mjs"), pf, work], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
+            subprocess.run(["node", os.path.join(HERE, "bake-frames.mjs"), pf, work], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE, "WARLIKE_LAYER_DIR": layer_dir})
         rec = build_model(key, meta[key], os.path.join(work, key), glb, clips, cams, sockets, layers, node_layer, rings, only)
         print(key, "layers", list(layers), len(rec["atlases"]), "atlases", len(rec["destroyed"]), "destroyed", len(rec.get("damagedLight", [])), "damaged-light")
 
@@ -713,7 +717,8 @@ def main(keys):
     global OUT
     if not HD_PILOT:
         # Keep legacy behaviour, including the default output path.
-        return _main(keys, tempfile.mkdtemp(prefix="masters-"))
+        with tempfile.TemporaryDirectory(prefix="masters-") as work:
+            return _main(keys, work)
     if not os.environ.get("WARLIKE_OUT") or not os.environ.get("WARLIKE_ENGINE"):
         raise ValueError("HD pilot requires explicit WARLIKE_OUT and WARLIKE_ENGINE")
     if not keys or any(k.startswith("-") for k in keys) or len(set(keys)) != len(keys):

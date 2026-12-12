@@ -2,6 +2,7 @@
 // Usage: WARLIKE_ENGINE=/path/to/Engine node scripts/sprite-bake/bake-frames-pilot.mjs plan.json /new/staging-dir
 import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,renameSync,rmSync,existsSync} from 'node:fs';
 import path from 'node:path';
+import {installLayerRoute} from './layer-route.mjs';
 import {pathToFileURL} from 'node:url';
 
 const safeName = s => typeof s === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(s) && !s.includes('..');
@@ -43,6 +44,7 @@ async function main() {
     const served=await serve(engine);server=served.server;
     browser=await launch();
     const page=await browser.newPage();
+    await installLayerRoute(page,served.origin,process.env.WARLIKE_LAYER_DIR);
     await page.goto(served.origin+'/index.html',{waitUntil:'load'});
     for (const model of plan.models) {
       const dir=path.join(stage,model.id);mkdirSync(dir);
