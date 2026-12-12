@@ -1,7 +1,7 @@
 """Synthetic guards for the tiled verifier; no GLB or Chromium required."""
 import unittest
 from PIL import Image
-from verify_tiled import check_frame, compare_pixels, compare_sockets
+from verify_tiled import check_frame, compare_pixels, compare_sockets, diagnostic_context, verify_tiled
 
 class TiledChecks(unittest.TestCase):
     def setUp(self):
@@ -39,6 +39,28 @@ class TiledChecks(unittest.TestCase):
             compare_sockets(a,b,.5)
         with self.assertRaisesRegex(ValueError,"names"):
             compare_sockets(a,{},.5)
+
+    def test_pixel_error_reports_coordinates_and_count(self):
+        self.mask.putpixel((3,2),(255,0,0,0))
+        with self.assertRaisesRegex(ValueError, "x=3, y=2; count=1"):
+            check_frame(self.image,self.mask)
+
+    def test_nested_context_preserves_original_cause(self):
+        with self.assertRaisesRegex(ValueError, "package=pilot: clip=Idle: frame=2: Empty frame") as error:
+            with diagnostic_context("package=pilot"):
+                with diagnostic_context("clip=Idle"):
+                    with diagnostic_context("frame=2"):
+                        check_frame(Image.new("RGBA",(16,16)),self.mask)
+        self.assertIsInstance(error.exception.__cause__.__cause__.__cause__, ValueError)
+
+    def test_missing_runtime_page_identifies_model_and_entry(self):
+        import tempfile
+        rec = {"id":"pilot","pixelsPerMeter":{"master":64,"rts":32},
+               "masterAtlases":[{}],
+               "static":[{"pixelsPerMeter":32,"layer":"static","view":"iso","json":"missing.json"}]}
+        with tempfile.TemporaryDirectory() as root:
+            with self.assertRaisesRegex(ValueError, "model=pilot group=static layer=static view=iso json=missing.json"):
+                verify_tiled(root,rec)
 
 if __name__ == "__main__":
     unittest.main()
