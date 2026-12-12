@@ -35,6 +35,7 @@ import json
 import math
 import os
 import subprocess
+import shutil
 import sys
 import tempfile
 
@@ -45,6 +46,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import glb_pose as GP  # noqa: E402
+from large_atlas import write_master_atlas, reconstruct_frame  # noqa: E402
+
+# Explicit opt-in; the legacy catalogue pipeline remains unchanged.
+HD_PILOT = os.environ.get("WARLIKE_HD_PILOT") == "1"
 
 ENGINE = os.path.abspath(os.environ.get("WARLIKE_ENGINE", os.path.join(STORE, "..", "WarLike-Engine")))
 OUT = os.path.abspath(os.environ.get("WARLIKE_OUT") or os.path.join(STORE, "assets", "free", "warlike-originals-2d"))  # one Store collection folder per source: glb-<collection>/ (WARLIKE_OUT: another output root, e.g. for pilots and certification runs)
@@ -222,9 +227,9 @@ def plan_model(key, meta, force=None):
     # collections whose spritePixelsPerMetre is above 64 (weapons: 256 px/m, a pistol would be 6 px at 32) keep that scale
     # for both the master and the Engine pages (one set); the others: 64 px/m master, 32 px/m Engine pages
     target = int(meta[3].get("spritePixelsPerMetre") or 32)
-    for master in ((force[0],) if force else (target,) if target > 64 else (64, 32, 16)):  # very large models (airliner, ships…): halve the master scale until the frame fits 2048 px
+    for master in ((force[0],) if force else (target,) if target > 64 else (64,) if HD_PILOT else (64, 32, 16)):  # very large models (airliner, ships…): halve the master scale until the frame fits 2048 px
         span = max(max(e[2] - e[0], e[3] - e[1]) for e in (canvas_ext(rt, tips, y, p, master) for _, _, y, p in views()))
-        if span + 16 + 2 * max((math.hypot(q[0], q[2]) + abs(q[1]) for q in rings.values()), default=0) * master <= 2048:
+        if span + 16 + 2 * max((math.hypot(q[0], q[2]) + abs(q[1]) for q in rings.values()), default=0) * master <= (8192 if HD_PILOT else 2048):
             break
     MASTER_PPM, RTS_PPM = (force if force else (master, (master if target > 64 else min(32, master))))  # Engine pages stay at 32 px/m (same scene scale) whenever the master allows it
     for fam, o, yaw, pitch in views():  # one canvas per view family: one pivot pixel for the 8 orientations
@@ -238,7 +243,11 @@ def plan_model(key, meta, force=None):
         x0, y0, x1, y1 = x0 - off, y0 - off, x1 + off, y1 + off
         # margin: 8 px a side, or 4 % of the frame (arms of loaders swing between the sampled instants)
         pad = max(8.0, float(os.environ.get("WARLIKE_FRAME_PAD", "0.04")) * max(x1 - x0, y1 - y0))  # WARLIKE_FRAME_PAD: a wider margin for one model
-        cams[(fam, o)] = dict(width=min(2048, int(math.ceil((x1 - x0 + 2 * pad) / 2) * 2)), height=min(2048, int(math.ceil((y1 - y0 + 2 * pad) / 2) * 2)),
+        width = int(math.ceil((x1 - x0 + 2 * pad) / 2) * 2)
+        height = int(math.ceil((y1 - y0 + 2 * pad) / 2) * 2)
+        if HD_PILOT and max(width, height) > 8192:
+            raise ValueError(f"{key}: {fam} capture {width}x{height} exceeds 8192; no silent downscale")
+        cams[(fam, o)] = dict(width=width if HD_PILOT else min(2048, width), height=height if HD_PILOT else min(2048, height),
                               anchor=[round(-x0 + pad, 2), round(-y0 + pad, 2)], yaw=yaw, pitch=pitch)
     os.makedirs(os.path.join(ENGINE, LAYER_DIR), exist_ok=True)
     variants = []
@@ -347,6 +356,8 @@ def png_bytes(im):
 
 def write_pages(units, cw, ch, pivot, stem, sheet_meta, limit, mask_dir=None):
     """units: [(clip name, [(img, mask, sockets)], fps, loop)]; one clip never splits across pages."""
+    if HD_PILOT and (not 1 <= cw <= MAX_SIDE or not 1 <= ch <= MAX_SIDE):
+        raise ValueError(f"{stem}: cell exceeds Engine V1 dimensions")
     cols_max = max(1, MAX_SIDE // cw)
     cells_max = cols_max * max(1, MAX_SIDE // ch)
     key = lambda f: hashlib.sha1(f[0].tobytes() + f[1].tobytes()).hexdigest()
@@ -372,6 +383,8 @@ def write_pages(units, cw, ch, pivot, stem, sheet_meta, limit, mask_dir=None):
     pages, cur, cells = [], [], set()
     for u in units:
         hs = {key(f) for f in u[1]}
+        if HD_PILOT and len(hs) > cells_max:
+            raise ValueError(f"{stem}: one clip exceeds Engine V1 page dimensions")
         if cur and len(cells | hs) > cells_max:
             pages.append(cur)
             cur, cells = [], set()
@@ -383,11 +396,12 @@ def write_pages(units, cw, ch, pivot, stem, sheet_meta, limit, mask_dir=None):
     while pages:
         page = pages.pop(0)
         r = render(page)
-        if len(r[5]) > limit and len(page) > 1:
+        over_budget = len(r[5]) > limit or (HD_PILOT and len(png_bytes(r[4])) > limit)
+        if over_budget and len(page) > 1:
             mid = len(page) // 2
             pages[0:0] = [page[:mid], page[mid:]]
             continue
-        if len(r[5]) > limit:
+        if over_budget:
             raise RuntimeError(f"{stem}: one clip alone exceeds the page limit")
         done.append((page, r))
     files = []
@@ -464,6 +478,9 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                         "defaults": glb_default_colours(glb, doc)},
            "views": {}, "layers": {}, "animations": {}, "static": [], "atlases": [], "destroyed": [], "damagedLight": [],
            "previews": {"thumbnail": f"previews/{key}.png", "board": f"previews/{key}.board.png"}}
+    if HD_PILOT:
+        rec["masterAtlases"] = []  # production-only; never passed to Engine V1 importer
+        rec["pixelsPerMeter"]["note"] = "Tiled production masters; Engine V1 variants independently budget-checked."
     for clip, times, loop, fps, derived, on in clips:
         c = next(x for x in m["clips"] if x["name"] == clip)
         nfr = len(times) if times else len(frame_times(next(x for x in m["clips"] if x["name"] == derived))[0])
@@ -558,6 +575,19 @@ def build_model(key, meta, fdir, glb, clips, cams, sockets, layers, node_layer, 
                 meta_sheet = {"id": f"{m['id']}.{ly}.{fam}.{ppm}", "model": m["id"], "layer": ly, "view": fam, "pixelsPerMeter": ppm,
                               "sourceSha256": dest.get("sha256") if ly == "destroyed" else (m.get("damagedLight") or {}).get("sha256") if ly == "damagedlight" else m["glb"]["sha256"], "orientations": [o for _, o, _, _ in vs],
                               "generator": "scripts/sprite-bake/bake_masters.py (WarLike Engine Sprite Baker SB.01, war.sprite-capture.v1)"}
+                if HD_PILOT and ppm == MASTER_PPM:
+                    package = os.path.join(out_dir, "master-atlases", os.path.basename(stem))
+                    master_manifest = write_master_atlas(
+                        package, units, cell=(cw, ch), pivot=pivot64,
+                        pixels_per_meter=ppm, metadata={**meta_sheet, "generator": "BAKER.04b tiled pilot"})
+                    # Verify every stored unique frame, not just the first preview.
+                    for frame_index in range(len(master_manifest["frames"])):
+                        reconstruct_frame(package, frame_index)
+                    rec["masterAtlases"].append({
+                        "layer": ly, "view": fam, "pixelsPerMeter": ppm,
+                        "manifest": os.path.relpath(os.path.join(package, "atlas.json"), out_dir)})
+                    if ppm != RTS_PPM:
+                        continue
                 files = write_pages(units, cw, ch, (pivot64[0] * scale, pivot64[1] * scale), stem, meta_sheet, LIMITS["rts" if ppm == RTS_PPM else "master"], os.path.join(out_dir, "masks", sub))
                 tgt = {"destroyed": rec["destroyed"], "static": rec["static"], "damagedlight": rec["damagedLight"]}.get(ly, rec["atlases"])
                 pre = sub + "/"
@@ -599,7 +629,7 @@ def previews(out_dir, key, rec):
     from PIL import ImageDraw
     os.makedirs(os.path.join(out_dir, "previews"), exist_ok=True)
     st = {(e["view"], e["pixelsPerMeter"]): e for e in rec["static"]}
-    th = _cell(out_dir, st[("iso", MASTER_PPM)], "Idle_se")
+    th = _cell(out_dir, st[("iso", RTS_PPM if HD_PILOT else MASTER_PPM)], "Idle_se")
     th = th.crop(th.getbbox() or (0, 0, th.width, th.height))
     th.thumbnail((256, 256), Image.LANCZOS)
     canvas = Image.new("RGBA", (256, 256))
@@ -646,12 +676,11 @@ def previews(out_dir, key, rec):
 
 
 
-def main(keys):
+def _main(keys, work):
     """bake_masters.py [--damaged-light] key…: --damaged-light adds only the damaged-light views to models already baked."""
     only = ["damagedlight"] if "--damaged-light" in keys else None
     keys = [k for k in keys if not k.startswith("--")]
     meta = load_meta()
-    work = tempfile.mkdtemp(prefix="masters-")
     for key in keys or list(meta):
         force = None
         if os.environ.get("WARLIKE_FORCE_PPM"):  # e.g. "32,32": a very long model (mobile crane) whose 64 px/m frames do not fit in memory
@@ -667,9 +696,47 @@ def main(keys):
             plan["variants"] = [v for v in plan["variants"] if v["name"] == "damagedlight"]
         pf = os.path.join(work, key + ".plan.json")
         json.dump({"models": [plan]}, open(pf, "w"))
-        subprocess.run(["node", os.path.join(HERE, "bake-frames.mjs"), pf, work], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
+        if HD_PILOT:
+            capture_out = os.path.join(work, key + ".capture")
+            subprocess.run(["node", os.path.join(HERE, "bake-frames-pilot.mjs"), pf, capture_out], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
+            shutil.move(os.path.join(capture_out, key), os.path.join(work, key))
+        else:
+            subprocess.run(["node", os.path.join(HERE, "bake-frames.mjs"), pf, work], check=True, cwd=ENGINE, env={**os.environ, "WARLIKE_ENGINE": ENGINE})
         rec = build_model(key, meta[key], os.path.join(work, key), glb, clips, cams, sockets, layers, node_layer, rings, only)
         print(key, "layers", list(layers), len(rec["atlases"]), "atlases", len(rec["destroyed"]), "destroyed", len(rec.get("damagedLight", [])), "damaged-light")
+
+
+def main(keys):
+    global OUT
+    if not HD_PILOT:
+        # Keep legacy behaviour, including the default output path.
+        return _main(keys, tempfile.mkdtemp(prefix="masters-"))
+    if not os.environ.get("WARLIKE_OUT") or not os.environ.get("WARLIKE_ENGINE"):
+        raise ValueError("HD pilot requires explicit WARLIKE_OUT and WARLIKE_ENGINE")
+    if not keys or any(k.startswith("-") for k in keys) or len(set(keys)) != len(keys):
+        raise ValueError("HD pilot requires explicit unique model IDs; partial updates are forbidden")
+    if SKIP or os.environ.get("WARLIKE_FORCE_PPM"):
+        raise ValueError("HD pilot forbids silent clip skipping or forced scale overrides")
+    destination = os.path.abspath(OUT)
+    if os.path.exists(destination):
+        raise FileExistsError(destination)
+    # No production catalogue mutation, including accidental output under assets/.
+    if os.path.commonpath([os.path.realpath(destination), os.path.realpath(STORE)]) == os.path.realpath(STORE):
+        raise ValueError("HD pilot output must be outside the Store checkout")
+    if os.path.commonpath([os.path.realpath(destination), os.path.realpath(ENGINE)]) == os.path.realpath(ENGINE):
+        raise ValueError("HD pilot output must be outside the Engine checkout")
+    os.makedirs(os.path.dirname(destination), exist_ok=True)
+    try:
+        with tempfile.TemporaryDirectory(prefix=".baker04b-", dir=os.path.dirname(destination)) as tmp:
+            OUT = os.path.join(tmp, "package")
+            os.makedirs(OUT)
+            with tempfile.TemporaryDirectory(prefix="masters-") as work:
+                _main(keys, work)
+            if os.path.exists(destination):
+                raise FileExistsError(destination)
+            os.rename(OUT, destination)
+    finally:
+        OUT = destination
 
 
 if __name__ == "__main__":

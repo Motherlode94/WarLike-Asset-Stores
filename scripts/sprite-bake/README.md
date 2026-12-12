@@ -56,3 +56,27 @@ et ce stockage, puis produire et vérifier les variantes Engine à 32 px/m
 sans contourner leurs budgets. Les clips trop grands pour une page V1
 nécessitent un contrat runtime distinct ; ne pas annoncer leur support
 avant certification. Aucun des 38 modèles n'est régénéré par ce commit.
+
+
+## BAKER.04b — Pilote intégré, opt-in
+
+Depuis deux checkouts à jour (Engine avec BAKER.02, Store avec BAKER.04a) :
+
+```sh
+WARLIKE_HD_PILOT=1 WARLIKE_ENGINE=/path/to/Engine WARLIKE_OUT=/path/to/new-pilot python3 scripts/sprite-bake/bake_masters.py <id>
+python3 scripts/sprite-bake/test_baker04b.py
+```
+
+Le pilote exige des IDs explicites et une destination inexistante hors des deux dépôts.
+Les collections standard utilisent 64 px/m pour les maîtres et 32 px/m pour
+les variantes V1 (les collections à échelle supérieure conservent leur standard).
+Le plan refuse une capture supérieure à 8192 px, sans redimensionnement silencieux.
+Les maîtres sont enregistrés séparément dans `master-atlases/` et référencés par
+`masterAtlases` ; chaque frame stockée est reconstruite pour contrôler les empreintes.
+Les variantes classiques restent dans les champs historiques du manifeste V1.
+Le pilote refuse un clip ou une page excédant les dimensions ou budgets V1 ;
+il ne découpe pas automatiquement un clip en plusieurs pages runtime.
+La publication du dossier pilote intervient seulement après succès de tout le lot.
+Le mode historique demeure par défaut. Ne pas publier les pilotes au catalogue/R2
+avant certification ; masques texturés, captures réelles, performances, import
+Store/Library/Engine et export restent à vérifier.
