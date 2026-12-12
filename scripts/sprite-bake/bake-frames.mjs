@@ -6,6 +6,7 @@
 // The plan is written by bake_masters.py; the frames are packed into atlases by the same script.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
+import {installLayerRoute} from './layer-route.mjs';
 import {pathToFileURL} from 'node:url';
 const engine=path.resolve(process.env.WARLIKE_ENGINE||'../WarLike-Engine');
 const {serve,launch}=await import(pathToFileURL(path.join(engine,'scripts/ws-export-browser.mjs')).href);
@@ -14,6 +15,7 @@ const plan=JSON.parse(readFileSync(planFile,'utf8'));
 const {server,origin}=await serve(engine);const browser=await launch();
 try{
  const page=await browser.newPage();
+ await installLayerRoute(page,origin,process.env.WARLIKE_LAYER_DIR);
  await page.goto(origin+'/index.html',{waitUntil:'load'});
  for(const model of plan.models){
   const dir=path.join(outDir,model.id);mkdirSync(dir,{recursive:true});
