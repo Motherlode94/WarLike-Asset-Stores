@@ -48,3 +48,26 @@ test('damage variants retain their own GLB and historical identity',()=>{
  assert.equal(rows[2].thumb,null);
  assert.equal(expandStoreStates([{...master,states:{damagedLight:{url:'https://example.com/light.glb'}}}],'WarLike Originals').length,1);
 });
+
+import {browseMasterStates} from '../asset-variants.js';
+import {readFileSync} from 'node:fs';
+test('historical pack aliases link to real variant IDs across packs',()=>{
+ const master={id:'legacy-master',author:'WarLike Originals',pack:'old',damageIds:{damagedLight:'new-light',damaged:'new-wreck'}};
+ const light={id:'new-light',author:master.author,pack:'new',stateOf:master.id,assetState:'damagedLight'};
+ const wreck={id:'new-wreck',author:master.author,pack:'new',stateOf:master.id,assetState:'damaged'};
+ const all=[master,light,wreck];
+ for(const row of all)assert.deepEqual(damageFamily(row,all).map(v=>v.asset.id),all.map(a=>a.id));
+ assert.deepEqual(browseMasterStates([light,wreck],all),[master]);
+ assert.deepEqual(preferMasterStates([light],all),[light],'personal filter preserves installed variant');
+ assert.equal(damageFamily({...light,author:'Kenney'},all).length,0);
+});
+test('real military catalog groups historical amphibious armor and both states',()=>{
+ const raw=JSON.parse(readFileSync(new URL('../assets/free/warlike-originals/models.json',import.meta.url),'utf8'));
+ const rows=expandStoreStates(raw,'WarLike Originals').map(a=>toStoreAsset(a,'WarLike Originals')).filter(Boolean);
+ const base=rows.find(a=>a.id==='warlike-originals-vehicle-amphibious-armor');
+ const family=damageFamily(base,rows);
+ assert.equal(family.length,3);
+ assert.equal(new Set(family.map(v=>v.asset.url)).size,3);
+ assert.deepEqual(browseMasterStates(family.map(v=>v.asset),rows),[base]);
+ assert.equal(family[1].asset.thumb,null,'missing thumbnail is not replaced with the intact model');
+});
