@@ -327,6 +327,9 @@ def mask_of(base, keyed):
     for ch in range(3):
         out[..., ch] = np.where(white | ((dom == ch) & sat), w * 255, 0).astype(np.uint8)
     out[..., 3] = np.where(out[..., :3].max(axis=2) > 0, a[..., 3], 0).astype(np.uint8)
+    # Independent resampling can leave key colour where the base has no alpha.
+    # Canonical transparent mask pixels must be zero in all four channels.
+    out[out[..., 3] == 0] = 0
     return Image.fromarray(out, "RGBA")
 
 
