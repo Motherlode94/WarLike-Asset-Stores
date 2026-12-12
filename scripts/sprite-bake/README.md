@@ -80,3 +80,27 @@ La publication du dossier pilote intervient seulement après succès de tout le 
 Le mode historique demeure par défaut. Ne pas publier les pilotes au catalogue/R2
 avant certification ; masques texturés, captures réelles, performances, import
 Store/Library/Engine et export restent à vérifier.
+
+
+## BAKER.04c — Régénération des 38 modèles (staging)
+
+Sur une machine de production avec deux checkouts Git à jour, les dépendances
+Python (Pillow, NumPy), Node et Chromium Playwright d'Engine installées :
+
+```sh
+python3 scripts/sprite-bake/test_regenerate_hd.py
+python3 scripts/sprite-bake/regenerate_hd.py --engine /path/to/Engine --out /path/to/new-batch
+# Examiner batch.json : 38 IDs uniques et les deux commits sources.
+python3 scripts/sprite-bake/regenerate_hd.py --engine /path/to/Engine --out /path/to/new-batch --execute
+```
+
+Le premier appel utilise le plan historique pour isoler les maîtres sous 64 px/m.
+Il refuse une liste différente de 38 références ou un plan incomplet.
+Le second traite chaque référence en isolation, reprend les dossiers déjà produits
+après contrôle, et consigne les erreurs et empreintes SHA-256 dans report.json.
+Les dossiers en erreur restent à examiner ; ne pas les effacer automatiquement.
+Les fichiers sont uniquement en staging et ne modifient ni catalogue ni R2.
+Le statut staged signifie contrôles structurels passés, pas certification visuelle.
+Le vérificateur indépendant historique suppose des atlas maîtres V1 ; il doit être
+adapté aux maîtres tuilés avant BAKER.05, faute de quoi des contrôles peuvent être
+ignorés ou échouer. Les masques PBR texturés non certifiés restent refusés.
