@@ -71,7 +71,8 @@ async function main() {
                 for(let i=0;i<bytes.length;i+=32768)binary+=String.fromCharCode(...bytes.subarray(i,i+32768));
                 return btoa(binary);
               };
-              return {rgba:await capture({},base.supersample),keyed:key?await capture(key,1):null};
+              // Keep coverage identical between colour and keyed passes.
+              return {rgba:await capture({},base.supersample),keyed:key?await capture(key,base.supersample):null};
             },j);
             writeFileSync(path.join(dir,j.name+'.png'),Buffer.from(shot.rgba,'base64'),{flag:'wx'});
             if(shot.keyed)writeFileSync(path.join(dir,j.name+'.key.png'),Buffer.from(shot.keyed,'base64'),{flag:'wx'});
