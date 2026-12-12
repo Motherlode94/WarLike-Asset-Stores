@@ -104,3 +104,24 @@ Le statut staged signifie contrôles structurels passés, pas certification visu
 Le vérificateur indépendant historique suppose des atlas maîtres V1 ; il doit être
 adapté aux maîtres tuilés avant BAKER.05, faute de quoi des contrôles peuvent être
 ignorés ou échouer. Les masques PBR texturés non certifiés restent refusés.
+
+
+## BAKER.05 — Vérification indépendante des maîtres tuilés
+
+```sh
+python3 scripts/sprite-bake/test_verify_tiled.py
+WARLIKE_ENGINE=/path/to/Engine python3 scripts/sprite-bake/verify_bake.py --out /path/to/batch/models/<id> --report /path/to/evidence/<id> <id>
+```
+
+Le vérificateur identifie les maîtres tuilés via masterAtlases et compare
+chaque frame référencée avec la variante V1 correspondante : pixels RGBA,
+dimensions, limites PNG, pivots, sockets, timing, séquences et couverture des
+masques. La reconstruction vérifie les empreintes des tuiles utilisées.
+Le contrôle indépendant de silhouette CPU et d'animation utilise les variantes
+runtime ; les anciens atlas conservent leur chemin historique.
+Les preuves de skinning et de matériaux texturés/alpha ne sont pas fournies
+par le rasteriseur CPU : ces cas échouent explicitement en mode tuilé.
+La vérification de couverture n'établit pas l'identité des classes RGB.
+Même un résultat structurel OK conserve publicationReady=false : les preuves
+PBR, masques, import dans Store/Library, Play, export Web et performances
+restent nécessaires. Aucun modèle réel n'a été exécuté dans ce changement.
