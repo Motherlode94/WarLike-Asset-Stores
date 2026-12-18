@@ -7,7 +7,7 @@ export function setup3dPreview({onInstall,isInstalled}){
  const note=message=>{$('modelPreviewStatus').textContent=message};
  function clear(){root.querySelectorAll('model-viewer,img').forEach(x=>x.remove());if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null}}
  function initViewer(){if(customElements.get('model-viewer'))return Promise.resolve();
-  if(!viewerPromise)viewerPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.type='module';script.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';script.onload=()=>customElements.whenDefined('model-viewer').then(resolve,reject);script.onerror=()=>reject(Error('Visualiseur 3D non accessible'));document.head.append(script)}).catch(error=>{viewerPromise=null;throw error});
+  if(!viewerPromise)viewerPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.type='module';script.src='./vendor/model-viewer/model-viewer.min.js';script.onload=()=>customElements.whenDefined('model-viewer').then(resolve,reject);script.onerror=()=>reject(Error('Visualiseur 3D non accessible'));document.head.append(script)}).catch(error=>{viewerPromise=null;throw error});
   return viewerPromise;
  }
  const setClips=viewer=>{const names=viewer.availableAnimations||[],select=$('modelClips');select.replaceChildren(new Option(names.length?'Animation désactivée':'Aucun clip disponible',''));for(const name of names)select.append(new Option(name,name));select.disabled=!names.length;if(names.length){select.value=names[0];viewer.animationName=names[0];viewer.play();}};

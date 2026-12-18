@@ -1,7 +1,12 @@
+# Politique de sécurité : seul le code de ce dépôt s'exécute, visionneuse 3D comprise (vendor/model-viewer).
+# Chaque empreinte sha256 autorise le script écrit dans une page ; tests/policy.test.mjs les recalcule et donne
+# la valeur à reporter ici quand une page change. 'wasm-unsafe-eval' laisse la visionneuse compiler son décodeur.
+# connect-src : WarLike Library, pour lire son catalogue. 'unsafe-inline' ne concerne que les styles.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-MTF5v9ka2N/0Qpn/LDVDKGMxtSM7GxrjcE4iuGylfds=' 'sha256-QA8sNqA71mBBKvDShttbt4m/fp4mmj9mq1FZkwkA53c=' 'sha256-395HCTonFNdRF0MT8FMRhC8g99QMGPZsmyqTcK2HY/o=' 'sha256-8qwU9kJRqwGkCSIalSXQq/iC7DjP5m22EnXbAAIyhEc=' 'sha256-67sNR1Uhz6YBi5T4GQ95caNn+GRJMIncnK8k37TjicI=' 'sha256-6fcIKNZgRiti7zqFF6rDqnYZCAHCR3wXrHQwkPBUgOg=' 'sha256-vnN2/A+IWoTdTjVPGtGhp1qD8/+Sp7IjmMpgzFkwkNY=' 'sha256-sbSz9blEQITI5GBiS0HPkX8L98RowFR1ReuuJicuNTU=' 'sha256-3H41DbIgAzMs3tvw+DBkLOVsoRSaBE26VIB5CqX+cig=' 'sha256-xcW4xq0J5AU+b0PGTU6+CQWyb6hxIdhJH/ZNgJfh87I=' 'sha256-N+t6bXVnB2Fpd9VTJagJZgMrHWBvSkC6a4GEn3ohjS0=' 'sha256-gKPVvXXftioHmpz8n/Ky1i7UutKsneEiedqwMZsFkjE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data: https://warlike-library.pages.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
 /assets/free/*
   Access-Control-Allow-Origin: *
   Access-Control-Expose-Headers: ETag, Content-Length, Content-Range, Accept-Ranges, Last-Modified, X-WarLike-Source
