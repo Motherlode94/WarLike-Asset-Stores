@@ -13,6 +13,7 @@ await copy(path.join(root,'design-system'),path.join(out,'design-system'));
 await copy(path.join(root,'css'),path.join(out,'css'));
 await copy(assets,path.join(out,'assets/free'));
 await copy(path.join(root,'extensions'),path.join(out,'extensions'));
+await copy(path.join(root,'vendor'),path.join(out,'vendor'));
 // WarLike Originals 2D: the index of the collection folders present (each folder brings its collection.json).
 {const {readFile,writeFile}=await import('node:fs/promises'),dir=path.join(assets,'warlike-originals-2d'),collections=[];
  try{for(const e of (await readdir(dir,{withFileTypes:true})).filter(e=>e.isDirectory()).sort((a,b)=>a.name.localeCompare(b.name))){

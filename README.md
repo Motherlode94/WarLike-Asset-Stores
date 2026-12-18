@@ -233,3 +233,9 @@ Tests : `node --test tests/sprite-catalog-2d.test.mjs` (existence, sommes de con
 ### STORE.P05b — Paquets hors ligne
 
 L'extension optionnelle v1 `bundle` embarque chaque image PNG unique d'animation, son SHA-256, ainsi que pivots, échelle, cadence, durée et slots PBR disponibles. Taille brute maximale : 25 Mio, 1024 images distinctes. Les anciens paquets sans extension restent compatibles. Le transfert direct exige que Library annonce `offline-bundle-v1` et confirme l'empreinte du bundle : déployer Library avant Store. Les fichiers JSON téléchargeables contiennent aussi le bundle ; les importer dans une Library à jour. La lecture et l'export Engine, et le backup Library, restent des lots distincts.
+
+## Security policy and local viewer — 1.0.1
+
+- `_headers` now carries a Content-Security-Policy: only this repository's code runs. Each page's inline module script is allowed by its SHA-256 hash; `tests/policy.test.mjs` recomputes them and prints the value to copy into `_headers` when a page changes. The only other origin the Store may call is WarLike Library (its catalogue).
+- The 3D viewer (`@google/model-viewer` 4.1.0, Apache-2.0) is no longer loaded from jsDelivr: it is in `vendor/model-viewer`, copied into `dist/` by the build. See `THIRD_PARTY_NOTICES.md`.
+- Repository rules are in `AGENTS.md`.
